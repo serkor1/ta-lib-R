@@ -270,63 +270,80 @@ pub enum ChartType {
     Main,
     Sub,
 }
-
+#[rustfmt::skip]
 pub const CHART_TYPES: &[(&str, ChartType)] = &[
-    ("AC", ChartType::Sub),
-    ("ACCBANDS", ChartType::Main),
-    ("AD", ChartType::Sub),
-    ("ADOSC", ChartType::Sub),
-    ("ADX", ChartType::Sub),
-    ("ADXR", ChartType::Sub),
-    ("APO", ChartType::Sub),
-    ("AROON", ChartType::Sub),
-    ("AROONOSC", ChartType::Sub),
-    ("ATR", ChartType::Sub),
-    ("BBANDS", ChartType::Main),
-    ("BOP", ChartType::Sub),
-    ("CCI", ChartType::Sub),
-    ("CMO", ChartType::Sub),
-    ("CMOU", ChartType::Sub),
-    ("DX", ChartType::Sub),
-    ("HT_DCPERIOD", ChartType::Sub),
-    ("HT_DCPHASE", ChartType::Sub),
-    ("HT_PHASOR", ChartType::Sub),
-    ("HT_SINE", ChartType::Sub),
-    ("HT_TRENDLINE", ChartType::Main),
-    ("HT_TRENDMODE", ChartType::Sub),
-    ("IMI", ChartType::Sub),
+    // Smoothing functions (Moving averages) - start
     ("MAVP", ChartType::Main),
-    ("MACD", ChartType::Sub),
-    ("MACDEXT", ChartType::Sub),
-    ("MACDFIX", ChartType::Sub),
-    ("MFI", ChartType::Sub),
-    ("MIDPOINT", ChartType::Main),
-    ("MIDPRICE", ChartType::Main),
+    // Smoothing functions (Moving averages) - end
+
+    // Overlap studies - start
+    ("ACCBANDS",     ChartType::Main),
+    ("BBANDS",       ChartType::Main),
+    ("HT_TRENDLINE", ChartType::Main),
+    ("MIDPOINT",     ChartType::Main),
+    ("MIDPRICE",     ChartType::Main),
+    ("SAR",          ChartType::Main),
+    ("SAREXT",       ChartType::Main),
+    // Overlap studies - end
+
+    // Momentum indicators - start
+    ("AC",       ChartType::Sub),
+    ("ADX",      ChartType::Sub),
+    ("ADXR",     ChartType::Sub),
+    ("APO",      ChartType::Sub),
+    ("AROON",    ChartType::Sub),
+    ("AROONOSC", ChartType::Sub),
+    ("BOP",      ChartType::Sub),
+    ("CCI",      ChartType::Sub),
+    ("CMO",      ChartType::Sub),
+    ("CMOU",     ChartType::Sub),
+    ("DX",       ChartType::Sub),
+    ("IMI",      ChartType::Sub),
+    ("MACD",     ChartType::Sub),
+    ("MACDEXT",  ChartType::Sub),
+    ("MACDFIX",  ChartType::Sub),
+    ("MFI",      ChartType::Sub),
     ("MINUS_DI", ChartType::Sub),
     ("MINUS_DM", ChartType::Sub),
-    ("MOM", ChartType::Sub),
-    ("NATR", ChartType::Sub),
-    ("OBV", ChartType::Sub),
-    ("PLUS_DI", ChartType::Sub),
-    ("PLUS_DM", ChartType::Sub),
-    ("PPO", ChartType::Sub),
-    ("ROC", ChartType::Sub),
-    ("ROCR", ChartType::Sub),
-    ("RSI", ChartType::Sub),
-    ("SAR", ChartType::Main),
-    ("SAREXT", ChartType::Main),
-    ("STOCH", ChartType::Sub),
-    ("STOCHF", ChartType::Sub),
+    ("MOM",      ChartType::Sub),
+    ("PLUS_DI",  ChartType::Sub),
+    ("PLUS_DM",  ChartType::Sub),
+    ("PPO",      ChartType::Sub),
+    ("ROC",      ChartType::Sub),
+    ("ROCR",     ChartType::Sub),
+    ("RSI",      ChartType::Sub),
+    ("STOCH",    ChartType::Sub),
+    ("STOCHF",   ChartType::Sub),
     ("STOCHRSI", ChartType::Sub),
-    ("TRANGE", ChartType::Sub),
-    ("TRIX", ChartType::Sub),
-    ("ULTOSC", ChartType::Sub),
+    ("TRIX",     ChartType::Sub),
+    ("ULTOSC",   ChartType::Sub),
+    ("WILLR",    ChartType::Sub),
+    // Momentum indicators - end
+
+    // Volume indicators - start
+    ("AD",     ChartType::Sub),
+    ("ADOSC",  ChartType::Sub),
+    ("CMF",    ChartType::Sub),
+    ("NVI",    ChartType::Sub),
+    ("OBV",    ChartType::Sub),
+    ("PVI",    ChartType::Sub),
+    ("PVO",    ChartType::Sub),
     ("VOLUME", ChartType::Sub),
-    ("WILLR", ChartType::Sub),
-    ("CMF", ChartType::Sub),
-    ("PVI", ChartType::Sub),
-    ("PVO", ChartType::Sub),
-    ("NVI", ChartType::Sub),
+    // Volume indicators - end
+
+    // Volatility indicators - start
+    ("ATR",    ChartType::Sub),
+    ("NATR",   ChartType::Sub),
+    ("TRANGE", ChartType::Sub),
+    // Volatility indicators - end
+
+    // Cycle indicators - start
+    ("HT_DCPERIOD",  ChartType::Sub),
+    ("HT_DCPHASE",   ChartType::Sub),
+    ("HT_PHASOR",    ChartType::Sub),
+    ("HT_SINE",      ChartType::Sub),
+    ("HT_TRENDMODE", ChartType::Sub),
+    // Cycle indicators - end
 ];
 
 pub fn chart_type(abbreviation: &str) -> Option<&'static ChartType> {
@@ -341,27 +358,58 @@ pub fn chart_type(abbreviation: &str) -> Option<&'static ChartType> {
 /// The index fills ${MA_TYPE} in the spec-mode list returned
 /// when the MA is called without 'x' (used by e.g. stochastic()
 /// to construct its smoothing lines)
+/// 
+/// The supported moving averages from
+/// TA-Lib are as follows (v0.8.3):
+/// 
+/// typedef enum {
+///     TA_MAType_SMA      =  0,
+///     TA_MAType_EMA      =  1,
+///     TA_MAType_WMA      =  2,
+///     TA_MAType_DEMA     =  3,
+///     TA_MAType_TEMA     =  4,
+///     TA_MAType_TRIMA    =  5,
+///     TA_MAType_KAMA     =  6,
+///     TA_MAType_MAMA     =  7,
+///     TA_MAType_T3       =  8,
+///     TA_MAType_HMA      =  9,
+///     TA_MAType_DISABLED = 10,
+///     TA_MAType_DEFAULT  = 11,
+///     TA_MAType_ZLEMA    = 12,
+///     TA_MAType_RMA      = 13,
+///     TA_MAType_VIDYA    = 14,
+///     TA_MAType_ALMA     = 15
+/// } TA_MAType;
+/// 
+/// All other MAType are not supported
+/// downstream; ie. the underlying source function
+/// do not accept it in the functions.
+#[rustfmt::skip]
 pub const MOVING_AVERAGES: &[(&str, &str)] = &[
-    ("SMA", "0L"),
-    ("EMA", "1L"),
-    ("WMA", "2L"),
-    ("DEMA", "3L"),
-    ("TEMA", "4L"),
-    ("TRIMA", "5L"),
-    ("KAMA", "6L"),
-    ("MAMA", "7L"),
-    ("T3", "8L"),
-    ("HMA", "9L"),
+    // supported MATypes
+    ("SMA",     "0L"),
+    ("EMA",     "1L"),
+    ("WMA",     "2L"),
+    ("DEMA",    "3L"),
+    ("TEMA",    "4L"),
+    ("TRIMA",   "5L"),
+    ("KAMA",    "6L"),
+    ("MAMA",    "7L"),
+    ("T3",      "8L"),
+    ("HMA",     "9L"),
     // NOTE:
     //     TA_MAType_DISABLED 10L
     //     TA_MAType_DEFAULT  11L
     //
     // Is defined in upstream with version
     // 0.8.3
-    ("ZLEMA", "12L"),
-    ("RMA", "13L"),
-    ("VIDYA", "14L"),
-    ("ALMA", "15L"),
+    ("ZLEMA",   "12L"),
+    ("RMA",     "13L"),
+    ("VIDYA",   "14L"),
+    ("ALMA",    "15L"),
+
+    // Unsupported MATypes
+    ("VWMA",    "10L"),
 ];
 
 /// The TA_MAType index literal of a moving average;
@@ -425,6 +473,10 @@ pub const EXCLUDED_INDICATORS: &[&str] = &[
     "MINMAXINDEX",
     "MULT",
     "SUB",
+    // Multiple output type
+    "SUPERTREND",
+    "SQZMOM",
+    "ZIGZAG",
 ];
 
 /// GroupIds excluded from generation altogether;
