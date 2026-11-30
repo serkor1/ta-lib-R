@@ -84,7 +84,7 @@ cross_over.integer <- function(
 	)
 
 	.Call(
-		talib:::C_impl_simple_crossing,
+		C_impl_simple_crossing,
 		shortSeries,
 		longSeries,
 		na.rm,
@@ -122,7 +122,7 @@ cross_over.double <- function(
 	)
 
 	.Call(
-		talib:::C_impl_simple_crossing,
+		C_impl_simple_crossing,
 		shortSeries,
 		longSeries,
 		na.rm,
@@ -213,7 +213,7 @@ cross_under.integer <- function(
 	)
 
 	.Call(
-		talib:::C_impl_simple_crossing,
+		C_impl_simple_crossing,
 		shortSeries,
 		longSeries,
 		na.rm,
@@ -251,7 +251,7 @@ cross_under.double <- function(
 	)
 
 	.Call(
-		talib:::C_impl_simple_crossing,
+		C_impl_simple_crossing,
 		shortSeries,
 		longSeries,
 		na.rm,
@@ -335,7 +335,7 @@ cross_series.integer <- function(
 	)
 
 	.Call(
-		talib:::C_impl_simple_crossing,
+		C_impl_simple_crossing,
 		shortSeries,
 		longSeries,
 		na.rm,
@@ -373,7 +373,7 @@ cross_series.double <- function(
 	)
 
 	.Call(
-		talib:::C_impl_simple_crossing,
+		C_impl_simple_crossing,
 		shortSeries,
 		longSeries,
 		na.rm,
