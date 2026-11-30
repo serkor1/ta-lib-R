@@ -76,7 +76,12 @@ A [double](https://rdrr.io/r/base/double.html) vector (or single-column
 Other Rolling Statistics:
 [`rolling_beta()`](https://serkor1.github.io/ta-lib-R/reference/rolling_beta.md),
 [`rolling_correlation()`](https://serkor1.github.io/ta-lib-R/reference/rolling_correlation.md),
+[`rolling_cumulative_sum()`](https://serkor1.github.io/ta-lib-R/reference/rolling_cumulative_sum.md),
+[`rolling_excess_kurtosis()`](https://serkor1.github.io/ta-lib-R/reference/rolling_excess_kurtosis.md),
+[`rolling_median()`](https://serkor1.github.io/ta-lib-R/reference/rolling_median.md),
 [`rolling_minimum()`](https://serkor1.github.io/ta-lib-R/reference/rolling_minimum.md),
+[`rolling_percent_rank()`](https://serkor1.github.io/ta-lib-R/reference/rolling_percent_rank.md),
+[`rolling_percentile()`](https://serkor1.github.io/ta-lib-R/reference/rolling_percentile.md),
 [`rolling_standard_deviation()`](https://serkor1.github.io/ta-lib-R/reference/rolling_standard_deviation.md),
 [`rolling_sum()`](https://serkor1.github.io/ta-lib-R/reference/rolling_sum.md),
 [`rolling_variance()`](https://serkor1.github.io/ta-lib-R/reference/rolling_variance.md)

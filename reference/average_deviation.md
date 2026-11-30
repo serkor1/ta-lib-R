@@ -121,6 +121,7 @@ An object of same [class](https://rdrr.io/r/base/class.html) and
 
 Other Price Transform:
 [`average_price()`](https://serkor1.github.io/ta-lib-R/reference/average_price.md),
+[`heikin_ashi_candles()`](https://serkor1.github.io/ta-lib-R/reference/heikin_ashi_candles.md),
 [`median_price()`](https://serkor1.github.io/ta-lib-R/reference/median_price.md),
 [`typical_price()`](https://serkor1.github.io/ta-lib-R/reference/typical_price.md),
 [`weighted_close_price()`](https://serkor1.github.io/ta-lib-R/reference/weighted_close_price.md)

@@ -137,6 +137,8 @@ Williams %R, and ADX.
 
 - [`absolute_price_oscillator()`](https://serkor1.github.io/ta-lib-R/reference/absolute_price_oscillator.md)
   : Absolute Price Oscillator
+- [`accelerator_decelerator_oscillator()`](https://serkor1.github.io/ta-lib-R/reference/accelerator_decelerator_oscillator.md)
+  : Accelerator/Decelerator Oscillator
 - [`aroon()`](https://serkor1.github.io/ta-lib-R/reference/aroon.md) :
   Aroon
 - [`aroon_oscillator()`](https://serkor1.github.io/ta-lib-R/reference/aroon_oscillator.md)
@@ -145,22 +147,56 @@ Williams %R, and ADX.
   : Average Directional Movement Index
 - [`average_directional_movement_index_rating()`](https://serkor1.github.io/ta-lib-R/reference/average_directional_movement_index_rating.md)
   : Average Directional Movement Index Rating
+- [`awesome_oscillator()`](https://serkor1.github.io/ta-lib-R/reference/awesome_oscillator.md)
+  : Awesome Oscillator
 - [`balance_of_power()`](https://serkor1.github.io/ta-lib-R/reference/balance_of_power.md)
   : Balance Of Power
+- [`center_of_gravity_oscillator()`](https://serkor1.github.io/ta-lib-R/reference/center_of_gravity_oscillator.md)
+  : Center of Gravity Oscillator
 - [`chande_momentum_oscillator()`](https://serkor1.github.io/ta-lib-R/reference/chande_momentum_oscillator.md)
   : Chande Momentum Oscillator
+- [`choppiness_index()`](https://serkor1.github.io/ta-lib-R/reference/choppiness_index.md)
+  : Choppiness Index
+- [`choppiness_index_true_range_box()`](https://serkor1.github.io/ta-lib-R/reference/choppiness_index_true_range_box.md)
+  : Choppiness Index (True Range Box)
 - [`commodity_channel_index()`](https://serkor1.github.io/ta-lib-R/reference/commodity_channel_index.md)
   : Commodity Channel Index
+- [`connors_relative_strength_index()`](https://serkor1.github.io/ta-lib-R/reference/connors_relative_strength_index.md)
+  : Connors Relative Strength Index
+- [`coppock_curve()`](https://serkor1.github.io/ta-lib-R/reference/coppock_curve.md)
+  : Coppock Curve
+- [`correlation_trend_indicator()`](https://serkor1.github.io/ta-lib-R/reference/correlation_trend_indicator.md)
+  : Correlation Trend Indicator
+- [`derivative_oscillator()`](https://serkor1.github.io/ta-lib-R/reference/derivative_oscillator.md)
+  : Derivative Oscillator
+- [`detrended_price_oscillator()`](https://serkor1.github.io/ta-lib-R/reference/detrended_price_oscillator.md)
+  : Detrended Price Oscillator
 - [`directional_movement_index()`](https://serkor1.github.io/ta-lib-R/reference/directional_movement_index.md)
   : Directional Movement Index
+- [`elder_ray_index()`](https://serkor1.github.io/ta-lib-R/reference/elder_ray_index.md)
+  : Elder Ray Index (Bull Power / Bear Power)
 - [`extended_moving_average_convergence_divergence()`](https://serkor1.github.io/ta-lib-R/reference/extended_moving_average_convergence_divergence.md)
   : MACD with controllable MA type
 - [`fast_stochastic()`](https://serkor1.github.io/ta-lib-R/reference/fast_stochastic.md)
   : Stochastic Fast
+- [`fisher_transform()`](https://serkor1.github.io/ta-lib-R/reference/fisher_transform.md)
+  : Fisher Transform
 - [`fixed_moving_average_convergence_divergence()`](https://serkor1.github.io/ta-lib-R/reference/fixed_moving_average_convergence_divergence.md)
   : Moving Average Convergence/Divergence Fix 12/26
+- [`forecast_oscillator()`](https://serkor1.github.io/ta-lib-R/reference/forecast_oscillator.md)
+  : Forecast Oscillator
+- [`internal_bar_strength()`](https://serkor1.github.io/ta-lib-R/reference/internal_bar_strength.md)
+  : Internal Bar Strength
 - [`intraday_movement_index()`](https://serkor1.github.io/ta-lib-R/reference/intraday_movement_index.md)
   : Intraday Momentum Index
+- [`kaufman_efficiency_ratio()`](https://serkor1.github.io/ta-lib-R/reference/kaufman_efficiency_ratio.md)
+  : Kaufman Efficiency Ratio
+- [`kdj_stochastic()`](https://serkor1.github.io/ta-lib-R/reference/kdj_stochastic.md)
+  : KDJ Stochastic
+- [`know_sure_thing()`](https://serkor1.github.io/ta-lib-R/reference/know_sure_thing.md)
+  : Know Sure Thing (Pring)
+- [`know_sure_thing_with_controllable_ma_type()`](https://serkor1.github.io/ta-lib-R/reference/know_sure_thing_with_controllable_ma_type.md)
+  : Know Sure Thing with controllable MA type
 - [`minus_directional_indicator()`](https://serkor1.github.io/ta-lib-R/reference/minus_directional_indicator.md)
   : Minus Directional Indicator
 - [`minus_directional_movement()`](https://serkor1.github.io/ta-lib-R/reference/minus_directional_movement.md)
@@ -177,20 +213,44 @@ Williams %R, and ADX.
   : Plus Directional Indicator
 - [`plus_directional_movement()`](https://serkor1.github.io/ta-lib-R/reference/plus_directional_movement.md)
   : Plus Directional Movement
+- [`premier_stochastic_oscillator()`](https://serkor1.github.io/ta-lib-R/reference/premier_stochastic_oscillator.md)
+  : Premier Stochastic Oscillator
+- [`qstick()`](https://serkor1.github.io/ta-lib-R/reference/qstick.md) :
+  Qstick
 - [`ratio_of_change()`](https://serkor1.github.io/ta-lib-R/reference/ratio_of_change.md)
   : Rate of change ratio: (price/prevPrice)
 - [`relative_strength_index()`](https://serkor1.github.io/ta-lib-R/reference/relative_strength_index.md)
   : Relative Strength Index
+- [`schaff_trend_cycle()`](https://serkor1.github.io/ta-lib-R/reference/schaff_trend_cycle.md)
+  : Schaff Trend Cycle
 - [`stochastic()`](https://serkor1.github.io/ta-lib-R/reference/stochastic.md)
   : Stochastic
+- [`stochastic_momentum_index()`](https://serkor1.github.io/ta-lib-R/reference/stochastic_momentum_index.md)
+  : Stochastic Momentum Index
 - [`stochastic_relative_strength_index()`](https://serkor1.github.io/ta-lib-R/reference/stochastic_relative_strength_index.md)
   : Stochastic Relative Strength Index
 - [`triple_exponential_average()`](https://serkor1.github.io/ta-lib-R/reference/triple_exponential_average.md)
   : 1-day Rate-Of-Change (ROC) of a Triple Smooth EMA
+- [`true_strength_index()`](https://serkor1.github.io/ta-lib-R/reference/true_strength_index.md)
+  : True Strength Index
 - [`ultimate_oscillator()`](https://serkor1.github.io/ta-lib-R/reference/ultimate_oscillator.md)
   : Ultimate Oscillator
 - [`unsmoothed_chande_momentum_oscillator()`](https://serkor1.github.io/ta-lib-R/reference/unsmoothed_chande_momentum_oscillator.md)
   : Chande Momentum Oscillator (Unsmoothed)
+- [`vertical_horizontal_filter()`](https://serkor1.github.io/ta-lib-R/reference/vertical_horizontal_filter.md)
+  : Vertical Horizontal Filter
+- [`vortex_indicator()`](https://serkor1.github.io/ta-lib-R/reference/vortex_indicator.md)
+  : Vortex Indicator
+- [`wavetrend_oscillator()`](https://serkor1.github.io/ta-lib-R/reference/wavetrend_oscillator.md)
+  : WaveTrend Oscillator
+- [`wilder_accumulative_swing_index()`](https://serkor1.github.io/ta-lib-R/reference/wilder_accumulative_swing_index.md)
+  : Wilder Accumulative Swing Index
+- [`wilder_swing_index()`](https://serkor1.github.io/ta-lib-R/reference/wilder_swing_index.md)
+  : Wilder Swing Index
+- [`williams_accumulation_distribution()`](https://serkor1.github.io/ta-lib-R/reference/williams_accumulation_distribution.md)
+  : Williams' Accumulation/Distribution
+- [`williams_fractal()`](https://serkor1.github.io/ta-lib-R/reference/williams_fractal.md)
+  : Williams Fractal
 - [`williams_oscillator()`](https://serkor1.github.io/ta-lib-R/reference/williams_oscillator.md)
   : Williams' %R
 
@@ -202,18 +262,32 @@ trend-following overlays.
 
 - [`acceleration_bands()`](https://serkor1.github.io/ta-lib-R/reference/acceleration_bands.md)
   : Acceleration Bands
+- [`arnaud_legoux_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/arnaud_legoux_moving_average.md)
+  : Arnaud Legoux Moving Average
 - [`bollinger_bands()`](https://serkor1.github.io/ta-lib-R/reference/bollinger_bands.md)
   : Bollinger Bands
+- [`chande_kroll_stop()`](https://serkor1.github.io/ta-lib-R/reference/chande_kroll_stop.md)
+  : Chande Kroll Stop
+- [`donchian_channels()`](https://serkor1.github.io/ta-lib-R/reference/donchian_channels.md)
+  : Donchian Channels
 - [`double_exponential_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/double_exponential_moving_average.md)
   : Double Exponential Moving Average
 - [`exponential_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/exponential_moving_average.md)
   : Exponential Moving Average
 - [`extended_parabolic_stop_and_reverse()`](https://serkor1.github.io/ta-lib-R/reference/extended_parabolic_stop_and_reverse.md)
   : Parabolic SAR - Extended
+- [`fractal_adaptive_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/fractal_adaptive_moving_average.md)
+  : Fractal Adaptive Moving Average
 - [`hull_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/hull_moving_average.md)
   : Hull Moving Average
+- [`ichimoku_kinko_hyo()`](https://serkor1.github.io/ta-lib-R/reference/ichimoku_kinko_hyo.md)
+  : Ichimoku Kinko Hyo
 - [`kaufman_adaptive_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/kaufman_adaptive_moving_average.md)
   : Kaufman Adaptive Moving Average
+- [`keltner_channels()`](https://serkor1.github.io/ta-lib-R/reference/keltner_channels.md)
+  : Keltner Channels
+- [`mcginley_dynamic()`](https://serkor1.github.io/ta-lib-R/reference/mcginley_dynamic.md)
+  : McGinley Dynamic
 - [`mesa_adaptive_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/mesa_adaptive_moving_average.md)
   : MESA Adaptive Moving Average
 - [`midpoint_period()`](https://serkor1.github.io/ta-lib-R/reference/midpoint_period.md)
@@ -224,6 +298,10 @@ trend-following overlays.
   : Parabolic SAR
 - [`simple_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/simple_moving_average.md)
   : Simple Moving Average
+- [`swiss_army_knife_butterworth_filter()`](https://serkor1.github.io/ta-lib-R/reference/swiss_army_knife_butterworth_filter.md)
+  : Swiss Army Knife - Butterworth Filter
+- [`swiss_army_knife_gaussian_filter()`](https://serkor1.github.io/ta-lib-R/reference/swiss_army_knife_gaussian_filter.md)
+  : Swiss Army Knife - Gaussian Filter
 - [`t3_exponential_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/t3_exponential_moving_average.md)
   : Triple Exponential Moving Average (T3)
 - [`trendline()`](https://serkor1.github.io/ta-lib-R/reference/trendline.md)
@@ -232,12 +310,18 @@ trend-following overlays.
   : Triangular Moving Average
 - [`triple_exponential_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/triple_exponential_moving_average.md)
   : Triple Exponential Moving Average
+- [`variable_index_dynamic_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/variable_index_dynamic_moving_average.md)
+  : Variable Index Dynamic Average
 - [`variable_moving_average_period()`](https://serkor1.github.io/ta-lib-R/reference/variable_moving_average_period.md)
   : Moving average with variable period
 - [`volume_weighted_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/volume_weighted_moving_average.md)
   : Volume Weighted Moving Average
 - [`weighted_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/weighted_moving_average.md)
   : Weighted Moving Average
+- [`wider_smoothed_moving_averge()`](https://serkor1.github.io/ta-lib-R/reference/wider_smoothed_moving_averge.md)
+  : Wilder's Smoothed Moving Average
+- [`zero_lag_exponential_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/zero_lag_exponential_moving_average.md)
+  : Zero-Lag Exponential Moving Average
 
 ## Cycle Indicators
 
@@ -253,6 +337,12 @@ components of the analytic signal.
   : Hilbert Transform - Phasor Components
 - [`sine_wave()`](https://serkor1.github.io/ta-lib-R/reference/sine_wave.md)
   : Hilbert Transform - SineWave
+- [`swiss_army_knife_band_pass_filter()`](https://serkor1.github.io/ta-lib-R/reference/swiss_army_knife_band_pass_filter.md)
+  : Swiss Army Knife - Band-Pass Filter
+- [`swiss_army_knife_high_pass_filter()`](https://serkor1.github.io/ta-lib-R/reference/swiss_army_knife_high_pass_filter.md)
+  : Swiss Army Knife - High-Pass Filter
+- [`swiss_army_knife_two_pole_high_pass_filter()`](https://serkor1.github.io/ta-lib-R/reference/swiss_army_knife_two_pole_high_pass_filter.md)
+  : Swiss Army Knife - Two-Pole High-Pass Filter
 - [`trend_cycle_mode()`](https://serkor1.github.io/ta-lib-R/reference/trend_cycle_mode.md)
   : Hilbert Transform - Trend vs Cycle Mode
 
@@ -261,12 +351,20 @@ components of the analytic signal.
 Analyze trading volume to confirm price trends and spot divergences.
 Includes On-Balance Volume (OBV), Chaikin A/D Line, and A/D Oscillator.
 
+- [`arms_ease_of_movement()`](https://serkor1.github.io/ta-lib-R/reference/arms_ease_of_movement.md)
+  : Arms Ease of Movement
 - [`chaikin_accumulation_distribution_line()`](https://serkor1.github.io/ta-lib-R/reference/chaikin_accumulation_distribution_line.md)
   : Chaikin A/D Line
 - [`chaikin_accumulation_distribution_oscillator()`](https://serkor1.github.io/ta-lib-R/reference/chaikin_accumulation_distribution_oscillator.md)
   : Chaikin A/D Oscillator
 - [`chaikin_money_flow()`](https://serkor1.github.io/ta-lib-R/reference/chaikin_money_flow.md)
   : Chaikin Money Flow
+- [`elders_force_index()`](https://serkor1.github.io/ta-lib-R/reference/elders_force_index.md)
+  : Elder's Force Index
+- [`klinger_volume_oscillator()`](https://serkor1.github.io/ta-lib-R/reference/klinger_volume_oscillator.md)
+  : Klinger Volume Oscillator
+- [`market_facilitation_index()`](https://serkor1.github.io/ta-lib-R/reference/market_facilitation_index.md)
+  : Market Facilitation Index
 - [`negative_volume_index()`](https://serkor1.github.io/ta-lib-R/reference/negative_volume_index.md)
   : Negative Volume Index
 - [`on_balance_volume()`](https://serkor1.github.io/ta-lib-R/reference/on_balance_volume.md)
@@ -275,8 +373,14 @@ Includes On-Balance Volume (OBV), Chaikin A/D Line, and A/D Oscillator.
   : Percentage Volume Oscillator
 - [`positive_volume_index()`](https://serkor1.github.io/ta-lib-R/reference/positive_volume_index.md)
   : Positive Volume Index
+- [`price_volume_trend()`](https://serkor1.github.io/ta-lib-R/reference/price_volume_trend.md)
+  : Price Volume Trend
+- [`relative_volume()`](https://serkor1.github.io/ta-lib-R/reference/relative_volume.md)
+  : Relative Volume
 - [`trading_volume()`](https://serkor1.github.io/ta-lib-R/reference/trading_volume.md)
   : Trading Volume
+- [`volume_weighted_average_price()`](https://serkor1.github.io/ta-lib-R/reference/volume_weighted_average_price.md)
+  : Volume Weighted Average Price
 
 ## Volatility Indicators
 
@@ -284,10 +388,26 @@ Quantify the degree of price variation over a given period. Includes
 Average True Range (ATR), Normalized ATR (NATR), and True Range
 (TRANGE).
 
+- [`average_day_range()`](https://serkor1.github.io/ta-lib-R/reference/average_day_range.md)
+  : Average Day Range
 - [`average_true_range()`](https://serkor1.github.io/ta-lib-R/reference/average_true_range.md)
   : Average True Range
+- [`bollinger_bands_percent_b()`](https://serkor1.github.io/ta-lib-R/reference/bollinger_bands_percent_b.md)
+  : Bollinger Bands %B
+- [`bollinger_bandwidth()`](https://serkor1.github.io/ta-lib-R/reference/bollinger_bandwidth.md)
+  : Bollinger BandWidth
+- [`chaikins_volatility()`](https://serkor1.github.io/ta-lib-R/reference/chaikins_volatility.md)
+  : Chaikin's Volatility
+- [`mass_index()`](https://serkor1.github.io/ta-lib-R/reference/mass_index.md)
+  : Mass Index
 - [`normalized_average_true_range()`](https://serkor1.github.io/ta-lib-R/reference/normalized_average_true_range.md)
   : Normalized Average True Range
+- [`relative_volatility_index()`](https://serkor1.github.io/ta-lib-R/reference/relative_volatility_index.md)
+  : Relative Volatility Index
+- [`relative_volatility_index_refined_high_low_form()`](https://serkor1.github.io/ta-lib-R/reference/relative_volatility_index_refined_high_low_form.md)
+  : Relative Volatility Index, refined high/low form
+- [`rogers_satchell_volatility()`](https://serkor1.github.io/ta-lib-R/reference/rogers_satchell_volatility.md)
+  : Rogers-Satchell Volatility
 - [`true_range()`](https://serkor1.github.io/ta-lib-R/reference/true_range.md)
   : True Range
 
@@ -316,10 +436,20 @@ regression, and time series forecast.
   : Beta
 - [`rolling_correlation()`](https://serkor1.github.io/ta-lib-R/reference/rolling_correlation.md)
   : Pearson's Correlation Coefficient (r)
+- [`rolling_cumulative_sum()`](https://serkor1.github.io/ta-lib-R/reference/rolling_cumulative_sum.md)
+  : Cumulative Sum
+- [`rolling_excess_kurtosis()`](https://serkor1.github.io/ta-lib-R/reference/rolling_excess_kurtosis.md)
+  : Rolling Excess Kurtosis
 - [`rolling_maximum()`](https://serkor1.github.io/ta-lib-R/reference/rolling_maximum.md)
   : Highest value over a specified period
+- [`rolling_median()`](https://serkor1.github.io/ta-lib-R/reference/rolling_median.md)
+  : Rolling Median
 - [`rolling_minimum()`](https://serkor1.github.io/ta-lib-R/reference/rolling_minimum.md)
   : Lowest value over a specified period
+- [`rolling_percent_rank()`](https://serkor1.github.io/ta-lib-R/reference/rolling_percent_rank.md)
+  : Percent Rank
+- [`rolling_percentile()`](https://serkor1.github.io/ta-lib-R/reference/rolling_percentile.md)
+  : Percentile (nearest rank)
 - [`rolling_standard_deviation()`](https://serkor1.github.io/ta-lib-R/reference/rolling_standard_deviation.md)
   : Standard Deviation
 - [`rolling_sum()`](https://serkor1.github.io/ta-lib-R/reference/rolling_sum.md)
@@ -336,6 +466,8 @@ Price, Typical Price, and Weighted Close Price.
   : Average Deviation
 - [`average_price()`](https://serkor1.github.io/ta-lib-R/reference/average_price.md)
   : Average Price
+- [`heikin_ashi_candles()`](https://serkor1.github.io/ta-lib-R/reference/heikin_ashi_candles.md)
+  : Heikin-Ashi Candles
 - [`median_price()`](https://serkor1.github.io/ta-lib-R/reference/median_price.md)
   : Median Price
 - [`typical_price()`](https://serkor1.github.io/ta-lib-R/reference/typical_price.md)
