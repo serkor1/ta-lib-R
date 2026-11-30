@@ -22,10 +22,38 @@
 // an expression - can be used as follows:
 // #define FOO(SOME_MACRO_VALUE_) (TA_COUNT_ARGUMENTS SOME_MACRO_VALUE_)
 #define TA_COUNT_ARGUMENTS(...)                                                \
-  TA_COUNT_ARGUMENTS_(0 __VA_OPT__(, ) __VA_ARGS__, 8, 7, 6, 5, 4, 3, 2, 1, 0)
-#define TA_COUNT_ARGUMENTS_(_0, _1, _2, _3, _4, _5, _6, _7, _8, N, ...) N
+  TA_COUNT_ARGUMENTS_(                                                         \
+    0 __VA_OPT__(, ) __VA_ARGS__,                                              \
+    11,                                                                        \
+    10,                                                                        \
+    9,                                                                         \
+    8,                                                                         \
+    7,                                                                         \
+    6,                                                                         \
+    5,                                                                         \
+    4,                                                                         \
+    3,                                                                         \
+    2,                                                                         \
+    1,                                                                         \
+    0)
+#define TA_COUNT_ARGUMENTS_(                                                   \
+  _0,                                                                          \
+  _1,                                                                          \
+  _2,                                                                          \
+  _3,                                                                          \
+  _4,                                                                          \
+  _5,                                                                          \
+  _6,                                                                          \
+  _7,                                                                          \
+  _8,                                                                          \
+  _9,                                                                          \
+  _10,                                                                         \
+  _11,                                                                         \
+  N,                                                                           \
+  ...)                                                                         \
+  N
 
-// Apply worker m(x) to each element of a PARENTHESISED group (0..8 elements),
+// Apply worker m(x) to each element of a PARENTHESISED group (0..11 elements),
 // results space-separated. The two indirections (TA_APPLY_D/_D_) let
 // TA_COUNT_ARGUMENTS and TA_STRIP_PARENTHESIS of the group expand — revealing
 // the element commas — before the TA_APPLY_<n> dispatcher enumerates them.
@@ -42,6 +70,9 @@
 #define TA_APPLY_6(m, a, ...) m(a) TA_APPLY_5(m, __VA_ARGS__)
 #define TA_APPLY_7(m, a, ...) m(a) TA_APPLY_6(m, __VA_ARGS__)
 #define TA_APPLY_8(m, a, ...) m(a) TA_APPLY_7(m, __VA_ARGS__)
+#define TA_APPLY_9(m, a, ...) m(a) TA_APPLY_8(m, __VA_ARGS__)
+#define TA_APPLY_10(m, a, ...) m(a) TA_APPLY_9(m, __VA_ARGS__)
+#define TA_APPLY_11(m, a, ...) m(a) TA_APPLY_10(m, __VA_ARGS__)
 
 // Like TA_APPLY, but the worker results are separated by commas (not
 // juxtaposed) and there is no trailing comma - i.e. a valid function-call
@@ -60,5 +91,8 @@
 #define TA_JOIN_6(m, a, ...) m(a), TA_JOIN_5(m, __VA_ARGS__)
 #define TA_JOIN_7(m, a, ...) m(a), TA_JOIN_6(m, __VA_ARGS__)
 #define TA_JOIN_8(m, a, ...) m(a), TA_JOIN_7(m, __VA_ARGS__)
+#define TA_JOIN_9(m, a, ...) m(a), TA_JOIN_8(m, __VA_ARGS__)
+#define TA_JOIN_10(m, a, ...) m(a), TA_JOIN_9(m, __VA_ARGS__)
+#define TA_JOIN_11(m, a, ...) m(a), TA_JOIN_10(m, __VA_ARGS__)
 
 #endif /* PREPROCESSOR_H */
