@@ -1,0 +1,218 @@
+#' @export
+#' @family Momentum Indicators
+#'
+#' @title KDJ Stochastic
+#' @templateVar .title KDJ Stochastic
+#' @templateVar .author Serkan Korkmaz
+#' @templateVar .fun kdj_stochastic
+#' @templateVar .family Momentum Indicators
+#' @templateVar .formula ~high + low + close
+#'
+## splice:documentation:start
+## splice:documentation:end
+#'
+#' @template description
+#' @param fastKPeriod ([integer]). Time period for building the Fast-K line. Defaults to `9`.
+#' @param slowKPeriod ([integer]). Smoothing for making the Slow-K line. Usually set to 3. Defaults to `3`.
+#' @param slowKMa ([integer]). Type of Moving Average for Slow-K. Defaults to `13` ([RMA]). Can also be passed as talib::RMA.
+#' @param slowDPeriod ([integer]). Smoothing for making the Slow-D line. Defaults to `3`.
+#' @param slowDMa ([integer]). Type of Moving Average for Slow-D. Defaults to `13` ([RMA]). Can also be passed as talib::RMA.
+#' @template returns
+kdj_stochastic <- function(
+	x,
+	cols,
+	fastKPeriod = 9,
+	slowKPeriod = 3,
+	slowKMa = 13,
+	slowDPeriod = 3,
+	slowDMa = 13,
+	na.bridge = FALSE,
+	...
+) {
+	UseMethod("kdj_stochastic")
+}
+
+#' @export
+#' @usage NULL
+#' @rdname kdj_stochastic
+#'
+#' @aliases kdj_stochastic
+KDJ <- kdj_stochastic
+
+#' @export
+#' @usage NULL
+#' @rdname kdj_stochastic
+#'
+#' @aliases kdj_stochastic
+kdjStochastic <- kdj_stochastic
+
+#' @usage NULL
+#' @aliases kdj_stochastic
+#'
+#' @export
+kdj_stochastic.default <- function(
+	x,
+	cols,
+	fastKPeriod = 9,
+	slowKPeriod = 3,
+	slowKMa = 13,
+	slowDPeriod = 3,
+	slowDMa = 13,
+	na.bridge = FALSE,
+	...
+) {
+	## validate 'cols'-argument
+	## if explicitly passed
+	if (!missing(cols)) {
+		assert_formula(cols)
+	}
+
+	## construct series
+	## from input
+	constructed_series <- series(
+		x = x,
+		formula = cols,
+		formula.default = ~ high + low + close,
+		...
+	)
+
+	## extract rownames
+	## for later attachment
+	x_names <- index(constructed_series)
+
+	## calculate indicator and
+	## return as data.frame
+	x <- .Call(
+		C_impl_ta_KDJ,
+		constructed_series[[1]],
+		constructed_series[[2]],
+		constructed_series[[3]],
+		as.integer(fastKPeriod),
+		as.integer(slowKPeriod),
+		as.maType(slowKMa),
+		as.integer(slowDPeriod),
+		as.maType(slowDMa),
+		as.integer(get_lead(constructed_series)),
+		as.logical(na.bridge)
+	)
+
+	## readd rownames
+	set_index(x, x_names)
+
+	## return indicator
+	x
+}
+
+#' @usage NULL
+#' @aliases kdj_stochastic
+#'
+#' @export
+kdj_stochastic.data.frame <- function(
+	x,
+	cols,
+	fastKPeriod = 9,
+	slowKPeriod = 3,
+	slowKMa = 13,
+	slowDPeriod = 3,
+	slowDMa = 13,
+	na.bridge = FALSE,
+	...
+) {
+	as.data.frame(
+		kdj_stochastic.default(
+			x = x,
+			cols = cols,
+			fastKPeriod = fastKPeriod,
+			slowKPeriod = slowKPeriod,
+			slowKMa = slowKMa,
+			slowDPeriod = slowDPeriod,
+			slowDMa = slowDMa,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+#' @aliases kdj_stochastic
+#'
+#' @export
+kdj_stochastic.matrix <- function(
+	x,
+	cols,
+	fastKPeriod = 9,
+	slowKPeriod = 3,
+	slowKMa = 13,
+	slowDPeriod = 3,
+	slowDMa = 13,
+	na.bridge = FALSE,
+	...
+) {
+	as.matrix(
+		kdj_stochastic.default(
+			x = x,
+			cols = cols,
+			fastKPeriod = fastKPeriod,
+			slowKPeriod = slowKPeriod,
+			slowKMa = slowKMa,
+			slowDPeriod = slowDPeriod,
+			slowDMa = slowDMa,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+#' @aliases kdj_stochastic
+#'
+#' @export
+kdj_stochastic.xts <- function(
+	x,
+	cols,
+	fastKPeriod = 9,
+	slowKPeriod = 3,
+	slowKMa = 13,
+	slowDPeriod = 3,
+	slowDMa = 13,
+	na.bridge = FALSE,
+	...
+) {
+	assert_xts()
+
+	as.xts(
+		kdj_stochastic.default(
+			x = x,
+			cols = cols,
+			fastKPeriod = fastKPeriod,
+			slowKPeriod = slowKPeriod,
+			slowKMa = slowKMa,
+			slowDPeriod = slowDPeriod,
+			slowDMa = slowDMa,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+KDJ_lookback <- kdjStochastic_lookback <- kdj_stochastic_lookback <- function(
+	x,
+	cols,
+	fastKPeriod = 9,
+	slowKPeriod = 3,
+	slowKMa = 13,
+	slowDPeriod = 3,
+	slowDMa = 13,
+	na.bridge = FALSE,
+	...
+) {
+	.Call(
+		C_impl_ta_KDJ_lookback,
+		as.integer(fastKPeriod),
+		as.integer(slowKPeriod),
+		as.maType(slowKMa),
+		as.integer(slowDPeriod),
+		as.maType(slowDMa)
+	)
+}

@@ -97,6 +97,7 @@ utils::tail(output)
 Other Price Transform:
 \code{\link[=average_deviation]{average_deviation()}},
 \code{\link[=average_price]{average_price()}},
+\code{\link[=heikin_ashi_candles]{heikin_ashi_candles()}},
 \code{\link[=typical_price]{typical_price()}},
 \code{\link[=weighted_close_price]{weighted_close_price()}}
 }

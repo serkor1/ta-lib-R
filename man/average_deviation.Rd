@@ -102,6 +102,7 @@ utils::tail(output)
 \seealso{
 Other Price Transform:
 \code{\link[=average_price]{average_price()}},
+\code{\link[=heikin_ashi_candles]{heikin_ashi_candles()}},
 \code{\link[=median_price]{median_price()}},
 \code{\link[=typical_price]{typical_price()}},
 \code{\link[=weighted_close_price]{weighted_close_price()}}

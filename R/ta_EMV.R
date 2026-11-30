@@ -1,0 +1,181 @@
+#' @export
+#' @family Volume Indicators
+#'
+#' @title Arms Ease of Movement
+#' @templateVar .title Arms Ease of Movement
+#' @templateVar .author Serkan Korkmaz
+#' @templateVar .fun arms_ease_of_movement
+#' @templateVar .family Volume Indicators
+#' @templateVar .formula ~high + low + volume
+#'
+## splice:documentation:start
+## splice:documentation:end
+#'
+#' @template description
+#' @param volumeDivisor ([double]). Volume is divided by this before forming the box ratio. Defaults to `10000`.
+#' @template returns
+arms_ease_of_movement <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	volumeDivisor = 10000,
+	na.bridge = FALSE,
+	...
+) {
+	UseMethod("arms_ease_of_movement")
+}
+
+#' @export
+#' @usage NULL
+#' @rdname arms_ease_of_movement
+#'
+#' @aliases arms_ease_of_movement
+EMV <- arms_ease_of_movement
+
+#' @export
+#' @usage NULL
+#' @rdname arms_ease_of_movement
+#'
+#' @aliases arms_ease_of_movement
+armsEaseOfMovement <- arms_ease_of_movement
+
+#' @usage NULL
+#' @aliases arms_ease_of_movement
+#'
+#' @export
+arms_ease_of_movement.default <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	volumeDivisor = 10000,
+	na.bridge = FALSE,
+	...
+) {
+	## validate 'cols'-argument
+	## if explicitly passed
+	if (!missing(cols)) {
+		assert_formula(cols)
+	}
+
+	## construct series
+	## from input
+	constructed_series <- series(
+		x = x,
+		formula = cols,
+		formula.default = ~ high + low + volume,
+		...
+	)
+
+	## extract rownames
+	## for later attachment
+	x_names <- index(constructed_series)
+
+	## calculate indicator and
+	## return as data.frame
+	x <- .Call(
+		C_impl_ta_EMV,
+		constructed_series[[1]],
+		constructed_series[[2]],
+		constructed_series[[3]],
+		as.integer(timePeriod),
+		as.double(volumeDivisor),
+		as.integer(get_lead(constructed_series)),
+		as.logical(na.bridge)
+	)
+
+	## readd rownames
+	set_index(x, x_names)
+
+	## return indicator
+	x
+}
+
+#' @usage NULL
+#' @aliases arms_ease_of_movement
+#'
+#' @export
+arms_ease_of_movement.data.frame <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	volumeDivisor = 10000,
+	na.bridge = FALSE,
+	...
+) {
+	as.data.frame(
+		arms_ease_of_movement.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			volumeDivisor = volumeDivisor,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+#' @aliases arms_ease_of_movement
+#'
+#' @export
+arms_ease_of_movement.matrix <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	volumeDivisor = 10000,
+	na.bridge = FALSE,
+	...
+) {
+	as.matrix(
+		arms_ease_of_movement.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			volumeDivisor = volumeDivisor,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+#' @aliases arms_ease_of_movement
+#'
+#' @export
+arms_ease_of_movement.xts <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	volumeDivisor = 10000,
+	na.bridge = FALSE,
+	...
+) {
+	assert_xts()
+
+	as.xts(
+		arms_ease_of_movement.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			volumeDivisor = volumeDivisor,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+EMV_lookback <- armsEaseOfMovement_lookback <- arms_ease_of_movement_lookback <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	volumeDivisor = 10000,
+	na.bridge = FALSE,
+	...
+) {
+	.Call(
+		C_impl_ta_EMV_lookback,
+		as.integer(timePeriod),
+		as.double(volumeDivisor)
+	)
+}

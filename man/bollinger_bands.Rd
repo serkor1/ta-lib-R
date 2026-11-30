@@ -136,23 +136,35 @@ utils::tail(output)
 \seealso{
 Other Overlap Studies:
 \code{\link[=acceleration_bands]{acceleration_bands()}},
+\code{\link[=arnaud_legoux_moving_average]{arnaud_legoux_moving_average()}},
+\code{\link[=chande_kroll_stop]{chande_kroll_stop()}},
+\code{\link[=donchian_channels]{donchian_channels()}},
 \code{\link[=double_exponential_moving_average]{double_exponential_moving_average()}},
 \code{\link[=exponential_moving_average]{exponential_moving_average()}},
 \code{\link[=extended_parabolic_stop_and_reverse]{extended_parabolic_stop_and_reverse()}},
+\code{\link[=fractal_adaptive_moving_average]{fractal_adaptive_moving_average()}},
 \code{\link[=hull_moving_average]{hull_moving_average()}},
+\code{\link[=ichimoku_kinko_hyo]{ichimoku_kinko_hyo()}},
 \code{\link[=kaufman_adaptive_moving_average]{kaufman_adaptive_moving_average()}},
+\code{\link[=keltner_channels]{keltner_channels()}},
+\code{\link[=mcginley_dynamic]{mcginley_dynamic()}},
 \code{\link[=mesa_adaptive_moving_average]{mesa_adaptive_moving_average()}},
 \code{\link[=midpoint_period]{midpoint_period()}},
 \code{\link[=midpoint_price]{midpoint_price()}},
 \code{\link[=parabolic_stop_and_reverse]{parabolic_stop_and_reverse()}},
 \code{\link[=simple_moving_average]{simple_moving_average()}},
+\code{\link[=swiss_army_knife_butterworth_filter]{swiss_army_knife_butterworth_filter()}},
+\code{\link[=swiss_army_knife_gaussian_filter]{swiss_army_knife_gaussian_filter()}},
 \code{\link[=t3_exponential_moving_average]{t3_exponential_moving_average()}},
 \code{\link[=trendline]{trendline()}},
 \code{\link[=triangular_moving_average]{triangular_moving_average()}},
 \code{\link[=triple_exponential_moving_average]{triple_exponential_moving_average()}},
+\code{\link[=variable_index_dynamic_moving_average]{variable_index_dynamic_moving_average()}},
 \code{\link[=variable_moving_average_period]{variable_moving_average_period()}},
 \code{\link[=volume_weighted_moving_average]{volume_weighted_moving_average()}},
-\code{\link[=weighted_moving_average]{weighted_moving_average()}}
+\code{\link[=weighted_moving_average]{weighted_moving_average()}},
+\code{\link[=wider_smoothed_moving_averge]{wider_smoothed_moving_averge()}},
+\code{\link[=zero_lag_exponential_moving_average]{zero_lag_exponential_moving_average()}}
 }
 \author{
 Serkan Korkmaz

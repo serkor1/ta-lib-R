@@ -71,8 +71,13 @@ utils::tail(output)
 Other Rolling Statistics:
 \code{\link[=rolling_beta]{rolling_beta()}},
 \code{\link[=rolling_correlation]{rolling_correlation()}},
+\code{\link[=rolling_cumulative_sum]{rolling_cumulative_sum()}},
+\code{\link[=rolling_excess_kurtosis]{rolling_excess_kurtosis()}},
 \code{\link[=rolling_maximum]{rolling_maximum()}},
+\code{\link[=rolling_median]{rolling_median()}},
 \code{\link[=rolling_minimum]{rolling_minimum()}},
+\code{\link[=rolling_percent_rank]{rolling_percent_rank()}},
+\code{\link[=rolling_percentile]{rolling_percentile()}},
 \code{\link[=rolling_standard_deviation]{rolling_standard_deviation()}},
 \code{\link[=rolling_sum]{rolling_sum()}}
 }

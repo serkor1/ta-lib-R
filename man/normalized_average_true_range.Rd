@@ -115,7 +115,15 @@ utils::tail(output)
 }
 \seealso{
 Other Volatility Indicators:
+\code{\link[=average_day_range]{average_day_range()}},
 \code{\link[=average_true_range]{average_true_range()}},
+\code{\link[=bollinger_bands_percent_b]{bollinger_bands_percent_b()}},
+\code{\link[=bollinger_bandwidth]{bollinger_bandwidth()}},
+\code{\link[=chaikins_volatility]{chaikins_volatility()}},
+\code{\link[=mass_index]{mass_index()}},
+\code{\link[=relative_volatility_index]{relative_volatility_index()}},
+\code{\link[=relative_volatility_index_refined_high_low_form]{relative_volatility_index_refined_high_low_form()}},
+\code{\link[=rogers_satchell_volatility]{rogers_satchell_volatility()}},
 \code{\link[=true_range]{true_range()}}
 }
 \author{

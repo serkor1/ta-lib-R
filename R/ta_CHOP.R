@@ -1,0 +1,170 @@
+#' @export
+#' @family Momentum Indicators
+#'
+#' @title Choppiness Index
+#' @templateVar .title Choppiness Index
+#' @templateVar .author Serkan Korkmaz
+#' @templateVar .fun choppiness_index
+#' @templateVar .family Momentum Indicators
+#' @templateVar .formula ~high + low + close
+#'
+## splice:documentation:start
+## splice:documentation:end
+#'
+#' @template description
+#'
+#' @template returns
+choppiness_index <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	na.bridge = FALSE,
+	...
+) {
+	UseMethod("choppiness_index")
+}
+
+#' @export
+#' @usage NULL
+#' @rdname choppiness_index
+#'
+#' @aliases choppiness_index
+CHOP <- choppiness_index
+
+#' @export
+#' @usage NULL
+#' @rdname choppiness_index
+#'
+#' @aliases choppiness_index
+choppinessIndex <- choppiness_index
+
+#' @usage NULL
+#' @aliases choppiness_index
+#'
+#' @export
+choppiness_index.default <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	na.bridge = FALSE,
+	...
+) {
+	## validate 'cols'-argument
+	## if explicitly passed
+	if (!missing(cols)) {
+		assert_formula(cols)
+	}
+
+	## construct series
+	## from input
+	constructed_series <- series(
+		x = x,
+		formula = cols,
+		formula.default = ~ high + low + close,
+		...
+	)
+
+	## extract rownames
+	## for later attachment
+	x_names <- index(constructed_series)
+
+	## calculate indicator and
+	## return as data.frame
+	x <- .Call(
+		C_impl_ta_CHOP,
+		constructed_series[[1]],
+		constructed_series[[2]],
+		constructed_series[[3]],
+		as.integer(timePeriod),
+		as.integer(get_lead(constructed_series)),
+		as.logical(na.bridge)
+	)
+
+	## readd rownames
+	set_index(x, x_names)
+
+	## return indicator
+	x
+}
+
+#' @usage NULL
+#' @aliases choppiness_index
+#'
+#' @export
+choppiness_index.data.frame <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	na.bridge = FALSE,
+	...
+) {
+	as.data.frame(
+		choppiness_index.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+#' @aliases choppiness_index
+#'
+#' @export
+choppiness_index.matrix <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	na.bridge = FALSE,
+	...
+) {
+	as.matrix(
+		choppiness_index.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+#' @aliases choppiness_index
+#'
+#' @export
+choppiness_index.xts <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	na.bridge = FALSE,
+	...
+) {
+	assert_xts()
+
+	as.xts(
+		choppiness_index.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+CHOP_lookback <- choppinessIndex_lookback <- choppiness_index_lookback <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	na.bridge = FALSE,
+	...
+) {
+	.Call(
+		C_impl_ta_CHOP_lookback,
+		as.integer(timePeriod)
+	)
+}

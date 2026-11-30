@@ -1,0 +1,181 @@
+#' @export
+#' @family Momentum Indicators
+#'
+#' @title Awesome Oscillator
+#' @templateVar .title Awesome Oscillator
+#' @templateVar .author Serkan Korkmaz
+#' @templateVar .fun awesome_oscillator
+#' @templateVar .family Momentum Indicators
+#' @templateVar .formula ~high + low
+#'
+## splice:documentation:start
+## splice:documentation:end
+#'
+#' @template description
+#' @param fastPeriod ([integer]). Period of the fast MA. Defaults to `5`.
+#' @param slowPeriod ([integer]). Period of the slow MA. Defaults to `34`.
+#' @template returns
+awesome_oscillator <- function(
+	x,
+	cols,
+	fastPeriod = 5,
+	slowPeriod = 34,
+	na.bridge = FALSE,
+	...
+) {
+	UseMethod("awesome_oscillator")
+}
+
+#' @export
+#' @usage NULL
+#' @rdname awesome_oscillator
+#'
+#' @aliases awesome_oscillator
+AO <- awesome_oscillator
+
+#' @export
+#' @usage NULL
+#' @rdname awesome_oscillator
+#'
+#' @aliases awesome_oscillator
+awesomeOscillator <- awesome_oscillator
+
+#' @usage NULL
+#' @aliases awesome_oscillator
+#'
+#' @export
+awesome_oscillator.default <- function(
+	x,
+	cols,
+	fastPeriod = 5,
+	slowPeriod = 34,
+	na.bridge = FALSE,
+	...
+) {
+	## validate 'cols'-argument
+	## if explicitly passed
+	if (!missing(cols)) {
+		assert_formula(cols)
+	}
+
+	## construct series
+	## from input
+	constructed_series <- series(
+		x = x,
+		formula = cols,
+		formula.default = ~ high + low,
+		...
+	)
+
+	## extract rownames
+	## for later attachment
+	x_names <- index(constructed_series)
+
+	## calculate indicator and
+	## return as data.frame
+	x <- .Call(
+		C_impl_ta_AO,
+		constructed_series[[1]],
+		constructed_series[[2]],
+		as.integer(fastPeriod),
+		as.integer(slowPeriod),
+		as.integer(get_lead(constructed_series)),
+		as.logical(na.bridge)
+	)
+
+	## readd rownames
+	set_index(x, x_names)
+
+	## return indicator
+	x
+}
+
+#' @usage NULL
+#' @aliases awesome_oscillator
+#'
+#' @export
+awesome_oscillator.data.frame <- function(
+	x,
+	cols,
+	fastPeriod = 5,
+	slowPeriod = 34,
+	na.bridge = FALSE,
+	...
+) {
+	as.data.frame(
+		awesome_oscillator.default(
+			x = x,
+			cols = cols,
+			fastPeriod = fastPeriod,
+			slowPeriod = slowPeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+#' @aliases awesome_oscillator
+#'
+#' @export
+awesome_oscillator.matrix <- function(
+	x,
+	cols,
+	fastPeriod = 5,
+	slowPeriod = 34,
+	na.bridge = FALSE,
+	...
+) {
+	as.matrix(
+		awesome_oscillator.default(
+			x = x,
+			cols = cols,
+			fastPeriod = fastPeriod,
+			slowPeriod = slowPeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+#' @aliases awesome_oscillator
+#'
+#' @export
+awesome_oscillator.xts <- function(
+	x,
+	cols,
+	fastPeriod = 5,
+	slowPeriod = 34,
+	na.bridge = FALSE,
+	...
+) {
+	assert_xts()
+
+	as.xts(
+		awesome_oscillator.default(
+			x = x,
+			cols = cols,
+			fastPeriod = fastPeriod,
+			slowPeriod = slowPeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+AO_lookback <- awesomeOscillator_lookback <- awesome_oscillator_lookback <- function(
+	x,
+	cols,
+	fastPeriod = 5,
+	slowPeriod = 34,
+	na.bridge = FALSE,
+	...
+) {
+	.Call(
+		C_impl_ta_AO_lookback,
+		as.integer(fastPeriod),
+		as.integer(slowPeriod)
+	)
+}

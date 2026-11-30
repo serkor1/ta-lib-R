@@ -1,0 +1,254 @@
+#' @export
+#' @family Volatility Indicators
+#'
+#' @title Bollinger Bands %B
+#' @templateVar .title Bollinger Bands %B
+#' @templateVar .author Serkan Korkmaz
+#' @templateVar .fun bollinger_bands_percent_b
+#' @templateVar .family Volatility Indicators
+#' @templateVar .formula ~close
+#'
+## splice:documentation:start
+## splice:documentation:end
+#'
+#' @template description
+#' @param deviationsUp ([double]). Deviation multiplier for upper band. Defaults to `2`.
+#' @param deviationsDown ([double]). Deviation multiplier for lower band. Defaults to `2`.
+#' @param maType ([integer]). Type of Moving Average. Defaults to `0` ([SMA]). Can also be passed as talib::SMA.
+#' @template returns
+bollinger_bands_percent_b <- function(
+	x,
+	cols,
+	timePeriod = 20,
+	deviationsUp = 2,
+	deviationsDown = 2,
+	maType = 0,
+	na.bridge = FALSE,
+	...
+) {
+	UseMethod("bollinger_bands_percent_b")
+}
+
+#' @export
+#' @usage NULL
+#' @rdname bollinger_bands_percent_b
+#'
+#' @aliases bollinger_bands_percent_b
+PERCENTB <- bollinger_bands_percent_b
+
+#' @export
+#' @usage NULL
+#' @rdname bollinger_bands_percent_b
+#'
+#' @aliases bollinger_bands_percent_b
+bollingerBandsPercentB <- bollinger_bands_percent_b
+
+#' @usage NULL
+#' @aliases bollinger_bands_percent_b
+#'
+#' @export
+bollinger_bands_percent_b.default <- function(
+	x,
+	cols,
+	timePeriod = 20,
+	deviationsUp = 2,
+	deviationsDown = 2,
+	maType = 0,
+	na.bridge = FALSE,
+	...
+) {
+	## validate 'cols'-argument
+	## if explicitly passed
+	if (!missing(cols)) {
+		assert_formula(cols)
+	}
+
+	## construct series
+	## from input
+	constructed_series <- series(
+		x = x,
+		formula = cols,
+		formula.default = ~close,
+		...
+	)
+
+	## extract rownames
+	## for later attachment
+	x_names <- index(constructed_series)
+
+	## calculate indicator and
+	## return as data.frame
+	x <- .Call(
+		C_impl_ta_PERCENTB,
+		constructed_series[[1]],
+		as.integer(timePeriod),
+		as.double(deviationsUp),
+		as.double(deviationsDown),
+		as.maType(maType),
+		as.integer(get_lead(constructed_series)),
+		as.logical(na.bridge)
+	)
+
+	## readd rownames
+	set_index(x, x_names)
+
+	## return indicator
+	x
+}
+
+#' @usage NULL
+#' @aliases bollinger_bands_percent_b
+#'
+#' @export
+bollinger_bands_percent_b.data.frame <- function(
+	x,
+	cols,
+	timePeriod = 20,
+	deviationsUp = 2,
+	deviationsDown = 2,
+	maType = 0,
+	na.bridge = FALSE,
+	...
+) {
+	as.data.frame(
+		bollinger_bands_percent_b.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			deviationsUp = deviationsUp,
+			deviationsDown = deviationsDown,
+			maType = maType,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+#' @aliases bollinger_bands_percent_b
+#'
+#' @export
+bollinger_bands_percent_b.matrix <- function(
+	x,
+	cols,
+	timePeriod = 20,
+	deviationsUp = 2,
+	deviationsDown = 2,
+	maType = 0,
+	na.bridge = FALSE,
+	...
+) {
+	as.matrix(
+		bollinger_bands_percent_b.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			deviationsUp = deviationsUp,
+			deviationsDown = deviationsDown,
+			maType = maType,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+#' @aliases bollinger_bands_percent_b
+#'
+#' @export
+bollinger_bands_percent_b.xts <- function(
+	x,
+	cols,
+	timePeriod = 20,
+	deviationsUp = 2,
+	deviationsDown = 2,
+	maType = 0,
+	na.bridge = FALSE,
+	...
+) {
+	assert_xts()
+
+	as.xts(
+		bollinger_bands_percent_b.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			deviationsUp = deviationsUp,
+			deviationsDown = deviationsDown,
+			maType = maType,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+PERCENTB_lookback <- bollingerBandsPercentB_lookback <- bollinger_bands_percent_b_lookback <- function(
+	x,
+	cols,
+	timePeriod = 20,
+	deviationsUp = 2,
+	deviationsDown = 2,
+	maType = 0,
+	na.bridge = FALSE,
+	...
+) {
+	.Call(
+		C_impl_ta_PERCENTB_lookback,
+		as.integer(timePeriod),
+		as.double(deviationsUp),
+		as.double(deviationsDown),
+		as.maType(maType)
+	)
+}
+
+#' @usage NULL
+#' @aliases bollinger_bands_percent_b
+#'
+#' @export
+bollinger_bands_percent_b.numeric <- function(
+	x,
+	cols,
+	timePeriod = 20,
+	deviationsUp = 2,
+	deviationsDown = 2,
+	maType = 0,
+	na.bridge = FALSE,
+	...
+) {
+	## warn if 'cols' have been
+	## passed just to make sure
+	## the user knows its not possible
+	## or relevant
+	if (!missing(cols)) {
+		warning("'cols' is passed but is unused for vectors.")
+	}
+
+	if (...length()) {
+		warning("'...' is passed but is unused for vectors.")
+	}
+
+	## strip talib-produced leading NAs
+	lookback <- attr(x, "lookback", exact = TRUE)
+	lead <- if (is.null(lookback)) 0L else as.integer(lookback)
+
+	## pass the argument directly
+	## to 'C'
+	x <- .Call(
+		C_impl_ta_PERCENTB,
+		as.double(x),
+		as.integer(timePeriod),
+		as.double(deviationsUp),
+		as.double(deviationsDown),
+		as.maType(maType),
+		as.integer(lead),
+		as.logical(na.bridge)
+	)
+
+	if (dim(x)[2] == 1L) {
+		dim(x) <- NULL
+	}
+	class(x) <- NULL
+
+	x
+}
