@@ -1,0 +1,162 @@
+#' @export
+#' @family Momentum Indicators
+#'
+#' @title Qstick
+#' @templateVar .title Qstick
+#' @templateVar .author Serkan Korkmaz
+#' @templateVar .fun qstick
+#' @templateVar .family Momentum Indicators
+#' @templateVar .formula ~open + close
+#'
+## splice:documentation:start
+## splice:documentation:end
+#'
+#' @template description
+#'
+#' @template returns
+qstick <- function(
+	x,
+	cols,
+	timePeriod = 10,
+	na.bridge = FALSE,
+	...
+) {
+	UseMethod("qstick")
+}
+
+#' @export
+#' @usage NULL
+#' @rdname qstick
+#'
+#' @aliases qstick
+QSTICK <- qstick
+
+#' @usage NULL
+#' @aliases qstick
+#'
+#' @export
+qstick.default <- function(
+	x,
+	cols,
+	timePeriod = 10,
+	na.bridge = FALSE,
+	...
+) {
+	## validate 'cols'-argument
+	## if explicitly passed
+	if (!missing(cols)) {
+		assert_formula(cols)
+	}
+
+	## construct series
+	## from input
+	constructed_series <- series(
+		x = x,
+		formula = cols,
+		formula.default = ~ open + close,
+		...
+	)
+
+	## extract rownames
+	## for later attachment
+	x_names <- index(constructed_series)
+
+	## calculate indicator and
+	## return as data.frame
+	x <- .Call(
+		C_impl_ta_QSTICK,
+		constructed_series[[1]],
+		constructed_series[[2]],
+		as.integer(timePeriod),
+		as.integer(get_lead(constructed_series)),
+		as.logical(na.bridge)
+	)
+
+	## readd rownames
+	set_index(x, x_names)
+
+	## return indicator
+	x
+}
+
+#' @usage NULL
+#' @aliases qstick
+#'
+#' @export
+qstick.data.frame <- function(
+	x,
+	cols,
+	timePeriod = 10,
+	na.bridge = FALSE,
+	...
+) {
+	as.data.frame(
+		qstick.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+#' @aliases qstick
+#'
+#' @export
+qstick.matrix <- function(
+	x,
+	cols,
+	timePeriod = 10,
+	na.bridge = FALSE,
+	...
+) {
+	as.matrix(
+		qstick.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+#' @aliases qstick
+#'
+#' @export
+qstick.xts <- function(
+	x,
+	cols,
+	timePeriod = 10,
+	na.bridge = FALSE,
+	...
+) {
+	assert_xts()
+
+	as.xts(
+		qstick.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+QSTICK_lookback <- qstick_lookback <- function(
+	x,
+	cols,
+	timePeriod = 10,
+	na.bridge = FALSE,
+	...
+) {
+	.Call(
+		C_impl_ta_QSTICK_lookback,
+		as.integer(timePeriod)
+	)
+}

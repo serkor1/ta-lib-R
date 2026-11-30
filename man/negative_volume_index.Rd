@@ -112,13 +112,20 @@ utils::tail(output)
 }
 \seealso{
 Other Volume Indicators:
+\code{\link[=arms_ease_of_movement]{arms_ease_of_movement()}},
 \code{\link[=chaikin_accumulation_distribution_line]{chaikin_accumulation_distribution_line()}},
 \code{\link[=chaikin_accumulation_distribution_oscillator]{chaikin_accumulation_distribution_oscillator()}},
 \code{\link[=chaikin_money_flow]{chaikin_money_flow()}},
+\code{\link[=elders_force_index]{elders_force_index()}},
+\code{\link[=klinger_volume_oscillator]{klinger_volume_oscillator()}},
+\code{\link[=market_facilitation_index]{market_facilitation_index()}},
 \code{\link[=on_balance_volume]{on_balance_volume()}},
 \code{\link[=percentage_volume_oscillator]{percentage_volume_oscillator()}},
 \code{\link[=positive_volume_index]{positive_volume_index()}},
-\code{\link[=trading_volume]{trading_volume()}}
+\code{\link[=price_volume_trend]{price_volume_trend()}},
+\code{\link[=relative_volume]{relative_volume()}},
+\code{\link[=trading_volume]{trading_volume()}},
+\code{\link[=volume_weighted_average_price]{volume_weighted_average_price()}}
 }
 \author{
 Serkan Korkmaz

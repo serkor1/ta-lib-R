@@ -118,6 +118,9 @@ Other Cycle Indicators:
 \code{\link[=dominant_cycle_phase]{dominant_cycle_phase()}},
 \code{\link[=phasor_components]{phasor_components()}},
 \code{\link[=sine_wave]{sine_wave()}},
+\code{\link[=swiss_army_knife_band_pass_filter]{swiss_army_knife_band_pass_filter()}},
+\code{\link[=swiss_army_knife_high_pass_filter]{swiss_army_knife_high_pass_filter()}},
+\code{\link[=swiss_army_knife_two_pole_high_pass_filter]{swiss_army_knife_two_pole_high_pass_filter()}},
 \code{\link[=trend_cycle_mode]{trend_cycle_mode()}}
 }
 \author{

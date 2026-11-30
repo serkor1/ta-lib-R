@@ -1,0 +1,169 @@
+#' @export
+#' @family Momentum Indicators
+#'
+#' @title Fisher Transform
+#' @templateVar .title Fisher Transform
+#' @templateVar .author Serkan Korkmaz
+#' @templateVar .fun fisher_transform
+#' @templateVar .family Momentum Indicators
+#' @templateVar .formula ~high + low
+#'
+## splice:documentation:start
+## splice:documentation:end
+#'
+#' @template description
+#'
+#' @template returns
+fisher_transform <- function(
+	x,
+	cols,
+	timePeriod = 10,
+	na.bridge = FALSE,
+	...
+) {
+	UseMethod("fisher_transform")
+}
+
+#' @export
+#' @usage NULL
+#' @rdname fisher_transform
+#'
+#' @aliases fisher_transform
+FISHER <- fisher_transform
+
+#' @export
+#' @usage NULL
+#' @rdname fisher_transform
+#'
+#' @aliases fisher_transform
+fisherTransform <- fisher_transform
+
+#' @usage NULL
+#' @aliases fisher_transform
+#'
+#' @export
+fisher_transform.default <- function(
+	x,
+	cols,
+	timePeriod = 10,
+	na.bridge = FALSE,
+	...
+) {
+	## validate 'cols'-argument
+	## if explicitly passed
+	if (!missing(cols)) {
+		assert_formula(cols)
+	}
+
+	## construct series
+	## from input
+	constructed_series <- series(
+		x = x,
+		formula = cols,
+		formula.default = ~ high + low,
+		...
+	)
+
+	## extract rownames
+	## for later attachment
+	x_names <- index(constructed_series)
+
+	## calculate indicator and
+	## return as data.frame
+	x <- .Call(
+		C_impl_ta_FISHER,
+		constructed_series[[1]],
+		constructed_series[[2]],
+		as.integer(timePeriod),
+		as.integer(get_lead(constructed_series)),
+		as.logical(na.bridge)
+	)
+
+	## readd rownames
+	set_index(x, x_names)
+
+	## return indicator
+	x
+}
+
+#' @usage NULL
+#' @aliases fisher_transform
+#'
+#' @export
+fisher_transform.data.frame <- function(
+	x,
+	cols,
+	timePeriod = 10,
+	na.bridge = FALSE,
+	...
+) {
+	as.data.frame(
+		fisher_transform.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+#' @aliases fisher_transform
+#'
+#' @export
+fisher_transform.matrix <- function(
+	x,
+	cols,
+	timePeriod = 10,
+	na.bridge = FALSE,
+	...
+) {
+	as.matrix(
+		fisher_transform.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+#' @aliases fisher_transform
+#'
+#' @export
+fisher_transform.xts <- function(
+	x,
+	cols,
+	timePeriod = 10,
+	na.bridge = FALSE,
+	...
+) {
+	assert_xts()
+
+	as.xts(
+		fisher_transform.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+FISHER_lookback <- fisherTransform_lookback <- fisher_transform_lookback <- function(
+	x,
+	cols,
+	timePeriod = 10,
+	na.bridge = FALSE,
+	...
+) {
+	.Call(
+		C_impl_ta_FISHER_lookback,
+		as.integer(timePeriod)
+	)
+}

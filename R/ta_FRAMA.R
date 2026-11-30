@@ -1,0 +1,169 @@
+#' @export
+#' @family Overlap Studies
+#'
+#' @title Fractal Adaptive Moving Average
+#' @templateVar .title Fractal Adaptive Moving Average
+#' @templateVar .author Serkan Korkmaz
+#' @templateVar .fun fractal_adaptive_moving_average
+#' @templateVar .family Overlap Studies
+#' @templateVar .formula ~high + low
+#'
+## splice:documentation:start
+## splice:documentation:end
+#'
+#' @template description
+#'
+#' @template returns
+fractal_adaptive_moving_average <- function(
+	x,
+	cols,
+	timePeriod = 16,
+	na.bridge = FALSE,
+	...
+) {
+	UseMethod("fractal_adaptive_moving_average")
+}
+
+#' @export
+#' @usage NULL
+#' @rdname fractal_adaptive_moving_average
+#'
+#' @aliases fractal_adaptive_moving_average
+FRAMA <- fractal_adaptive_moving_average
+
+#' @export
+#' @usage NULL
+#' @rdname fractal_adaptive_moving_average
+#'
+#' @aliases fractal_adaptive_moving_average
+fractalAdaptiveMovingAverage <- fractal_adaptive_moving_average
+
+#' @usage NULL
+#' @aliases fractal_adaptive_moving_average
+#'
+#' @export
+fractal_adaptive_moving_average.default <- function(
+	x,
+	cols,
+	timePeriod = 16,
+	na.bridge = FALSE,
+	...
+) {
+	## validate 'cols'-argument
+	## if explicitly passed
+	if (!missing(cols)) {
+		assert_formula(cols)
+	}
+
+	## construct series
+	## from input
+	constructed_series <- series(
+		x = x,
+		formula = cols,
+		formula.default = ~ high + low,
+		...
+	)
+
+	## extract rownames
+	## for later attachment
+	x_names <- index(constructed_series)
+
+	## calculate indicator and
+	## return as data.frame
+	x <- .Call(
+		C_impl_ta_FRAMA,
+		constructed_series[[1]],
+		constructed_series[[2]],
+		as.integer(timePeriod),
+		as.integer(get_lead(constructed_series)),
+		as.logical(na.bridge)
+	)
+
+	## readd rownames
+	set_index(x, x_names)
+
+	## return indicator
+	x
+}
+
+#' @usage NULL
+#' @aliases fractal_adaptive_moving_average
+#'
+#' @export
+fractal_adaptive_moving_average.data.frame <- function(
+	x,
+	cols,
+	timePeriod = 16,
+	na.bridge = FALSE,
+	...
+) {
+	as.data.frame(
+		fractal_adaptive_moving_average.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+#' @aliases fractal_adaptive_moving_average
+#'
+#' @export
+fractal_adaptive_moving_average.matrix <- function(
+	x,
+	cols,
+	timePeriod = 16,
+	na.bridge = FALSE,
+	...
+) {
+	as.matrix(
+		fractal_adaptive_moving_average.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+#' @aliases fractal_adaptive_moving_average
+#'
+#' @export
+fractal_adaptive_moving_average.xts <- function(
+	x,
+	cols,
+	timePeriod = 16,
+	na.bridge = FALSE,
+	...
+) {
+	assert_xts()
+
+	as.xts(
+		fractal_adaptive_moving_average.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+FRAMA_lookback <- fractalAdaptiveMovingAverage_lookback <- fractal_adaptive_moving_average_lookback <- function(
+	x,
+	cols,
+	timePeriod = 16,
+	na.bridge = FALSE,
+	...
+) {
+	.Call(
+		C_impl_ta_FRAMA_lookback,
+		as.integer(timePeriod)
+	)
+}

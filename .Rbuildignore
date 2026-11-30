@@ -95,12 +95,11 @@ src/ta-lib/Makefile.in
 ^src/ta-lib/README-DEVS\.md$
 ^src/ta-lib/CNAME$
 ^src/ta-lib/mkdocs\.yml$
-^src/ta-lib/configure\.ac$
 ^src/ta-lib/Makefile\.am$
 ^src/ta-lib/autogen\.sh$
 ^src/ta-lib/ta-lib\.dpkg\.in$
-^src/ta-lib/ta-lib\.pc\.in$
 ^src/ta-lib/ta-lib\.spec\.in$
+^src/ta-lib/CITATION.cff
 
 ^\.github$
 ^codegen$

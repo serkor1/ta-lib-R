@@ -87,6 +87,9 @@
 #define TA_LB_PARAMS_6(OPTS_) TA_JOIN(TA_LB_ARG, OPTS_)
 #define TA_LB_PARAMS_7(OPTS_) TA_JOIN(TA_LB_ARG, OPTS_)
 #define TA_LB_PARAMS_8(OPTS_) TA_JOIN(TA_LB_ARG, OPTS_)
+#define TA_LB_PARAMS_9(OPTS_) TA_JOIN(TA_LB_ARG, OPTS_)
+#define TA_LB_PARAMS_10(OPTS_) TA_JOIN(TA_LB_ARG, OPTS_)
+#define TA_LB_PARAMS_11(OPTS_) TA_JOIN(TA_LB_ARG, OPTS_)
 
 //
 #define TA_ALLOC(RT, OUTS_)                                                    \
@@ -99,6 +102,9 @@
 #define TA_OUT_PTRS_3(RT)                                                      \
   TA_ACC(RT)(out) + 0 * ta_n, TA_ACC(RT)(out) + 1 * ta_n,                      \
     TA_ACC(RT)(out) + 2 * ta_n
+#define TA_OUT_PTRS_4(RT)                                                      \
+  TA_ACC(RT)(out) + 0 * ta_n, TA_ACC(RT)(out) + 1 * ta_n,                      \
+    TA_ACC(RT)(out) + 2 * ta_n, TA_ACC(RT)(out) + 3 * ta_n
 
 // One shift per output column; column count is a compile-time literal. The
 // offset restores the stripped lead rows on top of TA-Lib's begIdx; with
@@ -132,6 +138,7 @@
 #define TA_OUT_COLNAMES_1(NAMES_) TA_OUT_COLNAMES_MANY(NAMES_)
 #define TA_OUT_COLNAMES_2(NAMES_) TA_OUT_COLNAMES_MANY(NAMES_)
 #define TA_OUT_COLNAMES_3(NAMES_) TA_OUT_COLNAMES_MANY(NAMES_)
+#define TA_OUT_COLNAMES_4(NAMES_) TA_OUT_COLNAMES_MANY(NAMES_)
 #define TA_OUT_COLNAMES_MANY(NAMES_)                                           \
   {                                                                            \
     static const char *ta_cn[] = {TA_APPLY(TA_OUT_COLNAME, NAMES_)};           \

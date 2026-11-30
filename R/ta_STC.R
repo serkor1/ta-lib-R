@@ -1,0 +1,241 @@
+#' @export
+#' @family Momentum Indicators
+#'
+#' @title Schaff Trend Cycle
+#' @templateVar .title Schaff Trend Cycle
+#' @templateVar .author Serkan Korkmaz
+#' @templateVar .fun schaff_trend_cycle
+#' @templateVar .family Momentum Indicators
+#' @templateVar .formula ~close
+#'
+## splice:documentation:start
+## splice:documentation:end
+#'
+#' @template description
+#' @param fastPeriod ([integer]). Period of the fast EMA. Defaults to `23`.
+#' @param slowPeriod ([integer]). Period of the slow EMA. Defaults to `50`.
+#' @param cyclePeriod ([integer]). Window of both stochastic stages. Defaults to `10`.
+#' @template returns
+schaff_trend_cycle <- function(
+	x,
+	cols,
+	fastPeriod = 23,
+	slowPeriod = 50,
+	cyclePeriod = 10,
+	na.bridge = FALSE,
+	...
+) {
+	UseMethod("schaff_trend_cycle")
+}
+
+#' @export
+#' @usage NULL
+#' @rdname schaff_trend_cycle
+#'
+#' @aliases schaff_trend_cycle
+STC <- schaff_trend_cycle
+
+#' @export
+#' @usage NULL
+#' @rdname schaff_trend_cycle
+#'
+#' @aliases schaff_trend_cycle
+schaffTrendCycle <- schaff_trend_cycle
+
+#' @usage NULL
+#' @aliases schaff_trend_cycle
+#'
+#' @export
+schaff_trend_cycle.default <- function(
+	x,
+	cols,
+	fastPeriod = 23,
+	slowPeriod = 50,
+	cyclePeriod = 10,
+	na.bridge = FALSE,
+	...
+) {
+	## validate 'cols'-argument
+	## if explicitly passed
+	if (!missing(cols)) {
+		assert_formula(cols)
+	}
+
+	## construct series
+	## from input
+	constructed_series <- series(
+		x = x,
+		formula = cols,
+		formula.default = ~close,
+		...
+	)
+
+	## extract rownames
+	## for later attachment
+	x_names <- index(constructed_series)
+
+	## calculate indicator and
+	## return as data.frame
+	x <- .Call(
+		C_impl_ta_STC,
+		constructed_series[[1]],
+		as.integer(fastPeriod),
+		as.integer(slowPeriod),
+		as.integer(cyclePeriod),
+		as.integer(get_lead(constructed_series)),
+		as.logical(na.bridge)
+	)
+
+	## readd rownames
+	set_index(x, x_names)
+
+	## return indicator
+	x
+}
+
+#' @usage NULL
+#' @aliases schaff_trend_cycle
+#'
+#' @export
+schaff_trend_cycle.data.frame <- function(
+	x,
+	cols,
+	fastPeriod = 23,
+	slowPeriod = 50,
+	cyclePeriod = 10,
+	na.bridge = FALSE,
+	...
+) {
+	as.data.frame(
+		schaff_trend_cycle.default(
+			x = x,
+			cols = cols,
+			fastPeriod = fastPeriod,
+			slowPeriod = slowPeriod,
+			cyclePeriod = cyclePeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+#' @aliases schaff_trend_cycle
+#'
+#' @export
+schaff_trend_cycle.matrix <- function(
+	x,
+	cols,
+	fastPeriod = 23,
+	slowPeriod = 50,
+	cyclePeriod = 10,
+	na.bridge = FALSE,
+	...
+) {
+	as.matrix(
+		schaff_trend_cycle.default(
+			x = x,
+			cols = cols,
+			fastPeriod = fastPeriod,
+			slowPeriod = slowPeriod,
+			cyclePeriod = cyclePeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+#' @aliases schaff_trend_cycle
+#'
+#' @export
+schaff_trend_cycle.xts <- function(
+	x,
+	cols,
+	fastPeriod = 23,
+	slowPeriod = 50,
+	cyclePeriod = 10,
+	na.bridge = FALSE,
+	...
+) {
+	assert_xts()
+
+	as.xts(
+		schaff_trend_cycle.default(
+			x = x,
+			cols = cols,
+			fastPeriod = fastPeriod,
+			slowPeriod = slowPeriod,
+			cyclePeriod = cyclePeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+STC_lookback <- schaffTrendCycle_lookback <- schaff_trend_cycle_lookback <- function(
+	x,
+	cols,
+	fastPeriod = 23,
+	slowPeriod = 50,
+	cyclePeriod = 10,
+	na.bridge = FALSE,
+	...
+) {
+	.Call(
+		C_impl_ta_STC_lookback,
+		as.integer(fastPeriod),
+		as.integer(slowPeriod),
+		as.integer(cyclePeriod)
+	)
+}
+
+#' @usage NULL
+#' @aliases schaff_trend_cycle
+#'
+#' @export
+schaff_trend_cycle.numeric <- function(
+	x,
+	cols,
+	fastPeriod = 23,
+	slowPeriod = 50,
+	cyclePeriod = 10,
+	na.bridge = FALSE,
+	...
+) {
+	## warn if 'cols' have been
+	## passed just to make sure
+	## the user knows its not possible
+	## or relevant
+	if (!missing(cols)) {
+		warning("'cols' is passed but is unused for vectors.")
+	}
+
+	if (...length()) {
+		warning("'...' is passed but is unused for vectors.")
+	}
+
+	## strip talib-produced leading NAs
+	lookback <- attr(x, "lookback", exact = TRUE)
+	lead <- if (is.null(lookback)) 0L else as.integer(lookback)
+
+	## pass the argument directly
+	## to 'C'
+	x <- .Call(
+		C_impl_ta_STC,
+		as.double(x),
+		as.integer(fastPeriod),
+		as.integer(slowPeriod),
+		as.integer(cyclePeriod),
+		as.integer(lead),
+		as.logical(na.bridge)
+	)
+
+	if (dim(x)[2] == 1L) {
+		dim(x) <- NULL
+	}
+	class(x) <- NULL
+
+	x
+}

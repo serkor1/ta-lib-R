@@ -1,0 +1,170 @@
+#' @export
+#' @family Momentum Indicators
+#'
+#' @title Choppiness Index (True Range Box)
+#' @templateVar .title Choppiness Index (True Range Box)
+#' @templateVar .author Serkan Korkmaz
+#' @templateVar .fun choppiness_index_true_range_box
+#' @templateVar .family Momentum Indicators
+#' @templateVar .formula ~high + low + close
+#'
+## splice:documentation:start
+## splice:documentation:end
+#'
+#' @template description
+#'
+#' @template returns
+choppiness_index_true_range_box <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	na.bridge = FALSE,
+	...
+) {
+	UseMethod("choppiness_index_true_range_box")
+}
+
+#' @export
+#' @usage NULL
+#' @rdname choppiness_index_true_range_box
+#'
+#' @aliases choppiness_index_true_range_box
+CHOPTR <- choppiness_index_true_range_box
+
+#' @export
+#' @usage NULL
+#' @rdname choppiness_index_true_range_box
+#'
+#' @aliases choppiness_index_true_range_box
+choppinessIndexTrueRangeBox <- choppiness_index_true_range_box
+
+#' @usage NULL
+#' @aliases choppiness_index_true_range_box
+#'
+#' @export
+choppiness_index_true_range_box.default <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	na.bridge = FALSE,
+	...
+) {
+	## validate 'cols'-argument
+	## if explicitly passed
+	if (!missing(cols)) {
+		assert_formula(cols)
+	}
+
+	## construct series
+	## from input
+	constructed_series <- series(
+		x = x,
+		formula = cols,
+		formula.default = ~ high + low + close,
+		...
+	)
+
+	## extract rownames
+	## for later attachment
+	x_names <- index(constructed_series)
+
+	## calculate indicator and
+	## return as data.frame
+	x <- .Call(
+		C_impl_ta_CHOPTR,
+		constructed_series[[1]],
+		constructed_series[[2]],
+		constructed_series[[3]],
+		as.integer(timePeriod),
+		as.integer(get_lead(constructed_series)),
+		as.logical(na.bridge)
+	)
+
+	## readd rownames
+	set_index(x, x_names)
+
+	## return indicator
+	x
+}
+
+#' @usage NULL
+#' @aliases choppiness_index_true_range_box
+#'
+#' @export
+choppiness_index_true_range_box.data.frame <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	na.bridge = FALSE,
+	...
+) {
+	as.data.frame(
+		choppiness_index_true_range_box.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+#' @aliases choppiness_index_true_range_box
+#'
+#' @export
+choppiness_index_true_range_box.matrix <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	na.bridge = FALSE,
+	...
+) {
+	as.matrix(
+		choppiness_index_true_range_box.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+#' @aliases choppiness_index_true_range_box
+#'
+#' @export
+choppiness_index_true_range_box.xts <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	na.bridge = FALSE,
+	...
+) {
+	assert_xts()
+
+	as.xts(
+		choppiness_index_true_range_box.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+CHOPTR_lookback <- choppinessIndexTrueRangeBox_lookback <- choppiness_index_true_range_box_lookback <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	na.bridge = FALSE,
+	...
+) {
+	.Call(
+		C_impl_ta_CHOPTR_lookback,
+		as.integer(timePeriod)
+	)
+}
