@@ -485,7 +485,7 @@ map_dfr.integer <- function(x) {
 
 mapMaType <- function(x) {
 	switch(
-		as.character(x + 1),
+		as.character(as.maType(x) + 1),
 		`1` = "SMA",
 		`2` = "EMA",
 		`3` = "WMA",
