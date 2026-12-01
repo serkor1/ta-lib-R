@@ -776,7 +776,7 @@ tail
         assert!(rendered.contains("BBANDS <- bollinger_bands"));
         assert!(rendered.contains("timePeriod = 5,"));
         assert!(rendered.contains("deviationsUp = 2,"));
-        assert!(rendered.contains("default_formula = ~close,"));
+        assert!(rendered.contains("formula.default = ~close,"));
         assert!(rendered.contains("C_impl_ta_BBANDS,"));
         assert!(rendered.contains("constructed_series[[1]]"));
         assert!(rendered.contains("as.integer(timePeriod)"));
@@ -827,7 +827,7 @@ tail
         assert!(rendered.contains("doji <- function("));
         assert!(rendered.contains("CDLDOJI <- doji"));
         assert!(rendered.contains("candlestick_setting()"));
-        assert!(rendered.contains("default_formula = ~open + high + low + close,"));
+        assert!(rendered.contains("formula.default = ~open + high + low + close,"));
         assert!(rendered.contains("colnames(x) <- \"CDLDOJI\""));
         assert!(!rendered.contains(",,"));
         assert!(!rendered.contains("${"), "unreplaced placeholder");
@@ -839,9 +839,9 @@ tail
         assert!(rendered.contains("pattern_gg("));
         assert!(rendered.contains("agnostic = TRUE"));
 
-        // the candlestick template carries
-        // no lookback and no numeric method
-        assert!(!rendered.contains("_lookback"));
+        // the candlestick template carries a
+        // lookback but no numeric method
+        assert!(rendered.contains("C_impl_ta_CDLDOJI_lookback"));
         assert!(!rendered.contains(".numeric"));
     }
 
@@ -957,10 +957,10 @@ tail
         // documented with type, description and default
         let macd = render("MACD");
         assert!(macd.contains(
-            "#' @param fastPeriod ([integer]). Number of period for the fast MA. Defaults to `12`."
+            "#' @param fastPeriod ([integer]). Period of the fast MA. Defaults to `12`."
         ));
         assert!(macd.contains(
-            "#' @param signalPeriod ([integer]). Smoothing for the signal line (nb of period). Defaults to `9`."
+            "#' @param signalPeriod ([integer]). Smoothing for the signal line (period length). Defaults to `9`."
         ));
 
         // MAVP: the passthrough 'periods' leads the formals as a
@@ -971,7 +971,7 @@ tail
         assert!(mavp.contains(
             "variable_moving_average_period <- function(\n\tx,\n\tcols,\n\tperiods,\n\tminimumPeriod = 2,"
         ));
-        assert!(mavp.contains("default_formula = ~close,"));
+        assert!(mavp.contains("formula.default = ~close,"));
         assert!(mavp.contains(
             "constructed_series[[1]],\n\t\tas.double(periods),\n\t\tas.integer(minimumPeriod)"
         ));

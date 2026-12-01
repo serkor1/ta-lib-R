@@ -101,6 +101,16 @@ pub(crate) fn tag_text<'a>(xml: &'a str, tag: &str) -> Option<&'a str> {
     Some(after[..end].trim())
 }
 
+/// Decode the five predefined XML entities; '&amp;' goes last
+/// so an escaped entity ('&amp;lt;') is not decoded twice
+pub(crate) fn unescape_xml(s: &str) -> String {
+    s.replace("&apos;", "'")
+        .replace("&quot;", "\"")
+        .replace("&gt;", ">")
+        .replace("&lt;", "<")
+        .replace("&amp;", "&")
+}
+
 /// 'Fast-K Period' -> fastKPeriod, 'Bollinger Bands' -> bollingerBands
 pub fn camel_case(s: &str) -> String {
     let mut out = String::new();
@@ -132,9 +142,7 @@ pub fn parse_api(xml: &str) -> Vec<MetaData> {
                 indicator: tag_text(block, "Abbreviation")
                     .expect("Abbreviation")
                     .to_string(),
-                title: tag_text(block, "ShortDescription")
-                    .expect("ShortDescription")
-                    .to_string(),
+                title: unescape_xml(tag_text(block, "ShortDescription").expect("ShortDescription")),
                 family: tag_text(block, "GroupId").expect("GroupId").to_string(),
                 ..Default::default()
             };
@@ -181,15 +189,13 @@ pub fn parse_api(xml: &str) -> Vec<MetaData> {
                 // the ShortDescription becomes the @param text; the
                 // XML is entity-escaped and carries a few wording
                 // slips ('fro', 'Nb of') worth fixing at the source
-                let description = tag_text(arg, "ShortDescription")
-                    .expect("optional ShortDescription")
-                    .replace("&gt;", ">")
-                    .replace("&lt;", "<")
-                    .replace("&amp;", "&")
-                    .replace(" fro ", " for ")
-                    .replace("Nb of", "Number of")
-                    .trim_end_matches('.')
-                    .to_string();
+                let description = unescape_xml(
+                    tag_text(arg, "ShortDescription").expect("optional ShortDescription"),
+                )
+                .replace(" fro ", " for ")
+                .replace("Nb of", "Number of")
+                .trim_end_matches('.')
+                .to_string();
 
                 let (kind, default) = match tag_text(arg, "Type").expect("optional Type") {
                     "Integer" => (OptionalType::Integer, default.to_string()),
@@ -336,6 +342,13 @@ mod tests {
     }
 
     #[test]
+    fn unescapes_xml_entities() {
+        assert_eq!(unescape_xml("Williams&apos; %R"), "Williams' %R");
+        assert_eq!(unescape_xml("a &lt;= b &amp;&amp; c"), "a <= b && c");
+        assert_eq!(unescape_xml("&amp;lt;"), "&lt;");
+    }
+
+    #[test]
     fn parses_ohlc_inputs() {
         let f = &parse_api(SAMPLE)[1];
 
@@ -352,10 +365,10 @@ mod tests {
         ))
         .expect("read ta_func_api.xml");
 
-        // 161 functions minus the 15 Math Transforms and the
-        // 18 EXCLUDED_INDICATORS
+        // every function minus the Math Transforms
+        // and the EXCLUDED_INDICATORS
         let funcs = parse_api(&xml);
-        assert_eq!(funcs.len(), 128);
+        assert_eq!(funcs.len(), 202);
         assert!(funcs.iter().all(|f| f.family != "Math Transform"));
         assert!(!funcs.iter().any(|f| f.indicator == "ACOS"));
         assert!(!funcs.iter().any(|f| f.indicator == "MA"));
