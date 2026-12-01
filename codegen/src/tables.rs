@@ -319,7 +319,6 @@ pub const CHART_TYPES: &[(&str, ChartType)] = &[
     ("ERI",       ChartType::Sub),
     ("FISHER",    ChartType::Sub),
     ("FOSC",      ChartType::Sub),
-    // drawn as markers on the price chart, see CHARTING.md decision 4
     ("FRACTAL",   ChartType::Main),
     ("IBS",       ChartType::Sub),
     ("IMI",       ChartType::Sub),
