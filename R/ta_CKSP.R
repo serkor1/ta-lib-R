@@ -191,3 +191,185 @@ CKSP_lookback <- chandeKrollStop_lookback <- chande_kroll_stop_lookback <- funct
 		as.integer(stopPeriod)
 	)
 }
+
+#' @usage NULL
+#' @aliases chande_kroll_stop
+#'
+#' @export
+chande_kroll_stop.plotly <- function(
+	x,
+	cols,
+	timePeriod = 10,
+	multiplier = 1,
+	stopPeriod = 9,
+	na.bridge = FALSE,
+	## splice:optional-plotly:start
+	## splice:optional-plotly:end
+	...
+) {
+	## check that input value
+	## 'x' is <plotly>-object
+	assert_plotly_object(x)
+
+	## check that input value
+	## 'cols' is a <formula>-objet
+	if (!missing(cols)) {
+		assert_formula(cols)
+	}
+
+	## construct series from
+	## {plotly}-object
+	constructed_series <- series(
+		x = x,
+		formula = cols,
+		formula.default = ~ high + low + close,
+		...
+	)
+
+	## construct indicator
+	## from the series
+	constructed_indicator <- chande_kroll_stop(
+		x = constructed_series,
+		cols = rebuild_formula(
+			names(constructed_series)
+		),
+		timePeriod = timePeriod,
+		multiplier = multiplier,
+		stopPeriod = stopPeriod,
+		na.bridge = TRUE
+	)
+
+	## add conditional idx
+	constructed_indicator[["idx"]] <- add_idx(
+		constructed_series
+	)
+
+	## construct {plotly}-object
+	## splice:plotly-assembly:start
+	name <- label("CKSP", timePeriod, multiplier, stopPeriod)
+
+	## the high stop is the stop of a
+	## short position and the low stop
+	## the stop of a long position
+	traces <- list(
+		list(
+			y = ~HighStop,
+			name = "HighStop",
+			line = list(
+				color = .chart_variables$bearish_body
+			)
+		),
+		list(
+			y = ~LowStop,
+			name = "LowStop",
+			line = list(
+				color = .chart_variables$bullish_body
+			)
+		)
+	)
+	## splice:plotly-assembly:end
+
+	state <- .chart_state()
+	plotly_object <- build_plotly(
+		init = state[["main"]],
+		traces = traces,
+		decorators = list(),
+		name = get0(
+			x = "name",
+			ifnotfound = NULL
+		),
+		data = constructed_indicator
+	)
+	state[["main"]] <- plotly_object
+
+	plotly_object
+}
+
+#' @usage NULL
+#' @aliases chande_kroll_stop
+#'
+#' @export
+chande_kroll_stop.ggplot <- function(
+	x,
+	cols,
+	timePeriod = 10,
+	multiplier = 1,
+	stopPeriod = 9,
+	na.bridge = FALSE,
+	## splice:optional-ggplot:start
+	## splice:optional-ggplot:end
+	...
+) {
+	## check ggplot2 availability
+	assert_ggplot2()
+
+	## check that input value
+	## 'cols' is a <formula>-objet
+	if (!missing(cols)) {
+		assert_formula(cols)
+	}
+
+	## construct series from
+	## {ggplot}-object
+	constructed_series <- series(
+		x = x,
+		formula = cols,
+		formula.default = ~ high + low + close,
+		...
+	)
+
+	## construct indicator
+	## from the series
+	constructed_indicator <- chande_kroll_stop(
+		x = constructed_series,
+		cols = rebuild_formula(
+			names(constructed_series)
+		),
+		timePeriod = timePeriod,
+		multiplier = multiplier,
+		stopPeriod = stopPeriod,
+		na.bridge = TRUE
+	)
+
+	## add conditional idx
+	constructed_indicator[["idx"]] <- add_idx(
+		constructed_series
+	)
+
+	## construct {ggplot2}-object
+	## splice:ggplot-assembly:start
+	## the high stop is the stop of a
+	## short position and the low stop
+	## the stop of a long position; overlays
+	## carry no legend title so each entry
+	## shows the specification
+	layers <- list(
+		list(
+			y = "HighStop",
+			name = label("HighStop", timePeriod, multiplier, stopPeriod),
+			color = .chart_variables$bearish_body
+		),
+		list(
+			y = "LowStop",
+			name = label("LowStop", timePeriod, multiplier, stopPeriod),
+			color = .chart_variables$bullish_body
+		)
+	)
+	name <- label("CKSP", timePeriod, multiplier, stopPeriod)
+	## splice:ggplot-assembly:end
+
+	state <- .chart_state()
+	ggplot_object <- build_ggplot(
+		init = state[["main"]],
+		layers = layers,
+		decorators = list(),
+		name = get0(
+			x = "name",
+			ifnotfound = NULL
+		),
+		data = constructed_indicator
+	)
+	state[["main"]] <- ggplot_object
+
+	ggplot_object
+}

@@ -227,15 +227,18 @@ chaikin_money_flow.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	traces <- lapply(
-		setdiff(colnames(constructed_indicator), "idx"),
-		function(col) {
-			list(
-				y = stats::as.formula(
-					paste0("~", col)
+	traces <- c(
+		list(plotly_line(0)),
+		lapply(
+			setdiff(colnames(constructed_indicator), "idx"),
+			function(col) {
+				list(
+					y = stats::as.formula(
+						paste0("~", col)
+					)
 				)
-			)
-		}
+			}
+		)
 	)
 	name <- label("CMF", timePeriod)
 	## splice:plotly-assembly:end
@@ -326,9 +329,12 @@ chaikin_money_flow.ggplot <- function(
 
 	## construct {ggplot2}-object
 	## splice:ggplot-assembly:start
-	layers <- lapply(
-		setdiff(colnames(constructed_indicator), "idx"),
-		function(col) list(y = col)
+	layers <- c(
+		list(ggplot_line(0)),
+		lapply(
+			setdiff(colnames(constructed_indicator), "idx"),
+			function(col) list(y = col)
+		)
 	)
 	name <- label("CMF", timePeriod)
 	## splice:ggplot-assembly:end

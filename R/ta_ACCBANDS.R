@@ -278,6 +278,8 @@ acceleration_bands.ggplot <- function(
 	timePeriod = 20,
 	na.bridge = FALSE,
 	## splice:optional-ggplot:start
+	color = "steelblue",
+	alpha = 0.2,
 	## splice:optional-ggplot:end
 	...
 ) {
@@ -318,14 +320,16 @@ acceleration_bands.ggplot <- function(
 	## construct {ggplot2}-object
 	## splice:ggplot-assembly:start
 	layers <- list(
-		list(y = "UpperBand"),
-		list(y = "MiddleBand"),
-		list(y = "LowerBand"),
+		list(y = "UpperBand", color = color),
+		list(y = "MiddleBand", color = color),
+		list(y = "LowerBand", color = color),
 		list(
 			geom = "ribbon",
 			y = "MiddleBand",
 			y_upper = "UpperBand",
-			y_lower = "LowerBand"
+			y_lower = "LowerBand",
+			color = color,
+			alpha = alpha
 		)
 	)
 	name <- label("ACCBANDS", timePeriod)

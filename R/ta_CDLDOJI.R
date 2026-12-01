@@ -229,7 +229,7 @@ doji.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLDOJI"),
+		pattern_name = label("Doji"),
 		agnostic = TRUE
 	)
 	state[["main"]] <- plotly_object
@@ -287,7 +287,7 @@ doji.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLDOJI"),
+		pattern_name = label("Doji"),
 		agnostic = TRUE
 	)
 	state[["main"]] <- ggplot_object

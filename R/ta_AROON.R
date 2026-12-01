@@ -229,7 +229,8 @@ aroon.plotly <- function(
 			y = ~AroonDown,
 			name = "AroonDown",
 			legendgroup = name,
-			legendgrouptitle = list(text = name)
+			legendgrouptitle = list(text = name),
+			line = list(dash = "dash")
 		),
 
 		list(
@@ -331,7 +332,7 @@ aroon.ggplot <- function(
 		function(p) add_limit_gg(p, c(0, 100))
 	)
 	layers <- list(
-		list(y = "AroonDown", name = "AroonDown"),
+		list(y = "AroonDown", name = "AroonDown", dash = TRUE),
 		list(y = "AroonUp", name = "AroonUp")
 	)
 	name <- label("AROON", timePeriod)

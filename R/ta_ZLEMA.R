@@ -289,13 +289,35 @@ zero_lag_exponential_moving_average.plotly <- function(
 	state <- .chart_state()
 	plotly_object <- build_plotly(
 		init = state[["main"]],
-		traces = list(
+		traces = c(
 			list(
-				y = ~ZLEMA,
-				legendgroup = "MovingAverage",
-				legendgrouptitle = list(
-					text = "Moving Averages"
+				list(
+					y = ~ZLEMA,
+					legendgroup = "MovingAverage",
+					legendgrouptitle = list(
+						text = "Moving Averages"
+					)
 				)
+			),
+			## outputs besides the moving
+			## average itself, eg FAMA,
+			## are drawn dashed
+			lapply(
+				setdiff(
+					names(constructed_indicator),
+					c("ZLEMA", "idx")
+				),
+				function(column) {
+					list(
+						y = stats::as.formula(paste0("~", column)),
+						name = label(column, timePeriod),
+						line = list(dash = "dash"),
+						legendgroup = "MovingAverage",
+						legendgrouptitle = list(
+							text = "Moving Averages"
+						)
+					)
+				}
 			)
 		),
 		name = label("ZLEMA", timePeriod),
@@ -356,9 +378,27 @@ zero_lag_exponential_moving_average.ggplot <- function(
 	state <- .chart_state()
 	ggplot_object <- build_ggplot(
 		init = state[["main"]],
-		layers = list(
+		layers = c(
 			list(
-				y = "ZLEMA"
+				list(
+					y = "ZLEMA"
+				)
+			),
+			## outputs besides the moving
+			## average itself, eg FAMA,
+			## are drawn dashed
+			lapply(
+				setdiff(
+					names(constructed_indicator),
+					c("ZLEMA", "idx")
+				),
+				function(column) {
+					list(
+						y = column,
+						name = label(column, timePeriod),
+						dash = TRUE
+					)
+				}
 			)
 		),
 		name = label("ZLEMA", timePeriod),

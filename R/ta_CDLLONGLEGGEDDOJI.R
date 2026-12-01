@@ -236,7 +236,7 @@ long_legged_doji.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLLONGLEGGEDDOJI"),
+		pattern_name = label("Long Legged Doji"),
 		agnostic = TRUE
 	)
 	state[["main"]] <- plotly_object
@@ -294,7 +294,7 @@ long_legged_doji.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLLONGLEGGEDDOJI"),
+		pattern_name = label("Long Legged Doji"),
 		agnostic = TRUE
 	)
 	state[["main"]] <- ggplot_object

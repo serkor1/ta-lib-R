@@ -179,9 +179,8 @@ average_directional_movement_index.plotly <- function(
 	timePeriod = 14,
 	na.bridge = FALSE,
 	## splice:optional-plotly:start
-	lower_bound = 25,
-	middle_bound = 50,
-	upper_bound = 75,
+	lower_bound = 20,
+	upper_bound = 25,
 	## splice:optional-plotly:end
 	title,
 	...
@@ -237,7 +236,6 @@ average_directional_movement_index.plotly <- function(
 
 	traces <- list(
 		plotly_line(lower_bound, nrow(constructed_indicator)),
-		plotly_line(middle_bound, nrow(constructed_indicator)),
 		plotly_line(upper_bound, nrow(constructed_indicator)),
 		list(y = ~ADX)
 	)
@@ -284,6 +282,8 @@ average_directional_movement_index.ggplot <- function(
 	na.bridge = FALSE,
 	title,
 	## splice:optional-ggplot:start
+	lower_bound = 20,
+	upper_bound = 25,
 	## splice:optional-ggplot:end
 	...
 ) {
@@ -333,9 +333,8 @@ average_directional_movement_index.ggplot <- function(
 		function(p) add_limit_gg(p, c(0, 100))
 	)
 	layers <- list(
-		ggplot_line(25),
-		ggplot_line(50),
-		ggplot_line(75),
+		ggplot_line(lower_bound),
+		ggplot_line(upper_bound),
 		list(y = "ADX")
 	)
 	name <- label("ADX", timePeriod)

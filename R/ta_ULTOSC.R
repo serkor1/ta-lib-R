@@ -263,8 +263,8 @@ ultimate_oscillator.plotly <- function(
 	)
 
 	traces <- list(
-		plotly_line(upper_bound, nrow(constructed_indicator)),
-		plotly_line(lower_bound, nrow(constructed_indicator)),
+		plotly_line(lower_bound),
+		plotly_line(upper_bound),
 		list(y = ~ULTOSC)
 	)
 	## splice:plotly-assembly:end
@@ -312,6 +312,8 @@ ultimate_oscillator.ggplot <- function(
 	na.bridge = FALSE,
 	title,
 	## splice:optional-ggplot:start
+	lower_bound = 30,
+	upper_bound = 70,
 	## splice:optional-ggplot:end
 	...
 ) {
@@ -359,9 +361,13 @@ ultimate_oscillator.ggplot <- function(
 
 	## construct {ggplot2}-object
 	## splice:ggplot-assembly:start
-	layers <- lapply(
-		setdiff(colnames(constructed_indicator), "idx"),
-		function(col) list(y = col)
+	decorators <- list(
+		function(p) add_limit_gg(p, c(0, 100))
+	)
+	layers <- list(
+		ggplot_line(lower_bound),
+		ggplot_line(upper_bound),
+		list(y = "ULTOSC")
 	)
 	name <- label("ULTOSC", firstPeriod, secondPeriod, thirdPeriod)
 	## splice:ggplot-assembly:end

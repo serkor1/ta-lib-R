@@ -259,11 +259,7 @@ trend_cycle_mode.plotly <- function(
 	traces <- list(
 		list(
 			y = ~HT_TRENDMODE,
-			line = list(shape = "hvh"),
-			legendgroup = name,
-			legendgrouptitle = list(
-				text = "Hilbert Transform - Trend vs Cycle Mode"
-			)
+			line = list(shape = "hvh")
 		)
 	)
 	## splice:plotly-assembly:end

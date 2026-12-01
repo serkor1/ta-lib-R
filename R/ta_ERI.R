@@ -168,3 +168,213 @@ ERI_lookback <- elderRayIndex_lookback <- elder_ray_index_lookback <- function(
 		as.integer(timePeriod)
 	)
 }
+
+#' @usage NULL
+#' @aliases elder_ray_index
+#'
+#' @export
+elder_ray_index.plotly <- function(
+	x,
+	cols,
+	timePeriod = 13,
+	na.bridge = FALSE,
+	## splice:optional-plotly:start
+	## splice:optional-plotly:end
+	title,
+	...
+) {
+	## check that input value
+	## 'x' is <plotly>-object
+	assert_plotly_object(x)
+
+	## check that input value
+	## 'cols' is a <formula>-objet
+	if (!missing(cols)) {
+		assert_formula(cols)
+	}
+
+	## construct series from
+	## {plotly}-object
+	constructed_series <- series(
+		x = x,
+		formula = cols,
+		formula.default = ~ high + low + close,
+		...
+	)
+
+	## construct indicator
+	## from the series
+	constructed_indicator <- elder_ray_index(
+		x = constructed_series,
+		cols = rebuild_formula(
+			names(constructed_series)
+		),
+		timePeriod = timePeriod,
+		na.bridge = TRUE
+	)
+
+	## the constructed indicator
+	## always returns excpected
+	## columns which can be passed
+	## down to add_last_values()
+	values_to_extract <- colnames(constructed_indicator)
+
+	## add conditional idx
+	constructed_indicator[["idx"]] <- add_idx(
+		constructed_series
+	)
+
+	## construct {plotly}-object
+	## splice:plotly-assembly:start
+	name <- label("ERI", timePeriod)
+
+	## bull power is typically above 0
+	## and bear power typically below it
+	traces <- list(
+		plotly_line(0),
+		list(
+			y = ~BullPower,
+			name = label("BullPower", timePeriod),
+			line = list(color = .chart_variables$bullish_body)
+		),
+		list(
+			y = ~BearPower,
+			name = label("BearPower", timePeriod),
+			line = list(color = .chart_variables$bearish_body)
+		)
+	)
+	## splice:plotly-assembly:end
+
+	plotly_object <- add_last_value_ly(
+		build_plotly(
+			init = plotly_init(),
+			traces = traces,
+			decorators = get0(
+				x = "decorators",
+				ifnotfound = list()
+			),
+			name = get0(
+				x = "name",
+				ifnotfound = NULL
+			),
+			data = constructed_indicator,
+			title = if (missing(title)) {
+				"Elder Ray Index (Bull Power / Bear Power)"
+			} else {
+				title
+			}
+		),
+		data = constructed_indicator[, values_to_extract, drop = FALSE],
+		values_to_extract = values_to_extract,
+		name = get0(x = "name", ifnotfound = NULL)
+	)
+
+	state <- .chart_state()
+	state$sub <- c(state$sub, list(plotly_object))
+
+	plotly_object
+}
+
+#' @usage NULL
+#' @aliases elder_ray_index
+#'
+#' @export
+elder_ray_index.ggplot <- function(
+	x,
+	cols,
+	timePeriod = 13,
+	na.bridge = FALSE,
+	title,
+	## splice:optional-ggplot:start
+	## splice:optional-ggplot:end
+	...
+) {
+	## check ggplot2 availability
+	assert_ggplot2()
+
+	## check that input value
+	## 'cols' is a <formula>-objet
+	if (!missing(cols)) {
+		assert_formula(cols)
+	}
+
+	## construct series from
+	## {ggplot}-object
+	constructed_series <- series(
+		x = x,
+		formula = cols,
+		formula.default = ~ high + low + close,
+		...
+	)
+
+	## construct indicator
+	## from the series
+	constructed_indicator <- elder_ray_index(
+		x = constructed_series,
+		cols = rebuild_formula(
+			names(constructed_series)
+		),
+		timePeriod = timePeriod,
+		na.bridge = TRUE
+	)
+
+	## the constructed indicator
+	## always returns expected
+	## columns which can be passed
+	## down to add_last_value_gg()
+	values_to_extract <- colnames(constructed_indicator)
+
+	## add conditional idx
+	constructed_indicator[["idx"]] <- add_idx(
+		constructed_series
+	)
+
+	## construct {ggplot2}-object
+	## splice:ggplot-assembly:start
+	## bull power is typically above 0
+	## and bear power typically below it
+	layers <- list(
+		ggplot_line(0),
+		list(
+			y = "BullPower",
+			name = label("BullPower", timePeriod),
+			color = .chart_variables$bullish_body
+		),
+		list(
+			y = "BearPower",
+			name = label("BearPower", timePeriod),
+			color = .chart_variables$bearish_body
+		)
+	)
+	name <- label("ERI", timePeriod)
+	## splice:ggplot-assembly:end
+
+	ggplot_object <- add_last_value_gg(
+		build_ggplot(
+			init = ggplot_init(),
+			layers = layers,
+			decorators = get0(
+				x = "decorators",
+				ifnotfound = list()
+			),
+			name = get0(
+				x = "name",
+				ifnotfound = NULL
+			),
+			data = constructed_indicator,
+			title = if (missing(title)) {
+				"Elder Ray Index (Bull Power / Bear Power)"
+			} else {
+				title
+			}
+		),
+		data = constructed_indicator[, values_to_extract, drop = FALSE],
+		values_to_extract = values_to_extract,
+		name = get0(x = "name", ifnotfound = NULL)
+	)
+
+	state <- .chart_state()
+	state$sub <- c(state$sub, list(ggplot_object))
+
+	ggplot_object
+}

@@ -309,13 +309,35 @@ t3_exponential_moving_average.plotly <- function(
 	state <- .chart_state()
 	plotly_object <- build_plotly(
 		init = state[["main"]],
-		traces = list(
+		traces = c(
 			list(
-				y = ~T3,
-				legendgroup = "MovingAverage",
-				legendgrouptitle = list(
-					text = "Moving Averages"
+				list(
+					y = ~T3,
+					legendgroup = "MovingAverage",
+					legendgrouptitle = list(
+						text = "Moving Averages"
+					)
 				)
+			),
+			## outputs besides the moving
+			## average itself, eg FAMA,
+			## are drawn dashed
+			lapply(
+				setdiff(
+					names(constructed_indicator),
+					c("T3", "idx")
+				),
+				function(column) {
+					list(
+						y = stats::as.formula(paste0("~", column)),
+						name = label(column, timePeriod, volumeFactor),
+						line = list(dash = "dash"),
+						legendgroup = "MovingAverage",
+						legendgrouptitle = list(
+							text = "Moving Averages"
+						)
+					)
+				}
 			)
 		),
 		name = label("T3", timePeriod, volumeFactor),
@@ -378,9 +400,27 @@ t3_exponential_moving_average.ggplot <- function(
 	state <- .chart_state()
 	ggplot_object <- build_ggplot(
 		init = state[["main"]],
-		layers = list(
+		layers = c(
 			list(
-				y = "T3"
+				list(
+					y = "T3"
+				)
+			),
+			## outputs besides the moving
+			## average itself, eg FAMA,
+			## are drawn dashed
+			lapply(
+				setdiff(
+					names(constructed_indicator),
+					c("T3", "idx")
+				),
+				function(column) {
+					list(
+						y = column,
+						name = label(column, timePeriod, volumeFactor),
+						dash = TRUE
+					)
+				}
 			)
 		),
 		name = label("T3", timePeriod, volumeFactor),

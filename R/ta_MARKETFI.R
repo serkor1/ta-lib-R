@@ -157,3 +157,247 @@ MARKETFI_lookback <- marketFacilitationIndex_lookback <- market_facilitation_ind
 		C_impl_ta_MARKETFI_lookback
 	)
 }
+
+#' @usage NULL
+#' @aliases market_facilitation_index
+#'
+#' @export
+market_facilitation_index.plotly <- function(
+	x,
+	cols,
+	na.bridge = FALSE,
+	## splice:optional-plotly:start
+	## splice:optional-plotly:end
+	title,
+	...
+) {
+	## check that input value
+	## 'x' is <plotly>-object
+	assert_plotly_object(x)
+
+	## check that input value
+	## 'cols' is a <formula>-objet
+	if (!missing(cols)) {
+		assert_formula(cols)
+	}
+
+	## construct series from
+	## {plotly}-object
+	constructed_series <- series(
+		x = x,
+		formula = cols,
+		formula.default = ~ high + low + volume,
+		...
+	)
+
+	## construct indicator
+	## from the series
+	constructed_indicator <- market_facilitation_index(
+		x = constructed_series,
+		cols = rebuild_formula(
+			names(constructed_series)
+		),
+		na.bridge = TRUE
+	)
+
+	## the constructed indicator
+	## always returns excpected
+	## columns which can be passed
+	## down to add_last_values()
+	values_to_extract <- colnames(constructed_indicator)
+
+	## add conditional idx
+	constructed_indicator[["idx"]] <- add_idx(
+		constructed_series
+	)
+
+	## construct {plotly}-object
+	## splice:plotly-assembly:start
+	## Bill Williams' four bar states compare the MFI
+	## and the volume with those of the previous bar;
+	## the first bar has nothing to compare with
+	facilitation_rising <- c(
+		FALSE,
+		diff(constructed_indicator$MARKETFI) > 0
+	) %in%
+		TRUE
+	volume_rising <- c(
+		FALSE,
+		diff(constructed_series[[3]]) > 0
+	) %in%
+		TRUE
+	constructed_indicator$facilitation_state <- c(
+		"fade",
+		"squat",
+		"fake",
+		"green"
+	)[1L + volume_rising + 2L * facilitation_rising]
+
+	name <- label("MARKETFI")
+
+	traces <- list(
+		list(
+			y = ~MARKETFI,
+			color = ~facilitation_state,
+			colors = c(
+				green = .chart_variables$bullish_body,
+				fade = "saddlebrown",
+				fake = "blue",
+				squat = "pink"
+			),
+			type = "bar",
+			mode = NULL,
+			showlegend = FALSE
+		)
+	)
+	## splice:plotly-assembly:end
+
+	plotly_object <- add_last_value_ly(
+		build_plotly(
+			init = plotly_init(),
+			traces = traces,
+			decorators = get0(
+				x = "decorators",
+				ifnotfound = list()
+			),
+			name = get0(
+				x = "name",
+				ifnotfound = NULL
+			),
+			data = constructed_indicator,
+			title = if (missing(title)) {
+				"Market Facilitation Index"
+			} else {
+				title
+			}
+		),
+		data = constructed_indicator[, values_to_extract, drop = FALSE],
+		values_to_extract = values_to_extract,
+		name = get0(x = "name", ifnotfound = NULL)
+	)
+
+	state <- .chart_state()
+	state$sub <- c(state$sub, list(plotly_object))
+
+	plotly_object
+}
+
+#' @usage NULL
+#' @aliases market_facilitation_index
+#'
+#' @export
+market_facilitation_index.ggplot <- function(
+	x,
+	cols,
+	na.bridge = FALSE,
+	title,
+	## splice:optional-ggplot:start
+	## splice:optional-ggplot:end
+	...
+) {
+	## check ggplot2 availability
+	assert_ggplot2()
+
+	## check that input value
+	## 'cols' is a <formula>-objet
+	if (!missing(cols)) {
+		assert_formula(cols)
+	}
+
+	## construct series from
+	## {ggplot}-object
+	constructed_series <- series(
+		x = x,
+		formula = cols,
+		formula.default = ~ high + low + volume,
+		...
+	)
+
+	## construct indicator
+	## from the series
+	constructed_indicator <- market_facilitation_index(
+		x = constructed_series,
+		cols = rebuild_formula(
+			names(constructed_series)
+		),
+		na.bridge = TRUE
+	)
+
+	## the constructed indicator
+	## always returns expected
+	## columns which can be passed
+	## down to add_last_value_gg()
+	values_to_extract <- colnames(constructed_indicator)
+
+	## add conditional idx
+	constructed_indicator[["idx"]] <- add_idx(
+		constructed_series
+	)
+
+	## construct {ggplot2}-object
+	## splice:ggplot-assembly:start
+	## Bill Williams' four bar states compare the MFI
+	## and the volume with those of the previous bar;
+	## the first bar has nothing to compare with
+	facilitation_rising <- c(
+		FALSE,
+		diff(constructed_indicator$MARKETFI) > 0
+	) %in%
+		TRUE
+	volume_rising <- c(
+		FALSE,
+		diff(constructed_series[[3]]) > 0
+	) %in%
+		TRUE
+	constructed_indicator$facilitation_state <- c(
+		"fade",
+		"squat",
+		"fake",
+		"green"
+	)[1L + volume_rising + 2L * facilitation_rising]
+
+	layers <- list(
+		list(
+			y = "MARKETFI",
+			geom = "bar",
+			direction = "facilitation_state",
+			colors = c(
+				green = .chart_variables$bullish_body,
+				fade = "saddlebrown",
+				fake = "blue",
+				squat = "pink"
+			)
+		)
+	)
+	name <- label("MARKETFI")
+	## splice:ggplot-assembly:end
+
+	ggplot_object <- add_last_value_gg(
+		build_ggplot(
+			init = ggplot_init(),
+			layers = layers,
+			decorators = get0(
+				x = "decorators",
+				ifnotfound = list()
+			),
+			name = get0(
+				x = "name",
+				ifnotfound = NULL
+			),
+			data = constructed_indicator,
+			title = if (missing(title)) {
+				"Market Facilitation Index"
+			} else {
+				title
+			}
+		),
+		data = constructed_indicator[, values_to_extract, drop = FALSE],
+		values_to_extract = values_to_extract,
+		name = get0(x = "name", ifnotfound = NULL)
+	)
+
+	state <- .chart_state()
+	state$sub <- c(state$sub, list(ggplot_object))
+
+	ggplot_object
+}

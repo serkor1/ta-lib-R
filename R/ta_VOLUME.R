@@ -9,7 +9,7 @@
 #' @templateVar .formula ~volume + open + close
 #'
 ## splice:documentation:start
-#' @param maType A [list] of maType specifications on the form SMA(timePeriod = 7).
+#' @param maType A [list] of maType specifications on the form SMA(timePeriod = 20). Defaults to a single 20-period [SMA], one line per specification.
 ## splice:documentation:end
 #'
 #' @template description
@@ -17,7 +17,7 @@
 trading_volume <- function(
 	x,
 	cols,
-	maType = list(SMA(timePeriod = 7), SMA(timePeriod = 15)),
+	maType = list(SMA(timePeriod = 20)),
 	na.bridge = FALSE,
 	...
 ) {
@@ -45,7 +45,7 @@ tradingVolume <- trading_volume
 trading_volume.default <- function(
 	x,
 	cols,
-	maType = list(SMA(timePeriod = 7), SMA(timePeriod = 15)),
+	maType = list(SMA(timePeriod = 20)),
 	na.bridge = FALSE,
 	...
 ) {
@@ -100,7 +100,7 @@ trading_volume.default <- function(
 trading_volume.data.frame <- function(
 	x,
 	cols,
-	maType = list(SMA(timePeriod = 7), SMA(timePeriod = 15)),
+	maType = list(SMA(timePeriod = 20)),
 	na.bridge = FALSE,
 	...
 ) {
@@ -122,7 +122,7 @@ trading_volume.data.frame <- function(
 trading_volume.matrix <- function(
 	x,
 	cols,
-	maType = list(SMA(timePeriod = 7), SMA(timePeriod = 15)),
+	maType = list(SMA(timePeriod = 20)),
 	na.bridge = FALSE,
 	...
 ) {
@@ -144,7 +144,7 @@ trading_volume.matrix <- function(
 trading_volume.xts <- function(
 	x,
 	cols,
-	maType = list(SMA(timePeriod = 7), SMA(timePeriod = 15)),
+	maType = list(SMA(timePeriod = 20)),
 	na.bridge = FALSE,
 	...
 ) {
@@ -169,7 +169,7 @@ trading_volume.xts <- function(
 trading_volume.numeric <- function(
 	x,
 	cols,
-	maType = list(SMA(timePeriod = 7), SMA(timePeriod = 15)),
+	maType = list(SMA(timePeriod = 20)),
 	na.bridge = FALSE,
 	...
 ) {
@@ -219,7 +219,7 @@ trading_volume.numeric <- function(
 trading_volume.plotly <- function(
 	x,
 	cols,
-	maType = list(SMA(timePeriod = 7), SMA(timePeriod = 15)),
+	maType = list(SMA(timePeriod = 20)),
 	na.bridge = FALSE,
 	## splice:optional-plotly:start
 	## splice:optional-plotly:end
@@ -271,13 +271,18 @@ trading_volume.plotly <- function(
 	## splice:plotly-assembly:start
 
 	## calculate direction of the
-	## candle for downstream coloring
+	## candle for downstream coloring;
+	## only a falling candle is bearish,
+	## so doji bars count as bullish
 	##
 	## NOTE: this might a possible bug
 	##       if values are passed differently
 	##       form 'open' and 'close'
-	constructed_indicator$direction <- constructed_series$open >=
+	constructed_indicator$direction <- constructed_series$open >
 		constructed_series$close
+	constructed_indicator$direction[is.na(
+		constructed_indicator$direction
+	)] <- FALSE
 
 	## construct theme object for
 	## coloring
@@ -341,7 +346,8 @@ trading_volume.plotly <- function(
 			}
 		),
 		data = constructed_indicator[, values_to_extract, drop = FALSE],
-		values_to_extract = values_to_extract
+		values_to_extract = values_to_extract,
+		name = get0(x = "name", ifnotfound = NULL)
 	)
 
 	state <- .chart_state()
@@ -357,7 +363,7 @@ trading_volume.plotly <- function(
 trading_volume.ggplot <- function(
 	x,
 	cols,
-	maType = list(SMA(timePeriod = 7), SMA(timePeriod = 15)),
+	maType = list(SMA(timePeriod = 20)),
 	na.bridge = FALSE,
 	## splice:optional-ggplot:start
 	## splice:optional-ggplot:end
@@ -406,35 +412,41 @@ trading_volume.ggplot <- function(
 
 	## construct {ggplot2}-object
 	## splice:ggplot-assembly:start
-	constructed_indicator$direction <- constructed_series$open >=
+	## only a falling candle is bearish,
+	## so doji bars count as bullish
+	constructed_indicator$direction <- constructed_series$open >
 		constructed_series$close
+	constructed_indicator$direction[is.na(
+		constructed_indicator$direction
+	)] <- FALSE
 	trace_cols <- setdiff(
 		colnames(constructed_indicator),
 		c("idx", "direction")
 	)
-	layers <- list(
+	layers <- c(
 		list(
-			y = trace_cols[1],
-			geom = "bar",
-			direction = "direction"
-		)
-	)
-	if (length(trace_cols) > 1L) {
-		for (col in trace_cols[-1]) {
-			layers <- c(
-				layers,
-				list(list(
+			list(
+				y = trace_cols[1],
+				geom = "bar",
+				direction = "direction"
+			)
+		),
+		lapply(
+			trace_cols[-1],
+			function(col) {
+				list(
 					y = col,
+					## reformat extract SMA17 as SMA(17)
 					name = sub(
 						"^([A-Za-z]+)([0-9]+)$",
 						"\\1(\\2)",
 						col,
 						perl = TRUE
 					)
-				))
-			)
-		}
-	}
+				)
+			}
+		)
+	)
 	name <- label("VOLUME")
 	## splice:ggplot-assembly:end
 

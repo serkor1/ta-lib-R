@@ -229,8 +229,10 @@ takuri.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLTAKURI"),
-		agnostic = FALSE
+		pattern_name = label(
+			"Takuri (Dragonfly Doji with very long lower shadow)"
+		),
+		agnostic = TRUE
 	)
 	state[["main"]] <- plotly_object
 
@@ -287,8 +289,10 @@ takuri.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLTAKURI"),
-		agnostic = FALSE
+		pattern_name = label(
+			"Takuri (Dragonfly Doji with very long lower shadow)"
+		),
+		agnostic = TRUE
 	)
 	state[["main"]] <- ggplot_object
 

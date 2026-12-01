@@ -231,6 +231,7 @@ commodity_channel_index.plotly <- function(
 	name <- label("CCI", timePeriod)
 	traces <- list(
 		plotly_line(lower_bound, nrow(constructed_indicator)),
+		plotly_line(0, nrow(constructed_indicator)),
 		plotly_line(upper_bound, nrow(constructed_indicator)),
 		list(y = ~CCI)
 	)
@@ -277,6 +278,8 @@ commodity_channel_index.ggplot <- function(
 	na.bridge = FALSE,
 	title,
 	## splice:optional-ggplot:start
+	lower_bound = -100,
+	upper_bound = 100,
 	## splice:optional-ggplot:end
 	...
 ) {
@@ -323,8 +326,9 @@ commodity_channel_index.ggplot <- function(
 	## construct {ggplot2}-object
 	## splice:ggplot-assembly:start
 	layers <- list(
-		ggplot_line(-100),
-		ggplot_line(100),
+		ggplot_line(lower_bound),
+		ggplot_line(0),
+		ggplot_line(upper_bound),
 		list(y = "CCI")
 	)
 	name <- label("CCI", timePeriod)

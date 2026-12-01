@@ -20,6 +20,7 @@
 #' * If `TRUE`: `1` = identified pattern; `-1` = identified bearish pattern.
 #' * If `FALSE`: `100` = identified pattern; `-100` = identified bearish pattern.
 #' * `0` = no pattern.
+#' * `2` / `-2` (`200` / `-200` if `FALSE`) = the bar confirms the most recent earlier bullish / bearish pattern.
 #'
 #' @template description
 #' @template candlestick
@@ -229,7 +230,7 @@ hikkake.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLHIKKAKE"),
+		pattern_name = label("Hikkake Pattern"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- plotly_object
@@ -287,7 +288,7 @@ hikkake.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLHIKKAKE"),
+		pattern_name = label("Hikkake Pattern"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- ggplot_object

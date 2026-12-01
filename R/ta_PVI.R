@@ -166,6 +166,7 @@ positive_volume_index.plotly <- function(
 	cols,
 	na.bridge = FALSE,
 	## splice:optional-plotly:start
+	signalPeriod = 255,
 	## splice:optional-plotly:end
 	title,
 	...
@@ -212,15 +213,26 @@ positive_volume_index.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	traces <- lapply(
-		setdiff(colnames(constructed_indicator), "idx"),
-		function(col) {
-			list(
-				y = stats::as.formula(
-					paste0("~", col)
-				)
-			)
-		}
+	## the long-term EMA of the index is
+	## its signal line; bridging keeps leading
+	## NAs from poisoning the recursion
+	constructed_indicator$Signal <- exponential_moving_average(
+		constructed_indicator[[values_to_extract]],
+		timePeriod = signalPeriod,
+		na.bridge = TRUE
+	)
+	traces <- list(
+		list(
+			y = stats::as.formula(
+				paste0("~", values_to_extract)
+			),
+			name = label("PVI")
+		),
+		list(
+			y = ~Signal,
+			name = label("Signal", signalPeriod, "EMA"),
+			line = list(dash = "dash")
+		)
 	)
 	name <- label("PVI")
 	## splice:plotly-assembly:end
@@ -265,6 +277,7 @@ positive_volume_index.ggplot <- function(
 	na.bridge = FALSE,
 	title,
 	## splice:optional-ggplot:start
+	signalPeriod = 255,
 	## splice:optional-ggplot:end
 	...
 ) {
@@ -309,9 +322,24 @@ positive_volume_index.ggplot <- function(
 
 	## construct {ggplot2}-object
 	## splice:ggplot-assembly:start
-	layers <- lapply(
-		setdiff(colnames(constructed_indicator), "idx"),
-		function(col) list(y = col)
+	## the long-term EMA of the index is
+	## its signal line; bridging keeps leading
+	## NAs from poisoning the recursion
+	constructed_indicator$Signal <- exponential_moving_average(
+		constructed_indicator[[values_to_extract]],
+		timePeriod = signalPeriod,
+		na.bridge = TRUE
+	)
+	layers <- list(
+		list(
+			y = values_to_extract,
+			name = label("PVI")
+		),
+		list(
+			y = "Signal",
+			name = label("Signal", signalPeriod, "EMA"),
+			dash = TRUE
+		)
 	)
 	name <- label("PVI")
 	## splice:ggplot-assembly:end

@@ -236,7 +236,7 @@ hanging_man.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLHANGINGMAN"),
+		pattern_name = label("Hanging Man"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- plotly_object
@@ -294,7 +294,7 @@ hanging_man.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLHANGINGMAN"),
+		pattern_name = label("Hanging Man"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- ggplot_object

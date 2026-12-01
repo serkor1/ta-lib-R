@@ -257,7 +257,9 @@ sine_wave.plotly <- function(
 	name <- label("HT_SINE")
 
 	decorators <- list(
-		function(p) add_limit_ly(p, y_range = c(-1, 1))
+		## padded beyond the sine's own
+		## range so its peaks are not clipped
+		function(p) add_limit_ly(p, y_range = c(-1.1, 1.1))
 	)
 
 	traces <- list(
@@ -271,7 +273,8 @@ sine_wave.plotly <- function(
 			y = ~LeadSine,
 			name = "LeadSine",
 			legendgroup = name,
-			legendgrouptitle = list(text = name)
+			legendgrouptitle = list(text = name),
+			line = list(dash = "dash")
 		)
 	)
 	## splice:plotly-assembly:end
@@ -361,11 +364,13 @@ sine_wave.ggplot <- function(
 	## construct {ggplot2}-object
 	## splice:ggplot-assembly:start
 	decorators <- list(
-		function(p) add_limit_gg(p, c(-1, 1))
+		## padded beyond the sine's own
+		## range so its peaks are not clipped
+		function(p) add_limit_gg(p, c(-1.1, 1.1))
 	)
 	layers <- list(
 		list(y = "Sine", name = "Sine"),
-		list(y = "LeadSine", name = "LeadSine")
+		list(y = "LeadSine", name = "LeadSine", dash = TRUE)
 	)
 	name <- label("HT_SINE")
 	## splice:ggplot-assembly:end

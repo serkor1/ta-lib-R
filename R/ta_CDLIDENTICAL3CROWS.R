@@ -236,7 +236,7 @@ three_identical_crows.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLIDENTICAL3CROWS"),
+		pattern_name = label("Identical Three Crows"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- plotly_object
@@ -294,7 +294,7 @@ three_identical_crows.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLIDENTICAL3CROWS"),
+		pattern_name = label("Identical Three Crows"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- ggplot_object

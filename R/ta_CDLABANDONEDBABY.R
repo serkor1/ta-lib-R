@@ -249,7 +249,7 @@ abandoned_baby.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLABANDONEDBABY", penetration),
+		pattern_name = label("Abandoned Baby", penetration),
 		agnostic = FALSE
 	)
 	state[["main"]] <- plotly_object
@@ -309,7 +309,7 @@ abandoned_baby.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLABANDONEDBABY", penetration),
+		pattern_name = label("Abandoned Baby", penetration),
 		agnostic = FALSE
 	)
 	state[["main"]] <- ggplot_object

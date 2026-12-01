@@ -229,7 +229,7 @@ marubozu.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLMARUBOZU"),
+		pattern_name = label("Marubozu"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- plotly_object
@@ -287,7 +287,7 @@ marubozu.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLMARUBOZU"),
+		pattern_name = label("Marubozu"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- ggplot_object

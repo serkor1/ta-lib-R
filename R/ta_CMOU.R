@@ -222,6 +222,8 @@ unsmoothed_chande_momentum_oscillator.plotly <- function(
 	timePeriod = 14,
 	na.bridge = FALSE,
 	## splice:optional-plotly:start
+	lower_bound = -50,
+	upper_bound = 50,
 	## splice:optional-plotly:end
 	title,
 	...
@@ -269,17 +271,18 @@ unsmoothed_chande_momentum_oscillator.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	traces <- lapply(
-		setdiff(colnames(constructed_indicator), "idx"),
-		function(col) {
-			list(
-				y = stats::as.formula(
-					paste0("~", col)
-				)
-			)
-		}
-	)
 	name <- label("CMOU", timePeriod)
+
+	decorators <- list(
+		function(p) add_limit_ly(p, y_range = c(-100, 100))
+	)
+
+	traces <- list(
+		plotly_line(lower_bound, nrow(constructed_indicator)),
+		plotly_line(0, nrow(constructed_indicator)),
+		plotly_line(upper_bound, nrow(constructed_indicator)),
+		list(y = ~CMOU)
+	)
 	## splice:plotly-assembly:end
 
 	plotly_object <- add_last_value_ly(
@@ -323,6 +326,8 @@ unsmoothed_chande_momentum_oscillator.ggplot <- function(
 	na.bridge = FALSE,
 	title,
 	## splice:optional-ggplot:start
+	lower_bound = -50,
+	upper_bound = 50,
 	## splice:optional-ggplot:end
 	...
 ) {
@@ -368,9 +373,14 @@ unsmoothed_chande_momentum_oscillator.ggplot <- function(
 
 	## construct {ggplot2}-object
 	## splice:ggplot-assembly:start
-	layers <- lapply(
-		setdiff(colnames(constructed_indicator), "idx"),
-		function(col) list(y = col)
+	decorators <- list(
+		function(p) add_limit_gg(p, c(-100, 100))
+	)
+	layers <- list(
+		ggplot_line(lower_bound),
+		ggplot_line(0),
+		ggplot_line(upper_bound),
+		list(y = "CMOU")
 	)
 	name <- label("CMOU", timePeriod)
 	## splice:ggplot-assembly:end

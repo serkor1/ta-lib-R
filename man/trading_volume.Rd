@@ -9,7 +9,7 @@
 trading_volume(
   x,
   cols,
-  maType = list(SMA(timePeriod = 7), SMA(timePeriod = 15)),
+  maType = list(SMA(timePeriod = 20)),
   na.bridge = FALSE,
   ...
 )
@@ -24,7 +24,7 @@ matches (\code{close} matches \code{TICKER.Close}), case-insensitively - and
 columns are consumed in formula order.
 Defaults to \code{~volume + open + close}.}
 
-\item{maType}{A \link{list} of maType specifications on the form SMA(timePeriod = 7).}
+\item{maType}{A \link{list} of maType specifications on the form SMA(timePeriod = 20). Defaults to a single 20-period \link{SMA}, one line per specification.}
 
 \item{na.bridge}{(\link{logical}). A \link{logical} of \link{length} 1. \link{FALSE} by
 default. When \link{FALSE}, input \code{NA}s propagate through the TA-Lib C
@@ -43,8 +43,7 @@ An object of same \link{class} and \link{length} of \code{x}:
 
 \describe{
 \item{VOLUME}{\link{double}}
-\item{SMA7}{\link{double}}
-\item{SMA15}{\link{double}}
+\item{SMA20}{\link{double}}
 }
 }
 \description{

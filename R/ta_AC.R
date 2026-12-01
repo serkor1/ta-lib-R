@@ -253,17 +253,30 @@ accelerator_decelerator_oscillator.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	traces <- lapply(
-		setdiff(colnames(constructed_indicator), "idx"),
-		function(col) {
-			list(
-				y = stats::as.formula(
-					paste0("~", col)
-				)
-			)
-		}
-	)
+	## bars are bearish when AC falls below the
+	## previous bar; bars without a predecessor are bullish
+	constructed_indicator$direction <- c(
+		FALSE,
+		diff(constructed_indicator$AC) < 0
+	) %in%
+		TRUE
+
 	name <- label("AC", fastPeriod, slowPeriod, signalPeriod)
+
+	traces <- list(
+		plotly_line(0),
+		list(
+			y = ~AC,
+			color = ~direction,
+			colors = c(
+				.chart_variables$bullish_body,
+				.chart_variables$bearish_body
+			),
+			type = 'bar',
+			mode = NULL,
+			showlegend = FALSE
+		)
+	)
 	## splice:plotly-assembly:end
 
 	plotly_object <- add_last_value_ly(
@@ -356,9 +369,25 @@ accelerator_decelerator_oscillator.ggplot <- function(
 
 	## construct {ggplot2}-object
 	## splice:ggplot-assembly:start
-	layers <- lapply(
-		setdiff(colnames(constructed_indicator), "idx"),
-		function(col) list(y = col)
+	## bars are bearish when AC falls below the
+	## previous bar; bars without a predecessor are bullish
+	constructed_indicator$direction <- c(
+		FALSE,
+		diff(constructed_indicator$AC) < 0
+	) %in%
+		TRUE
+
+	layers <- list(
+		ggplot_line(0),
+		list(
+			y = "AC",
+			geom = "bar",
+			direction = "direction",
+			colors = c(
+				.chart_variables$bullish_body,
+				.chart_variables$bearish_body
+			)
+		)
 	)
 	name <- label("AC", fastPeriod, slowPeriod, signalPeriod)
 	## splice:ggplot-assembly:end

@@ -168,3 +168,211 @@ VORTEX_lookback <- vortexIndicator_lookback <- vortex_indicator_lookback <- func
 		as.integer(timePeriod)
 	)
 }
+
+#' @usage NULL
+#' @aliases vortex_indicator
+#'
+#' @export
+vortex_indicator.plotly <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	na.bridge = FALSE,
+	## splice:optional-plotly:start
+	## splice:optional-plotly:end
+	title,
+	...
+) {
+	## check that input value
+	## 'x' is <plotly>-object
+	assert_plotly_object(x)
+
+	## check that input value
+	## 'cols' is a <formula>-objet
+	if (!missing(cols)) {
+		assert_formula(cols)
+	}
+
+	## construct series from
+	## {plotly}-object
+	constructed_series <- series(
+		x = x,
+		formula = cols,
+		formula.default = ~ high + low + close,
+		...
+	)
+
+	## construct indicator
+	## from the series
+	constructed_indicator <- vortex_indicator(
+		x = constructed_series,
+		cols = rebuild_formula(
+			names(constructed_series)
+		),
+		timePeriod = timePeriod,
+		na.bridge = TRUE
+	)
+
+	## the constructed indicator
+	## always returns excpected
+	## columns which can be passed
+	## down to add_last_values()
+	values_to_extract <- colnames(constructed_indicator)
+
+	## add conditional idx
+	constructed_indicator[["idx"]] <- add_idx(
+		constructed_series
+	)
+
+	## construct {plotly}-object
+	## splice:plotly-assembly:start
+	name <- label("VORTEX")
+
+	## both lines oscillate around 1
+	traces <- list(
+		plotly_line(1),
+		list(
+			y = ~PlusVI,
+			name = label("PlusVI", timePeriod),
+			line = list(color = .chart_variables$bullish_body)
+		),
+		list(
+			y = ~MinusVI,
+			name = label("MinusVI", timePeriod),
+			line = list(color = .chart_variables$bearish_body)
+		)
+	)
+	## splice:plotly-assembly:end
+
+	plotly_object <- add_last_value_ly(
+		build_plotly(
+			init = plotly_init(),
+			traces = traces,
+			decorators = get0(
+				x = "decorators",
+				ifnotfound = list()
+			),
+			name = get0(
+				x = "name",
+				ifnotfound = NULL
+			),
+			data = constructed_indicator,
+			title = if (missing(title)) {
+				"Vortex Indicator"
+			} else {
+				title
+			}
+		),
+		data = constructed_indicator[, values_to_extract, drop = FALSE],
+		values_to_extract = values_to_extract,
+		name = get0(x = "name", ifnotfound = NULL)
+	)
+
+	state <- .chart_state()
+	state$sub <- c(state$sub, list(plotly_object))
+
+	plotly_object
+}
+
+#' @usage NULL
+#' @aliases vortex_indicator
+#'
+#' @export
+vortex_indicator.ggplot <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	na.bridge = FALSE,
+	title,
+	## splice:optional-ggplot:start
+	## splice:optional-ggplot:end
+	...
+) {
+	## check ggplot2 availability
+	assert_ggplot2()
+
+	## check that input value
+	## 'cols' is a <formula>-objet
+	if (!missing(cols)) {
+		assert_formula(cols)
+	}
+
+	## construct series from
+	## {ggplot}-object
+	constructed_series <- series(
+		x = x,
+		formula = cols,
+		formula.default = ~ high + low + close,
+		...
+	)
+
+	## construct indicator
+	## from the series
+	constructed_indicator <- vortex_indicator(
+		x = constructed_series,
+		cols = rebuild_formula(
+			names(constructed_series)
+		),
+		timePeriod = timePeriod,
+		na.bridge = TRUE
+	)
+
+	## the constructed indicator
+	## always returns expected
+	## columns which can be passed
+	## down to add_last_value_gg()
+	values_to_extract <- colnames(constructed_indicator)
+
+	## add conditional idx
+	constructed_indicator[["idx"]] <- add_idx(
+		constructed_series
+	)
+
+	## construct {ggplot2}-object
+	## splice:ggplot-assembly:start
+	## both lines oscillate around 1
+	layers <- list(
+		ggplot_line(1),
+		list(
+			y = "PlusVI",
+			name = label("PlusVI", timePeriod),
+			color = .chart_variables$bullish_body
+		),
+		list(
+			y = "MinusVI",
+			name = label("MinusVI", timePeriod),
+			color = .chart_variables$bearish_body
+		)
+	)
+	name <- label("VORTEX")
+	## splice:ggplot-assembly:end
+
+	ggplot_object <- add_last_value_gg(
+		build_ggplot(
+			init = ggplot_init(),
+			layers = layers,
+			decorators = get0(
+				x = "decorators",
+				ifnotfound = list()
+			),
+			name = get0(
+				x = "name",
+				ifnotfound = NULL
+			),
+			data = constructed_indicator,
+			title = if (missing(title)) {
+				"Vortex Indicator"
+			} else {
+				title
+			}
+		),
+		data = constructed_indicator[, values_to_extract, drop = FALSE],
+		values_to_extract = values_to_extract,
+		name = get0(x = "name", ifnotfound = NULL)
+	)
+
+	state <- .chart_state()
+	state$sub <- c(state$sub, list(ggplot_object))
+
+	ggplot_object
+}

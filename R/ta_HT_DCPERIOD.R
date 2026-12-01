@@ -259,13 +259,7 @@ dominant_cycle_period.plotly <- function(
 	decorators <- list()
 
 	traces <- list(
-		list(
-			y = ~HT_DCPERIOD,
-			legendgroup = name,
-			legendgrouptitle = list(
-				text = "Hilbert Transform - Dominant Cycle Period"
-			)
-		)
+		list(y = ~HT_DCPERIOD)
 	)
 	## splice:plotly-assembly:end
 
