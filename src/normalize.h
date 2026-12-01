@@ -11,8 +11,8 @@
 // This function modifies the array in-place by scaling with
 // a factor. The shifting parameter sets the starting point
 // of the iterator.
-// Its necessary because the ta_CDL*.c programs returns -100, 0, 100
-// which is not R agnostic.
+// Its necessary because the ta_CDL*.c programs returns multiples of
+// 100 (and +/-80 for weak signals) which is not R agnostic.
 //
 // Note
 // This function adds a 10% overhead on 1e7 arrays (ish). In either case
@@ -30,11 +30,13 @@ normalize_double(double *arr, int n, double factor, int shift) {
   }
 }
 
-// normalize int arrays
+// normalize int arrays, rounding half away from zero:
+// truncation would turn the +/-80 weak candlestick signals
+// (ENGULFING, HARAMI, HARAMICROSS) into 0
 static inline void normalize_int(int *arr, int n, int factor, int shift) {
 
   for (size_t i = (size_t)shift; i < (size_t)n; ++i) {
-    arr[i] /= factor;
+    arr[i] = (arr[i] + (arr[i] >= 0 ? factor / 2 : -(factor / 2))) / factor;
   }
 }
 
