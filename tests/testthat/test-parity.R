@@ -61,7 +61,7 @@ for (file in files) {
 		desc = paste(name, "matches upstream TA-Lib"),
 		code = {
 			## upstream reports candlestick patterns as +/-100
-			withr::local_options(talib.normalize = FALSE)
+			local_options(talib.normalize = FALSE)
 
 			testthat::expect_equal(
 				object = as_numbers(call_default(name, indicator = indicator)),

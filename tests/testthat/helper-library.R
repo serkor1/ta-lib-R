@@ -12,6 +12,23 @@ indicators <- sort(
 	)
 )
 
+## every chartable indicator under
+## its upper-case TA-Lib name
+chartable_indicators <- sort(
+	intersect(
+		sub(
+			"^S3method\\((.*),plotly\\)$",
+			"\\1",
+			grep(
+				"^S3method\\(.*,plotly\\)$",
+				readLines(system.file("NAMESPACE", package = "talib")),
+				value = TRUE
+			)
+		),
+		getNamespaceExports("talib")
+	)
+)
+
 ## call an indicator by name on OHLCV data
 ## while accounting for the few that need
 ## something other than the data itself
@@ -56,4 +73,22 @@ leading_missing <- function(x) {
 	has_value <- rowSums(!is.na(as_numbers(x))) > 0
 
 	if (any(has_value)) which(has_value)[1L] - 1L else length(has_value)
+}
+
+## set options for the duration of the calling
+## test, and restore the previous values when it ends
+##
+## NOTE: on.exit() is registered in the frame of the
+##       caller, so the cleanup belongs to the test
+##       and not to this function
+local_options <- function(..., frame = parent.frame()) {
+	old <- options(...)
+
+	do.call(
+		on.exit,
+		list(bquote(options(.(old))), add = TRUE),
+		envir = frame
+	)
+
+	invisible(old)
 }
