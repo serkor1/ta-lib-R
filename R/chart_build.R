@@ -51,6 +51,27 @@ build_plotly.plotly <- function(
 		data <- data[-(1:lookback), ]
 	}
 
+	## identify which traces are
+	## reference lines - these skip defaults
+	is_line <- vapply(
+		traces,
+		inherits,
+		logical(1),
+		"plotly_line"
+	)
+
+	non_line <- which(!is_line)
+
+	## entries named per output, eg SlowK(3, SMA),
+	## leave the shared specification to the group title
+	named_entries <- any(
+		vapply(
+			traces[non_line],
+			function(trace) !is.null(trace[["name"]]),
+			logical(1)
+		)
+	)
+
 	## default trace properties for
 	## non-reference-line traces
 	default_trace <- list(
@@ -64,7 +85,7 @@ build_plotly.plotly <- function(
 		name = name,
 		legendgroup = name,
 		legendgrouptitle = list(
-			text = if (missing(title)) {
+			text = if (named_entries || is.null(title)) {
 				name
 			} else {
 				title
@@ -73,17 +94,6 @@ build_plotly.plotly <- function(
 		data = data,
 		x = ~idx
 	)
-
-	## identify which traces are
-	## reference lines - these skip defaults
-	is_line <- vapply(
-		traces,
-		inherits,
-		logical(1),
-		"plotly_line"
-	)
-
-	non_line <- which(!is_line)
 
 	## apply defaults only to
 	## non-reference-line traces
@@ -291,6 +301,20 @@ build_ggplot <- function(
 							linewidth = 0.5,
 							na.rm = TRUE
 						)
+				} else if (geom == "step") {
+					## mirrors plotly's line = list(shape = "hvh")
+					p <- p +
+						ggplot2::geom_step(
+							data = layer_data,
+							ggplot2::aes(
+								x = !!as.name(".chart_pos"),
+								y = !!as.name(y_col),
+								colour = !!as.name(".legend")
+							),
+							direction = "mid",
+							linewidth = 0.5,
+							na.rm = TRUE
+						)
 				} else if (geom == "bar") {
 					if (!is.null(layer$direction)) {
 						## bar with directional coloring
@@ -370,9 +394,21 @@ build_ggplot <- function(
 			function(s) !("colour" %in% s$aesthetics),
 			p$scales$scales
 		)
+		## entries named per output, eg SlowK(3, SMA), leave the
+		## shared specification to the legend title of subcharts
+		named_entries <- any(
+			vapply(
+				layers,
+				function(layer) {
+					!inherits(layer, "ggplot_line") && !is.null(layer[["name"]])
+				},
+				logical(1)
+			)
+		)
+
 		p <- p +
 			ggplot2::scale_colour_manual(
-				name = NULL,
+				name = if (needs_scales && named_entries) name else NULL,
 				values = color_map,
 				breaks = names(color_map)
 			)
