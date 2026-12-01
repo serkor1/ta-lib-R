@@ -43,7 +43,14 @@ static const char *const MATypeNames[] = {
   "TRIMA",
   "KAMA",
   "MAMA",
-  "T3"
+  "T3",
+  "HMA",
+  "DISABLED",
+  "DEFAULT",
+  "ZLEMA",
+  "RMA",
+  "VIDYA",
+  "ALMA"
 };
 // clang-format on
 
@@ -54,18 +61,42 @@ SEXP impl_ta_VOLUME_lookback(
 )
 // clang-format on
 {
-
-  const int n_ma = Rf_isNull(maSpec) ? 0 : LENGTH(maSpec);
+  /* The lookback of the trading volume
+   * is just the highest lookback value
+   * of the passed MAType
+   */
+  const int number_of_moving_averages = Rf_isNull(maSpec) ? 0 : LENGTH(maSpec);
   int lookback = 0;
 
-  if (n_ma > 0) {
+  /* Compute the lookback iff
+   * MAType are passed
+   */
+  if (number_of_moving_averages > 0) {
 
-    for (int j = 0; j < n_ma; ++j) {
-      // each specification is integer(2): c(period, maType)
-      const int *spec = INTEGER(VECTOR_ELT(maSpec, j));
-      const int ma_lookback = TA_MA_Lookback(spec[0], (TA_MAType)spec[1]);
-      if (ma_lookback > lookback) {
-        lookback = ma_lookback;
+    for (int j = 0; j < number_of_moving_averages; ++j) {
+      /* Extract MAType
+       *  Since v0.8.4 TA-Lib have introduced MAs that
+       *  goes beyond timePeriod parameters - so each
+       *  specification has to be extracted one by one
+       */
+      SEXP specification = VECTOR_ELT(maSpec, j);
+      const int *specification_ptr = INTEGER(specification);
+      const int specification_len = LENGTH(specification);
+
+      const int timePeriod = specification_ptr[0];
+      const TA_MAType maType =
+        (TA_MAType)specification_ptr[specification_len - 1];
+
+      // calculate lookback
+      // clang-format off
+      const int lookback_value = TA_MA_Lookback(
+        timePeriod, 
+        maType
+      );
+      // clang-format on
+
+      if (lookback_value > lookback) {
+        lookback = lookback_value;
       }
     }
   }
@@ -106,8 +137,8 @@ SEXP impl_ta_VOLUME(
   // get number of moving averages
   // with the number of columns
   //  NOTE: There is always one column (volume column)
-  const int n_ma = Rf_isNull(maSpec) ? 0 : LENGTH(maSpec);
-  const int n_cols = 1 + n_ma;
+  const int number_of_moving_averages = Rf_isNull(maSpec) ? 0 : LENGTH(maSpec);
+  const int n_cols = 1 + number_of_moving_averages;
 
   // identify and extract missing values
   // from the input
@@ -139,14 +170,23 @@ SEXP impl_ta_VOLUME(
   colname[0] = "VOLUME";
 
   int lookback = 0;
-  for (int j = 0; j < n_ma; ++j) {
+  for (int j = 0; j < number_of_moving_averages; ++j) {
 
-    const int *spec = INTEGER(VECTOR_ELT(maSpec, j));
-    const int period = spec[0];
-    const TA_MAType ma_type = (TA_MAType)spec[1];
+    /* Extract MAType
+     *  Since v0.8.4 TA-Lib have introduced MAs that
+     *  goes beyond timePeriod parameters - so each
+     *  specification has to be extracted one by one
+     */
+    SEXP specification = VECTOR_ELT(maSpec, j);
+    const int *specification_ptr = INTEGER(specification);
+    const int specification_len = LENGTH(specification);
+
+    const int timePeriod = specification_ptr[0];
+    const TA_MAType maType =
+      (TA_MAType)specification_ptr[specification_len - 1];
 
     // track the largest lookback seen so far
-    const int ma_lookback = TA_MA_Lookback(period, ma_type);
+    const int ma_lookback = TA_MA_Lookback(timePeriod, maType);
     if (ma_lookback > lookback) {
       lookback = ma_lookback;
     }
@@ -162,8 +202,8 @@ SEXP impl_ta_VOLUME(
         0,
         (int)ta_calc - 1,
         volume,
-        period,
-        ma_type,
+        timePeriod,
+        maType,
         &begIdx,
         &nbElement,
         ma
@@ -179,7 +219,7 @@ SEXP impl_ta_VOLUME(
     }
 
     char *buffer = (char *)R_alloc(32, sizeof(char));
-    snprintf(buffer, 32, "%s%d", MATypeNames[ma_type], period);
+    snprintf(buffer, 32, "%s%d", MATypeNames[maType], timePeriod);
     colname[j + 1] = buffer;
   }
 
