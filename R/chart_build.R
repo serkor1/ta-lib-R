@@ -110,6 +110,28 @@ build_plotly.plotly <- function(
 		)
 	}
 
+	## plotly reads the discrete palette of a plot from
+	## its first trace only; a reference line in front of
+	## a trace with 'colors' hides them, and the default
+	## palette is used instead - share the palette with
+	## the traces that have none
+	palettes <- Filter(
+		Negate(is.null),
+		lapply(traces, function(tr) tr[["colors"]])
+	)
+
+	if (length(palettes) > 0L) {
+		traces <- lapply(
+			traces,
+			function(tr) {
+				if (is.null(tr[["colors"]])) {
+					tr[["colors"]] <- palettes[[1L]]
+				}
+				tr
+			}
+		)
+	}
+
 	## build the plotly object by
 	## reducing all traces onto init
 	plotly_object <- Reduce(
