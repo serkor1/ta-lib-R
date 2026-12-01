@@ -106,3 +106,58 @@ methods_of <- function(class) {
 		)
 	)
 }
+
+## values to try instead of the default of an argument;
+## whole numbers are periods and types, the rest are
+## factors with a limited range, so some of the values
+## can be rejected
+alternatives <- function(default) {
+	if (default %% 1 == 0) {
+		default + c(1, 2)
+	} else {
+		default * c(0.5, 0.1, 1.5)
+	}
+}
+
+## the positions a chart draws, read back from the
+## chart itself; has to be called from the frame that
+## called chart()
+##
+## NOTE: titles and labels are left out on purpose, as
+##       they contain the arguments and would differ
+##       even when the drawn values do not
+drawn_values <- function(chart) {
+	if (inherits(chart, "plotly")) {
+		built <- plotly::plotly_build(chart)$x
+
+		return(
+			list(
+				lapply(built$data, function(trace) trace$y),
+				lapply(
+					built$layout$annotations,
+					function(annotation) annotation[c("x", "y")]
+				),
+				lapply(
+					built$layout$shapes,
+					function(shape) shape[c("x0", "x1", "y0", "y1")]
+				)
+			)
+		)
+	}
+
+	## a <ggplot> chart with several panels is returned as
+	## drawn grobs, so the panels are read from the chart state
+	state <- talib:::.chart_state()
+
+	lapply(
+		c(list(state$main), state$sub),
+		function(panel) {
+			lapply(
+				ggplot2::ggplot_build(panel)$data,
+				function(layer) {
+					layer[intersect(c("x", "y", "ymin", "ymax"), names(layer))]
+				}
+			)
+		}
+	)
+}
