@@ -54,7 +54,7 @@ ${FUN}.${METHOD} <- function(
 		init = state[["main"]],
 #plotly#		traces = list(
 #plotly#			list(
-#plotly#				y = ~constructed_indicator[["${ALIAS}"]][-(1:attr(constructed_indicator, "lookback", TRUE))],
+#plotly#				y = ~${ALIAS},
 #plotly#				legendgroup = "MovingAverage",
 #plotly#				legendgrouptitle = list(
 #plotly#					text = "Moving Averages"
