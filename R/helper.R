@@ -29,21 +29,33 @@ to_title <- function(
 	gsub("\\b(.)", "\\U\\1", tolower(x), perl = TRUE)
 }
 
-## format indicator parameter labels
-## eg label RSI with n=14 becomes RSI (14)
+## format a chart label with its specification
+## eg label("SlowK", 3, "SMA") becomes SlowK(3, SMA)
 label <- function(
 	label,
 	...
 ) {
-	x <- c(...)
-	if (!length(x)) {
+	specification <- unlist(
+		lapply(
+			list(...),
+			function(value) {
+				if (is.numeric(value)) {
+					sprintf("%g", value)
+				} else {
+					as.character(value)
+				}
+			}
+		)
+	)
+
+	if (!length(specification)) {
 		return(label)
 	}
 
 	paste0(
 		label,
-		" (",
-		toString(sprintf("%g", x)),
+		"(",
+		toString(specification),
 		")"
 	)
 }
