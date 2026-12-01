@@ -91,8 +91,8 @@
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/harami_cross.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/heikin_ashi_candles.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/high_wave.html</loc></url>
-<url><loc>https://serkor1.github.io/ta-lib-R/reference/hikakke.html</loc></url>
-<url><loc>https://serkor1.github.io/ta-lib-R/reference/hikakke_mod.html</loc></url>
+<url><loc>https://serkor1.github.io/ta-lib-R/reference/hikkake.html</loc></url>
+<url><loc>https://serkor1.github.io/ta-lib-R/reference/hikkake_mod.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/homing_pigeon.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/hull_moving_average.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/ichimoku_kinko_hyo.html</loc></url>
@@ -107,7 +107,7 @@
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/kdj_stochastic.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/keltner_channels.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/kicking.html</loc></url>
-<url><loc>https://serkor1.github.io/ta-lib-R/reference/kicking_baby_length.html</loc></url>
+<url><loc>https://serkor1.github.io/ta-lib-R/reference/kicking_by_length.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/klinger_volume_oscillator.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/know_sure_thing.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/know_sure_thing_with_controllable_ma_type.html</loc></url>
@@ -222,6 +222,7 @@
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/weighted_moving_average.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/wider_smoothed_moving_averge.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/wilder_accumulative_swing_index.html</loc></url>
+<url><loc>https://serkor1.github.io/ta-lib-R/reference/wilder_smoothed_moving_average.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/wilder_swing_index.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/williams_accumulation_distribution.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/williams_fractal.html</loc></url>

@@ -317,9 +317,9 @@ Morning Star, and many more — 61 patterns in total.
   : Harami Cross Pattern
 - [`high_wave()`](https://serkor1.github.io/ta-lib-R/reference/high_wave.md)
   : High-Wave Candle
-- [`hikakke()`](https://serkor1.github.io/ta-lib-R/reference/hikakke.md)
+- [`hikkake()`](https://serkor1.github.io/ta-lib-R/reference/hikkake.md)
   : Hikkake Pattern
-- [`hikakke_mod()`](https://serkor1.github.io/ta-lib-R/reference/hikakke_mod.md)
+- [`hikkake_mod()`](https://serkor1.github.io/ta-lib-R/reference/hikkake_mod.md)
   : Modified Hikkake Pattern
 - [`homing_pigeon()`](https://serkor1.github.io/ta-lib-R/reference/homing_pigeon.md)
   : Homing Pigeon
@@ -329,7 +329,7 @@ Morning Star, and many more — 61 patterns in total.
   : Inverted Hammer
 - [`kicking()`](https://serkor1.github.io/ta-lib-R/reference/kicking.md)
   : Kicking
-- [`kicking_baby_length()`](https://serkor1.github.io/ta-lib-R/reference/kicking_baby_length.md)
+- [`kicking_by_length()`](https://serkor1.github.io/ta-lib-R/reference/kicking_by_length.md)
   : Kicking - bull/bear determined by the longer marubozu
 - [`ladder_bottom()`](https://serkor1.github.io/ta-lib-R/reference/ladder_bottom.md)
   : Ladder Bottom
@@ -588,6 +588,8 @@ trend-following overlays.
 - [`weighted_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/weighted_moving_average.md)
   : Weighted Moving Average
 - [`wider_smoothed_moving_averge()`](https://serkor1.github.io/ta-lib-R/reference/wider_smoothed_moving_averge.md)
+  : Wilder's Smoothed Moving Average
+- [`wilder_smoothed_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/wilder_smoothed_moving_average.md)
   : Wilder's Smoothed Moving Average
 - [`zero_lag_exponential_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/zero_lag_exponential_moving_average.md)
   : Zero-Lag Exponential Moving Average

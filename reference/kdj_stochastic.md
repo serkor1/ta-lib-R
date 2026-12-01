@@ -95,9 +95,8 @@ kdj_stochastic(
 - slowKMa:
 
   ([integer](https://rdrr.io/r/base/integer.html)). Type of Moving
-  Average for Slow-K. Defaults to `13`
-  ([RMA](https://serkor1.github.io/ta-lib-R/reference/wider_smoothed_moving_averge.md)).
-  Can also be passed as talib::RMA.
+  Average for Slow-K. Defaults to `13` (RMA). Can also be passed as
+  talib::RMA.
 
 - slowDPeriod:
 
@@ -107,9 +106,8 @@ kdj_stochastic(
 - slowDMa:
 
   ([integer](https://rdrr.io/r/base/integer.html)). Type of Moving
-  Average for Slow-D. Defaults to `13`
-  ([RMA](https://serkor1.github.io/ta-lib-R/reference/wider_smoothed_moving_averge.md)).
-  Can also be passed as talib::RMA.
+  Average for Slow-D. Defaults to `13` (RMA). Can also be passed as
+  talib::RMA.
 
 - na.bridge:
 
