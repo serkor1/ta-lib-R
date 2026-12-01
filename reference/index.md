@@ -318,8 +318,6 @@ trend-following overlays.
   : Volume Weighted Moving Average
 - [`weighted_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/weighted_moving_average.md)
   : Weighted Moving Average
-- [`wider_smoothed_moving_averge()`](https://serkor1.github.io/ta-lib-R/reference/wider_smoothed_moving_averge.md)
-  : Wilder's Smoothed Moving Average
 - [`wilder_smoothed_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/wilder_smoothed_moving_average.md)
   : Wilder's Smoothed Moving Average
 - [`zero_lag_exponential_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/zero_lag_exponential_moving_average.md)

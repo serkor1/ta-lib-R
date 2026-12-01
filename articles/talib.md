@@ -140,7 +140,7 @@ produce a value. This is called the **lookback period**. The first
 ## SMA with timePeriod = 5 has a lookback of 4
 head(
     talib::SMA(talib::BTC, timePeriod = 5),
-    timePeriod = 7
+    n = 7
 )
 #>                          SMA
 #> 2024-01-01 01:00:00       NA
@@ -149,6 +149,7 @@ head(
 #> 2024-01-04 01:00:00       NA
 #> 2024-01-05 01:00:00 44076.95
 #> 2024-01-06 01:00:00 44038.77
+#> 2024-01-07 01:00:00 43835.33
 ```
 
 The lookback is stored as an attribute on the result:
