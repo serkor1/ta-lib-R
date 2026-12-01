@@ -27,17 +27,6 @@ unresponsive <- c(
 	"VAR$deviations"
 )
 
-## values to try instead of the default; whole numbers
-## are periods and types, the rest are factors with a
-## limited range, so some of the values can be rejected
-alternatives <- function(default) {
-	if (default %% 1 == 0) {
-		default + c(1, 2)
-	} else {
-		default * c(0.5, 0.1, 1.5)
-	}
-}
-
 for (name in indicators) {
 	numeric_arguments <- Filter(
 		is.numeric,
