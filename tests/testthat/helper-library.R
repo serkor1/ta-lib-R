@@ -92,3 +92,17 @@ local_options <- function(..., frame = parent.frame()) {
 
 	invisible(old)
 }
+
+## exported generics with a method for a class,
+## as registered in the NAMESPACE
+methods_of <- function(class) {
+	pattern <- paste0("^S3method\\((.*),", class, "\\)$")
+	lines <- readLines(system.file("NAMESPACE", package = "talib"))
+
+	sort(
+		intersect(
+			sub(pattern, "\\1", grep(pattern, lines, value = TRUE)),
+			getNamespaceExports("talib")
+		)
+	)
+}
