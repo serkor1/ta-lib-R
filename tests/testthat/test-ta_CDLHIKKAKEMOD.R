@@ -6,11 +6,11 @@
 
 ## alias and function similarity
 ## checks this ensures that
-## hikakke_mod and CDLHIKKAKEMOD produces the same results
+## hikkake_mod and CDLHIKKAKEMOD produces the same results
 testthat::test_that(desc = 'Alias and function similarity', code = {
 	## 1) test that the alias and
 	##    function returns the same values
-	output <- hikakke_mod(SPY)
+	output <- hikkake_mod(SPY)
 	alias <- CDLHIKKAKEMOD(SPY)
 
 	## 1.1) check if the values
@@ -22,7 +22,7 @@ testthat::test_that(desc = 'Alias and function similarity', code = {
 
 	## 2) test that the camelCase alias
 	##    returns the same values
-	camel <- hikakkeMod(SPY)
+	camel <- hikkakeMod(SPY)
 
 	## 2.1) check if the values
 	##      are equal
@@ -40,7 +40,7 @@ testthat::test_that(desc = 'Class in, class out (<matrix>)', code = {
 	## 1) check that the output class
 	##    matches the input class
 	testthat::expect_true(
-		inherits(hikakke_mod(SPY), class(SPY))
+		inherits(hikkake_mod(SPY), class(SPY))
 	)
 })
 
@@ -49,7 +49,7 @@ testthat::test_that(desc = 'Class in, class out (<data.frame>)', code = {
 	## 1) check that the output class
 	##    matches the input class
 	testthat::expect_true(
-		inherits(hikakke_mod(BTC), class(BTC))
+		inherits(hikkake_mod(BTC), class(BTC))
 	)
 })
 
@@ -60,7 +60,7 @@ testthat::test_that(desc = 'Class in, class out (<xts>)', code = {
 	## 1) check that the output class
 	##    matches the input class
 	testthat::expect_true(
-		inherits(hikakke_mod(GOOGL), class(GOOGL))
+		inherits(hikkake_mod(GOOGL), class(GOOGL))
 	)
 })
 
@@ -74,17 +74,17 @@ testthat::test_that(desc = 'Value parity with <data.frame> (<xts>)', code = {
 	## from the GOOGL fixture
 	reference <- as.data.frame(GOOGL)
 	colnames(reference) <- tolower(sub("^GOOGL\\.", "", colnames(reference)))
-	reference <- unname(as.matrix(hikakke_mod(reference)))
+	reference <- unname(as.matrix(hikkake_mod(reference)))
 
 	testthat::expect_equal(
-		object = unname(zoo::coredata(hikakke_mod(GOOGL))),
+		object = unname(zoo::coredata(hikkake_mod(GOOGL))),
 		expected = reference
 	)
 
 	## alphabetically sorted columns place 'Adjusted'
 	## first and must resolve identically
 	testthat::expect_equal(
-		object = unname(zoo::coredata(hikakke_mod(GOOGL[, sort(colnames(
+		object = unname(zoo::coredata(hikkake_mod(GOOGL[, sort(colnames(
 			GOOGL
 		))]))),
 		expected = reference
@@ -99,10 +99,10 @@ testthat::test_that(desc = 'Value parity with <data.frame> (<xts>)', code = {
 ##       series() function
 testthat::test_that(desc = 'Default calls', code = {
 	testthat::expect_equal(
-		object = hikakke_mod(
+		object = hikkake_mod(
 			BTC
 		),
-		expected = hikakke_mod(
+		expected = hikkake_mod(
 			BTC,
 			cols = ~ open + high + low + close
 		)
@@ -115,7 +115,7 @@ testthat::test_that(desc = 'Default calls', code = {
 ## <data.frame> object
 testthat::test_that(desc = 'Equal length of input and output for <data.frame> with na.bridge = TRUE', code = {
 	testthat::expect_equal(
-		object = nrow(hikakke_mod(
+		object = nrow(hikkake_mod(
 			ATOM,
 			na.bridge = TRUE
 		)),
@@ -130,7 +130,7 @@ testthat::test_that(desc = 'Row names are respected for <data.frame>, na.bridge 
 	x_names <- row.names(ATOM)
 
 	## calculate indicator
-	indicator <- hikakke_mod(ATOM, na.bridge = TRUE)
+	indicator <- hikkake_mod(ATOM, na.bridge = TRUE)
 
 	testthat::expect_equal(
 		object = x_names,
@@ -144,7 +144,7 @@ testthat::test_that(desc = 'Row names are respected for <data.frame>, na.bridge 
 ## <data.frame> object
 testthat::test_that(desc = 'Equal length of input and output for <data.frame>', code = {
 	testthat::expect_equal(
-		object = nrow(hikakke_mod(
+		object = nrow(hikkake_mod(
 			BTC
 		)),
 		expected = nrow(BTC)
@@ -158,7 +158,7 @@ testthat::test_that(desc = 'Row names are respected for <data.frame>', code = {
 	x_names <- row.names(BTC)
 
 	## calculate indicator
-	indicator <- hikakke_mod(BTC)
+	indicator <- hikkake_mod(BTC)
 
 	testthat::expect_equal(
 		object = x_names,
@@ -169,7 +169,7 @@ testthat::test_that(desc = 'Row names are respected for <data.frame>', code = {
 ## <matrix> object
 testthat::test_that(desc = 'Equal length of input and output for <matrix>', code = {
 	testthat::expect_equal(
-		object = nrow(hikakke_mod(
+		object = nrow(hikkake_mod(
 			SPY
 		)),
 		expected = nrow(SPY)
@@ -185,7 +185,7 @@ testthat::test_that(desc = 'Row names are respected for <matrix>', code = {
 	rownames(SPY) <- paste0("row", 1:nrow(SPY))
 
 	## calculate indicator
-	indicator <- hikakke_mod(SPY)
+	indicator <- hikkake_mod(SPY)
 
 	testthat::expect_equal(
 		object = paste0("row", 1:nrow(SPY)),
@@ -197,20 +197,20 @@ testthat::test_that(desc = 'Row names are respected for <matrix>', code = {
 ## the lookback()
 testthat::test_that(desc = 'Lookback equivalence', code = {
 	output <- attr(
-		hikakke_mod(x = SPY),
+		hikkake_mod(x = SPY),
 		"lookback"
 	)
 
 	testthat::expect_equal(
 		object = output,
-		expected = lookback(FUN = hikakke_mod, x = SPY)
+		expected = lookback(FUN = hikkake_mod, x = SPY)
 	)
 
 	## the camelCase lookback alias
 	## is the function itself
 	testthat::expect_identical(
-		object = talib:::hikakkeMod_lookback,
-		expected = talib:::hikakke_mod_lookback
+		object = talib:::hikkakeMod_lookback,
+		expected = talib:::hikkake_mod_lookback
 	)
 })
 
@@ -219,12 +219,12 @@ testthat::test_that(desc = 'Lookback equivalence', code = {
 ##
 ## <data.frame> checks
 testthat::test_that(desc = '<plotly>-methods for <data.frame>', code = {
-	## check that hikakke_mod can
+	## check that hikkake_mod can
 	## use <plotly> without any issues
 	output <- testthat::expect_no_error(
 		{
 			chart(BTC)
-			indicator(hikakke_mod)
+			indicator(hikkake_mod)
 		}
 	)
 
@@ -237,12 +237,12 @@ testthat::test_that(desc = '<plotly>-methods for <data.frame>', code = {
 
 ## <matrix> checks
 testthat::test_that(desc = '<plotly>-methods for <matrix>', code = {
-	## check that hikakke_mod can
+	## check that hikkake_mod can
 	## use <plotly> without any issues
 	output <- testthat::expect_no_error(
 		{
 			chart(SPY)
-			indicator(hikakke_mod)
+			indicator(hikkake_mod)
 		}
 	)
 
@@ -260,14 +260,14 @@ testthat::test_that(desc = '<plotly>-methods for <matrix>', code = {
 testthat::test_that(desc = '<ggplot>-methods for <data.frame>', code = {
 	testthat::skip_if_not_installed("ggplot2")
 
-	## check that hikakke_mod can
+	## check that hikkake_mod can
 	## use <ggplot> without any issues
 	output <- testthat::expect_no_error(
 		{
 			options(talib.chart.backend = "ggplot2")
 			on.exit(options(talib.chart.backend = "plotly"))
 			chart(BTC)
-			indicator(hikakke_mod)
+			indicator(hikkake_mod)
 		}
 	)
 
@@ -282,14 +282,14 @@ testthat::test_that(desc = '<ggplot>-methods for <data.frame>', code = {
 testthat::test_that(desc = '<ggplot>-methods for <matrix>', code = {
 	testthat::skip_if_not_installed("ggplot2")
 
-	## check that hikakke_mod can
+	## check that hikkake_mod can
 	## use <ggplot> without any issues
 	output <- testthat::expect_no_error(
 		{
 			options(talib.chart.backend = "ggplot2")
 			on.exit(options(talib.chart.backend = "plotly"))
 			chart(SPY)
-			indicator(hikakke_mod)
+			indicator(hikkake_mod)
 		}
 	)
 

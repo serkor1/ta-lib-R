@@ -4,7 +4,7 @@
 #' @title Hikkake Pattern
 #' @templateVar .title Hikkake Pattern
 #' @templateVar .author Serkan Korkmaz
-#' @templateVar .fun hikakke
+#' @templateVar .fun hikkake
 #' @templateVar .family Pattern Recognition
 #' @templateVar .formula ~open + high + low + close
 #'
@@ -23,27 +23,27 @@
 #'
 #' @template description
 #' @template candlestick
-hikakke <- function(
+hikkake <- function(
 	x,
 	cols,
 	na.bridge = FALSE,
 	...
 ) {
-	UseMethod("hikakke")
+	UseMethod("hikkake")
 }
 
 #' @export
 #' @usage NULL
-#' @rdname hikakke
+#' @rdname hikkake
 #'
-#' @aliases hikakke
-CDLHIKKAKE <- hikakke
+#' @aliases hikkake
+CDLHIKKAKE <- hikkake
 
 #' @usage NULL
-#' @aliases hikakke
+#' @aliases hikkake
 #'
 #' @export
-hikakke.default <- function(
+hikkake.default <- function(
 	x,
 	cols,
 	na.bridge = FALSE,
@@ -104,17 +104,17 @@ hikakke.default <- function(
 }
 
 #' @usage NULL
-#' @aliases hikakke
+#' @aliases hikkake
 #'
 #' @export
-hikakke.data.frame <- function(
+hikkake.data.frame <- function(
 	x,
 	cols,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
-		hikakke.default(
+		hikkake.default(
 			x = x,
 			cols = cols,
 			na.bridge = na.bridge,
@@ -124,17 +124,17 @@ hikakke.data.frame <- function(
 }
 
 #' @usage NULL
-#' @aliases hikakke
+#' @aliases hikkake
 #'
 #' @export
-hikakke.matrix <- function(
+hikkake.matrix <- function(
 	x,
 	cols,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
-		hikakke.default(
+		hikkake.default(
 			x = x,
 			cols = cols,
 			na.bridge = na.bridge,
@@ -144,10 +144,10 @@ hikakke.matrix <- function(
 }
 
 #' @usage NULL
-#' @aliases hikakke
+#' @aliases hikkake
 #'
 #' @export
-hikakke.xts <- function(
+hikkake.xts <- function(
 	x,
 	cols,
 	na.bridge = FALSE,
@@ -156,7 +156,7 @@ hikakke.xts <- function(
 	assert_xts()
 
 	as.xts(
-		hikakke.default(
+		hikkake.default(
 			x = x,
 			cols = cols,
 			na.bridge = na.bridge,
@@ -167,7 +167,7 @@ hikakke.xts <- function(
 
 
 #' @usage NULL
-CDLHIKKAKE_lookback <- hikakke_lookback <- function(
+CDLHIKKAKE_lookback <- hikkake_lookback <- function(
 	x,
 	cols,
 	na.bridge = FALSE,
@@ -179,10 +179,10 @@ CDLHIKKAKE_lookback <- hikakke_lookback <- function(
 }
 
 #' @usage NULL
-#' @aliases hikakke
+#' @aliases hikkake
 #'
 #' @export
-hikakke.plotly <- function(
+hikkake.plotly <- function(
 	x,
 	cols,
 	na.bridge = FALSE,
@@ -209,7 +209,7 @@ hikakke.plotly <- function(
 
 	## construct indicator
 	## from the series
-	constructed_indicator <- hikakke(
+	constructed_indicator <- hikkake(
 		x = constructed_series,
 		cols = rebuild_formula(
 			names(constructed_series)
@@ -229,7 +229,7 @@ hikakke.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "hikakke",
+		pattern_name = "hikkake",
 		agnostic = FALSE
 	)
 	state[["main"]] <- plotly_object
@@ -238,10 +238,10 @@ hikakke.plotly <- function(
 }
 
 #' @usage NULL
-#' @aliases hikakke
+#' @aliases hikkake
 #'
 #' @export
-hikakke.ggplot <- function(
+hikkake.ggplot <- function(
 	x,
 	cols,
 	na.bridge = FALSE,
@@ -267,7 +267,7 @@ hikakke.ggplot <- function(
 
 	## construct indicator
 	## from the series
-	constructed_indicator <- hikakke(
+	constructed_indicator <- hikkake(
 		x = constructed_series,
 		cols = rebuild_formula(
 			names(constructed_series)
@@ -287,7 +287,7 @@ hikakke.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "hikakke",
+		pattern_name = "hikkake",
 		agnostic = FALSE
 	)
 	state[["main"]] <- ggplot_object

@@ -1,10 +1,10 @@
 #' @export
 #' @family Overlap Studies
 #'
-#' @title Wilder&apos;s Smoothed Moving Average
-#' @templateVar .title Wilder&apos;s Smoothed Moving Average
+#' @title Wilder's Smoothed Moving Average
+#' @templateVar .title Wilder's Smoothed Moving Average
 #' @templateVar .author Serkan Korkmaz
-#' @templateVar .fun wider_smoothed_moving_averge
+#' @templateVar .fun wilder_smoothed_moving_average
 #' @templateVar .family Overlap Studies
 #' @templateVar .formula ~close
 #'
@@ -12,7 +12,7 @@
 ## splice:documentation:end
 #'
 #' @details
-#' When passed without 'x', [wider_smoothed_moving_averge] functions as an 'Moving Average'-specification which is used in, for example, [stochastic] when constructing the smoothing lines.
+#' When passed without 'x', [wilder_smoothed_moving_average] functions as an 'Moving Average'-specification which is used in, for example, [stochastic] when constructing the smoothing lines.
 #'
 #' When called without 'x' it will return a named list which is used for the
 #' indicators that supports various Moving Average specifications.
@@ -20,14 +20,14 @@
 #' @template description
 #'
 #' @template returns
-wider_smoothed_moving_averge <- function(
+wilder_smoothed_moving_average <- function(
 	x,
 	timePeriod = 30,
 	cols,
 	na.bridge = FALSE,
 	...
 ) {
-	## if 'x' is missing wider_smoothed_moving_averge functions
+	## if 'x' is missing wilder_smoothed_moving_average functions
 	## as a Moving Average Specification
 	if (missing(x)) {
 		## construct Moving Average specification
@@ -47,28 +47,28 @@ wider_smoothed_moving_averge <- function(
 		return(x)
 	}
 
-	UseMethod("wider_smoothed_moving_averge")
+	UseMethod("wilder_smoothed_moving_average")
 }
 
 #' @export
 #' @usage NULL
-#' @rdname wider_smoothed_moving_averge
+#' @rdname wilder_smoothed_moving_average
 #'
-#' @aliases wider_smoothed_moving_averge
-RMA <- wider_smoothed_moving_averge
+#' @aliases wilder_smoothed_moving_average
+RMA <- wilder_smoothed_moving_average
 
 #' @export
 #' @usage NULL
-#' @rdname wider_smoothed_moving_averge
+#' @rdname wilder_smoothed_moving_average
 #'
-#' @aliases wider_smoothed_moving_averge
-widerSmoothedMovingAverge <- wider_smoothed_moving_averge
+#' @aliases wilder_smoothed_moving_average
+wilderSmoothedMovingAverage <- wilder_smoothed_moving_average
 
 #' @usage NULL
-#' @aliases wider_smoothed_moving_averge
+#' @aliases wilder_smoothed_moving_average
 #'
 #' @export
-wider_smoothed_moving_averge.default <- function(
+wilder_smoothed_moving_average.default <- function(
 	x,
 	timePeriod = 30,
 	cols,
@@ -112,10 +112,10 @@ wider_smoothed_moving_averge.default <- function(
 }
 
 #' @usage NULL
-#' @aliases wider_smoothed_moving_averge
+#' @aliases wilder_smoothed_moving_average
 #'
 #' @export
-wider_smoothed_moving_averge.data.frame <- function(
+wilder_smoothed_moving_average.data.frame <- function(
 	x,
 	timePeriod = 30,
 	cols,
@@ -123,7 +123,7 @@ wider_smoothed_moving_averge.data.frame <- function(
 	...
 ) {
 	as.data.frame(
-		wider_smoothed_moving_averge.default(
+		wilder_smoothed_moving_average.default(
 			x = x,
 			timePeriod = timePeriod,
 			cols = cols,
@@ -134,10 +134,10 @@ wider_smoothed_moving_averge.data.frame <- function(
 }
 
 #' @usage NULL
-#' @aliases wider_smoothed_moving_averge
+#' @aliases wilder_smoothed_moving_average
 #'
 #' @export
-wider_smoothed_moving_averge.matrix <- function(
+wilder_smoothed_moving_average.matrix <- function(
 	x,
 	timePeriod = 30,
 	cols,
@@ -145,7 +145,7 @@ wider_smoothed_moving_averge.matrix <- function(
 	...
 ) {
 	as.matrix(
-		wider_smoothed_moving_averge.default(
+		wilder_smoothed_moving_average.default(
 			x = x,
 			timePeriod = timePeriod,
 			cols = cols,
@@ -156,10 +156,10 @@ wider_smoothed_moving_averge.matrix <- function(
 }
 
 #' @usage NULL
-#' @aliases wider_smoothed_moving_averge
+#' @aliases wilder_smoothed_moving_average
 #'
 #' @export
-wider_smoothed_moving_averge.xts <- function(
+wilder_smoothed_moving_average.xts <- function(
 	x,
 	timePeriod = 30,
 	cols,
@@ -169,7 +169,7 @@ wider_smoothed_moving_averge.xts <- function(
 	assert_xts()
 
 	as.xts(
-		wider_smoothed_moving_averge.default(
+		wilder_smoothed_moving_average.default(
 			x = x,
 			timePeriod = timePeriod,
 			cols = cols,
@@ -181,10 +181,10 @@ wider_smoothed_moving_averge.xts <- function(
 
 
 #' @usage NULL
-#' @aliases wider_smoothed_moving_averge
+#' @aliases wilder_smoothed_moving_average
 #'
 #' @export
-wider_smoothed_moving_averge.numeric <- function(
+wilder_smoothed_moving_average.numeric <- function(
 	x,
 	timePeriod = 30,
 	cols,
@@ -226,7 +226,7 @@ wider_smoothed_moving_averge.numeric <- function(
 }
 
 #' @usage NULL
-RMA_lookback <- widerSmoothedMovingAverge_lookback <- wider_smoothed_moving_averge_lookback <- function(
+RMA_lookback <- wilderSmoothedMovingAverage_lookback <- wilder_smoothed_moving_average_lookback <- function(
 	x,
 	timePeriod = 30,
 	cols,
@@ -240,10 +240,10 @@ RMA_lookback <- widerSmoothedMovingAverge_lookback <- wider_smoothed_moving_aver
 }
 
 #' @usage NULL
-#' @aliases wider_smoothed_moving_averge
+#' @aliases wilder_smoothed_moving_average
 #'
 #' @export
-wider_smoothed_moving_averge.plotly <- function(
+wilder_smoothed_moving_average.plotly <- function(
 	x,
 	timePeriod = 30,
 	cols,
@@ -271,7 +271,7 @@ wider_smoothed_moving_averge.plotly <- function(
 
 	## construct indicator
 	## from the series
-	constructed_indicator <- wider_smoothed_moving_averge(
+	constructed_indicator <- wilder_smoothed_moving_average(
 		x = constructed_series,
 		cols = rebuild_formula(
 			names(constructed_series)
@@ -291,9 +291,7 @@ wider_smoothed_moving_averge.plotly <- function(
 		init = state[["main"]],
 		traces = list(
 			list(
-				y = ~ constructed_indicator[["RMA"]][
-					-(1:attr(constructed_indicator, "lookback", TRUE))
-				],
+				y = ~RMA,
 				legendgroup = "MovingAverage",
 				legendgrouptitle = list(
 					text = "Moving Averages"
@@ -310,10 +308,10 @@ wider_smoothed_moving_averge.plotly <- function(
 }
 
 #' @usage NULL
-#' @aliases wider_smoothed_moving_averge
+#' @aliases wilder_smoothed_moving_average
 #'
 #' @export
-wider_smoothed_moving_averge.ggplot <- function(
+wilder_smoothed_moving_average.ggplot <- function(
 	x,
 	timePeriod = 30,
 	cols,
@@ -340,7 +338,7 @@ wider_smoothed_moving_averge.ggplot <- function(
 
 	## construct indicator
 	## from the series
-	constructed_indicator <- wider_smoothed_moving_averge(
+	constructed_indicator <- wilder_smoothed_moving_average(
 		x = constructed_series,
 		cols = rebuild_formula(
 			names(constructed_series)

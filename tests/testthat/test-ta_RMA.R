@@ -6,11 +6,11 @@
 
 ## alias and function similarity
 ## checks this ensures that
-## wider_smoothed_moving_averge and RMA produces the same results
+## wilder_smoothed_moving_average and RMA produces the same results
 testthat::test_that(desc = 'Alias and function similarity', code = {
 	## 1) test that the alias and
 	##    function returns the same values
-	output <- wider_smoothed_moving_averge(SPY)
+	output <- wilder_smoothed_moving_average(SPY)
 	alias <- RMA(SPY)
 
 	## 1.1) check if the values
@@ -22,7 +22,7 @@ testthat::test_that(desc = 'Alias and function similarity', code = {
 
 	## 2) test that the camelCase alias
 	##    returns the same values
-	camel <- widerSmoothedMovingAverge(SPY)
+	camel <- wilderSmoothedMovingAverage(SPY)
 
 	## 2.1) check if the values
 	##      are equal
@@ -40,7 +40,7 @@ testthat::test_that(desc = 'Class in, class out (<matrix>)', code = {
 	## 1) check that the output class
 	##    matches the input class
 	testthat::expect_true(
-		inherits(wider_smoothed_moving_averge(SPY), class(SPY))
+		inherits(wilder_smoothed_moving_average(SPY), class(SPY))
 	)
 })
 
@@ -49,7 +49,7 @@ testthat::test_that(desc = 'Class in, class out (<data.frame>)', code = {
 	## 1) check that the output class
 	##    matches the input class
 	testthat::expect_true(
-		inherits(wider_smoothed_moving_averge(BTC), class(BTC))
+		inherits(wilder_smoothed_moving_average(BTC), class(BTC))
 	)
 })
 
@@ -60,7 +60,7 @@ testthat::test_that(desc = 'Class in, class out (<xts>)', code = {
 	## 1) check that the output class
 	##    matches the input class
 	testthat::expect_true(
-		inherits(wider_smoothed_moving_averge(GOOGL), class(GOOGL))
+		inherits(wilder_smoothed_moving_average(GOOGL), class(GOOGL))
 	)
 })
 
@@ -74,17 +74,17 @@ testthat::test_that(desc = 'Value parity with <data.frame> (<xts>)', code = {
 	## from the GOOGL fixture
 	reference <- as.data.frame(GOOGL)
 	colnames(reference) <- tolower(sub("^GOOGL\\.", "", colnames(reference)))
-	reference <- unname(as.matrix(wider_smoothed_moving_averge(reference)))
+	reference <- unname(as.matrix(wilder_smoothed_moving_average(reference)))
 
 	testthat::expect_equal(
-		object = unname(zoo::coredata(wider_smoothed_moving_averge(GOOGL))),
+		object = unname(zoo::coredata(wilder_smoothed_moving_average(GOOGL))),
 		expected = reference
 	)
 
 	## alphabetically sorted columns place 'Adjusted'
 	## first and must resolve identically
 	testthat::expect_equal(
-		object = unname(zoo::coredata(wider_smoothed_moving_averge(GOOGL[, sort(colnames(
+		object = unname(zoo::coredata(wilder_smoothed_moving_average(GOOGL[, sort(colnames(
 			GOOGL
 		))]))),
 		expected = reference
@@ -99,10 +99,10 @@ testthat::test_that(desc = 'Value parity with <data.frame> (<xts>)', code = {
 ##       series() function
 testthat::test_that(desc = 'Default calls', code = {
 	testthat::expect_equal(
-		object = wider_smoothed_moving_averge(
+		object = wilder_smoothed_moving_average(
 			BTC
 		),
-		expected = wider_smoothed_moving_averge(
+		expected = wilder_smoothed_moving_average(
 			BTC,
 			cols = ~close
 		)
@@ -115,7 +115,7 @@ testthat::test_that(desc = 'Default calls', code = {
 ## <data.frame> object
 testthat::test_that(desc = 'Equal length of input and output for <data.frame> with na.bridge = TRUE', code = {
 	testthat::expect_equal(
-		object = nrow(wider_smoothed_moving_averge(
+		object = nrow(wilder_smoothed_moving_average(
 			ATOM,
 			na.bridge = TRUE
 		)),
@@ -130,7 +130,7 @@ testthat::test_that(desc = 'Row names are respected for <data.frame>, na.bridge 
 	x_names <- row.names(ATOM)
 
 	## calculate indicator
-	indicator <- wider_smoothed_moving_averge(ATOM, na.bridge = TRUE)
+	indicator <- wilder_smoothed_moving_average(ATOM, na.bridge = TRUE)
 
 	testthat::expect_equal(
 		object = x_names,
@@ -144,7 +144,7 @@ testthat::test_that(desc = 'Row names are respected for <data.frame>, na.bridge 
 ## <data.frame> object
 testthat::test_that(desc = 'Equal length of input and output for <data.frame>', code = {
 	testthat::expect_equal(
-		object = nrow(wider_smoothed_moving_averge(
+		object = nrow(wilder_smoothed_moving_average(
 			BTC
 		)),
 		expected = nrow(BTC)
@@ -158,7 +158,7 @@ testthat::test_that(desc = 'Row names are respected for <data.frame>', code = {
 	x_names <- row.names(BTC)
 
 	## calculate indicator
-	indicator <- wider_smoothed_moving_averge(BTC)
+	indicator <- wilder_smoothed_moving_average(BTC)
 
 	testthat::expect_equal(
 		object = x_names,
@@ -169,7 +169,7 @@ testthat::test_that(desc = 'Row names are respected for <data.frame>', code = {
 ## <matrix> object
 testthat::test_that(desc = 'Equal length of input and output for <matrix>', code = {
 	testthat::expect_equal(
-		object = nrow(wider_smoothed_moving_averge(
+		object = nrow(wilder_smoothed_moving_average(
 			SPY
 		)),
 		expected = nrow(SPY)
@@ -185,7 +185,7 @@ testthat::test_that(desc = 'Row names are respected for <matrix>', code = {
 	rownames(SPY) <- paste0("row", 1:nrow(SPY))
 
 	## calculate indicator
-	indicator <- wider_smoothed_moving_averge(SPY)
+	indicator <- wilder_smoothed_moving_average(SPY)
 
 	testthat::expect_equal(
 		object = paste0("row", 1:nrow(SPY)),
@@ -197,20 +197,20 @@ testthat::test_that(desc = 'Row names are respected for <matrix>', code = {
 ## the lookback()
 testthat::test_that(desc = 'Lookback equivalence', code = {
 	output <- attr(
-		wider_smoothed_moving_averge(x = SPY),
+		wilder_smoothed_moving_average(x = SPY),
 		"lookback"
 	)
 
 	testthat::expect_equal(
 		object = output,
-		expected = lookback(FUN = wider_smoothed_moving_averge, x = SPY)
+		expected = lookback(FUN = wilder_smoothed_moving_average, x = SPY)
 	)
 
 	## the camelCase lookback alias
 	## is the function itself
 	testthat::expect_identical(
-		object = talib:::widerSmoothedMovingAverge_lookback,
-		expected = talib:::wider_smoothed_moving_averge_lookback
+		object = talib:::wilderSmoothedMovingAverage_lookback,
+		expected = talib:::wilder_smoothed_moving_average_lookback
 	)
 })
 
@@ -219,12 +219,12 @@ testthat::test_that(desc = 'Lookback equivalence', code = {
 ##
 ## <data.frame> checks
 testthat::test_that(desc = '<plotly>-methods for <data.frame>', code = {
-	## check that wider_smoothed_moving_averge can
+	## check that wilder_smoothed_moving_average can
 	## use <plotly> without any issues
 	output <- testthat::expect_no_error(
 		{
 			chart(BTC)
-			indicator(wider_smoothed_moving_averge)
+			indicator(wilder_smoothed_moving_average)
 		}
 	)
 
@@ -237,12 +237,12 @@ testthat::test_that(desc = '<plotly>-methods for <data.frame>', code = {
 
 ## <matrix> checks
 testthat::test_that(desc = '<plotly>-methods for <matrix>', code = {
-	## check that wider_smoothed_moving_averge can
+	## check that wilder_smoothed_moving_average can
 	## use <plotly> without any issues
 	output <- testthat::expect_no_error(
 		{
 			chart(SPY)
-			indicator(wider_smoothed_moving_averge)
+			indicator(wilder_smoothed_moving_average)
 		}
 	)
 
@@ -260,14 +260,14 @@ testthat::test_that(desc = '<plotly>-methods for <matrix>', code = {
 testthat::test_that(desc = '<ggplot>-methods for <data.frame>', code = {
 	testthat::skip_if_not_installed("ggplot2")
 
-	## check that wider_smoothed_moving_averge can
+	## check that wilder_smoothed_moving_average can
 	## use <ggplot> without any issues
 	output <- testthat::expect_no_error(
 		{
 			options(talib.chart.backend = "ggplot2")
 			on.exit(options(talib.chart.backend = "plotly"))
 			chart(BTC)
-			indicator(wider_smoothed_moving_averge)
+			indicator(wilder_smoothed_moving_average)
 		}
 	)
 
@@ -282,14 +282,14 @@ testthat::test_that(desc = '<ggplot>-methods for <data.frame>', code = {
 testthat::test_that(desc = '<ggplot>-methods for <matrix>', code = {
 	testthat::skip_if_not_installed("ggplot2")
 
-	## check that wider_smoothed_moving_averge can
+	## check that wilder_smoothed_moving_average can
 	## use <ggplot> without any issues
 	output <- testthat::expect_no_error(
 		{
 			options(talib.chart.backend = "ggplot2")
 			on.exit(options(talib.chart.backend = "plotly"))
 			chart(SPY)
-			indicator(wider_smoothed_moving_averge)
+			indicator(wilder_smoothed_moving_average)
 		}
 	)
 
@@ -306,7 +306,7 @@ testthat::test_that(desc = '<numeric> methods', code = {
 	## check that the <numeric> method
 	## runs
 	x <- testthat::expect_no_condition(
-		wider_smoothed_moving_averge(BTC[[1]])
+		wilder_smoothed_moving_average(BTC[[1]])
 	)
 
 	target_length <- length(BTC[[1]])

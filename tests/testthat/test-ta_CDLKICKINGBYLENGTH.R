@@ -6,11 +6,11 @@
 
 ## alias and function similarity
 ## checks this ensures that
-## kicking_baby_length and CDLKICKINGBYLENGTH produces the same results
+## kicking_by_length and CDLKICKINGBYLENGTH produces the same results
 testthat::test_that(desc = 'Alias and function similarity', code = {
 	## 1) test that the alias and
 	##    function returns the same values
-	output <- kicking_baby_length(SPY)
+	output <- kicking_by_length(SPY)
 	alias <- CDLKICKINGBYLENGTH(SPY)
 
 	## 1.1) check if the values
@@ -22,7 +22,7 @@ testthat::test_that(desc = 'Alias and function similarity', code = {
 
 	## 2) test that the camelCase alias
 	##    returns the same values
-	camel <- kickingBabyLength(SPY)
+	camel <- kickingByLength(SPY)
 
 	## 2.1) check if the values
 	##      are equal
@@ -40,7 +40,7 @@ testthat::test_that(desc = 'Class in, class out (<matrix>)', code = {
 	## 1) check that the output class
 	##    matches the input class
 	testthat::expect_true(
-		inherits(kicking_baby_length(SPY), class(SPY))
+		inherits(kicking_by_length(SPY), class(SPY))
 	)
 })
 
@@ -49,7 +49,7 @@ testthat::test_that(desc = 'Class in, class out (<data.frame>)', code = {
 	## 1) check that the output class
 	##    matches the input class
 	testthat::expect_true(
-		inherits(kicking_baby_length(BTC), class(BTC))
+		inherits(kicking_by_length(BTC), class(BTC))
 	)
 })
 
@@ -60,7 +60,7 @@ testthat::test_that(desc = 'Class in, class out (<xts>)', code = {
 	## 1) check that the output class
 	##    matches the input class
 	testthat::expect_true(
-		inherits(kicking_baby_length(GOOGL), class(GOOGL))
+		inherits(kicking_by_length(GOOGL), class(GOOGL))
 	)
 })
 
@@ -74,17 +74,17 @@ testthat::test_that(desc = 'Value parity with <data.frame> (<xts>)', code = {
 	## from the GOOGL fixture
 	reference <- as.data.frame(GOOGL)
 	colnames(reference) <- tolower(sub("^GOOGL\\.", "", colnames(reference)))
-	reference <- unname(as.matrix(kicking_baby_length(reference)))
+	reference <- unname(as.matrix(kicking_by_length(reference)))
 
 	testthat::expect_equal(
-		object = unname(zoo::coredata(kicking_baby_length(GOOGL))),
+		object = unname(zoo::coredata(kicking_by_length(GOOGL))),
 		expected = reference
 	)
 
 	## alphabetically sorted columns place 'Adjusted'
 	## first and must resolve identically
 	testthat::expect_equal(
-		object = unname(zoo::coredata(kicking_baby_length(GOOGL[, sort(colnames(
+		object = unname(zoo::coredata(kicking_by_length(GOOGL[, sort(colnames(
 			GOOGL
 		))]))),
 		expected = reference
@@ -99,10 +99,10 @@ testthat::test_that(desc = 'Value parity with <data.frame> (<xts>)', code = {
 ##       series() function
 testthat::test_that(desc = 'Default calls', code = {
 	testthat::expect_equal(
-		object = kicking_baby_length(
+		object = kicking_by_length(
 			BTC
 		),
-		expected = kicking_baby_length(
+		expected = kicking_by_length(
 			BTC,
 			cols = ~ open + high + low + close
 		)
@@ -115,7 +115,7 @@ testthat::test_that(desc = 'Default calls', code = {
 ## <data.frame> object
 testthat::test_that(desc = 'Equal length of input and output for <data.frame> with na.bridge = TRUE', code = {
 	testthat::expect_equal(
-		object = nrow(kicking_baby_length(
+		object = nrow(kicking_by_length(
 			ATOM,
 			na.bridge = TRUE
 		)),
@@ -130,7 +130,7 @@ testthat::test_that(desc = 'Row names are respected for <data.frame>, na.bridge 
 	x_names <- row.names(ATOM)
 
 	## calculate indicator
-	indicator <- kicking_baby_length(ATOM, na.bridge = TRUE)
+	indicator <- kicking_by_length(ATOM, na.bridge = TRUE)
 
 	testthat::expect_equal(
 		object = x_names,
@@ -144,7 +144,7 @@ testthat::test_that(desc = 'Row names are respected for <data.frame>, na.bridge 
 ## <data.frame> object
 testthat::test_that(desc = 'Equal length of input and output for <data.frame>', code = {
 	testthat::expect_equal(
-		object = nrow(kicking_baby_length(
+		object = nrow(kicking_by_length(
 			BTC
 		)),
 		expected = nrow(BTC)
@@ -158,7 +158,7 @@ testthat::test_that(desc = 'Row names are respected for <data.frame>', code = {
 	x_names <- row.names(BTC)
 
 	## calculate indicator
-	indicator <- kicking_baby_length(BTC)
+	indicator <- kicking_by_length(BTC)
 
 	testthat::expect_equal(
 		object = x_names,
@@ -169,7 +169,7 @@ testthat::test_that(desc = 'Row names are respected for <data.frame>', code = {
 ## <matrix> object
 testthat::test_that(desc = 'Equal length of input and output for <matrix>', code = {
 	testthat::expect_equal(
-		object = nrow(kicking_baby_length(
+		object = nrow(kicking_by_length(
 			SPY
 		)),
 		expected = nrow(SPY)
@@ -185,7 +185,7 @@ testthat::test_that(desc = 'Row names are respected for <matrix>', code = {
 	rownames(SPY) <- paste0("row", 1:nrow(SPY))
 
 	## calculate indicator
-	indicator <- kicking_baby_length(SPY)
+	indicator <- kicking_by_length(SPY)
 
 	testthat::expect_equal(
 		object = paste0("row", 1:nrow(SPY)),
@@ -197,20 +197,20 @@ testthat::test_that(desc = 'Row names are respected for <matrix>', code = {
 ## the lookback()
 testthat::test_that(desc = 'Lookback equivalence', code = {
 	output <- attr(
-		kicking_baby_length(x = SPY),
+		kicking_by_length(x = SPY),
 		"lookback"
 	)
 
 	testthat::expect_equal(
 		object = output,
-		expected = lookback(FUN = kicking_baby_length, x = SPY)
+		expected = lookback(FUN = kicking_by_length, x = SPY)
 	)
 
 	## the camelCase lookback alias
 	## is the function itself
 	testthat::expect_identical(
-		object = talib:::kickingBabyLength_lookback,
-		expected = talib:::kicking_baby_length_lookback
+		object = talib:::kickingByLength_lookback,
+		expected = talib:::kicking_by_length_lookback
 	)
 })
 
@@ -219,12 +219,12 @@ testthat::test_that(desc = 'Lookback equivalence', code = {
 ##
 ## <data.frame> checks
 testthat::test_that(desc = '<plotly>-methods for <data.frame>', code = {
-	## check that kicking_baby_length can
+	## check that kicking_by_length can
 	## use <plotly> without any issues
 	output <- testthat::expect_no_error(
 		{
 			chart(BTC)
-			indicator(kicking_baby_length)
+			indicator(kicking_by_length)
 		}
 	)
 
@@ -237,12 +237,12 @@ testthat::test_that(desc = '<plotly>-methods for <data.frame>', code = {
 
 ## <matrix> checks
 testthat::test_that(desc = '<plotly>-methods for <matrix>', code = {
-	## check that kicking_baby_length can
+	## check that kicking_by_length can
 	## use <plotly> without any issues
 	output <- testthat::expect_no_error(
 		{
 			chart(SPY)
-			indicator(kicking_baby_length)
+			indicator(kicking_by_length)
 		}
 	)
 
@@ -260,14 +260,14 @@ testthat::test_that(desc = '<plotly>-methods for <matrix>', code = {
 testthat::test_that(desc = '<ggplot>-methods for <data.frame>', code = {
 	testthat::skip_if_not_installed("ggplot2")
 
-	## check that kicking_baby_length can
+	## check that kicking_by_length can
 	## use <ggplot> without any issues
 	output <- testthat::expect_no_error(
 		{
 			options(talib.chart.backend = "ggplot2")
 			on.exit(options(talib.chart.backend = "plotly"))
 			chart(BTC)
-			indicator(kicking_baby_length)
+			indicator(kicking_by_length)
 		}
 	)
 
@@ -282,14 +282,14 @@ testthat::test_that(desc = '<ggplot>-methods for <data.frame>', code = {
 testthat::test_that(desc = '<ggplot>-methods for <matrix>', code = {
 	testthat::skip_if_not_installed("ggplot2")
 
-	## check that kicking_baby_length can
+	## check that kicking_by_length can
 	## use <ggplot> without any issues
 	output <- testthat::expect_no_error(
 		{
 			options(talib.chart.backend = "ggplot2")
 			on.exit(options(talib.chart.backend = "plotly"))
 			chart(SPY)
-			indicator(kicking_baby_length)
+			indicator(kicking_by_length)
 		}
 	)
 
