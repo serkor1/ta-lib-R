@@ -149,7 +149,11 @@ for (name in indicators) {
 			desc = paste(name, "preserves row names"),
 			code = {
 				testthat::expect_identical(
-					object = rownames(call_indicator(name, ATOM, na.bridge = TRUE)),
+					object = rownames(call_indicator(
+						name,
+						ATOM,
+						na.bridge = TRUE
+					)),
 					expected = rownames(ATOM)
 				)
 			}
@@ -163,7 +167,10 @@ for (name in indicators) {
 		desc = paste(name, "does not depend on column order"),
 		code = {
 			testthat::expect_equal(
-				object = as_numbers(call_indicator(name, BTC[, rev(colnames(BTC))])),
+				object = as_numbers(call_indicator(
+					name,
+					BTC[, rev(colnames(BTC))]
+				)),
 				expected = as_numbers(reference)
 			)
 		}
@@ -182,7 +189,11 @@ for (name in indicators) {
 				)
 
 				testthat::expect_equal(
-					object = NROW(call_indicator(name, input, na.bridge = TRUE)),
+					object = NROW(call_indicator(
+						name,
+						input,
+						na.bridge = TRUE
+					)),
 					expected = nrow(input)
 				)
 			}
@@ -220,7 +231,10 @@ for (name in indicators) {
 				inherits(
 					call_indicator(
 						name,
-						xts::xts(as.matrix(BTC), order.by = as.POSIXct(rownames(BTC)))
+						xts::xts(
+							as.matrix(BTC),
+							order.by = as.POSIXct(rownames(BTC))
+						)
 					),
 					"xts"
 				)
