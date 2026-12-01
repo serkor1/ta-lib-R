@@ -101,11 +101,25 @@ build_plotly.plotly <- function(
 		traces[non_line] <- lapply(
 			traces[non_line],
 			function(tr) {
-				utils::modifyList(
+				tr <- utils::modifyList(
 					default_trace,
 					tr,
 					keep.null = TRUE
 				)
+
+				## markers are only drawn where there is a value,
+				## eg the pivots of FRACTAL; plotly warns about
+				## every missing row of a marker trace, so they
+				## are dropped before plotly sees them
+				if (
+					identical(tr[["mode"]], "markers") &&
+						inherits(tr[["y"]], "formula")
+				) {
+					values <- eval(tr[["y"]][[2L]], tr[["data"]])
+					tr[["data"]] <- tr[["data"]][!is.na(values), , drop = FALSE]
+				}
+
+				tr
 			}
 		)
 	}
