@@ -301,15 +301,18 @@ percentage_volume_oscillator.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	traces <- lapply(
-		setdiff(colnames(constructed_indicator), "idx"),
-		function(col) {
-			list(
-				y = stats::as.formula(
-					paste0("~", col)
+	traces <- c(
+		list(plotly_line(0)),
+		lapply(
+			setdiff(colnames(constructed_indicator), "idx"),
+			function(col) {
+				list(
+					y = stats::as.formula(
+						paste0("~", col)
+					)
 				)
-			)
-		}
+			}
+		)
 	)
 	name <- label("PVO", fastPeriod, slowPeriod, mapMaType(maType))
 	## splice:plotly-assembly:end
@@ -404,9 +407,12 @@ percentage_volume_oscillator.ggplot <- function(
 
 	## construct {ggplot2}-object
 	## splice:ggplot-assembly:start
-	layers <- lapply(
-		setdiff(colnames(constructed_indicator), "idx"),
-		function(col) list(y = col)
+	layers <- c(
+		list(ggplot_line(0)),
+		lapply(
+			setdiff(colnames(constructed_indicator), "idx"),
+			function(col) list(y = col)
+		)
 	)
 	name <- label("PVO", fastPeriod, slowPeriod, mapMaType(maType))
 	## splice:ggplot-assembly:end

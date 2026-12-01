@@ -222,8 +222,8 @@ relative_strength_index.plotly <- function(
 	timePeriod = 14,
 	na.bridge = FALSE,
 	## splice:optional-plotly:start
-	lower_bound = 20,
-	upper_bound = 80,
+	lower_bound = 30,
+	upper_bound = 70,
 	## splice:optional-plotly:end
 	title,
 	...
@@ -325,6 +325,8 @@ relative_strength_index.ggplot <- function(
 	na.bridge = FALSE,
 	title,
 	## splice:optional-ggplot:start
+	lower_bound = 30,
+	upper_bound = 70,
 	## splice:optional-ggplot:end
 	...
 ) {
@@ -374,8 +376,8 @@ relative_strength_index.ggplot <- function(
 		function(p) add_limit_gg(p, c(0, 100))
 	)
 	layers <- list(
-		ggplot_line(20),
-		ggplot_line(80),
+		ggplot_line(lower_bound),
+		ggplot_line(upper_bound),
 		list(y = "RSI")
 	)
 	name <- label("RSI", timePeriod)

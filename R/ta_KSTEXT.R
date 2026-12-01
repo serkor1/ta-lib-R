@@ -351,3 +351,269 @@ know_sure_thing_with_controllable_ma_type.numeric <- function(
 
 	x
 }
+
+#' @usage NULL
+#' @aliases know_sure_thing_with_controllable_ma_type
+#'
+#' @export
+know_sure_thing_with_controllable_ma_type.plotly <- function(
+	x,
+	cols,
+	roc1Period = 10,
+	roc2Period = 15,
+	roc3Period = 20,
+	roc4Period = 30,
+	ma1Period = 10,
+	ma2Period = 10,
+	ma3Period = 10,
+	ma4Period = 15,
+	signalPeriod = 9,
+	rocMa = 0,
+	signalMa = 0,
+	na.bridge = FALSE,
+	## splice:optional-plotly:start
+	## splice:optional-plotly:end
+	title,
+	...
+) {
+	## check that input value
+	## 'x' is <plotly>-object
+	assert_plotly_object(x)
+
+	## check that input value
+	## 'cols' is a <formula>-objet
+	if (!missing(cols)) {
+		assert_formula(cols)
+	}
+
+	## construct series from
+	## {plotly}-object
+	constructed_series <- series(
+		x = x,
+		formula = cols,
+		formula.default = ~close,
+		...
+	)
+
+	## construct indicator
+	## from the series
+	constructed_indicator <- know_sure_thing_with_controllable_ma_type(
+		x = constructed_series,
+		cols = rebuild_formula(
+			names(constructed_series)
+		),
+		roc1Period = roc1Period,
+		roc2Period = roc2Period,
+		roc3Period = roc3Period,
+		roc4Period = roc4Period,
+		ma1Period = ma1Period,
+		ma2Period = ma2Period,
+		ma3Period = ma3Period,
+		ma4Period = ma4Period,
+		signalPeriod = signalPeriod,
+		rocMa = rocMa,
+		signalMa = signalMa,
+		na.bridge = TRUE
+	)
+
+	## the constructed indicator
+	## always returns excpected
+	## columns which can be passed
+	## down to add_last_values()
+	values_to_extract <- colnames(constructed_indicator)
+
+	## add conditional idx
+	constructed_indicator[["idx"]] <- add_idx(
+		constructed_series
+	)
+
+	## construct {plotly}-object
+	## splice:plotly-assembly:start
+	name <- label("KSTEXT")
+
+	traces <- list(
+		plotly_line(0),
+		list(
+			y = ~KST,
+			name = label(
+				"KST",
+				roc1Period,
+				roc2Period,
+				roc3Period,
+				roc4Period,
+				ma1Period,
+				ma2Period,
+				ma3Period,
+				ma4Period,
+				mapMaType(rocMa)
+			)
+		),
+		list(
+			y = ~KSTSignal,
+			name = label("Signal", signalPeriod, mapMaType(signalMa)),
+			line = list(dash = "dash")
+		)
+	)
+	## splice:plotly-assembly:end
+
+	plotly_object <- add_last_value_ly(
+		build_plotly(
+			init = plotly_init(),
+			traces = traces,
+			decorators = get0(
+				x = "decorators",
+				ifnotfound = list()
+			),
+			name = get0(
+				x = "name",
+				ifnotfound = NULL
+			),
+			data = constructed_indicator,
+			title = if (missing(title)) {
+				"Know Sure Thing with controllable MA type"
+			} else {
+				title
+			}
+		),
+		data = constructed_indicator[, values_to_extract, drop = FALSE],
+		values_to_extract = values_to_extract,
+		name = get0(x = "name", ifnotfound = NULL)
+	)
+
+	state <- .chart_state()
+	state$sub <- c(state$sub, list(plotly_object))
+
+	plotly_object
+}
+
+#' @usage NULL
+#' @aliases know_sure_thing_with_controllable_ma_type
+#'
+#' @export
+know_sure_thing_with_controllable_ma_type.ggplot <- function(
+	x,
+	cols,
+	roc1Period = 10,
+	roc2Period = 15,
+	roc3Period = 20,
+	roc4Period = 30,
+	ma1Period = 10,
+	ma2Period = 10,
+	ma3Period = 10,
+	ma4Period = 15,
+	signalPeriod = 9,
+	rocMa = 0,
+	signalMa = 0,
+	na.bridge = FALSE,
+	title,
+	## splice:optional-ggplot:start
+	## splice:optional-ggplot:end
+	...
+) {
+	## check ggplot2 availability
+	assert_ggplot2()
+
+	## check that input value
+	## 'cols' is a <formula>-objet
+	if (!missing(cols)) {
+		assert_formula(cols)
+	}
+
+	## construct series from
+	## {ggplot}-object
+	constructed_series <- series(
+		x = x,
+		formula = cols,
+		formula.default = ~close,
+		...
+	)
+
+	## construct indicator
+	## from the series
+	constructed_indicator <- know_sure_thing_with_controllable_ma_type(
+		x = constructed_series,
+		cols = rebuild_formula(
+			names(constructed_series)
+		),
+		roc1Period = roc1Period,
+		roc2Period = roc2Period,
+		roc3Period = roc3Period,
+		roc4Period = roc4Period,
+		ma1Period = ma1Period,
+		ma2Period = ma2Period,
+		ma3Period = ma3Period,
+		ma4Period = ma4Period,
+		signalPeriod = signalPeriod,
+		rocMa = rocMa,
+		signalMa = signalMa,
+		na.bridge = TRUE
+	)
+
+	## the constructed indicator
+	## always returns expected
+	## columns which can be passed
+	## down to add_last_value_gg()
+	values_to_extract <- colnames(constructed_indicator)
+
+	## add conditional idx
+	constructed_indicator[["idx"]] <- add_idx(
+		constructed_series
+	)
+
+	## construct {ggplot2}-object
+	## splice:ggplot-assembly:start
+	layers <- list(
+		ggplot_line(0),
+		list(
+			y = "KST",
+			name = label(
+				"KST",
+				roc1Period,
+				roc2Period,
+				roc3Period,
+				roc4Period,
+				ma1Period,
+				ma2Period,
+				ma3Period,
+				ma4Period,
+				mapMaType(rocMa)
+			)
+		),
+		list(
+			y = "KSTSignal",
+			name = label("Signal", signalPeriod, mapMaType(signalMa)),
+			dash = TRUE
+		)
+	)
+	name <- label("KSTEXT")
+	## splice:ggplot-assembly:end
+
+	ggplot_object <- add_last_value_gg(
+		build_ggplot(
+			init = ggplot_init(),
+			layers = layers,
+			decorators = get0(
+				x = "decorators",
+				ifnotfound = list()
+			),
+			name = get0(
+				x = "name",
+				ifnotfound = NULL
+			),
+			data = constructed_indicator,
+			title = if (missing(title)) {
+				"Know Sure Thing with controllable MA type"
+			} else {
+				title
+			}
+		),
+		data = constructed_indicator[, values_to_extract, drop = FALSE],
+		values_to_extract = values_to_extract,
+		name = get0(x = "name", ifnotfound = NULL)
+	)
+
+	state <- .chart_state()
+	state$sub <- c(state$sub, list(ggplot_object))
+
+	ggplot_object
+}

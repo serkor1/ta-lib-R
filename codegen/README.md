@@ -65,8 +65,8 @@ codegen/
                           (BBANDS -> bollinger_bands), CHART_TYPES (Main
                           overlay vs Sub panel; absent = not chartable),
                           MOVING_AVERAGES (TA_MAType index, SMA = 0L),
-                          AGNOSTIC_PATTERNS (fills ${AGNOSTIC}) and
-                          EXCLUDED_INDICATORS / EXCLUDED_GROUPS
+                          agnostic() (fills ${AGNOSTIC} from the output
+                          flags) and EXCLUDED_INDICATORS / EXCLUDED_GROUPS
   templates/
     indicator_template.R             Standard R wrapper (most indicators)
     numeric_template.R               Appended .numeric method (univariate)
@@ -107,9 +107,12 @@ Each `chart_*_template.R` is **dual-backend**: one file describes both the
   `fastKPeriod`) with their XML defaults; doubles are reformatted from
   scientific notation (`2.000000e-2` -> `0.02`).
 
-The outputs are not mined from the XML: the C side gets them from the
-header prototypes (see [How C generation works](#how-c-generation-works))
-and the R side does not need them.
+- **Output flags** (`<Flag>` of every `<OutputArgument>`, e.g. `Pattern
+  Bull Bear`, `Pattern Confirm`) are collected into `output_flags`; they
+  fill `${AGNOSTIC}` and `${CONFIRMATION_CODES}` of the candlesticks.
+
+The output names are not mined from the XML: the C side gets them from the
+header prototypes (see [How C generation works](#how-c-generation-works)).
 
 The XML is attribute-free and machine-generated, so the crate uses
 hand-rolled `tag_blocks()`/`tag_text()` mining instead of an XML library.
@@ -188,7 +191,8 @@ both variants in one file; `render_backend()` renders it once per backend
 | `${SPEC_FIELDS}`          | MA spec-mode list fields                           | `timePeriod = if (missing(timePeriod)) 5L else as.integer(timePeriod)` |
 | `${MA_TYPE}`              | TA_MAType index literal (MAs only)                 | `0L`                                    |
 | `${CARGS}`                | Bare formals for `label()`, leading comma per entry | `, timePeriod`                         |
-| `${AGNOSTIC}`             | OHLC-order agnosticism (candlesticks only)         | `TRUE` / `FALSE`                        |
+| `${AGNOSTIC}`             | Neutral pattern without a bull/bear call: `TRUE` unless an output carries the `Pattern Bull Bear` flag (candlesticks only) | `TRUE` / `FALSE`                        |
+| `${CONFIRMATION_CODES}`   | Roxygen line documenting the `+-200` confirmation codes for outputs flagged `Pattern Confirm` (HIKKAKE, HIKKAKEMOD); a bare `#'` otherwise (candlesticks only) | `#'`                                    |
 
 The comma conventions matter: `${ARGS}`/`${PARGS}` entries carry their own
 **trailing** comma so empty renders leave no dangling comma (the leftover
@@ -213,8 +217,9 @@ the result:
    which renders a degenerate `X <- X` alias line.
 2. **`CHART_TYPES`** — add `("ABBREV", ChartType::Main | Sub)` to give the
    indicator `.plotly`/`.ggplot` methods (and chart-method unit tests).
-3. **`MOVING_AVERAGES` / `AGNOSTIC_PATTERNS`** — family classification for
-   the dedicated templates.
+3. **`MOVING_AVERAGES`** — family classification for the dedicated
+   templates. Candlestick neutrality (`agnostic()`) is mined from the
+   XML output flags, not listed.
 4. **`EXCLUDED_INDICATORS` / `EXCLUDED_GROUPS`** — add the abbreviation
    (or its GroupId) to skip generation entirely, in both C and R.
 

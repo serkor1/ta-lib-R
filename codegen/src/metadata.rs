@@ -33,9 +33,17 @@ pub struct MetaData {
     /// instead of being routed through the column formula
     pub passthrough: Vec<String>,
     pub optional_input: Vec<OptionalArg>,
+    /// The <Flag>s of every <OutputArgument>, e.g. 'Pattern Bull
+    /// Bear' (TA_OUT_PATTERN_BULL_BEAR) or 'Pattern Confirm'
+    pub output_flags: Vec<String>,
 }
 
 impl MetaData {
+    /// True when any output carries the given <Flag>
+    pub fn has_output_flag(&self, flag: &str) -> bool {
+        self.output_flags.iter().any(|f| f == flag)
+    }
+
     /// Default column formula, deduplicated in input order,
     /// e.g. [high, low, close] -> ~high + low + close
     pub fn default_formula(&self) -> String {
@@ -215,6 +223,17 @@ pub fn parse_api(xml: &str) -> Vec<MetaData> {
                 });
             }
 
+            // output flags only: the <FinancialFunction> carries
+            // its own <Flags> (Overlap, Candlestick, ...) ahead of
+            // the arguments
+            for arg in tag_blocks(block, "OutputArgument") {
+                for flag in tag_blocks(arg, "Flag") {
+                    if !f.output_flags.iter().any(|known| known == flag) {
+                        f.output_flags.push(flag.to_string());
+                    }
+                }
+            }
+
             f
         })
         .filter(|f| !EXCLUDED_GROUPS.contains(&f.family.as_str()))
@@ -230,6 +249,9 @@ pub(crate) const SAMPLE: &str = r#"
             <CamelCaseName>Bbands</CamelCaseName>
             <ShortDescription>Bollinger Bands</ShortDescription>
             <GroupId>Overlap Studies</GroupId>
+            <Flags>
+                <Flag>Overlap</Flag>
+            </Flags>
             <RequiredInputArguments>
                 <RequiredInputArgument>
                     <Type>Double Array</Type>
@@ -264,6 +286,9 @@ pub(crate) const SAMPLE: &str = r#"
                 <OutputArgument>
                     <Type>Double Array</Type>
                     <Name>outRealUpperBand</Name>
+                    <Flags>
+                        <Flag>Upper Limit</Flag>
+                    </Flags>
                 </OutputArgument>
                 <OutputArgument>
                     <Type>Double Array</Type>
@@ -297,6 +322,12 @@ pub(crate) const SAMPLE: &str = r#"
                 <OutputArgument>
                     <Type>Integer Array</Type>
                     <Name>outInteger</Name>
+                    <Flags>
+                        <Flag>Line</Flag>
+                        <Flag>Pattern Bool</Flag>
+                        <Flag>Positive</Flag>
+                        <Flag>Zero</Flag>
+                    </Flags>
                 </OutputArgument>
             </OutputArguments>
         </FinancialFunction>
@@ -358,6 +389,22 @@ mod tests {
     }
 
     #[test]
+    fn parses_output_flags() {
+        let funcs = parse_api(SAMPLE);
+
+        // the function-level <Flags> (Overlap) are not output flags
+        assert_eq!(funcs[0].output_flags, ["Upper Limit"]);
+        assert!(!funcs[0].has_output_flag("Overlap"));
+
+        assert_eq!(
+            funcs[1].output_flags,
+            ["Line", "Pattern Bool", "Positive", "Zero"]
+        );
+        assert!(funcs[1].has_output_flag("Pattern Bool"));
+        assert!(!funcs[1].has_output_flag("Pattern Bull Bear"));
+    }
+
+    #[test]
     fn parses_full_api() {
         let xml = std::fs::read_to_string(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -386,5 +433,36 @@ mod tests {
                 .iter()
                 .all(|f| f.indicator == "MAVP" || f.passthrough.is_empty())
         );
+
+        // the candlestick patterns without a bull/bear call
+        let mut neutral: Vec<&str> = funcs
+            .iter()
+            .filter(|f| f.indicator.starts_with("CDL") && !f.has_output_flag("Pattern Bull Bear"))
+            .map(|f| f.indicator.as_str())
+            .collect();
+        neutral.sort();
+        assert_eq!(
+            neutral,
+            [
+                "CDLDOJI",
+                "CDLDRAGONFLYDOJI",
+                "CDLGRAVESTONEDOJI",
+                "CDLHIGHWAVE",
+                "CDLLONGLEGGEDDOJI",
+                "CDLRICKSHAWMAN",
+                "CDLSHORTLINE",
+                "CDLSPINNINGTOP",
+                "CDLTAKURI",
+            ]
+        );
+
+        // confirmations (+-200) only occur in the hikkake patterns
+        let mut confirming: Vec<&str> = funcs
+            .iter()
+            .filter(|f| f.has_output_flag("Pattern Confirm"))
+            .map(|f| f.indicator.as_str())
+            .collect();
+        confirming.sort();
+        assert_eq!(confirming, ["CDLHIKKAKE", "CDLHIKKAKEMOD"]);
     }
 }

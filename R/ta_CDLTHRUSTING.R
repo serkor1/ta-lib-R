@@ -229,7 +229,7 @@ thrusting.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLTHRUSTING"),
+		pattern_name = label("Thrusting Pattern"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- plotly_object
@@ -287,7 +287,7 @@ thrusting.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLTHRUSTING"),
+		pattern_name = label("Thrusting Pattern"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- ggplot_object

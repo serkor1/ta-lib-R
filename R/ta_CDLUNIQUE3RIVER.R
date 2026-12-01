@@ -236,7 +236,7 @@ unique_3_river.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLUNIQUE3RIVER"),
+		pattern_name = label("Unique 3 River"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- plotly_object
@@ -294,7 +294,7 @@ unique_3_river.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLUNIQUE3RIVER"),
+		pattern_name = label("Unique 3 River"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- ggplot_object

@@ -98,6 +98,12 @@ before enabling on low-quality time series.}
 }
 }
 }
+\details{
+On a chart the two leading spans, and the cloud between them, are
+drawn \code{kijunPeriod} bars ahead of the bar that computed them. The
+x-axis is not extended, so the part of the cloud beyond the last
+bar is not drawn. The returned values themselves are not shifted.
+}
 \examples{
 ## load Bitcoin (BTC)
 ## series

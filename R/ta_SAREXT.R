@@ -360,9 +360,9 @@ extended_parabolic_stop_and_reverse.plotly <- function(
 			y = ~SAREXT,
 			type = "scatter",
 			mode = "markers",
-			color = colors,
 			marker = list(
-				size = 5,
+				symbol = "cross",
+				size = 6,
 				color = colors,
 				line = list(
 					color = "black",
@@ -452,10 +452,20 @@ extended_parabolic_stop_and_reverse.ggplot <- function(
 
 	## construct {ggplot2}-object
 	## splice:ggplot-assembly:start
-	## SAREXT is negative while short
+	## split the SAREXT by trend so each
+	## side gets its own colour; it is
+	## negative while short
+	bull <- constructed_indicator$SAREXT > 0
 	constructed_indicator$SAREXT <- abs(constructed_indicator$SAREXT)
-	layers <- list(
-		list(y = "SAREXT", geom = "point")
+	constructed_indicator$SAREXT_long <- ifelse(
+		bull,
+		constructed_indicator$SAREXT,
+		NA
+	)
+	constructed_indicator$SAREXT_short <- ifelse(
+		bull,
+		NA,
+		constructed_indicator$SAREXT
 	)
 	specification <- c(
 		startValue = startValue,
@@ -475,6 +485,22 @@ extended_parabolic_stop_and_reverse.ggplot <- function(
 			"%s = %g",
 			names(specification)[changed],
 			specification[changed]
+		)
+	)
+	layers <- list(
+		list(
+			y = "SAREXT_long",
+			geom = "point",
+			shape = 3,
+			name = paste(name, "Long"),
+			color = .chart_variables$bullish_body
+		),
+		list(
+			y = "SAREXT_short",
+			geom = "point",
+			shape = 3,
+			name = paste(name, "Short"),
+			color = .chart_variables$bearish_body
 		)
 	)
 	## splice:ggplot-assembly:end

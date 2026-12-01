@@ -358,6 +358,7 @@ extended_moving_average_convergence_divergence.plotly <- function(
 	name <- label("MACDEXT")
 
 	traces <- list(
+		plotly_line(0),
 		list(
 			y = ~MACDHist,
 			color = ~direction,
@@ -372,7 +373,8 @@ extended_moving_average_convergence_divergence.plotly <- function(
 		list(
 			y = ~MACDSignal,
 			inherit = FALSE,
-			name = label("Signal", signalPeriod, mapMaType(signalMa))
+			name = label("Signal", signalPeriod, mapMaType(signalMa)),
+			line = list(dash = "dash")
 		),
 		list(
 			y = ~MACD,
@@ -489,6 +491,7 @@ extended_moving_average_convergence_divergence.ggplot <- function(
 	constructed_indicator$direction <- constructed_indicator$MACDSignal >=
 		constructed_indicator$MACD
 	layers <- list(
+		ggplot_line(0),
 		list(
 			y = "MACDHist",
 			geom = "bar",
@@ -500,7 +503,8 @@ extended_moving_average_convergence_divergence.ggplot <- function(
 		),
 		list(
 			y = "MACDSignal",
-			name = label("Signal", signalPeriod, mapMaType(signalMa))
+			name = label("Signal", signalPeriod, mapMaType(signalMa)),
+			dash = TRUE
 		),
 		list(
 			y = "MACD",

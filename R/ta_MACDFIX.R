@@ -278,6 +278,7 @@ fixed_moving_average_convergence_divergence.plotly <- function(
 	name <- label("MACDFIX", signalPeriod)
 
 	traces <- list(
+		plotly_line(0),
 		list(
 			y = ~MACDHist,
 			color = ~direction,
@@ -292,7 +293,8 @@ fixed_moving_average_convergence_divergence.plotly <- function(
 		list(
 			y = ~MACDSignal,
 			inherit = FALSE,
-			name = label("Signal", signalPeriod)
+			name = label("Signal", signalPeriod),
+			line = list(dash = "dash")
 		),
 		list(
 			y = ~MACD,
@@ -393,6 +395,7 @@ fixed_moving_average_convergence_divergence.ggplot <- function(
 	constructed_indicator$direction <- constructed_indicator$MACDSignal >=
 		constructed_indicator$MACD
 	layers <- list(
+		ggplot_line(0),
 		list(
 			y = "MACDHist",
 			geom = "bar",
@@ -402,7 +405,11 @@ fixed_moving_average_convergence_divergence.ggplot <- function(
 				.chart_variables$bearish_body
 			)
 		),
-		list(y = "MACDSignal", name = label("Signal", signalPeriod)),
+		list(
+			y = "MACDSignal",
+			name = label("Signal", signalPeriod),
+			dash = TRUE
+		),
 		list(y = "MACD", name = label("MACD", 12, 26))
 	)
 	name <- label("MACDFIX", signalPeriod)

@@ -236,7 +236,7 @@ short_line.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLSHORTLINE"),
+		pattern_name = label("Short Line Candle"),
 		agnostic = TRUE
 	)
 	state[["main"]] <- plotly_object
@@ -294,7 +294,7 @@ short_line.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLSHORTLINE"),
+		pattern_name = label("Short Line Candle"),
 		agnostic = TRUE
 	)
 	state[["main"]] <- ggplot_object

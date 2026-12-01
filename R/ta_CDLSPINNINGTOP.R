@@ -236,8 +236,8 @@ spinning_top.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLSPINNINGTOP"),
-		agnostic = FALSE
+		pattern_name = label("Spinning Top"),
+		agnostic = TRUE
 	)
 	state[["main"]] <- plotly_object
 
@@ -294,8 +294,8 @@ spinning_top.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLSPINNINGTOP"),
-		agnostic = FALSE
+		pattern_name = label("Spinning Top"),
+		agnostic = TRUE
 	)
 	state[["main"]] <- ggplot_object
 

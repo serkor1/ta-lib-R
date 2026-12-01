@@ -229,7 +229,7 @@ engulfing.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLENGULFING"),
+		pattern_name = label("Engulfing Pattern"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- plotly_object
@@ -287,7 +287,7 @@ engulfing.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLENGULFING"),
+		pattern_name = label("Engulfing Pattern"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- ggplot_object

@@ -211,3 +211,227 @@ relative_volume.numeric <- function(
 
 	x
 }
+
+#' @usage NULL
+#' @aliases relative_volume
+#'
+#' @export
+relative_volume.plotly <- function(
+	x,
+	cols,
+	timePeriod = 20,
+	na.bridge = FALSE,
+	## splice:optional-plotly:start
+	## splice:optional-plotly:end
+	title,
+	...
+) {
+	## check that input value
+	## 'x' is <plotly>-object
+	assert_plotly_object(x)
+
+	## check that input value
+	## 'cols' is a <formula>-objet
+	if (!missing(cols)) {
+		assert_formula(cols)
+	}
+
+	## construct series from
+	## {plotly}-object
+	constructed_series <- series(
+		x = x,
+		formula = cols,
+		formula.default = ~volume,
+		...
+	)
+
+	## construct indicator
+	## from the series
+	constructed_indicator <- relative_volume(
+		x = constructed_series,
+		cols = rebuild_formula(
+			names(constructed_series)
+		),
+		timePeriod = timePeriod,
+		na.bridge = TRUE
+	)
+
+	## the constructed indicator
+	## always returns excpected
+	## columns which can be passed
+	## down to add_last_values()
+	values_to_extract <- colnames(constructed_indicator)
+
+	## add conditional idx
+	constructed_indicator[["idx"]] <- add_idx(
+		constructed_series
+	)
+
+	## construct {plotly}-object
+	## splice:plotly-assembly:start
+	## an all-zero-volume window gives +/-Inf or NaN,
+	## which has nothing to plot and breaks autoscaling
+	constructed_indicator$RVOL[!is.finite(constructed_indicator$RVOL)] <- NA
+
+	## bars below the 1.0 baseline traded
+	## less than their recent average
+	constructed_indicator$direction <- (constructed_indicator$RVOL < 1) %in%
+		TRUE
+
+	name <- label("RVOL", timePeriod)
+
+	traces <- list(
+		list(
+			y = ~RVOL,
+			color = ~direction,
+			colors = c(
+				"FALSE" = .chart_variables$bullish_body,
+				"TRUE" = .chart_variables$bearish_body
+			),
+			type = "bar",
+			mode = NULL,
+			showlegend = FALSE
+		),
+		plotly_line(1)
+	)
+	## splice:plotly-assembly:end
+
+	plotly_object <- add_last_value_ly(
+		build_plotly(
+			init = plotly_init(),
+			traces = traces,
+			decorators = get0(
+				x = "decorators",
+				ifnotfound = list()
+			),
+			name = get0(
+				x = "name",
+				ifnotfound = NULL
+			),
+			data = constructed_indicator,
+			title = if (missing(title)) {
+				"Relative Volume"
+			} else {
+				title
+			}
+		),
+		data = constructed_indicator[, values_to_extract, drop = FALSE],
+		values_to_extract = values_to_extract,
+		name = get0(x = "name", ifnotfound = NULL)
+	)
+
+	state <- .chart_state()
+	state$sub <- c(state$sub, list(plotly_object))
+
+	plotly_object
+}
+
+#' @usage NULL
+#' @aliases relative_volume
+#'
+#' @export
+relative_volume.ggplot <- function(
+	x,
+	cols,
+	timePeriod = 20,
+	na.bridge = FALSE,
+	title,
+	## splice:optional-ggplot:start
+	## splice:optional-ggplot:end
+	...
+) {
+	## check ggplot2 availability
+	assert_ggplot2()
+
+	## check that input value
+	## 'cols' is a <formula>-objet
+	if (!missing(cols)) {
+		assert_formula(cols)
+	}
+
+	## construct series from
+	## {ggplot}-object
+	constructed_series <- series(
+		x = x,
+		formula = cols,
+		formula.default = ~volume,
+		...
+	)
+
+	## construct indicator
+	## from the series
+	constructed_indicator <- relative_volume(
+		x = constructed_series,
+		cols = rebuild_formula(
+			names(constructed_series)
+		),
+		timePeriod = timePeriod,
+		na.bridge = TRUE
+	)
+
+	## the constructed indicator
+	## always returns expected
+	## columns which can be passed
+	## down to add_last_value_gg()
+	values_to_extract <- colnames(constructed_indicator)
+
+	## add conditional idx
+	constructed_indicator[["idx"]] <- add_idx(
+		constructed_series
+	)
+
+	## construct {ggplot2}-object
+	## splice:ggplot-assembly:start
+	## an all-zero-volume window gives +/-Inf or NaN,
+	## which has nothing to plot and breaks autoscaling
+	constructed_indicator$RVOL[!is.finite(constructed_indicator$RVOL)] <- NA
+
+	## bars below the 1.0 baseline traded
+	## less than their recent average
+	constructed_indicator$direction <- (constructed_indicator$RVOL < 1) %in%
+		TRUE
+
+	layers <- list(
+		list(
+			y = "RVOL",
+			geom = "bar",
+			direction = "direction",
+			colors = c(
+				.chart_variables$bullish_body,
+				.chart_variables$bearish_body
+			)
+		),
+		ggplot_line(1)
+	)
+	name <- label("RVOL", timePeriod)
+	## splice:ggplot-assembly:end
+
+	ggplot_object <- add_last_value_gg(
+		build_ggplot(
+			init = ggplot_init(),
+			layers = layers,
+			decorators = get0(
+				x = "decorators",
+				ifnotfound = list()
+			),
+			name = get0(
+				x = "name",
+				ifnotfound = NULL
+			),
+			data = constructed_indicator,
+			title = if (missing(title)) {
+				"Relative Volume"
+			} else {
+				title
+			}
+		),
+		data = constructed_indicator[, values_to_extract, drop = FALSE],
+		values_to_extract = values_to_extract,
+		name = get0(x = "name", ifnotfound = NULL)
+	)
+
+	state <- .chart_state()
+	state$sub <- c(state$sub, list(ggplot_object))
+
+	ggplot_object
+}

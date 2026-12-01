@@ -269,15 +269,10 @@ ratio_of_change.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	traces <- lapply(
-		setdiff(colnames(constructed_indicator), "idx"),
-		function(col) {
-			list(
-				y = stats::as.formula(
-					paste0("~", col)
-				)
-			)
-		}
+	## a ratio of 1 means no change
+	traces <- list(
+		plotly_line(1),
+		list(y = ~ROCR)
 	)
 	name <- label("ROCR", timePeriod)
 	## splice:plotly-assembly:end
@@ -368,9 +363,10 @@ ratio_of_change.ggplot <- function(
 
 	## construct {ggplot2}-object
 	## splice:ggplot-assembly:start
-	layers <- lapply(
-		setdiff(colnames(constructed_indicator), "idx"),
-		function(col) list(y = col)
+	## a ratio of 1 means no change
+	layers <- list(
+		ggplot_line(1),
+		list(y = "ROCR")
 	)
 	name <- label("ROCR", timePeriod)
 	## splice:ggplot-assembly:end

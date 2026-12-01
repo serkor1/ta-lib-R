@@ -236,8 +236,8 @@ closing_marubozu.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLCLOSINGMARUBOZU"),
-		agnostic = TRUE
+		pattern_name = label("Closing Marubozu"),
+		agnostic = FALSE
 	)
 	state[["main"]] <- plotly_object
 
@@ -294,8 +294,8 @@ closing_marubozu.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLCLOSINGMARUBOZU"),
-		agnostic = TRUE
+		pattern_name = label("Closing Marubozu"),
+		agnostic = FALSE
 	)
 	state[["main"]] <- ggplot_object
 

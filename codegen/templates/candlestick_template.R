@@ -20,7 +20,7 @@
 #' * If `TRUE`: `1` = identified pattern; `-1` = identified bearish pattern.
 #' * If `FALSE`: `100` = identified pattern; `-100` = identified bearish pattern.
 #' * `0` = no pattern.
-#'
+${CONFIRMATION_CODES}
 #' @template description
 #' @template candlestick
 ${FUN} <- function(

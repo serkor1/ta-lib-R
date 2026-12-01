@@ -258,9 +258,9 @@ parabolic_stop_and_reverse.plotly <- function(
 			y = ~SAR,
 			type = "scatter",
 			mode = "markers",
-			color = colors,
 			marker = list(
-				size = 5,
+				symbol = "cross",
+				size = 6,
 				color = colors,
 				line = list(
 					color = "black",
@@ -338,10 +338,42 @@ parabolic_stop_and_reverse.ggplot <- function(
 
 	## construct {ggplot2}-object
 	## splice:ggplot-assembly:start
-	layers <- list(
-		list(y = "SAR", geom = "point")
+	## split the SAR by trend so each
+	## side gets its own colour; the SAR
+	## sits below the low while long
+	bull <- constructed_indicator$SAR <
+		pmin(
+			as.numeric(constructed_series[[1L]]),
+			as.numeric(constructed_series[[2L]])
+		)
+	constructed_indicator$SAR_long <- ifelse(
+		bull,
+		constructed_indicator$SAR,
+		NA
 	)
+	constructed_indicator$SAR_short <- ifelse(
+		bull,
+		NA,
+		constructed_indicator$SAR
+	)
+
 	name <- label("SAR", accelerationFactor, afMaximum)
+	layers <- list(
+		list(
+			y = "SAR_long",
+			geom = "point",
+			shape = 3,
+			name = paste(name, "Long"),
+			color = .chart_variables$bullish_body
+		),
+		list(
+			y = "SAR_short",
+			geom = "point",
+			shape = 3,
+			name = paste(name, "Short"),
+			color = .chart_variables$bearish_body
+		)
+	)
 	## splice:ggplot-assembly:end
 
 	state <- .chart_state()

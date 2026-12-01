@@ -280,6 +280,7 @@ chande_momentum_oscillator.plotly <- function(
 
 	traces <- list(
 		plotly_line(lower_bound, nrow(constructed_indicator)),
+		plotly_line(0, nrow(constructed_indicator)),
 		plotly_line(upper_bound, nrow(constructed_indicator)),
 		list(
 			y = ~CMO,
@@ -332,6 +333,8 @@ chande_momentum_oscillator.ggplot <- function(
 	na.bridge = FALSE,
 	title,
 	## splice:optional-ggplot:start
+	lower_bound = -50,
+	upper_bound = 50,
 	## splice:optional-ggplot:end
 	...
 ) {
@@ -381,8 +384,9 @@ chande_momentum_oscillator.ggplot <- function(
 		function(p) add_limit_gg(p, c(-100, 100))
 	)
 	layers <- list(
-		ggplot_line(-50),
-		ggplot_line(50),
+		ggplot_line(lower_bound),
+		ggplot_line(0),
+		ggplot_line(upper_bound),
 		list(y = "CMO")
 	)
 	name <- label("CMO", timePeriod)

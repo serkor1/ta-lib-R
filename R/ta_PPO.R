@@ -304,6 +304,7 @@ percentage_price_oscillator.plotly <- function(
 	name <- label("PPO", fastPeriod, slowPeriod, mapMaType(maType))
 
 	traces <- list(
+		plotly_line(0),
 		list(y = ~PPO)
 	)
 	## splice:plotly-assembly:end

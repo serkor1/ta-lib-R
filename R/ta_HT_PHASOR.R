@@ -273,7 +273,8 @@ phasor_components.plotly <- function(
 			legendgroup = name,
 			legendgrouptitle = list(
 				text = name
-			)
+			),
+			line = list(dash = "dash")
 		)
 	)
 	## splice:plotly-assembly:end
@@ -364,7 +365,7 @@ phasor_components.ggplot <- function(
 	## splice:ggplot-assembly:start
 	layers <- list(
 		list(y = "InPhase", name = "InPhase"),
-		list(y = "Quadrature", name = "Quadrature")
+		list(y = "Quadrature", name = "Quadrature", dash = TRUE)
 	)
 	name <- label("HT_PHASOR")
 	## splice:ggplot-assembly:end

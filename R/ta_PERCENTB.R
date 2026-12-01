@@ -252,3 +252,233 @@ bollinger_bands_percent_b.numeric <- function(
 
 	x
 }
+
+#' @usage NULL
+#' @aliases bollinger_bands_percent_b
+#'
+#' @export
+bollinger_bands_percent_b.plotly <- function(
+	x,
+	cols,
+	timePeriod = 20,
+	deviationsUp = 2,
+	deviationsDown = 2,
+	maType = 0,
+	na.bridge = FALSE,
+	## splice:optional-plotly:start
+	lower_bound = 0.2,
+	upper_bound = 0.8,
+	## splice:optional-plotly:end
+	title,
+	...
+) {
+	## check that input value
+	## 'x' is <plotly>-object
+	assert_plotly_object(x)
+
+	## check that input value
+	## 'cols' is a <formula>-objet
+	if (!missing(cols)) {
+		assert_formula(cols)
+	}
+
+	## construct series from
+	## {plotly}-object
+	constructed_series <- series(
+		x = x,
+		formula = cols,
+		formula.default = ~close,
+		...
+	)
+
+	## construct indicator
+	## from the series
+	constructed_indicator <- bollinger_bands_percent_b(
+		x = constructed_series,
+		cols = rebuild_formula(
+			names(constructed_series)
+		),
+		timePeriod = timePeriod,
+		deviationsUp = deviationsUp,
+		deviationsDown = deviationsDown,
+		maType = maType,
+		na.bridge = TRUE
+	)
+
+	## the constructed indicator
+	## always returns excpected
+	## columns which can be passed
+	## down to add_last_values()
+	values_to_extract <- colnames(constructed_indicator)
+
+	## add conditional idx
+	constructed_indicator[["idx"]] <- add_idx(
+		constructed_series
+	)
+
+	## construct {plotly}-object
+	## splice:plotly-assembly:start
+	name <- label(
+		"PERCENTB",
+		timePeriod,
+		deviationsUp,
+		deviationsDown,
+		mapMaType(maType)
+	)
+
+	## 0 and 1 are the lower and upper band, 0.5 the
+	## middle band; the axis stays free as price
+	## routinely closes outside the bands
+	traces <- list(
+		plotly_line(0),
+		plotly_line(lower_bound),
+		plotly_line(0.5),
+		plotly_line(upper_bound),
+		plotly_line(1),
+		list(y = ~PERCENTB)
+	)
+	## splice:plotly-assembly:end
+
+	plotly_object <- add_last_value_ly(
+		build_plotly(
+			init = plotly_init(),
+			traces = traces,
+			decorators = get0(
+				x = "decorators",
+				ifnotfound = list()
+			),
+			name = get0(
+				x = "name",
+				ifnotfound = NULL
+			),
+			data = constructed_indicator,
+			title = if (missing(title)) {
+				"Bollinger Bands %B"
+			} else {
+				title
+			}
+		),
+		data = constructed_indicator[, values_to_extract, drop = FALSE],
+		values_to_extract = values_to_extract,
+		name = get0(x = "name", ifnotfound = NULL)
+	)
+
+	state <- .chart_state()
+	state$sub <- c(state$sub, list(plotly_object))
+
+	plotly_object
+}
+
+#' @usage NULL
+#' @aliases bollinger_bands_percent_b
+#'
+#' @export
+bollinger_bands_percent_b.ggplot <- function(
+	x,
+	cols,
+	timePeriod = 20,
+	deviationsUp = 2,
+	deviationsDown = 2,
+	maType = 0,
+	na.bridge = FALSE,
+	title,
+	## splice:optional-ggplot:start
+	lower_bound = 0.2,
+	upper_bound = 0.8,
+	## splice:optional-ggplot:end
+	...
+) {
+	## check ggplot2 availability
+	assert_ggplot2()
+
+	## check that input value
+	## 'cols' is a <formula>-objet
+	if (!missing(cols)) {
+		assert_formula(cols)
+	}
+
+	## construct series from
+	## {ggplot}-object
+	constructed_series <- series(
+		x = x,
+		formula = cols,
+		formula.default = ~close,
+		...
+	)
+
+	## construct indicator
+	## from the series
+	constructed_indicator <- bollinger_bands_percent_b(
+		x = constructed_series,
+		cols = rebuild_formula(
+			names(constructed_series)
+		),
+		timePeriod = timePeriod,
+		deviationsUp = deviationsUp,
+		deviationsDown = deviationsDown,
+		maType = maType,
+		na.bridge = TRUE
+	)
+
+	## the constructed indicator
+	## always returns expected
+	## columns which can be passed
+	## down to add_last_value_gg()
+	values_to_extract <- colnames(constructed_indicator)
+
+	## add conditional idx
+	constructed_indicator[["idx"]] <- add_idx(
+		constructed_series
+	)
+
+	## construct {ggplot2}-object
+	## splice:ggplot-assembly:start
+	## 0 and 1 are the lower and upper band, 0.5 the
+	## middle band; the axis stays free as price
+	## routinely closes outside the bands
+	layers <- list(
+		ggplot_line(0),
+		ggplot_line(lower_bound),
+		ggplot_line(0.5),
+		ggplot_line(upper_bound),
+		ggplot_line(1),
+		list(y = "PERCENTB")
+	)
+	name <- label(
+		"PERCENTB",
+		timePeriod,
+		deviationsUp,
+		deviationsDown,
+		mapMaType(maType)
+	)
+	## splice:ggplot-assembly:end
+
+	ggplot_object <- add_last_value_gg(
+		build_ggplot(
+			init = ggplot_init(),
+			layers = layers,
+			decorators = get0(
+				x = "decorators",
+				ifnotfound = list()
+			),
+			name = get0(
+				x = "name",
+				ifnotfound = NULL
+			),
+			data = constructed_indicator,
+			title = if (missing(title)) {
+				"Bollinger Bands %B"
+			} else {
+				title
+			}
+		),
+		data = constructed_indicator[, values_to_extract, drop = FALSE],
+		values_to_extract = values_to_extract,
+		name = get0(x = "name", ifnotfound = NULL)
+	)
+
+	state <- .chart_state()
+	state$sub <- c(state$sub, list(ggplot_object))
+
+	ggplot_object
+}

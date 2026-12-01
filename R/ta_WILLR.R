@@ -179,8 +179,8 @@ williams_oscillator.plotly <- function(
 	timePeriod = 14,
 	na.bridge = FALSE,
 	## splice:optional-plotly:start
-	lower_bound = -20,
-	upper_bound = -80,
+	lower_bound = -80,
+	upper_bound = -20,
 	## splice:optional-plotly:end
 	title,
 	...
@@ -235,8 +235,8 @@ williams_oscillator.plotly <- function(
 	)
 
 	traces <- list(
-		plotly_line(lower_bound, nrow(constructed_indicator), dash = TRUE),
-		plotly_line(upper_bound, nrow(constructed_indicator), dash = TRUE),
+		plotly_line(lower_bound),
+		plotly_line(upper_bound),
 		list(y = ~WILLR)
 	)
 	## splice:plotly-assembly:end
@@ -282,6 +282,8 @@ williams_oscillator.ggplot <- function(
 	na.bridge = FALSE,
 	title,
 	## splice:optional-ggplot:start
+	lower_bound = -80,
+	upper_bound = -20,
 	## splice:optional-ggplot:end
 	...
 ) {
@@ -331,8 +333,8 @@ williams_oscillator.ggplot <- function(
 		function(p) add_limit_gg(p, c(-100, 0))
 	)
 	layers <- list(
-		ggplot_line(-20),
-		ggplot_line(-80),
+		ggplot_line(lower_bound),
+		ggplot_line(upper_bound),
 		list(y = "WILLR")
 	)
 	name <- label("WILLR", timePeriod)

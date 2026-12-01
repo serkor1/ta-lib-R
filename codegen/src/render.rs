@@ -480,6 +480,16 @@ pub fn render_indicator(f: &MetaData, t: &Templates) -> String {
         String::new()
     };
 
+    // the pattern-code docs of the candlestick template: patterns
+    // flagged 'Pattern Confirm' (HIKKAKE, HIKKAKEMOD) also emit
+    // +-200 on the bar confirming an earlier pattern. Always a full
+    // roxygen line, so the block stays contiguous
+    let confirmation_codes = if f.has_output_flag("Pattern Confirm") {
+        "#' * `2` / `-2` (`200` / `-200` if `FALSE`) = the bar confirms the most recent earlier bullish / bearish pattern.\n#'"
+    } else {
+        "#'"
+    };
+
     let fill = |template: &str| {
         render_camel(template, has_camel)
             .replace("${FUN}", fun)
@@ -511,7 +521,8 @@ pub fn render_indicator(f: &MetaData, t: &Templates) -> String {
             .replace("${SPEC_FIELDS}", &spec_fields)
             .replace("${MA_TYPE}", ma_index.unwrap_or("-1L"))
             .replace("${CARGS}", &cargs)
-            .replace("${AGNOSTIC}", agnostic(&f.indicator))
+            .replace("${AGNOSTIC}", agnostic(f))
+            .replace("${CONFIRMATION_CODES}", confirmation_codes)
     };
 
     // both chart methods from one dual-backend template,
@@ -843,13 +854,19 @@ tail
         assert!(!rendered.contains(",,"));
         assert!(!rendered.contains("${"), "unreplaced placeholder");
 
-        // CDLDOJI is OHLC order agnostic
+        // CDLDOJI carries no 'Pattern Bull Bear' output flag: its
+        // markers are neutral and labelled by the title
         assert!(rendered.contains("doji.plotly <- function("));
         assert!(rendered.contains("doji.ggplot <- function("));
         assert!(rendered.contains("pattern_ly("));
         assert!(rendered.contains("pattern_gg("));
         assert!(rendered.contains("agnostic = TRUE"));
-        assert!(rendered.contains("pattern_name = label(\"CDLDOJI\"),"));
+        assert!(rendered.contains("pattern_name = label(\"Doji\"),"));
+
+        // no 'Pattern Confirm' flag: the pattern codes
+        // document no confirmation level
+        assert!(rendered.contains("#' * `0` = no pattern.\n#'\n#' @template description"));
+        assert!(!rendered.contains("confirms"));
 
         // the candlestick template carries a
         // lookback but no numeric method
@@ -965,6 +982,13 @@ tail
             "constructed_series[[1]],\n\t\tas.double(fastLimit),\n\t\tas.double(slowLimit)"
         ));
 
+        // outputs besides the MA itself (MAMA: FAMA) are drawn
+        // dashed with their own specification label
+        assert!(mama.contains("c(\"MAMA\", \"idx\")"));
+        assert!(mama.contains("name = label(column, fastLimit, slowLimit),"));
+        assert!(mama.contains("line = list(dash = \"dash\"),"));
+        assert!(mama.contains("dash = TRUE"));
+
         // every optional input beyond timePeriod/penetration is
         // documented with type, description and default
         let macd = render("MACD");
@@ -1027,15 +1051,25 @@ tail
         assert!(correl.contains("as.double(x),\n\t\tas.double(y),\n\t\tas.integer(timePeriod)"));
         assert!(correl.contains("x = x,\n\t\ty = y,"));
 
-        // candlesticks: the agnostic flag comes
-        // from AGNOSTIC_PATTERNS
+        // candlesticks: the agnostic flag comes from
+        // the 'Pattern Bull Bear' output flag
         assert!(render("CDLDOJI").contains("agnostic = TRUE"));
+        assert!(render("CDLSPINNINGTOP").contains("agnostic = TRUE"));
         assert!(render("CDLHAMMER").contains("agnostic = FALSE"));
+        assert!(render("CDLPIERCING").contains("agnostic = FALSE"));
 
-        // pattern markers carry their specification
+        // pattern markers carry their title and specification
         assert!(
             render("CDLMORNINGSTAR")
-                .contains("pattern_name = label(\"CDLMORNINGSTAR\", penetration),")
+                .contains("pattern_name = label(\"Morning Star\", penetration),")
         );
+
+        // the hikkake patterns document their +-200 confirmations
+        let hikkake = render("CDLHIKKAKE");
+        assert!(hikkake.contains(
+            "#' * `0` = no pattern.\n#' * `2` / `-2` (`200` / `-200` if `FALSE`) = the bar confirms the most recent earlier bullish / bearish pattern.\n#'\n#' @template description"
+        ));
+        assert!(render("CDLHIKKAKEMOD").contains("the bar confirms"));
+        assert!(!render("CDLENGULFING").contains("the bar confirms"));
     }
 }

@@ -221,6 +221,7 @@ balance_of_power.plotly <- function(
 	)
 
 	traces <- list(
+		plotly_line(0),
 		list(
 			y = ~BOP,
 			legendgroup = name,
@@ -319,6 +320,7 @@ balance_of_power.ggplot <- function(
 		function(p) add_limit_gg(p, c(-1, 1))
 	)
 	layers <- list(
+		ggplot_line(0),
 		list(y = "BOP")
 	)
 	name <- label("BOP")

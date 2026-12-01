@@ -327,13 +327,35 @@ mesa_adaptive_moving_average.plotly <- function(
 	state <- .chart_state()
 	plotly_object <- build_plotly(
 		init = state[["main"]],
-		traces = list(
+		traces = c(
 			list(
-				y = ~MAMA,
-				legendgroup = "MovingAverage",
-				legendgrouptitle = list(
-					text = "Moving Averages"
+				list(
+					y = ~MAMA,
+					legendgroup = "MovingAverage",
+					legendgrouptitle = list(
+						text = "Moving Averages"
+					)
 				)
+			),
+			## outputs besides the moving
+			## average itself, eg FAMA,
+			## are drawn dashed
+			lapply(
+				setdiff(
+					names(constructed_indicator),
+					c("MAMA", "idx")
+				),
+				function(column) {
+					list(
+						y = stats::as.formula(paste0("~", column)),
+						name = label(column, fastLimit, slowLimit),
+						line = list(dash = "dash"),
+						legendgroup = "MovingAverage",
+						legendgrouptitle = list(
+							text = "Moving Averages"
+						)
+					)
+				}
 			)
 		),
 		name = label("MAMA", fastLimit, slowLimit),
@@ -398,9 +420,27 @@ mesa_adaptive_moving_average.ggplot <- function(
 	state <- .chart_state()
 	ggplot_object <- build_ggplot(
 		init = state[["main"]],
-		layers = list(
+		layers = c(
 			list(
-				y = "MAMA"
+				list(
+					y = "MAMA"
+				)
+			),
+			## outputs besides the moving
+			## average itself, eg FAMA,
+			## are drawn dashed
+			lapply(
+				setdiff(
+					names(constructed_indicator),
+					c("MAMA", "idx")
+				),
+				function(column) {
+					list(
+						y = column,
+						name = label(column, fastLimit, slowLimit),
+						dash = TRUE
+					)
+				}
 			)
 		),
 		name = label("MAMA", fastLimit, slowLimit),

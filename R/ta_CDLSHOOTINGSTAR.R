@@ -236,8 +236,8 @@ shooting_star.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLSHOOTINGSTAR"),
-		agnostic = TRUE
+		pattern_name = label("Shooting Star"),
+		agnostic = FALSE
 	)
 	state[["main"]] <- plotly_object
 
@@ -294,8 +294,8 @@ shooting_star.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLSHOOTINGSTAR"),
-		agnostic = TRUE
+		pattern_name = label("Shooting Star"),
+		agnostic = FALSE
 	)
 	state[["main"]] <- ggplot_object
 

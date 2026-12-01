@@ -236,7 +236,7 @@ matching_low.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLMATCHINGLOW"),
+		pattern_name = label("Matching Low"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- plotly_object
@@ -294,7 +294,7 @@ matching_low.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = label("CDLMATCHINGLOW"),
+		pattern_name = label("Matching Low"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- ggplot_object

@@ -217,3 +217,89 @@ testthat::test_that(desc = 'Lookback equivalence', code = {
 		expected = talib:::williams_accumulation_distribution_lookback
 	)
 })
+
+## <plotly>-method checks for <data.frame>
+## and <matrix>
+##
+## <data.frame> checks
+testthat::test_that(desc = '<plotly>-methods for <data.frame>', code = {
+	## check that williams_accumulation_distribution can
+	## use <plotly> without any issues
+	output <- testthat::expect_no_error(
+		{
+			chart(BTC)
+			indicator(williams_accumulation_distribution)
+		}
+	)
+
+	## check that the output
+	## is a <plotly>-object
+	testthat::expect_true(
+		inherits(output, "plotly")
+	)
+})
+
+## <matrix> checks
+testthat::test_that(desc = '<plotly>-methods for <matrix>', code = {
+	## check that williams_accumulation_distribution can
+	## use <plotly> without any issues
+	output <- testthat::expect_no_error(
+		{
+			chart(SPY)
+			indicator(williams_accumulation_distribution)
+		}
+	)
+
+	## check that the output
+	## is a <plotly>-object
+	testthat::expect_true(
+		inherits(output, "plotly")
+	)
+})
+
+## <ggplot>-method checks for <data.frame>
+## and <matrix>
+##
+## <data.frame> checks
+testthat::test_that(desc = '<ggplot>-methods for <data.frame>', code = {
+	testthat::skip_if_not_installed("ggplot2")
+
+	## check that williams_accumulation_distribution can
+	## use <ggplot> without any issues
+	output <- testthat::expect_no_error(
+		{
+			options(talib.chart.backend = "ggplot2")
+			on.exit(options(talib.chart.backend = "plotly"))
+			chart(BTC)
+			indicator(williams_accumulation_distribution)
+		}
+	)
+
+	## check that the output
+	## is a <gg>-object or <talib_chart>
+	testthat::expect_true(
+		inherits(output, "gg") || inherits(output, "talib_chart")
+	)
+})
+
+## <matrix> checks
+testthat::test_that(desc = '<ggplot>-methods for <matrix>', code = {
+	testthat::skip_if_not_installed("ggplot2")
+
+	## check that williams_accumulation_distribution can
+	## use <ggplot> without any issues
+	output <- testthat::expect_no_error(
+		{
+			options(talib.chart.backend = "ggplot2")
+			on.exit(options(talib.chart.backend = "plotly"))
+			chart(SPY)
+			indicator(williams_accumulation_distribution)
+		}
+	)
+
+	## check that the output
+	## is a <gg>-object or <talib_chart>
+	testthat::expect_true(
+		inherits(output, "gg") || inherits(output, "talib_chart")
+	)
+})

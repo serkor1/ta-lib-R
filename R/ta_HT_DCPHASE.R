@@ -258,14 +258,12 @@ dominant_cycle_phase.plotly <- function(
 
 	decorators <- list()
 
+	## 90 and 270 degrees mark the
+	## cycle high and low respectively
 	traces <- list(
-		list(
-			y = ~HT_DCPHASE,
-			legendgroup = name,
-			legendgrouptitle = list(
-				text = "Hilbert Transform - Dominant Cycle Phase"
-			)
-		)
+		plotly_line(90),
+		plotly_line(270),
+		list(y = ~HT_DCPHASE)
 	)
 	## splice:plotly-assembly:end
 
@@ -353,9 +351,17 @@ dominant_cycle_phase.ggplot <- function(
 
 	## construct {ggplot2}-object
 	## splice:ggplot-assembly:start
-	layers <- lapply(
-		setdiff(colnames(constructed_indicator), "idx"),
-		function(col) list(y = col)
+	## 90 and 270 degrees mark the
+	## cycle high and low respectively
+	layers <- c(
+		list(
+			ggplot_line(90),
+			ggplot_line(270)
+		),
+		lapply(
+			setdiff(colnames(constructed_indicator), "idx"),
+			function(col) list(y = col)
+		)
 	)
 	name <- label("HT_DCPHASE")
 	## splice:ggplot-assembly:end

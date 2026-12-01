@@ -283,6 +283,8 @@ money_flow_index.ggplot <- function(
 	na.bridge = FALSE,
 	title,
 	## splice:optional-ggplot:start
+	lower_bound = 20,
+	upper_bound = 80,
 	## splice:optional-ggplot:end
 	...
 ) {
@@ -332,8 +334,8 @@ money_flow_index.ggplot <- function(
 		function(p) add_limit_gg(p, c(0, 100))
 	)
 	layers <- list(
-		ggplot_line(20),
-		ggplot_line(80),
+		ggplot_line(lower_bound),
+		ggplot_line(upper_bound),
 		list(y = "MFI")
 	)
 	name <- label("MFI", timePeriod)
