@@ -55,8 +55,13 @@ def main(input_csv, output_dir):
         with open(output_dir / f"{name}.csv", "w", newline="") as file:
             writer = csv.writer(file)
             writer.writerow(function.output_names)
-            for row in zip(*outputs):
-                writer.writerow([fmt(value) for value in row])
+            for index, row in enumerate(zip(*outputs)):
+                # integer outputs cannot hold NaN, so upstream leaves
+                # the lookback rows as 0 - write them as NA instead
+                if index < function.lookback:
+                    writer.writerow(["NA"] * len(row))
+                else:
+                    writer.writerow([fmt(value) for value in row])
 
     print(f"wrote {len(talib.get_functions()) - len(skipped)} files to {output_dir}")
     for line in skipped:
