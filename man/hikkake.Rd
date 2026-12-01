@@ -41,6 +41,7 @@ Pattern codes depend on \code{options(talib.normalize)}:
 \item If \code{TRUE}: \code{1} = identified pattern; \code{-1} = identified bearish pattern.
 \item If \code{FALSE}: \code{100} = identified pattern; \code{-100} = identified bearish pattern.
 \item \code{0} = no pattern.
+\item \code{2} / \code{-2} (\code{200} / \code{-200} if \code{FALSE}) = the bar confirms the most recent earlier bullish / bearish pattern.
 }
 }
 \description{
