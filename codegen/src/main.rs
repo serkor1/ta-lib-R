@@ -12,7 +12,6 @@ mod c_header;
 mod metadata;
 mod render;
 mod tables;
-mod testthat;
 
 use std::fs;
 
@@ -53,11 +52,5 @@ fn main() {
         }
 
         fs::write(path, rendered).expect("write R wrapper");
-
-        fs::write(
-            format!("tests/testthat/test-ta_{}.R", f.indicator),
-            testthat::render_test(&f),
-        )
-        .expect("write unit test");
     }
 }
