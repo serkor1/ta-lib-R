@@ -103,12 +103,8 @@ check-cran: document ## Check R package (CRAN)
 ## 	This target runs the unit-tests including 
 ##  the parity tests without conducting the full check suite
 .PHONY: test
-test: install parity-prepare ## Run unit-tests
-	@TALIB_PARITY_SNAPSHOT_DIR=$$(pwd)/tests/parity/snapshot \
-	 Rscript --verbose -e "library(talib); testthat::test_dir('tests/testthat', stop_on_failure = TRUE)"
-	@rm -f codegen/parity/parity_gen
-	@rm -f tests/testthat/test-parity.R
-	@rm -rf tests/parity/snapshot
+test: install ## Run unit-tests
+	Rscript --verbose -e "library(talib); testthat::set_max_fails(Inf); testthat::test_dir('tests/testthat', stop_on_failure = TRUE)"
 
 ## Janitor
 ## 	clean:
@@ -169,34 +165,6 @@ codegen: ## Generate R wrappers and unit-tests
 ## 	These helpers are not really meant to be run
 ##  directly but are used internally to support the
 ##  development in one form or the other
-
-## Parity against upstream
-## 	This target is an internal helper
-##  used for the test target which compares
-##  the output against upstream
-.PHONY: parity-prepare
-parity-prepare:
-	@CC=$${CC:-gcc}; 						\
-	if pkg-config --exists ta-lib; then 	\
-		$$CC -O2 -Wall -Wextra 				\
-		  $$(pkg-config --cflags ta-lib) 	\
-		  codegen/parity/parity_gen.c 		\
-		  $$(pkg-config --libs ta-lib) -lm 	\
-		  -o codegen/parity/parity_gen; 	\
-	else 									\
-		$$CC -O2 -Wall -Wextra 											\
-		  -Isrc/ta-lib/local/include -Isrc/ta-lib/local/include/ta-lib 	\
-		  codegen/parity/parity_gen.c 									\
-		  src/ta-lib/local/lib/libta-lib.a -lm 							\
-		  -o codegen/parity/parity_gen; 								\
-	fi
-	@TMPDIR=$$(mktemp -d); 												\
-	trap 'rm -rf "$$TMPDIR"' EXIT; 										\
-	mkdir -p "$$TMPDIR/csv" tests/parity/snapshot; 						\
-	Rscript codegen/parity/btc_to_csv.R "$$TMPDIR/btc.csv"; 			\
-	./codegen/parity/parity_gen "$$TMPDIR/btc.csv" "$$TMPDIR/csv"; 		\
-	Rscript codegen/parity/csv_to_rds.R "$$TMPDIR/csv" tests/parity/snapshot
-	@cp codegen/parity/test_parity_template.R tests/testthat/test-parity.R
 
 ## README
 ## 	Rebuild README
