@@ -216,6 +216,11 @@ build_ggplot <- function(
 	## to avoid duplicate scale errors
 	has_fill_scale <- FALSE
 
+	## track whether any layer maps the colour aesthetic;
+	## bars are filled instead, so a chart made of bars
+	## only has nothing for a colour scale to match
+	has_colour_layer <- FALSE
+
 	for (layer in layers) {
 		if (inherits(layer, "ggplot_line")) {
 			## horizontal reference line
@@ -353,6 +358,10 @@ build_ggplot <- function(
 				## mirrors plotly's line = list(dash = "dash")
 				line_type <- if (isTRUE(layer$dash)) "dashed" else "solid"
 
+				if (geom %in% c("line", "step", "point")) {
+					has_colour_layer <- TRUE
+				}
+
 				if (geom == "line") {
 					p <- p +
 						ggplot2::geom_line(
@@ -456,7 +465,7 @@ build_ggplot <- function(
 	state$color_idx <- color_idx
 
 	## add colour scale for legend entries
-	if (length(color_map) > 0L) {
+	if (length(color_map) > 0L && has_colour_layer) {
 		## remove existing colour scale to
 		## avoid ggplot2 replacement warning
 		p$scales$scales <- Filter(
