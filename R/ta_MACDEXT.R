@@ -355,12 +355,7 @@ extended_moving_average_convergence_divergence.plotly <- function(
 		constructed_indicator$MACD
 
 	## construct plotly object
-	name <- sprintf(
-		"MACD(%d, %d, %d)",
-		fastPeriod,
-		slowPeriod,
-		signalPeriod
-	)
+	name <- label("MACDEXT")
 
 	traces <- list(
 		list(
@@ -377,18 +372,17 @@ extended_moving_average_convergence_divergence.plotly <- function(
 		list(
 			y = ~MACDSignal,
 			inherit = FALSE,
-			name = sprintf(
-				fmt = "Signal(%d)",
-				signalPeriod
-			)
+			name = label("Signal", signalPeriod, mapMaType(signalMa))
 		),
 		list(
 			y = ~MACD,
 			inherit = FALSE,
-			name = sprintf(
-				fmt = "MACD(%d, %d)",
+			name = label(
+				"MACD",
 				fastPeriod,
-				slowPeriod
+				mapMaType(fastMa),
+				slowPeriod,
+				mapMaType(slowMa)
 			)
 		)
 	)
@@ -504,10 +498,22 @@ extended_moving_average_convergence_divergence.ggplot <- function(
 				.chart_variables$bearish_body
 			)
 		),
-		list(y = "MACDSignal", name = sprintf("Signal(%d)", signalPeriod)),
-		list(y = "MACD", name = sprintf("MACD(%d, %d)", fastPeriod, slowPeriod))
+		list(
+			y = "MACDSignal",
+			name = label("Signal", signalPeriod, mapMaType(signalMa))
+		),
+		list(
+			y = "MACD",
+			name = label(
+				"MACD",
+				fastPeriod,
+				mapMaType(fastMa),
+				slowPeriod,
+				mapMaType(slowMa)
+			)
+		)
 	)
-	name <- sprintf("MACD(%d, %d, %d)", fastPeriod, slowPeriod, signalPeriod)
+	name <- label("MACDEXT")
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

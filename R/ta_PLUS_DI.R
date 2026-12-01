@@ -226,7 +226,7 @@ plus_directional_indicator.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- sprintf("+DI(%d)", timePeriod)
+	name <- label("PLUS_DI", timePeriod)
 
 	traces <- list(
 		list(y = ~PLUS_DI)
@@ -323,7 +323,7 @@ plus_directional_indicator.ggplot <- function(
 		setdiff(colnames(constructed_indicator), "idx"),
 		function(col) list(y = col)
 	)
-	name <- sprintf("+DI(%d)", timePeriod)
+	name <- label("PLUS_DI", timePeriod)
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

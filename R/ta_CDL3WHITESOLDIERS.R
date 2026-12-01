@@ -236,7 +236,7 @@ three_white_soldiers.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "three_white_soldiers",
+		pattern_name = label("CDL3WHITESOLDIERS"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- plotly_object
@@ -294,7 +294,7 @@ three_white_soldiers.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "three_white_soldiers",
+		pattern_name = label("CDL3WHITESOLDIERS"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- ggplot_object

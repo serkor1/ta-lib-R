@@ -272,7 +272,7 @@ chande_momentum_oscillator.plotly <- function(
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
 
-	name <- sprintf("CMO(%d)", timePeriod)
+	name <- label("CMO", timePeriod)
 
 	decorators <- list(
 		function(p) add_limit_ly(p, y_range = c(-100, 100))
@@ -283,7 +283,6 @@ chande_momentum_oscillator.plotly <- function(
 		plotly_line(upper_bound, nrow(constructed_indicator)),
 		list(
 			y = ~CMO,
-			name = "CMO",
 			legendgroup = name,
 			legendgrouptitle = list(
 				text = name
@@ -386,7 +385,7 @@ chande_momentum_oscillator.ggplot <- function(
 		ggplot_line(50),
 		list(y = "CMO")
 	)
-	name <- sprintf("CMO(%d)", timePeriod)
+	name <- label("CMO", timePeriod)
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

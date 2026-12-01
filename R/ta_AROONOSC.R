@@ -225,15 +225,15 @@ aroon_oscillator.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- sprintf("AroonOsc(%d)", timePeriod)
+	name <- label("AROONOSC", timePeriod)
 
 	decorators <- list(
-		function(p) add_limit_ly(p, y_range = c(0, 100))
+		function(p) add_limit_ly(p, y_range = c(-100, 100))
 	)
 
 	traces <- list(
 		plotly_line(0, nrow(constructed_indicator)),
-		list(y = ~AROONOSC, name = "AroonOscillator")
+		list(y = ~AROONOSC)
 	)
 	## splice:plotly-assembly:end
 
@@ -330,7 +330,7 @@ aroon_oscillator.ggplot <- function(
 		ggplot_line(0),
 		list(y = "AROONOSC")
 	)
-	name <- sprintf("AroonOsc(%d)", timePeriod)
+	name <- label("AROONOSC", timePeriod)
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

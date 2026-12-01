@@ -214,7 +214,7 @@ chaikin_accumulation_distribution_line.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- sprintf("AD")
+	name <- label("AD")
 	decorators <- list()
 	traces <- list(
 		list(y = ~AD)
@@ -309,7 +309,7 @@ chaikin_accumulation_distribution_line.ggplot <- function(
 		setdiff(colnames(constructed_indicator), "idx"),
 		function(col) list(y = col)
 	)
-	name <- "AD"
+	name <- label("AD")
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

@@ -1,8 +1,8 @@
 #' @export
 #' @family Rolling Statistics
 #'
-#' @title Pearson&apos;s Correlation Coefficient (r)
-#' @templateVar .title Pearson&apos;s Correlation Coefficient (r)
+#' @title Pearson's Correlation Coefficient (r)
+#' @templateVar .title Pearson's Correlation Coefficient (r)
 #' @templateVar .author Serkan Korkmaz
 #' @templateVar .fun rolling_correlation
 #'

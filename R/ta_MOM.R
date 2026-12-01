@@ -262,10 +262,7 @@ momentum.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- sprintf(
-		"MOM(%d)",
-		timePeriod
-	)
+	name <- label("MOM", timePeriod)
 
 	traces <- list(
 		list(y = ~MOM)
@@ -362,7 +359,7 @@ momentum.ggplot <- function(
 		setdiff(colnames(constructed_indicator), "idx"),
 		function(col) list(y = col)
 	)
-	name <- sprintf("MOM(%d)", timePeriod)
+	name <- label("MOM", timePeriod)
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

@@ -218,12 +218,11 @@ positive_volume_index.plotly <- function(
 			list(
 				y = stats::as.formula(
 					paste0("~", col)
-				),
-				name = col
+				)
 			)
 		}
 	)
-	name <- "PVI"
+	name <- label("PVI")
 	## splice:plotly-assembly:end
 
 	plotly_object <- add_last_value_ly(
@@ -314,7 +313,7 @@ positive_volume_index.ggplot <- function(
 		setdiff(colnames(constructed_indicator), "idx"),
 		function(col) list(y = col)
 	)
-	name <- "PVI"
+	name <- label("PVI")
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

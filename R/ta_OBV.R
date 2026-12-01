@@ -212,7 +212,7 @@ on_balance_volume.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- "OBV"
+	name <- label("OBV")
 	traces <- list(list(y = ~OBV))
 	## splice:plotly-assembly:end
 
@@ -304,7 +304,7 @@ on_balance_volume.ggplot <- function(
 		setdiff(colnames(constructed_indicator), "idx"),
 		function(col) list(y = col)
 	)
-	name <- "OBV"
+	name <- label("OBV")
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

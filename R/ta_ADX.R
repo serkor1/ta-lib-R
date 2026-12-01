@@ -229,10 +229,7 @@ average_directional_movement_index.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- sprintf(
-		"ADX(%d)",
-		timePeriod
-	)
+	name <- label("ADX", timePeriod)
 
 	decorators <- list(
 		function(p) add_limit_ly(p, y_range = c(0, 100))
@@ -341,7 +338,7 @@ average_directional_movement_index.ggplot <- function(
 		ggplot_line(75),
 		list(y = "ADX")
 	)
-	name <- sprintf("ADX(%d)", timePeriod)
+	name <- label("ADX", timePeriod)
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

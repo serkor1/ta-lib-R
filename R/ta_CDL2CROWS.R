@@ -236,7 +236,7 @@ two_crows.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "two_crows",
+		pattern_name = label("CDL2CROWS"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- plotly_object
@@ -294,7 +294,7 @@ two_crows.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "two_crows",
+		pattern_name = label("CDL2CROWS"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- ggplot_object

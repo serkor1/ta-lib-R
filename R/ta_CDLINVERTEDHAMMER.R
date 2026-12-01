@@ -236,7 +236,7 @@ inverted_hammer.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "inverted_hammer",
+		pattern_name = label("CDLINVERTEDHAMMER"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- plotly_object
@@ -294,7 +294,7 @@ inverted_hammer.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "inverted_hammer",
+		pattern_name = label("CDLINVERTEDHAMMER"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- ggplot_object

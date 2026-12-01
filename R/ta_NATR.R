@@ -226,7 +226,7 @@ normalized_average_true_range.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- sprintf("NATR(%d)", timePeriod)
+	name <- label("NATR", timePeriod)
 	traces <- list(
 		list(y = ~NATR)
 	)
@@ -322,7 +322,7 @@ normalized_average_true_range.ggplot <- function(
 		setdiff(colnames(constructed_indicator), "idx"),
 		function(col) list(y = col)
 	)
-	name <- sprintf("NATR(%d)", timePeriod)
+	name <- label("NATR", timePeriod)
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

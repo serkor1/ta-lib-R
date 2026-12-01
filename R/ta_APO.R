@@ -301,11 +301,7 @@ absolute_price_oscillator.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- sprintf(
-		"APO(%d, %d)",
-		slowPeriod,
-		fastPeriod
-	)
+	name <- label("APO", fastPeriod, slowPeriod, mapMaType(maType))
 
 	decorators <- list()
 
@@ -409,7 +405,7 @@ absolute_price_oscillator.ggplot <- function(
 		ggplot_line(0),
 		list(y = "APO")
 	)
-	name <- sprintf("APO(%d, %d)", slowPeriod, fastPeriod)
+	name <- label("APO", fastPeriod, slowPeriod, mapMaType(maType))
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

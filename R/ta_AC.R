@@ -259,12 +259,11 @@ accelerator_decelerator_oscillator.plotly <- function(
 			list(
 				y = stats::as.formula(
 					paste0("~", col)
-				),
-				name = col
+				)
 			)
 		}
 	)
-	name <- "AC"
+	name <- label("AC", fastPeriod, slowPeriod, signalPeriod)
 	## splice:plotly-assembly:end
 
 	plotly_object <- add_last_value_ly(
@@ -361,7 +360,7 @@ accelerator_decelerator_oscillator.ggplot <- function(
 		setdiff(colnames(constructed_indicator), "idx"),
 		function(col) list(y = col)
 	)
-	name <- "AC"
+	name <- label("AC", fastPeriod, slowPeriod, signalPeriod)
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

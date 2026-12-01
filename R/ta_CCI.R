@@ -228,10 +228,7 @@ commodity_channel_index.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- sprintf(
-		"CCI(%d)",
-		timePeriod
-	)
+	name <- label("CCI", timePeriod)
 	traces <- list(
 		plotly_line(lower_bound, nrow(constructed_indicator)),
 		plotly_line(upper_bound, nrow(constructed_indicator)),
@@ -330,7 +327,7 @@ commodity_channel_index.ggplot <- function(
 		ggplot_line(100),
 		list(y = "CCI")
 	)
-	name <- sprintf("CCI(%d)", timePeriod)
+	name <- label("CCI", timePeriod)
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

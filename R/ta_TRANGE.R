@@ -213,7 +213,7 @@ true_range.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- sprintf("TRANGE")
+	name <- label("TRANGE")
 	decorators <- list()
 	traces <- list(
 		list(y = ~TRANGE)
@@ -308,7 +308,7 @@ true_range.ggplot <- function(
 		setdiff(colnames(constructed_indicator), "idx"),
 		function(col) list(y = col)
 	)
-	name <- "TRANGE"
+	name <- label("TRANGE")
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

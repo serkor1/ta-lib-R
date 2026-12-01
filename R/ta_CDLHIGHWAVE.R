@@ -236,7 +236,7 @@ high_wave.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "high_wave",
+		pattern_name = label("CDLHIGHWAVE"),
 		agnostic = TRUE
 	)
 	state[["main"]] <- plotly_object
@@ -294,7 +294,7 @@ high_wave.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "high_wave",
+		pattern_name = label("CDLHIGHWAVE"),
 		agnostic = TRUE
 	)
 	state[["main"]] <- ggplot_object

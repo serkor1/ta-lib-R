@@ -254,14 +254,13 @@ dominant_cycle_phase.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- "DCPhase"
+	name <- label("HT_DCPHASE")
 
 	decorators <- list()
 
 	traces <- list(
 		list(
 			y = ~HT_DCPHASE,
-			name = "DC Phase",
 			legendgroup = name,
 			legendgrouptitle = list(
 				text = "Hilbert Transform - Dominant Cycle Phase"
@@ -358,7 +357,7 @@ dominant_cycle_phase.ggplot <- function(
 		setdiff(colnames(constructed_indicator), "idx"),
 		function(col) list(y = col)
 	)
-	name <- "DCPhase"
+	name <- label("HT_DCPHASE")
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

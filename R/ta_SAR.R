@@ -233,15 +233,15 @@ parabolic_stop_and_reverse.plotly <- function(
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
 	## identify bullish
-	## signals
-	bull <- (constructed_indicator$SAR[
-		-c(1:attr(constructed_indicator, "lookback"))
-	] <
-		as.numeric(
-			constructed_series[[2L]][
-				-c(1:attr(constructed_indicator, "lookback"))
-			]
-		))
+	## signals; the SAR sits below
+	## the low while long
+	computed <- seq_len(nrow(constructed_indicator)) >
+		attr(constructed_indicator, "lookback")
+	bull <- constructed_indicator$SAR[computed] <
+		pmin(
+			as.numeric(constructed_series[[1L]]),
+			as.numeric(constructed_series[[2L]])
+		)[computed]
 	## determine colors
 	##
 	colors <- ifelse(
@@ -252,7 +252,7 @@ parabolic_stop_and_reverse.plotly <- function(
 
 	## constuct chart
 	## element
-	name <- "Parabolic Stop and Reverse"
+	name <- label("SAR", accelerationFactor, afMaximum)
 	traces <- list(
 		list(
 			y = ~SAR,
@@ -341,7 +341,7 @@ parabolic_stop_and_reverse.ggplot <- function(
 	layers <- list(
 		list(y = "SAR", geom = "point")
 	)
-	name <- "SAR"
+	name <- label("SAR", accelerationFactor, afMaximum)
 	## splice:ggplot-assembly:end
 
 	state <- .chart_state()

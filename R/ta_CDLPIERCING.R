@@ -229,7 +229,7 @@ piercing.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "piercing",
+		pattern_name = label("CDLPIERCING"),
 		agnostic = TRUE
 	)
 	state[["main"]] <- plotly_object
@@ -287,7 +287,7 @@ piercing.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "piercing",
+		pattern_name = label("CDLPIERCING"),
 		agnostic = TRUE
 	)
 	state[["main"]] <- ggplot_object

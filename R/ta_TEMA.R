@@ -291,9 +291,7 @@ triple_exponential_moving_average.plotly <- function(
 		init = state[["main"]],
 		traces = list(
 			list(
-				y = ~ constructed_indicator[["TEMA"]][
-					-(1:attr(constructed_indicator, "lookback", TRUE))
-				],
+				y = ~TEMA,
 				legendgroup = "MovingAverage",
 				legendgrouptitle = list(
 					text = "Moving Averages"

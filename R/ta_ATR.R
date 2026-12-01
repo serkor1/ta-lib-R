@@ -226,7 +226,7 @@ average_true_range.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- sprintf("ATR(%d)", timePeriod)
+	name <- label("ATR", timePeriod)
 	decorators <- list()
 	traces <- list(
 		list(y = ~ATR)
@@ -323,7 +323,7 @@ average_true_range.ggplot <- function(
 		setdiff(colnames(constructed_indicator), "idx"),
 		function(col) list(y = col)
 	)
-	name <- sprintf("ATR(%d)", timePeriod)
+	name <- label("ATR", timePeriod)
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

@@ -240,9 +240,9 @@ trendline.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- "Trendline"
+	name <- label("HT_TRENDLINE")
 	traces <- list(
-		list(y = ~HT_TRENDLINE, name = "Trendline")
+		list(y = ~HT_TRENDLINE)
 	)
 	## splice:plotly-assembly:end
 
@@ -313,7 +313,7 @@ trendline.ggplot <- function(
 		setdiff(colnames(constructed_indicator), "idx"),
 		function(col) list(y = col)
 	)
-	name <- "Trendline"
+	name <- label("HT_TRENDLINE")
 	## splice:ggplot-assembly:end
 
 	state <- .chart_state()

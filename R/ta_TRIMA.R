@@ -291,9 +291,7 @@ triangular_moving_average.plotly <- function(
 		init = state[["main"]],
 		traces = list(
 			list(
-				y = ~ constructed_indicator[["TRIMA"]][
-					-(1:attr(constructed_indicator, "lookback", TRUE))
-				],
+				y = ~TRIMA,
 				legendgroup = "MovingAverage",
 				legendgrouptitle = list(
 					text = "Moving Averages"

@@ -269,7 +269,7 @@ triple_exponential_average.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- sprintf("TRIX(%d)", timePeriod)
+	name <- label("TRIX", timePeriod)
 	decorators <- list()
 	traces <- list(
 		list(y = ~TRIX)
@@ -366,7 +366,7 @@ triple_exponential_average.ggplot <- function(
 		setdiff(colnames(constructed_indicator), "idx"),
 		function(col) list(y = col)
 	)
-	name <- sprintf("TRIX(%d)", timePeriod)
+	name <- label("TRIX", timePeriod)
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

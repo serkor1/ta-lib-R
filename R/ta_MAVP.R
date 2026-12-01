@@ -317,17 +317,11 @@ variable_moving_average_period.plotly <- function(
 			list(
 				y = stats::as.formula(
 					paste0("~", col)
-				),
-				name = col
+				)
 			)
 		}
 	)
-	name <- sprintf(
-		"MAVP(%d, %d, %s)",
-		min(minimumPeriod, maximumPeriod),
-		max(minimumPeriod, maximumPeriod),
-		mapMaType(maType)
-	)
+	name <- label("MAVP", minimumPeriod, maximumPeriod, mapMaType(maType))
 	## splice:plotly-assembly:end
 
 	state <- .chart_state()
@@ -405,7 +399,7 @@ variable_moving_average_period.ggplot <- function(
 		setdiff(colnames(constructed_indicator), "idx"),
 		function(col) list(y = col)
 	)
-	name <- "MAVP"
+	name <- label("MAVP", minimumPeriod, maximumPeriod, mapMaType(maType))
 	## splice:ggplot-assembly:end
 
 	state <- .chart_state()

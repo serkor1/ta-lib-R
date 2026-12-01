@@ -229,7 +229,7 @@ takuri.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "takuri",
+		pattern_name = label("CDLTAKURI"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- plotly_object
@@ -287,7 +287,7 @@ takuri.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "takuri",
+		pattern_name = label("CDLTAKURI"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- ggplot_object

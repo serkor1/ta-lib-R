@@ -236,7 +236,7 @@ xside_gap_3_methods.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "xside_gap_3_methods",
+		pattern_name = label("CDLXSIDEGAP3METHODS"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- plotly_object
@@ -294,7 +294,7 @@ xside_gap_3_methods.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "xside_gap_3_methods",
+		pattern_name = label("CDLXSIDEGAP3METHODS"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- ggplot_object

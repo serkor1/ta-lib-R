@@ -236,7 +236,7 @@ homing_pigeon.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "homing_pigeon",
+		pattern_name = label("CDLHOMINGPIGEON"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- plotly_object
@@ -294,7 +294,7 @@ homing_pigeon.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "homing_pigeon",
+		pattern_name = label("CDLHOMINGPIGEON"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- ggplot_object

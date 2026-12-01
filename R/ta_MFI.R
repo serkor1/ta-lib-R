@@ -180,7 +180,7 @@ money_flow_index.plotly <- function(
 	timePeriod = 14,
 	na.bridge = FALSE,
 	## splice:optional-plotly:start
-	lower_bound = -20,
+	lower_bound = 20,
 	upper_bound = 80,
 	## splice:optional-plotly:end
 	title,
@@ -229,9 +229,10 @@ money_flow_index.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- sprintf(
-		"MFI(%d)",
-		timePeriod
+	name <- label("MFI", timePeriod)
+
+	decorators <- list(
+		function(p) add_limit_ly(p, y_range = c(0, 100))
 	)
 
 	traces <- list(
@@ -327,12 +328,15 @@ money_flow_index.ggplot <- function(
 
 	## construct {ggplot2}-object
 	## splice:ggplot-assembly:start
+	decorators <- list(
+		function(p) add_limit_gg(p, c(0, 100))
+	)
 	layers <- list(
 		ggplot_line(20),
 		ggplot_line(80),
 		list(y = "MFI")
 	)
-	name <- sprintf("MFI(%d)", timePeriod)
+	name <- label("MFI", timePeriod)
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

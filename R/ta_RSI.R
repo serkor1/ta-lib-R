@@ -271,10 +271,7 @@ relative_strength_index.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- sprintf(
-		"RSI(%d)",
-		timePeriod
-	)
+	name <- label("RSI", timePeriod)
 
 	decorators <- list(
 		function(p) add_limit_ly(p, y_range = c(0, 100))
@@ -381,7 +378,7 @@ relative_strength_index.ggplot <- function(
 		ggplot_line(80),
 		list(y = "RSI")
 	)
-	name <- sprintf("RSI(%d)", timePeriod)
+	name <- label("RSI", timePeriod)
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

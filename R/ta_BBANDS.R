@@ -311,50 +311,25 @@ bollinger_bands.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-
-	## standard deviations
-	sd_down <- as.double(deviationsDown)
-	sd_up <- as.double(deviationsUp)
-
-	if (sd_down == sd_up) {
-		name <- label(
-			"Bollinger Bands",
-			timePeriod,
-			sd_up
-		)
-	} else {
-		name <- label(
-			"Bollinger Bands",
-			timePeriod,
-			sd_up,
-			sd_down
-		)
-	}
+	name <- label(
+		"BBANDS",
+		timePeriod,
+		deviationsUp,
+		deviationsDown,
+		mapMaType(maType)
+	)
 
 	traces <- list(
 		list(
 			y = ~UpperBand,
-			name = paste("Upper Bollinger Band", paste0("+", sd_up, " sd")),
 			showlegend = FALSE
 		),
 		list(
 			y = ~MiddleBand,
-			name = c(
-				"SMA",
-				"EMA",
-				"WMA",
-				"DEMA",
-				"TEMA",
-				"TRIMA",
-				"KAMA",
-				"MAMA",
-				"T3"
-			)[maType + 1],
 			fill = "tonexty"
 		),
 		list(
 			y = ~LowerBand,
-			name = paste("Lower Bollinger Band", paste0("-", sd_down, " sd")),
 			fill = "tonexty",
 			showlegend = FALSE
 		)
@@ -454,7 +429,13 @@ bollinger_bands.ggplot <- function(
 			y_lower = "LowerBand"
 		)
 	)
-	name <- label("Bollinger Bands", timePeriod, deviationsUp)
+	name <- label(
+		"BBANDS",
+		timePeriod,
+		deviationsUp,
+		deviationsDown,
+		mapMaType(maType)
+	)
 	## splice:ggplot-assembly:end
 
 	state <- .chart_state()

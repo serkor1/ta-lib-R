@@ -236,7 +236,7 @@ dragonfly_doji.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "dragonfly_doji",
+		pattern_name = label("CDLDRAGONFLYDOJI"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- plotly_object
@@ -294,7 +294,7 @@ dragonfly_doji.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "dragonfly_doji",
+		pattern_name = label("CDLDRAGONFLYDOJI"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- ggplot_object

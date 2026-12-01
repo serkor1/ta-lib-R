@@ -225,10 +225,7 @@ intraday_movement_index.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- sprintf(
-		"IMI(%d)",
-		timePeriod
-	)
+	name <- label("IMI", timePeriod)
 
 	decorators <- list()
 
@@ -329,7 +326,7 @@ intraday_movement_index.ggplot <- function(
 	layers <- list(
 		list(y = "IMI")
 	)
-	name <- sprintf("IMI(%d)", timePeriod)
+	name <- label("IMI", timePeriod)
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

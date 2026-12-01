@@ -254,7 +254,7 @@ phasor_components.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- sprintf("Hilbert Transform - Phasor Components")
+	name <- label("HT_PHASOR")
 
 	decorators <- list()
 
@@ -264,7 +264,7 @@ phasor_components.plotly <- function(
 			name = "InPhase",
 			legendgroup = name,
 			legendgrouptitle = list(
-				text = "Hilbert Transform - Phasor Components"
+				text = name
 			)
 		),
 		list(
@@ -272,7 +272,7 @@ phasor_components.plotly <- function(
 			name = "Quadrature",
 			legendgroup = name,
 			legendgrouptitle = list(
-				text = "Hilbert Transform - Phasor Components"
+				text = name
 			)
 		)
 	)
@@ -366,7 +366,7 @@ phasor_components.ggplot <- function(
 		list(y = "InPhase", name = "InPhase"),
 		list(y = "Quadrature", name = "Quadrature")
 	)
-	name <- "Phasor Components"
+	name <- label("HT_PHASOR")
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

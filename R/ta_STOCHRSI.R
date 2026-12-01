@@ -318,7 +318,7 @@ stochastic_relative_strength_index.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- "Stochastic Relative Strength Index"
+	name <- label("STOCHRSI", timePeriod)
 
 	decorators <- list(
 		function(p) add_limit_ly(p, y_range = c(0, 100))
@@ -327,8 +327,8 @@ stochastic_relative_strength_index.plotly <- function(
 	traces <- list(
 		plotly_line(lower_bound),
 		plotly_line(upper_bound),
-		list(y = ~FastK, name = "Fast %K"),
-		list(y = ~FastD, name = "Fast %D")
+		list(y = ~FastK, name = label("FastK", fastKPeriod)),
+		list(y = ~FastD, name = label("FastD", fastDPeriod, mapMaType(fastDMa)))
 	)
 	## splice:plotly-assembly:end
 
@@ -430,10 +430,13 @@ stochastic_relative_strength_index.ggplot <- function(
 	layers <- list(
 		ggplot_line(20),
 		ggplot_line(80),
-		list(y = "FastK", name = "Fast %K"),
-		list(y = "FastD", name = "Fast %D")
+		list(y = "FastK", name = label("FastK", fastKPeriod)),
+		list(
+			y = "FastD",
+			name = label("FastD", fastDPeriod, mapMaType(fastDMa))
+		)
 	)
-	name <- "StochRSI"
+	name <- label("STOCHRSI", timePeriod)
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

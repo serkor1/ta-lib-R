@@ -233,12 +233,11 @@ chaikin_money_flow.plotly <- function(
 			list(
 				y = stats::as.formula(
 					paste0("~", col)
-				),
-				name = col
+				)
 			)
 		}
 	)
-	name <- "CMF"
+	name <- label("CMF", timePeriod)
 	## splice:plotly-assembly:end
 
 	plotly_object <- add_last_value_ly(
@@ -331,7 +330,7 @@ chaikin_money_flow.ggplot <- function(
 		setdiff(colnames(constructed_indicator), "idx"),
 		function(col) list(y = col)
 	)
-	name <- "CMF"
+	name <- label("CMF", timePeriod)
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

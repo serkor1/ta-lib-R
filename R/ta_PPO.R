@@ -301,11 +301,7 @@ percentage_price_oscillator.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- sprintf(
-		"PPO(%d, %d)",
-		fastPeriod,
-		slowPeriod
-	)
+	name <- label("PPO", fastPeriod, slowPeriod, mapMaType(maType))
 
 	traces <- list(
 		list(y = ~PPO)
@@ -406,7 +402,7 @@ percentage_price_oscillator.ggplot <- function(
 		ggplot_line(0),
 		list(y = "PPO")
 	)
-	name <- sprintf("PPO(%d, %d)", fastPeriod, slowPeriod)
+	name <- label("PPO", fastPeriod, slowPeriod, mapMaType(maType))
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

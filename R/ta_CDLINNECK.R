@@ -236,7 +236,7 @@ in_neck.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "in_neck",
+		pattern_name = label("CDLINNECK"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- plotly_object
@@ -294,7 +294,7 @@ in_neck.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "in_neck",
+		pattern_name = label("CDLINNECK"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- ggplot_object

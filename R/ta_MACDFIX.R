@@ -275,10 +275,7 @@ fixed_moving_average_convergence_divergence.plotly <- function(
 		constructed_indicator$MACD
 
 	## construct plotly object
-	name <- sprintf(
-		"MACD(%d)",
-		signalPeriod
-	)
+	name <- label("MACDFIX", signalPeriod)
 
 	traces <- list(
 		list(
@@ -295,19 +292,12 @@ fixed_moving_average_convergence_divergence.plotly <- function(
 		list(
 			y = ~MACDSignal,
 			inherit = FALSE,
-			name = sprintf(
-				fmt = "Signal(%d)",
-				signalPeriod
-			)
+			name = label("Signal", signalPeriod)
 		),
 		list(
 			y = ~MACD,
 			inherit = FALSE,
-			name = sprintf(
-				fmt = "MACD(%d, %d)",
-				12,
-				26
-			)
+			name = label("MACD", 12, 26)
 		)
 	)
 	## splice:plotly-assembly:end
@@ -412,10 +402,10 @@ fixed_moving_average_convergence_divergence.ggplot <- function(
 				.chart_variables$bearish_body
 			)
 		),
-		list(y = "MACDSignal", name = sprintf("Signal(%d)", signalPeriod)),
-		list(y = "MACD", name = sprintf("MACD(%d, %d)", 12, 26))
+		list(y = "MACDSignal", name = label("Signal", signalPeriod)),
+		list(y = "MACD", name = label("MACD", 12, 26))
 	)
-	name <- sprintf("MACD(%d)", signalPeriod)
+	name <- label("MACDFIX", signalPeriod)
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

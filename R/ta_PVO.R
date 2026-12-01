@@ -307,12 +307,11 @@ percentage_volume_oscillator.plotly <- function(
 			list(
 				y = stats::as.formula(
 					paste0("~", col)
-				),
-				name = col
+				)
 			)
 		}
 	)
-	name <- "PVO"
+	name <- label("PVO", fastPeriod, slowPeriod, mapMaType(maType))
 	## splice:plotly-assembly:end
 
 	plotly_object <- add_last_value_ly(
@@ -409,7 +408,7 @@ percentage_volume_oscillator.ggplot <- function(
 		setdiff(colnames(constructed_indicator), "idx"),
 		function(col) list(y = col)
 	)
-	name <- "PVO"
+	name <- label("PVO", fastPeriod, slowPeriod, mapMaType(maType))
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

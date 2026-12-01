@@ -277,10 +277,7 @@ stochastic.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- sprintf(
-		"Stochastic(%d)",
-		fastKPeriod
-	)
+	name <- label("STOCH", fastKPeriod)
 
 	decorators <- list(
 		function(p) add_limit_ly(p, y_range = c(0, 100))
@@ -289,8 +286,11 @@ stochastic.plotly <- function(
 	traces <- list(
 		plotly_line(lower_bound),
 		plotly_line(upper_bound),
-		list(y = ~SlowK, name = "SlowK"),
-		list(y = ~SlowD, name = "SlowD")
+		list(
+			y = ~SlowK,
+			name = label("SlowK", slowKPeriod, mapMaType(slowKMa))
+		),
+		list(y = ~SlowD, name = label("SlowD", slowDPeriod, mapMaType(slowDMa)))
 	)
 	## splice:plotly-assembly:end
 
@@ -394,10 +394,16 @@ stochastic.ggplot <- function(
 	layers <- list(
 		ggplot_line(20),
 		ggplot_line(80),
-		list(y = "SlowK"),
-		list(y = "SlowD")
+		list(
+			y = "SlowK",
+			name = label("SlowK", slowKPeriod, mapMaType(slowKMa))
+		),
+		list(
+			y = "SlowD",
+			name = label("SlowD", slowDPeriod, mapMaType(slowDMa))
+		)
 	)
-	name <- sprintf("Stochastic(%d)", fastKPeriod)
+	name <- label("STOCH", fastKPeriod)
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

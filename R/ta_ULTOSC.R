@@ -256,12 +256,7 @@ ultimate_oscillator.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- sprintf(
-		"UltOsc(%d, %d, %d)",
-		firstPeriod,
-		secondPeriod,
-		thirdPeriod
-	)
+	name <- label("ULTOSC", firstPeriod, secondPeriod, thirdPeriod)
 
 	decorators <- list(
 		function(p) add_limit_ly(p, y_range = c(0, 100))
@@ -368,12 +363,7 @@ ultimate_oscillator.ggplot <- function(
 		setdiff(colnames(constructed_indicator), "idx"),
 		function(col) list(y = col)
 	)
-	name <- sprintf(
-		"UltOsc(%d, %d, %d)",
-		firstPeriod,
-		secondPeriod,
-		thirdPeriod
-	)
+	name <- label("ULTOSC", firstPeriod, secondPeriod, thirdPeriod)
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

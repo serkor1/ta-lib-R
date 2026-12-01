@@ -236,7 +236,7 @@ hikkake_mod.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "hikkake_mod",
+		pattern_name = label("CDLHIKKAKEMOD"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- plotly_object
@@ -294,7 +294,7 @@ hikkake_mod.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "hikkake_mod",
+		pattern_name = label("CDLHIKKAKEMOD"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- ggplot_object

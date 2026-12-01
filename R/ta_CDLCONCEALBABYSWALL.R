@@ -236,7 +236,7 @@ concealing_baby_swallow.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "concealing_baby_swallow",
+		pattern_name = label("CDLCONCEALBABYSWALL"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- plotly_object
@@ -294,7 +294,7 @@ concealing_baby_swallow.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "concealing_baby_swallow",
+		pattern_name = label("CDLCONCEALBABYSWALL"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- ggplot_object

@@ -254,7 +254,7 @@ sine_wave.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- sprintf("Hilbert Transform - SineWave")
+	name <- label("HT_SINE")
 
 	decorators <- list(
 		function(p) add_limit_ly(p, y_range = c(-1, 1))
@@ -269,7 +269,7 @@ sine_wave.plotly <- function(
 		),
 		list(
 			y = ~LeadSine,
-			name = "Lead Sine",
+			name = "LeadSine",
 			legendgroup = name,
 			legendgrouptitle = list(text = name)
 		)
@@ -365,9 +365,9 @@ sine_wave.ggplot <- function(
 	)
 	layers <- list(
 		list(y = "Sine", name = "Sine"),
-		list(y = "LeadSine", name = "Lead Sine")
+		list(y = "LeadSine", name = "LeadSine")
 	)
-	name <- "SineWave"
+	name <- label("HT_SINE")
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

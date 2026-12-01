@@ -291,9 +291,7 @@ hull_moving_average.plotly <- function(
 		init = state[["main"]],
 		traces = list(
 			list(
-				y = ~ constructed_indicator[["HMA"]][
-					-(1:attr(constructed_indicator, "lookback", TRUE))
-				],
+				y = ~HMA,
 				legendgroup = "MovingAverage",
 				legendgrouptitle = list(
 					text = "Moving Averages"

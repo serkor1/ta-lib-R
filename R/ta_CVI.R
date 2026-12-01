@@ -1,8 +1,8 @@
 #' @export
 #' @family Volatility Indicators
 #'
-#' @title Chaikin&apos;s Volatility
-#' @templateVar .title Chaikin&apos;s Volatility
+#' @title Chaikin's Volatility
+#' @templateVar .title Chaikin's Volatility
 #' @templateVar .author Serkan Korkmaz
 #' @templateVar .fun chaikins_volatility
 #' @templateVar .family Volatility Indicators

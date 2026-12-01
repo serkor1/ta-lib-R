@@ -1,8 +1,8 @@
 #' @export
 #' @family Momentum Indicators
 #'
-#' @title Williams&apos; Accumulation/Distribution
-#' @templateVar .title Williams&apos; Accumulation/Distribution
+#' @title Williams' Accumulation/Distribution
+#' @templateVar .title Williams' Accumulation/Distribution
 #' @templateVar .author Serkan Korkmaz
 #' @templateVar .fun williams_accumulation_distribution
 #' @templateVar .family Momentum Indicators

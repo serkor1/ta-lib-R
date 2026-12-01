@@ -236,7 +236,7 @@ long_line.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "long_line",
+		pattern_name = label("CDLLONGLINE"),
 		agnostic = TRUE
 	)
 	state[["main"]] <- plotly_object
@@ -294,7 +294,7 @@ long_line.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "long_line",
+		pattern_name = label("CDLLONGLINE"),
 		agnostic = TRUE
 	)
 	state[["main"]] <- ggplot_object

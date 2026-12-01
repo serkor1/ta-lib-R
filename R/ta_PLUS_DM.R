@@ -225,7 +225,7 @@ plus_directional_movement.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- sprintf("+DM(%d)", timePeriod)
+	name <- label("PLUS_DM", timePeriod)
 
 	traces <- list(
 		list(y = ~PLUS_DM)
@@ -322,7 +322,7 @@ plus_directional_movement.ggplot <- function(
 		setdiff(colnames(constructed_indicator), "idx"),
 		function(col) list(y = col)
 	)
-	name <- sprintf("+DM(%d)", timePeriod)
+	name <- label("PLUS_DM", timePeriod)
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

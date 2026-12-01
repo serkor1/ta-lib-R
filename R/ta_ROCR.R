@@ -275,12 +275,11 @@ ratio_of_change.plotly <- function(
 			list(
 				y = stats::as.formula(
 					paste0("~", col)
-				),
-				name = col
+				)
 			)
 		}
 	)
-	name <- "ROCR"
+	name <- label("ROCR", timePeriod)
 	## splice:plotly-assembly:end
 
 	plotly_object <- add_last_value_ly(
@@ -373,7 +372,7 @@ ratio_of_change.ggplot <- function(
 		setdiff(colnames(constructed_indicator), "idx"),
 		function(col) list(y = col)
 	)
-	name <- "ROCR"
+	name <- label("ROCR", timePeriod)
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

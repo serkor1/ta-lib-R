@@ -268,12 +268,11 @@ midpoint_period.plotly <- function(
 			list(
 				y = stats::as.formula(
 					paste0("~", col)
-				),
-				name = col
+				)
 			)
 		}
 	)
-	name <- "MIDPOINT"
+	name <- label("MIDPOINT", timePeriod)
 	## splice:plotly-assembly:end
 
 	state <- .chart_state()
@@ -345,7 +344,7 @@ midpoint_period.ggplot <- function(
 		setdiff(colnames(constructed_indicator), "idx"),
 		function(col) list(y = col)
 	)
-	name <- "MIDPOINT"
+	name <- label("MIDPOINT", timePeriod)
 	## splice:ggplot-assembly:end
 
 	state <- .chart_state()

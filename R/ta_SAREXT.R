@@ -317,15 +317,14 @@ extended_parabolic_stop_and_reverse.plotly <- function(
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
 	## identify bullish
-	## signals
-	bull <- (constructed_indicator$SAR[
-		-c(1:attr(constructed_indicator, "lookback"))
-	] <
-		as.numeric(
-			constructed_series[[2L]][
-				-c(1:attr(constructed_indicator, "lookback"))
-			]
-		))
+	## signals; SAREXT is
+	## negative while short
+	bull <- constructed_indicator$SAREXT[
+		seq_len(nrow(constructed_indicator)) >
+			attr(constructed_indicator, "lookback")
+	] >
+		0
+	constructed_indicator$SAREXT <- abs(constructed_indicator$SAREXT)
 	## determine colors
 	##
 	colors <- ifelse(
@@ -336,7 +335,26 @@ extended_parabolic_stop_and_reverse.plotly <- function(
 
 	## constuct chart
 	## element
-	name <- "Parabolic Stop and Reverse (Extended)"
+	specification <- c(
+		startValue = startValue,
+		offsetOnReverse = offsetOnReverse,
+		afInitLong = afInitLong,
+		afLong = afLong,
+		afMaxLong = afMaxLong,
+		afInitShort = afInitShort,
+		afShort = afShort,
+		afMaxShort = afMaxShort
+	)
+	changed <- specification !=
+		unlist(formals(sys.function())[names(specification)])
+	name <- label(
+		"SAREXT",
+		sprintf(
+			"%s = %g",
+			names(specification)[changed],
+			specification[changed]
+		)
+	)
 	traces <- list(
 		list(
 			y = ~SAREXT,
@@ -434,10 +452,31 @@ extended_parabolic_stop_and_reverse.ggplot <- function(
 
 	## construct {ggplot2}-object
 	## splice:ggplot-assembly:start
+	## SAREXT is negative while short
+	constructed_indicator$SAREXT <- abs(constructed_indicator$SAREXT)
 	layers <- list(
 		list(y = "SAREXT", geom = "point")
 	)
-	name <- "SAR (Extended)"
+	specification <- c(
+		startValue = startValue,
+		offsetOnReverse = offsetOnReverse,
+		afInitLong = afInitLong,
+		afLong = afLong,
+		afMaxLong = afMaxLong,
+		afInitShort = afInitShort,
+		afShort = afShort,
+		afMaxShort = afMaxShort
+	)
+	changed <- specification !=
+		unlist(formals(sys.function())[names(specification)])
+	name <- label(
+		"SAREXT",
+		sprintf(
+			"%s = %g",
+			names(specification)[changed],
+			specification[changed]
+		)
+	)
 	## splice:ggplot-assembly:end
 
 	state <- .chart_state()

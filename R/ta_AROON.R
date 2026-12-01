@@ -218,10 +218,7 @@ aroon.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- sprintf(
-		"Aroon(%d)",
-		timePeriod
-	)
+	name <- label("AROON", timePeriod)
 
 	decorators <- list(
 		function(p) add_limit_ly(p, y_range = c(0, 100))
@@ -337,7 +334,7 @@ aroon.ggplot <- function(
 		list(y = "AroonDown", name = "AroonDown"),
 		list(y = "AroonUp", name = "AroonUp")
 	)
-	name <- sprintf("Aroon(%d)", timePeriod)
+	name <- label("AROON", timePeriod)
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

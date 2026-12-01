@@ -236,7 +236,7 @@ three_line_strike.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "three_line_strike",
+		pattern_name = label("CDL3LINESTRIKE"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- plotly_object
@@ -294,7 +294,7 @@ three_line_strike.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "three_line_strike",
+		pattern_name = label("CDL3LINESTRIKE"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- ggplot_object

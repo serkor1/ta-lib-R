@@ -236,7 +236,7 @@ kicking_by_length.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "kicking_by_length",
+		pattern_name = label("CDLKICKINGBYLENGTH"),
 		agnostic = TRUE
 	)
 	state[["main"]] <- plotly_object
@@ -294,7 +294,7 @@ kicking_by_length.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "kicking_by_length",
+		pattern_name = label("CDLKICKINGBYLENGTH"),
 		agnostic = TRUE
 	)
 	state[["main"]] <- ggplot_object

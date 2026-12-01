@@ -254,14 +254,13 @@ dominant_cycle_period.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- sprintf("DCPeriod")
+	name <- label("HT_DCPERIOD")
 
 	decorators <- list()
 
 	traces <- list(
 		list(
 			y = ~HT_DCPERIOD,
-			name = "DC Period",
 			legendgroup = name,
 			legendgrouptitle = list(
 				text = "Hilbert Transform - Dominant Cycle Period"
@@ -358,7 +357,7 @@ dominant_cycle_period.ggplot <- function(
 		setdiff(colnames(constructed_indicator), "idx"),
 		function(col) list(y = col)
 	)
-	name <- "DCPeriod"
+	name <- label("HT_DCPERIOD")
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

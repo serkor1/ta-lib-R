@@ -311,9 +311,7 @@ t3_exponential_moving_average.plotly <- function(
 		init = state[["main"]],
 		traces = list(
 			list(
-				y = ~ constructed_indicator[["T3"]][
-					-(1:attr(constructed_indicator, "lookback", TRUE))
-				],
+				y = ~T3,
 				legendgroup = "MovingAverage",
 				legendgrouptitle = list(
 					text = "Moving Averages"

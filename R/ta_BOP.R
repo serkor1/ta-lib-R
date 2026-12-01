@@ -214,7 +214,7 @@ balance_of_power.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- "BOP"
+	name <- label("BOP")
 
 	decorators <- list(
 		function(p) add_limit_ly(p, c(-1, 1))
@@ -223,7 +223,6 @@ balance_of_power.plotly <- function(
 	traces <- list(
 		list(
 			y = ~BOP,
-			name = "BOP",
 			legendgroup = name,
 			legendgrouptitle = list(
 				text = name
@@ -322,7 +321,7 @@ balance_of_power.ggplot <- function(
 	layers <- list(
 		list(y = "BOP")
 	)
-	name <- "BOP"
+	name <- label("BOP")
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

@@ -1,8 +1,8 @@
 #' @export
 #' @family Momentum Indicators
 #'
-#' @title Williams&apos; %R
-#' @templateVar .title Williams&apos; %R
+#' @title Williams' %R
+#' @templateVar .title Williams' %R
 #' @templateVar .author Serkan Korkmaz
 #' @templateVar .fun williams_oscillator
 #' @templateVar .family Momentum Indicators
@@ -228,10 +228,10 @@ williams_oscillator.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- paste0("Will %R(", timePeriod, ")")
+	name <- label("WILLR", timePeriod)
 
 	decorators <- list(
-		function(p) add_limit_ly(p, y_range = c(0, -100))
+		function(p) add_limit_ly(p, y_range = c(-100, 0))
 	)
 
 	traces <- list(
@@ -255,7 +255,7 @@ williams_oscillator.plotly <- function(
 			),
 			data = constructed_indicator,
 			title = if (missing(title)) {
-				"Williams&apos; %R"
+				"Williams' %R"
 			} else {
 				title
 			}
@@ -335,7 +335,7 @@ williams_oscillator.ggplot <- function(
 		ggplot_line(-80),
 		list(y = "WILLR")
 	)
-	name <- sprintf("Will %%R(%d)", timePeriod)
+	name <- label("WILLR", timePeriod)
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(
@@ -352,7 +352,7 @@ williams_oscillator.ggplot <- function(
 			),
 			data = constructed_indicator,
 			title = if (missing(title)) {
-				"Williams&apos; %R"
+				"Williams' %R"
 			} else {
 				title
 			}

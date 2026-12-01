@@ -226,10 +226,7 @@ directional_movement_index.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- sprintf(
-		"DX(%d)",
-		timePeriod
-	)
+	name <- label("DX", timePeriod)
 
 	decorators <- list(
 		function(p) add_limit_ly(p, y_range = c(0, 100))
@@ -334,7 +331,7 @@ directional_movement_index.ggplot <- function(
 	layers <- list(
 		list(y = "DX")
 	)
-	name <- sprintf("DX(%d)", timePeriod)
+	name <- label("DX", timePeriod)
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

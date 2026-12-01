@@ -236,7 +236,7 @@ belt_hold.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "belt_hold",
+		pattern_name = label("CDLBELTHOLD"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- plotly_object
@@ -294,7 +294,7 @@ belt_hold.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "belt_hold",
+		pattern_name = label("CDLBELTHOLD"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- ggplot_object

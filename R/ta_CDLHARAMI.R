@@ -229,7 +229,7 @@ harami.plotly <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "harami",
+		pattern_name = label("CDLHARAMI"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- plotly_object
@@ -287,7 +287,7 @@ harami.ggplot <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "harami",
+		pattern_name = label("CDLHARAMI"),
 		agnostic = FALSE
 	)
 	state[["main"]] <- ggplot_object

@@ -1,8 +1,8 @@
 #' @export
 #' @family Volume Indicators
 #'
-#' @title Elder&apos;s Force Index
-#' @templateVar .title Elder&apos;s Force Index
+#' @title Elder's Force Index
+#' @templateVar .title Elder's Force Index
 #' @templateVar .author Serkan Korkmaz
 #' @templateVar .fun elders_force_index
 #' @templateVar .family Volume Indicators

@@ -291,9 +291,7 @@ exponential_moving_average.plotly <- function(
 		init = state[["main"]],
 		traces = list(
 			list(
-				y = ~ constructed_indicator[["EMA"]][
-					-(1:attr(constructed_indicator, "lookback", TRUE))
-				],
+				y = ~EMA,
 				legendgroup = "MovingAverage",
 				legendgrouptitle = list(
 					text = "Moving Averages"

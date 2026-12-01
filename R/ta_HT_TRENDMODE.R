@@ -254,13 +254,12 @@ trend_cycle_mode.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- sprintf("Trendmode")
+	name <- label("HT_TRENDMODE")
 	decorators <- list()
 	traces <- list(
 		list(
 			y = ~HT_TRENDMODE,
 			line = list(shape = "hvh"),
-			name = "DC Period",
 			legendgroup = name,
 			legendgrouptitle = list(
 				text = "Hilbert Transform - Trend vs Cycle Mode"
@@ -354,9 +353,9 @@ trend_cycle_mode.ggplot <- function(
 	## construct {ggplot2}-object
 	## splice:ggplot-assembly:start
 	layers <- list(
-		list(y = "HT_TRENDMODE")
+		list(y = "HT_TRENDMODE", geom = "step")
 	)
-	name <- "Trendmode"
+	name <- label("HT_TRENDMODE")
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

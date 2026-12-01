@@ -311,9 +311,7 @@ variable_index_dynamic_moving_average.plotly <- function(
 		init = state[["main"]],
 		traces = list(
 			list(
-				y = ~ constructed_indicator[["VIDYA"]][
-					-(1:attr(constructed_indicator, "lookback", TRUE))
-				],
+				y = ~VIDYA,
 				legendgroup = "MovingAverage",
 				legendgrouptitle = list(
 					text = "Moving Averages"

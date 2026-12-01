@@ -275,12 +275,11 @@ unsmoothed_chande_momentum_oscillator.plotly <- function(
 			list(
 				y = stats::as.formula(
 					paste0("~", col)
-				),
-				name = col
+				)
 			)
 		}
 	)
-	name <- "CMOU"
+	name <- label("CMOU", timePeriod)
 	## splice:plotly-assembly:end
 
 	plotly_object <- add_last_value_ly(
@@ -373,7 +372,7 @@ unsmoothed_chande_momentum_oscillator.ggplot <- function(
 		setdiff(colnames(constructed_indicator), "idx"),
 		function(col) list(y = col)
 	)
-	name <- "CMOU"
+	name <- label("CMOU", timePeriod)
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

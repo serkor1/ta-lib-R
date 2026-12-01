@@ -241,7 +241,7 @@ chaikin_accumulation_distribution_oscillator.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- sprintf("ADOSC(%d, %d)", fastPeriod, slowPeriod)
+	name <- label("ADOSC", fastPeriod, slowPeriod)
 	decorators <- list()
 	traces <- list(
 		list(y = ~ADOSC)
@@ -340,7 +340,7 @@ chaikin_accumulation_distribution_oscillator.ggplot <- function(
 		setdiff(colnames(constructed_indicator), "idx"),
 		function(col) list(y = col)
 	)
-	name <- sprintf("ADOSC(%d, %d)", fastPeriod, slowPeriod)
+	name <- label("ADOSC", fastPeriod, slowPeriod)
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(

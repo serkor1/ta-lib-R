@@ -221,26 +221,20 @@ acceleration_bands.plotly <- function(
 
 	## construct {plotly}-object
 	## splice:plotly-assembly:start
-	name <- label(
-		"Acceleration Bands",
-		timePeriod
-	)
+	name <- label("ACCBANDS", timePeriod)
 
 	traces <- list(
 		list(
 			y = ~UpperBand,
-			name = "Upper Acceleration Band",
 			showlegend = FALSE
 		),
 		list(
 			y = ~MiddleBand,
-			name = "SMA",
 			fill = "tonexty",
 			showlegend = TRUE
 		),
 		list(
 			y = ~LowerBand,
-			name = "Lower Acceleration Band",
 			fill = "tonexty",
 			showlegend = FALSE
 		)

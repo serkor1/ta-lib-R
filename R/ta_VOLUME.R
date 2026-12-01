@@ -318,6 +318,7 @@ trading_volume.plotly <- function(
 	traces[[1]]$showlegend <- FALSE
 	traces[[1]]$type <- 'bar'
 	traces[[1]]["mode"] <- list(NULL)
+	name <- label("VOLUME")
 	## splice:plotly-assembly:end
 
 	plotly_object <- add_last_value_ly(
@@ -415,7 +416,7 @@ trading_volume.ggplot <- function(
 		list(
 			y = trace_cols[1],
 			geom = "bar",
-			directiotimePeriod = "direction"
+			direction = "direction"
 		)
 	)
 	if (length(trace_cols) > 1L) {
@@ -434,7 +435,7 @@ trading_volume.ggplot <- function(
 			)
 		}
 	}
-	name <- "Volume"
+	name <- label("VOLUME")
 	## splice:ggplot-assembly:end
 
 	ggplot_object <- add_last_value_gg(
