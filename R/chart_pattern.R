@@ -94,7 +94,7 @@ pattern_ly <- function(
 				size = 10
 			),
 			hoverinfo = "skip",
-			name = "Bearish",
+			name = "Bullish",
 			inherit = FALSE,
 			showlegend = FALSE
 		)
