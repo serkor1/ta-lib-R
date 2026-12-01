@@ -52,18 +52,58 @@ ${FUN}.${METHOD} <- function(
 	state <- .chart_state()
 	${METHOD}_object <- build_${METHOD}(
 		init = state[["main"]],
-#plotly#		traces = list(
+#plotly#		traces = c(
 #plotly#			list(
-#plotly#				y = ~${ALIAS},
-#plotly#				legendgroup = "MovingAverage",
-#plotly#				legendgrouptitle = list(
-#plotly#					text = "Moving Averages"
+#plotly#				list(
+#plotly#					y = ~${ALIAS},
+#plotly#					legendgroup = "MovingAverage",
+#plotly#					legendgrouptitle = list(
+#plotly#						text = "Moving Averages"
+#plotly#					)
 #plotly#				)
+#plotly#			),
+#plotly#			## outputs besides the moving
+#plotly#			## average itself, eg FAMA,
+#plotly#			## are drawn dashed
+#plotly#			lapply(
+#plotly#				setdiff(
+#plotly#					names(constructed_indicator),
+#plotly#					c("${ALIAS}", "idx")
+#plotly#				),
+#plotly#				function(column) {
+#plotly#					list(
+#plotly#						y = stats::as.formula(paste0("~", column)),
+#plotly#						name = label(column${CARGS}),
+#plotly#						line = list(dash = "dash"),
+#plotly#						legendgroup = "MovingAverage",
+#plotly#						legendgrouptitle = list(
+#plotly#							text = "Moving Averages"
+#plotly#						)
+#plotly#					)
+#plotly#				}
 #plotly#			)
 #plotly#		),
-#ggplot#		layers = list(
+#ggplot#		layers = c(
 #ggplot#			list(
-#ggplot#				y = "${ALIAS}"
+#ggplot#				list(
+#ggplot#					y = "${ALIAS}"
+#ggplot#				)
+#ggplot#			),
+#ggplot#			## outputs besides the moving
+#ggplot#			## average itself, eg FAMA,
+#ggplot#			## are drawn dashed
+#ggplot#			lapply(
+#ggplot#				setdiff(
+#ggplot#					names(constructed_indicator),
+#ggplot#					c("${ALIAS}", "idx")
+#ggplot#				),
+#ggplot#				function(column) {
+#ggplot#					list(
+#ggplot#						y = column,
+#ggplot#						name = label(column${CARGS}),
+#ggplot#						dash = TRUE
+#ggplot#					)
+#ggplot#				}
 #ggplot#			)
 #ggplot#		),
 		name = label("${ALIAS}"${CARGS}),
