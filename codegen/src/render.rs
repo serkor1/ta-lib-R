@@ -316,12 +316,16 @@ pub fn render_indicator(f: &MetaData, t: &Templates) -> String {
         .collect::<Vec<String>>()
         .join(",\n\t\t\t\t");
 
-    // the bare argument names of the chart label(),
-    // each with a leading comma: label("SMA", timePeriod)
+    // the arguments of the chart label(), each with a leading
+    // comma; MA types print by name: label("APO", fastPeriod,
+    // slowPeriod, mapMaType(maType))
     let cargs = f
         .optional_input
         .iter()
-        .map(|a| format!(", {}", a.name))
+        .map(|a| match a.kind {
+            OptionalType::MAType => format!(", mapMaType({})", a.name),
+            _ => format!(", {}", a.name),
+        })
         .collect::<String>();
 
     // the coerced optional inputs of the .Call() arguments
@@ -816,6 +820,13 @@ tail
         assert!(rendered.contains("## splice:optional-plotly:start"));
         assert!(rendered.contains("## splice:ggplot-assembly:start"));
         assert!(rendered.contains("state[[\"main\"]]"));
+
+        // the default chart name carries the full specification,
+        // MA types by name
+        assert!(
+            rendered
+                .contains("name <- label(\"BBANDS\", timePeriod, deviationsUp, mapMaType(maType))")
+        );
         assert!(!rendered.contains("#plotly#"), "unstripped backend prefix");
         assert!(!rendered.contains("#ggplot#"), "unstripped backend prefix");
 
@@ -838,6 +849,7 @@ tail
         assert!(rendered.contains("pattern_ly("));
         assert!(rendered.contains("pattern_gg("));
         assert!(rendered.contains("agnostic = TRUE"));
+        assert!(rendered.contains("pattern_name = label(\"CDLDOJI\"),"));
 
         // the candlestick template carries a
         // lookback but no numeric method
@@ -1019,5 +1031,11 @@ tail
         // from AGNOSTIC_PATTERNS
         assert!(render("CDLDOJI").contains("agnostic = TRUE"));
         assert!(render("CDLHAMMER").contains("agnostic = FALSE"));
+
+        // pattern markers carry their specification
+        assert!(
+            render("CDLMORNINGSTAR")
+                .contains("pattern_name = label(\"CDLMORNINGSTAR\", penetration),")
+        );
     }
 }

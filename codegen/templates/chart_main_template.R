@@ -56,8 +56,7 @@ ${FUN}.${METHOD} <- function(
 #plotly#			list(
 #plotly#				y = stats::as.formula(
 #plotly#					paste0("~", col)
-#plotly#				),
-#plotly#				name = col
+#plotly#				)
 #plotly#			)
 #plotly#		}
 #plotly#	)
@@ -65,7 +64,7 @@ ${FUN}.${METHOD} <- function(
 #ggplot#		setdiff(colnames(constructed_indicator), "idx"),
 #ggplot#		function(col) list(y = col)
 #ggplot#	)
-	name <- "${ALIAS}"
+	name <- label("${ALIAS}"${CARGS})
 	## splice:${METHOD}-assembly:end
 
 	state <- .chart_state()

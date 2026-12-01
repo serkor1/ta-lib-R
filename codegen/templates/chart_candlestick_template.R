@@ -53,7 +53,7 @@ ${FUN}.${METHOD} <- function(
 		x = constructed_indicator,
 		high = constructed_series[[2]],
 		low = constructed_series[[3]],
-		pattern_name = "${FUN}",
+		pattern_name = label("${ALIAS}"${CARGS}),
 		agnostic = ${AGNOSTIC}
 	)
 	state[["main"]] <- ${METHOD}_object
