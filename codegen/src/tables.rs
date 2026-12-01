@@ -6,7 +6,7 @@
 //! classifications and the exclusions. This is the one file to
 //! touch when customizing how an indicator is generated.
 
-use crate::metadata::{camel_case, tag_blocks, tag_text};
+use crate::metadata::{MetaData, camel_case, tag_blocks, tag_text};
 
 /// Maps <Abbreviation> to snake_case indicator names
 /// and defaults to <Abbreviation>
@@ -159,7 +159,6 @@ pub const FUNCTION_NAMES: &[(&str, &str)] = &[
     ("PPO",       "percentage_price_oscillator"),
     ("PSO",       "premier_stochastic_oscillator"),
     ("QSTICK",    "qstick"),
-    ("ROC",       "rate_of_change"),
     ("ROCR",      "ratio_of_change"),
     ("RSI",       "relative_strength_index"),
     ("SI",        "wilder_swing_index"),
@@ -273,68 +272,120 @@ pub enum ChartType {
 #[rustfmt::skip]
 pub const CHART_TYPES: &[(&str, ChartType)] = &[
     // Smoothing functions (Moving averages) - start
-    ("MAVP", ChartType::Main),
+    ("FRAMA", ChartType::Main),
+    ("MAVP",  ChartType::Main),
+    ("MCGD",  ChartType::Main),
     // Smoothing functions (Moving averages) - end
 
     // Overlap studies - start
     ("ACCBANDS",     ChartType::Main),
     ("BBANDS",       ChartType::Main),
+    ("CKSP",         ChartType::Main),
+    ("DONCHIAN",     ChartType::Main),
     ("HT_TRENDLINE", ChartType::Main),
+    ("ICHIMOKU",     ChartType::Main),
+    ("KC",           ChartType::Main),
     ("MIDPOINT",     ChartType::Main),
     ("MIDPRICE",     ChartType::Main),
     ("SAR",          ChartType::Main),
     ("SAREXT",       ChartType::Main),
+    ("SWAK_BUTTER",  ChartType::Main),
+    ("SWAK_GAUSS",   ChartType::Main),
     // Overlap studies - end
 
     // Momentum indicators - start
-    ("AC",       ChartType::Sub),
-    ("ADX",      ChartType::Sub),
-    ("ADXR",     ChartType::Sub),
-    ("APO",      ChartType::Sub),
-    ("AROON",    ChartType::Sub),
-    ("AROONOSC", ChartType::Sub),
-    ("BOP",      ChartType::Sub),
-    ("CCI",      ChartType::Sub),
-    ("CMO",      ChartType::Sub),
-    ("CMOU",     ChartType::Sub),
-    ("DX",       ChartType::Sub),
-    ("IMI",      ChartType::Sub),
-    ("MACD",     ChartType::Sub),
-    ("MACDEXT",  ChartType::Sub),
-    ("MACDFIX",  ChartType::Sub),
-    ("MFI",      ChartType::Sub),
-    ("MINUS_DI", ChartType::Sub),
-    ("MINUS_DM", ChartType::Sub),
-    ("MOM",      ChartType::Sub),
-    ("PLUS_DI",  ChartType::Sub),
-    ("PLUS_DM",  ChartType::Sub),
-    ("PPO",      ChartType::Sub),
-    ("ROC",      ChartType::Sub),
-    ("ROCR",     ChartType::Sub),
-    ("RSI",      ChartType::Sub),
-    ("STOCH",    ChartType::Sub),
-    ("STOCHF",   ChartType::Sub),
-    ("STOCHRSI", ChartType::Sub),
-    ("TRIX",     ChartType::Sub),
-    ("ULTOSC",   ChartType::Sub),
-    ("WILLR",    ChartType::Sub),
+    ("AC",        ChartType::Sub),
+    ("ADX",       ChartType::Sub),
+    ("ADXR",      ChartType::Sub),
+    ("AO",        ChartType::Sub),
+    ("APO",       ChartType::Sub),
+    ("AROON",     ChartType::Sub),
+    ("AROONOSC",  ChartType::Sub),
+    ("ASI",       ChartType::Sub),
+    ("BOP",       ChartType::Sub),
+    ("CCI",       ChartType::Sub),
+    ("CG",        ChartType::Sub),
+    ("CHOP",      ChartType::Sub),
+    ("CHOPTR",    ChartType::Sub),
+    ("CMO",       ChartType::Sub),
+    ("CMOU",      ChartType::Sub),
+    ("COPPOCK",   ChartType::Sub),
+    ("CRSI",      ChartType::Sub),
+    ("CTI",       ChartType::Sub),
+    ("DOSC",      ChartType::Sub),
+    ("DPO",       ChartType::Sub),
+    ("DX",        ChartType::Sub),
+    ("ER",        ChartType::Sub),
+    ("ERI",       ChartType::Sub),
+    ("FISHER",    ChartType::Sub),
+    ("FOSC",      ChartType::Sub),
+    // drawn as markers on the price chart, see CHARTING.md decision 4
+    ("FRACTAL",   ChartType::Main),
+    ("IBS",       ChartType::Sub),
+    ("IMI",       ChartType::Sub),
+    ("KDJ",       ChartType::Sub),
+    ("KST",       ChartType::Sub),
+    ("KSTEXT",    ChartType::Sub),
+    ("MACD",      ChartType::Sub),
+    ("MACDEXT",   ChartType::Sub),
+    ("MACDFIX",   ChartType::Sub),
+    ("MFI",       ChartType::Sub),
+    ("MINUS_DI",  ChartType::Sub),
+    ("MINUS_DM",  ChartType::Sub),
+    ("MOM",       ChartType::Sub),
+    ("PLUS_DI",   ChartType::Sub),
+    ("PLUS_DM",   ChartType::Sub),
+    ("PPO",       ChartType::Sub),
+    ("PSO",       ChartType::Sub),
+    ("QSTICK",    ChartType::Sub),
+    ("ROCR",      ChartType::Sub),
+    ("RSI",       ChartType::Sub),
+    ("SI",        ChartType::Sub),
+    ("SMI",       ChartType::Sub),
+    ("STC",       ChartType::Sub),
+    ("STOCH",     ChartType::Sub),
+    ("STOCHF",    ChartType::Sub),
+    ("STOCHRSI",  ChartType::Sub),
+    ("TRIX",      ChartType::Sub),
+    ("TSI",       ChartType::Sub),
+    ("ULTOSC",    ChartType::Sub),
+    ("VHF",       ChartType::Sub),
+    ("VORTEX",    ChartType::Sub),
+    ("WAD",       ChartType::Sub),
+    ("WAVETREND", ChartType::Sub),
+    ("WILLR",     ChartType::Sub),
     // Momentum indicators - end
 
     // Volume indicators - start
-    ("AD",     ChartType::Sub),
-    ("ADOSC",  ChartType::Sub),
-    ("CMF",    ChartType::Sub),
-    ("NVI",    ChartType::Sub),
-    ("OBV",    ChartType::Sub),
-    ("PVI",    ChartType::Sub),
-    ("PVO",    ChartType::Sub),
-    ("VOLUME", ChartType::Sub),
+    ("AD",       ChartType::Sub),
+    ("ADOSC",    ChartType::Sub),
+    ("CMF",      ChartType::Sub),
+    ("EFI",      ChartType::Sub),
+    ("EMV",      ChartType::Sub),
+    ("KVO",      ChartType::Sub),
+    ("MARKETFI", ChartType::Sub),
+    ("NVI",      ChartType::Sub),
+    ("OBV",      ChartType::Sub),
+    ("PVI",      ChartType::Sub),
+    ("PVO",      ChartType::Sub),
+    ("PVT",      ChartType::Sub),
+    ("RVOL",     ChartType::Sub),
+    ("VOLUME",   ChartType::Sub),
+    ("VWAP",     ChartType::Main),
     // Volume indicators - end
 
     // Volatility indicators - start
-    ("ATR",    ChartType::Sub),
-    ("NATR",   ChartType::Sub),
-    ("TRANGE", ChartType::Sub),
+    ("ADR",            ChartType::Sub),
+    ("ATR",            ChartType::Sub),
+    ("BBW",            ChartType::Sub),
+    ("CVI",            ChartType::Sub),
+    ("MASSI",          ChartType::Sub),
+    ("NATR",           ChartType::Sub),
+    ("PERCENTB",       ChartType::Sub),
+    ("ROGERSSATCHELL", ChartType::Sub),
+    ("RVI",            ChartType::Sub),
+    ("RVIR",           ChartType::Sub),
+    ("TRANGE",         ChartType::Sub),
     // Volatility indicators - end
 
     // Cycle indicators - start
@@ -343,7 +394,18 @@ pub const CHART_TYPES: &[(&str, ChartType)] = &[
     ("HT_PHASOR",    ChartType::Sub),
     ("HT_SINE",      ChartType::Sub),
     ("HT_TRENDMODE", ChartType::Sub),
+    ("SWAK_2PHP",    ChartType::Sub),
+    ("SWAK_BP",      ChartType::Sub),
+    ("SWAK_HP",      ChartType::Sub),
     // Cycle indicators - end
+
+    // Price transforms - start
+    ("AVGPRICE", ChartType::Main),
+    ("HA",       ChartType::Main),
+    ("MEDPRICE", ChartType::Main),
+    ("TYPPRICE", ChartType::Main),
+    ("WCLPRICE", ChartType::Main),
+    // Price transforms - end
 ];
 
 pub fn chart_type(abbreviation: &str) -> Option<&'static ChartType> {
@@ -421,33 +483,21 @@ pub fn ma_type(indicator: &str) -> Option<&'static str> {
         .map(|(_, index)| *index)
 }
 
-/// The candlestick patterns (Abbreviation starting with "CDL")
-/// that are OHLC order agnostic; fills ${AGNOSTIC} with TRUE in
-/// the pattern_ly()/pattern_gg() chart markers
-pub const AGNOSTIC_PATTERNS: &[&str] = &[
-    "CDLCLOSINGMARUBOZU",
-    "CDLDOJI",
-    "CDLHIGHWAVE",
-    "CDLKICKINGBYLENGTH",
-    "CDLLONGLEGGEDDOJI",
-    "CDLLONGLINE",
-    "CDLPIERCING",
-    "CDLSHOOTINGSTAR",
-    "CDLSHORTLINE",
-];
-
 /// Returns true if the indicator is
 /// a candlestick pattern
 pub fn is_candlestick(indicator: &str) -> bool {
     indicator.starts_with("CDL")
 }
 
-/// The R literal for the pattern's OHLC order agnosticism
-pub fn agnostic(indicator: &str) -> &'static str {
-    if AGNOSTIC_PATTERNS.contains(&indicator) {
-        "TRUE"
-    } else {
+/// The R literal filling ${AGNOSTIC} in the pattern_ly()/
+/// pattern_gg() chart markers: TRUE for the neutral patterns,
+/// whose output sign is no bull/bear call. Mined from TA-Lib's
+/// output flags (TA_OUT_PATTERN_BULL_BEAR) rather than listed
+pub fn agnostic(f: &MetaData) -> &'static str {
+    if f.has_output_flag("Pattern Bull Bear") {
         "FALSE"
+    } else {
+        "TRUE"
     }
 }
 
