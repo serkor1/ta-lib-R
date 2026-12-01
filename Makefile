@@ -204,3 +204,21 @@ parity-prepare:
 README:
 	@rm -rf README.md
 	@Rscript -e "rmarkdown::render('dev/README.Rmd', output_dir = '.', output_format = rmarkdown::github_document(html_preview = FALSE), clean = TRUE)"
+
+.PHONY: fake
+fake:
+	@rm -rf tests/parity
+	@mkdir -p tests/parity
+
+	@Rscript dev/generateOHLC.R
+
+	@python3 -m venv .venv                  # creates the environment in ./.venv
+	@source .venv/bin/activate              # your prompt now shows (.venv)
+	@pip install TA-Lib numpy
+	@python dev/parity.py dev/BTC.csv dev/temp
+
+	@Rscript dev/convertFiles.R
+
+	@rm -rf .venv
+	@rm -rf dev/temp
+	@rm -rf dev/BTC.csv
