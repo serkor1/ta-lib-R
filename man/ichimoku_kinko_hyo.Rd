@@ -98,6 +98,12 @@ before enabling on low-quality time series.}
 }
 }
 }
+\details{
+On a chart the two leading spans, and the cloud between them, are
+drawn \code{kijunPeriod} bars ahead of the bar that computed them. The
+x-axis is not extended, so the part of the cloud beyond the last
+bar is not drawn. The returned values themselves are not shifted.
+}
 \examples{
 ## load Bitcoin (BTC)
 ## series
@@ -157,7 +163,7 @@ Other Overlap Studies:
 \code{\link[=variable_moving_average_period]{variable_moving_average_period()}},
 \code{\link[=volume_weighted_moving_average]{volume_weighted_moving_average()}},
 \code{\link[=weighted_moving_average]{weighted_moving_average()}},
-\code{\link[=wider_smoothed_moving_averge]{wider_smoothed_moving_averge()}},
+\code{\link[=wilder_smoothed_moving_average]{wilder_smoothed_moving_average()}},
 \code{\link[=zero_lag_exponential_moving_average]{zero_lag_exponential_moving_average()}}
 }
 \author{

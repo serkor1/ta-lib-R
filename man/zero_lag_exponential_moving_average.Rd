@@ -159,7 +159,7 @@ Other Overlap Studies:
 \code{\link[=variable_moving_average_period]{variable_moving_average_period()}},
 \code{\link[=volume_weighted_moving_average]{volume_weighted_moving_average()}},
 \code{\link[=weighted_moving_average]{weighted_moving_average()}},
-\code{\link[=wider_smoothed_moving_averge]{wider_smoothed_moving_averge()}}
+\code{\link[=wilder_smoothed_moving_average]{wilder_smoothed_moving_average()}}
 }
 \author{
 Serkan Korkmaz
