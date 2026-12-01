@@ -8,6 +8,19 @@ for (name in chartable_indicators) {
 		x = name
 	)
 
+	## the variable period moving average takes a period
+	## for each observation as a second input series, which
+	## has no default value; not in TA-Lib either
+	add_indicator <- if (name == "variable_moving_average_period") {
+		function() {
+			talib::indicator(indicator_function, periods = rep(5, nrow(BTC)))
+		}
+	} else {
+		function() {
+			talib::indicator(indicator_function)
+		}
+	}
+
 	## the backend is set inside each test so it is
 	## restored when the test ends; chart() is called in
 	## the same test because it reads the backend, and
@@ -21,7 +34,7 @@ for (name in chartable_indicators) {
 			chart(BTC)
 
 			testthat::expect_no_condition(
-				object = talib::indicator(indicator_function)
+				object = add_indicator()
 			)
 		}
 	)
@@ -35,7 +48,7 @@ for (name in chartable_indicators) {
 			chart(BTC)
 
 			testthat::expect_no_condition(
-				object = talib::indicator(indicator_function)
+				object = add_indicator()
 			)
 		}
 	)
