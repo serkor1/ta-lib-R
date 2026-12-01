@@ -267,6 +267,67 @@ build_ggplot <- function(
 						alpha = ribbon_alpha,
 						na.rm = TRUE
 					)
+			} else if (geom == "candlestick") {
+				## candles built from indicator outputs, eg
+				## Heikin-Ashi; mirrors the chart_ggplot2() candles
+				candles <- data.frame(
+					.chart_pos = data$.chart_pos,
+					open = data[[layer$open]],
+					high = data[[layer$high]],
+					low = data[[layer$low]],
+					close = data[[layer$close]]
+				)
+				candles <- candles[
+					stats::complete.cases(candles),
+					,
+					drop = FALSE
+				]
+				bullish <- candles$close >= candles$open
+
+				if (nrow(candles) > 0L) {
+					p <- p +
+						ggplot2::geom_segment(
+							data = candles,
+							ggplot2::aes(
+								x = !!as.name(".chart_pos"),
+								xend = !!as.name(".chart_pos"),
+								y = !!as.name("low"),
+								yend = !!as.name("high")
+							),
+							color = ifelse(
+								bullish,
+								.chart_variables$bullish_wick,
+								.chart_variables$bearish_wick
+							),
+							linewidth = 0.4
+						) +
+						ggplot2::geom_rect(
+							data = candles,
+							ggplot2::aes(
+								xmin = !!as.name(".chart_pos") - 0.4,
+								xmax = !!as.name(".chart_pos") + 0.4,
+								ymin = pmin(
+									!!as.name("open"),
+									!!as.name("close")
+								),
+								ymax = pmax(
+									!!as.name("open"),
+									!!as.name("close")
+								)
+							),
+							fill = ifelse(
+								bullish,
+								.chart_variables$bullish_body,
+								.chart_variables$bearish_body
+							),
+							color = ifelse(
+								bullish,
+								.chart_variables$bullish_border,
+								.chart_variables$bearish_border
+							),
+							linewidth = 0.3
+						)
+				}
 			} else {
 				## determine legend name - prefer layer-level
 				## then per-call name then column name
@@ -289,6 +350,9 @@ build_ggplot <- function(
 				layer_data <- data
 				layer_data[[".legend"]] <- layer_name
 
+				## mirrors plotly's line = list(dash = "dash")
+				line_type <- if (isTRUE(layer$dash)) "dashed" else "solid"
+
 				if (geom == "line") {
 					p <- p +
 						ggplot2::geom_line(
@@ -298,6 +362,7 @@ build_ggplot <- function(
 								y = !!as.name(y_col),
 								colour = !!as.name(".legend")
 							),
+							linetype = line_type,
 							linewidth = 0.5,
 							na.rm = TRUE
 						)
@@ -312,6 +377,7 @@ build_ggplot <- function(
 								colour = !!as.name(".legend")
 							),
 							direction = "mid",
+							linetype = line_type,
 							linewidth = 0.5,
 							na.rm = TRUE
 						)
@@ -331,22 +397,22 @@ build_ggplot <- function(
 								na.rm = TRUE
 							)
 						if (!has_fill_scale) {
-							bull_col <- if (!is.null(layer$colors)) {
-								layer$colors[1]
+							## named colors map each level of the
+							## direction column, eg the four MARKETFI states;
+							## unnamed colors are the bull/bear pair
+							fill_values <- if (!is.null(names(layer$colors))) {
+								layer$colors
 							} else {
-								.chart_variables$bullish_body
-							}
-							bear_col <- if (!is.null(layer$colors)) {
-								layer$colors[2]
-							} else {
-								.chart_variables$bearish_body
+								c(
+									"FALSE" = layer$colors[1] %nn%
+										.chart_variables$bullish_body,
+									"TRUE" = layer$colors[2] %nn%
+										.chart_variables$bearish_body
+								)
 							}
 							p <- p +
 								ggplot2::scale_fill_manual(
-									values = c(
-										"FALSE" = bull_col,
-										"TRUE" = bear_col
-									),
+									values = fill_values,
 									guide = "none"
 								)
 							has_fill_scale <- TRUE
@@ -374,6 +440,9 @@ build_ggplot <- function(
 								y = !!as.name(y_col),
 								colour = !!as.name(".legend")
 							),
+							shape = layer$shape %nn% 19,
+							## filled shapes 21-25 take their fill from the line colour
+							fill = line_color,
 							size = 6 * 25.4 / 96,
 							na.rm = TRUE
 						)
