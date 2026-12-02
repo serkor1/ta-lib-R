@@ -54,6 +54,27 @@ static const char *const MATypeNames[] = {
 };
 // clang-format on
 
+// check that a Moving Average specification can be read;
+// it has to be an <integer> vector with the period first
+// and the type last, and the type has to be one of the
+// names above - anything else would read outside of them
+static void check_specification(SEXP specification) {
+  const int number_of_types =
+    (int)(sizeof(MATypeNames) / sizeof(MATypeNames[0]));
+
+  if (TYPEOF(specification) != INTSXP || LENGTH(specification) < 2) {
+    Rf_error(
+      "Expected 'maType' as a list of Moving Average specifications, "
+      "eg list(SMA(timePeriod = 20)).");
+  }
+
+  const int maType = INTEGER(specification)[LENGTH(specification) - 1];
+
+  if (maType == NA_INTEGER || maType < 0 || maType >= number_of_types) {
+    Rf_error("Unknown Moving Average type in 'maType'.");
+  }
+}
+
 // Trading Volume lookback
 // clang-format off
 SEXP impl_ta_VOLUME_lookback(
@@ -80,6 +101,7 @@ SEXP impl_ta_VOLUME_lookback(
        *  specification has to be extracted one by one
        */
       SEXP specification = VECTOR_ELT(maSpec, j);
+      check_specification(specification);
       const int *specification_ptr = INTEGER(specification);
       const int specification_len = LENGTH(specification);
 
@@ -178,6 +200,7 @@ SEXP impl_ta_VOLUME(
      *  specification has to be extracted one by one
      */
     SEXP specification = VECTOR_ELT(maSpec, j);
+    check_specification(specification);
     const int *specification_ptr = INTEGER(specification);
     const int specification_len = LENGTH(specification);
 
