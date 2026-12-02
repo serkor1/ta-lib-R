@@ -21,7 +21,7 @@
 use crate::metadata::{MetaData, OptionalArg, OptionalType};
 use crate::tables::{
     ChartType, MOVING_AVERAGES, agnostic, camel_case_name, chart_type, function_name,
-    is_candlestick, ma_type,
+    is_candlestick, is_moving_average, ma_type,
 };
 
 /// The template files rendered by render_indicator(),
@@ -132,9 +132,23 @@ fn render_backend(template: &str, backend: &Backend) -> String {
 /// indicator has a distinct camelCase alias; for single-word names
 /// (doji, aroon) the block would alias the function to itself
 pub fn render_camel(template: &str, keep: bool) -> String {
+    render_prefixed(template, "#camel#", keep)
+}
+
+/// Keep '#spec#'-prefixed lines (prefix stripped) only for the
+/// moving averages with a TA_MAType index; the others cannot be
+/// passed as a Moving Average specification (see
+/// UNTYPED_MOVING_AVERAGES)
+pub fn render_spec(template: &str, keep: bool) -> String {
+    render_prefixed(template, "#spec#", keep)
+}
+
+/// Keep the lines with a prefix (prefix stripped) when 'keep'
+/// is true, and drop them otherwise
+fn render_prefixed(template: &str, prefix: &str, keep: bool) -> String {
     let mut out = template
         .lines()
-        .filter_map(|line| match line.strip_prefix("#camel#") {
+        .filter_map(|line| match line.strip_prefix(prefix) {
             Some(rest) => keep.then_some(rest),
             None => Some(line),
         })
@@ -179,6 +193,10 @@ pub fn render_indicator(f: &MetaData, t: &Templates) -> String {
     // moving averages rendered in spec-mode
     let ma_index = ma_type(&f.indicator);
 
+    // rendered from the moving average templates; VWMA is one
+    // without an index, and renders without the spec-mode
+    let is_ma = is_moving_average(&f.indicator);
+
     // default column formula, e.g. ~high + low + close
     let formula = f.default_formula();
 
@@ -214,11 +232,7 @@ pub fn render_indicator(f: &MetaData, t: &Templates) -> String {
     // the extra input series of the moving averages (VWMA:
     // volume) are formals of the generic and carry their own
     // @param line ahead of the optional inputs
-    let ma_extra: &[String] = if ma_index.is_some() {
-        &f.input[1..]
-    } else {
-        &[]
-    };
+    let ma_extra: &[String] = if is_ma { &f.input[1..] } else { &[] };
 
     let param_docs = {
         let docs = ma_extra
@@ -491,7 +505,7 @@ pub fn render_indicator(f: &MetaData, t: &Templates) -> String {
     };
 
     let fill = |template: &str| {
-        render_camel(template, has_camel)
+        render_spec(&render_camel(template, has_camel), ma_index.is_some())
             .replace("${FUN}", fun)
             .replace("${ALIAS}", &f.indicator)
             .replace("${CAMEL_LOOKBACK}", &camel_lookback)
@@ -537,7 +551,7 @@ pub fn render_indicator(f: &MetaData, t: &Templates) -> String {
 
     let out = if is_candlestick(&f.indicator) {
         format!("{}\n{}", fill(&t.candlestick), chart(&t.chart_candlestick))
-    } else if ma_index.is_some() {
+    } else if is_ma {
         format!(
             "{}\n{}",
             fill(&t.moving_average),
@@ -954,6 +968,15 @@ tail
         // the .Call() next to the price column, with the formula
         // column as its fallback when not explicitly passed
         let vwma = render("VWMA");
+
+        // VWMA is not a TA_MAType: it has no index to
+        // pass on, and renders without the spec-mode
+        assert!(!vwma.contains("class = \"maType\""));
+        assert!(!vwma.contains("#spec#"), "unstripped spec prefix");
+        assert!(sma.contains("class = \"maType\""));
+        assert!(!sma.contains("#spec#"), "unstripped spec prefix");
+        assert!(vwma.contains("volume_weighted_moving_average.plotly <- function("));
+        assert!(vwma.contains("legendgroup = \"MovingAverage\""));
         assert!(
             vwma.contains("\tx,\n\tvolume,\n\ttimePeriod = 30,\n\tcols,\n\tna.bridge = FALSE,")
         );

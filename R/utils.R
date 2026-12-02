@@ -496,7 +496,6 @@ mapMaType <- function(x) {
 		`8` = "MAMA",
 		`9` = "T3",
 		`10` = "HMA",
-		`11` = "VWMA",
 		`13` = "ZLEMA",
 		`14` = "RMA",
 		`15` = "VIDYA",
