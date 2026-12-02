@@ -70,7 +70,10 @@ for (name in chartable_indicators) {
 
 					drawn_values(
 						suppressWarnings(
-							do.call(talib::indicator, c(list(get(name)), arguments))
+							do.call(
+								talib::indicator,
+								c(list(get(name)), arguments)
+							)
 						)
 					)
 				}
