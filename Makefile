@@ -173,8 +173,8 @@ README:
 	@rm -rf README.md
 	@Rscript -e "rmarkdown::render('dev/README.Rmd', output_dir = '.', output_format = rmarkdown::github_document(html_preview = FALSE), clean = TRUE)"
 
-.PHONY: fake
-fake:
+.PHONY: parity
+parity: ## Generate parity data
 	@rm -rf tests/parity
 	@mkdir -p tests/parity
 
