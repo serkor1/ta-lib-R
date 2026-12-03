@@ -55,10 +55,6 @@ rolling_minimum.default <- function(
 		paste0("Got ", NCOL(x), " columns.")
 	)
 
-	## strip talib-produced leading NAs
-	lookback <- attr(x, "lookback", exact = TRUE)
-	lead <- if (is.null(lookback)) 0L else as.integer(lookback)
-
 	## calculate indicator and
 	## return as data.frame
 	x <- .Call(
@@ -67,7 +63,7 @@ rolling_minimum.default <- function(
 		as.double(x),
 		as.integer(timePeriod),
 		## splice:call:end
-		as.integer(lead),
+		as.integer(get_lead(x)),
 		as.logical(na.bridge)
 	)
 
@@ -134,17 +130,13 @@ rolling_minimum.xts <- function(
 	## for later attachment
 	x_names <- index(x)
 
-	## strip talib-produced leading NAs
-	lookback <- attr(x, "lookback", exact = TRUE)
-	lead <- if (is.null(lookback)) 0L else as.integer(lookback)
-
 	## calculate indicator and
 	## return as <xts>
 	x <- .Call(
 		C_impl_ta_MIN,
 		as.double(x),
 		as.integer(timePeriod),
-		as.integer(lead),
+		as.integer(get_lead(x)),
 		as.logical(na.bridge)
 	)
 

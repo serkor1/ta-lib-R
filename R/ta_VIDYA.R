@@ -218,10 +218,6 @@ variable_index_dynamic_moving_average.numeric <- function(
 		warning("'...' is passed but is unused for vectors.")
 	}
 
-	## strip talib-produced leading NAs
-	lookback <- attr(x, "lookback", exact = TRUE)
-	lead <- if (is.null(lookback)) 0L else as.integer(lookback)
-
 	## pass to 'C' directly
 	## with the input vector
 	x <- .Call(
@@ -229,7 +225,7 @@ variable_index_dynamic_moving_average.numeric <- function(
 		as.double(x),
 		as.integer(timePeriod),
 		as.integer(cmoPeriod),
-		as.integer(lead),
+		as.integer(get_lead(x)),
 		as.logical(na.bridge)
 	)
 
