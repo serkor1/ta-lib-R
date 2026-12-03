@@ -11,12 +11,12 @@
 ## splice:documentation:start
 ## splice:documentation:end
 #'
-#' @details
-#' When passed without 'x', [${FUN}] functions as an 'Moving Average'-specification which is used in, for example, [stochastic] when constructing the smoothing lines.
-#'
-#' When called without 'x' it will return a named list which is used for the
-#' indicators that supports various Moving Average specifications.
-#'
+#spec##' @details
+#spec##' When passed without 'x', [${FUN}] functions as an 'Moving Average'-specification which is used in, for example, [stochastic] when constructing the smoothing lines.
+#spec##'
+#spec##' When called without 'x' it will return a named list which is used for the
+#spec##' indicators that supports various Moving Average specifications.
+#spec##'
 #' @template description
 ${PARAM_DOCS}
 #' @template returns
@@ -28,22 +28,22 @@ ${FUN} <- function(
 	na.bridge = FALSE,
 	...) {
 
-	## if 'x' is missing ${FUN} functions
-	## as a Moving Average Specification
-	if (missing(x)) {
-		## construct Moving Average specification
-		## from call
-		x <- structure(
-			list(
-				${SPEC_FIELDS},
-				maType = ${MA_TYPE}
-			),
-			class = "maType"
-		)
-
-		return(x)
-	}
-
+#spec#	## if 'x' is missing ${FUN} functions
+#spec#	## as a Moving Average Specification
+#spec#	if (missing(x)) {
+#spec#		## construct Moving Average specification
+#spec#		## from call
+#spec#		x <- structure(
+#spec#			list(
+#spec#				${SPEC_FIELDS},
+#spec#				maType = ${MA_TYPE}
+#spec#			),
+#spec#			class = "maType"
+#spec#		)
+#spec#
+#spec#		return(x)
+#spec#	}
+#spec#
 	UseMethod("${FUN}")
 }
 

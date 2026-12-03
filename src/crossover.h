@@ -19,6 +19,12 @@
 // Crossing over emits 1 and crossing under emits -1 (bearish, as
 // with candlestick patterns), no crossing emits 0.
 //
+// The short series crosses over when it is above the long series
+// and was last below it, and crosses under when it is below and
+// was last above it. Observations where the two are equal are on
+// neither side: a series that touches the other and moves on has
+// crossed where it moves on, one that turns back has not.
+//
 // Author: Serkan Korkmaz
 #include "R_ext/Arith.h"
 #include "Rinternals.h"
@@ -37,26 +43,37 @@ static inline void double_simple_crossing(
   // weights of the over and under
   // crossings; direction is passed as a
   // literal from impl_simple_crossing so the
-  // compiler folds the weights and drops the
-  // unused comparisons for each direction
+  // compiler folds the weights for each direction
   const int over_weight = direction >= 0;
   const int under_weight = -(direction <= 0);
 
-  if (na_rm) {
+  // the side of the long series the short series was
+  // last on: 1 above, -1 below and 0 while it is unknown.
+  // An observation where the two are equal is on neither
+  // side and leaves it as it is, so a series that touches
+  // the other crosses when it moves on to the other side,
+  // and does not when it turns back
+  int side = 0;
+  bool previous_missing = false;
 
-    for (R_xlen_t i = 1; i < output_len; i++) {
-      output[i] = ISNAN(x[i - 1]) | ISNAN(y[i - 1]) | ISNAN(x[i]) | ISNAN(y[i])
-                    ? NA_INTEGER
-                    : over_weight * ((x[i - 1] < y[i - 1]) & (x[i] > y[i])) +
-                        under_weight * ((x[i - 1] > y[i - 1]) & (x[i] < y[i]));
+  for (R_xlen_t i = 0; i < output_len; i++) {
+    const bool missing = na_rm && (ISNAN(x[i]) || ISNAN(y[i]));
+    const int now = missing ? 0 : (x[i] > y[i]) - (x[i] < y[i]);
+
+    int signal = 0;
+    if (now != 0) {
+      if (side == -now) {
+        signal = now > 0 ? over_weight : under_weight;
+      }
+      side = now;
     }
 
-  } else {
-
-    for (R_xlen_t i = 1; i < output_len; i++) {
-      output[i] = over_weight * ((x[i - 1] < y[i - 1]) & (x[i] > y[i])) +
-                  under_weight * ((x[i - 1] > y[i - 1]) & (x[i] < y[i]));
+    // the first observation is set by the caller
+    if (i > 0) {
+      output[i] = (missing || previous_missing) ? NA_INTEGER : signal;
     }
+
+    previous_missing = missing;
   }
 }
 
@@ -71,27 +88,40 @@ static inline void integer_simple_crossing(
 )
 // clang-format on
 {
+  // weights of the over and under
+  // crossings; direction is passed as a
+  // literal from impl_simple_crossing so the
+  // compiler folds the weights for each direction
   const int over_weight = direction >= 0;
   const int under_weight = -(direction <= 0);
 
-  if (na_rm) {
+  // the side of the long series the short series was
+  // last on: 1 above, -1 below and 0 while it is unknown.
+  // An observation where the two are equal is on neither
+  // side and leaves it as it is, so a series that touches
+  // the other crosses when it moves on to the other side,
+  // and does not when it turns back
+  int side = 0;
+  bool previous_missing = false;
 
-    for (R_xlen_t i = 1; i < output_len; i++) {
+  for (R_xlen_t i = 0; i < output_len; i++) {
+    const bool missing = na_rm && (x[i] == NA_INTEGER || y[i] == NA_INTEGER);
+    const int now = missing ? 0 : (x[i] > y[i]) - (x[i] < y[i]);
 
-      output[i] = (x[i - 1] == NA_INTEGER) | (y[i - 1] == NA_INTEGER) |
-                      (x[i] == NA_INTEGER) | (y[i] == NA_INTEGER)
-                    ? NA_INTEGER
-                    : over_weight * ((x[i - 1] < y[i - 1]) & (x[i] > y[i])) +
-                        under_weight * ((x[i - 1] > y[i - 1]) & (x[i] < y[i]));
+    int signal = 0;
+    if (now != 0) {
+      if (side == -now) {
+        signal = now > 0 ? over_weight : under_weight;
+      }
+      side = now;
     }
 
-  } else {
-
-    for (R_xlen_t i = 1; i < output_len; i++) {
-
-      output[i] = over_weight * ((x[i - 1] < y[i - 1]) & (x[i] > y[i])) +
-                  under_weight * ((x[i - 1] > y[i - 1]) & (x[i] < y[i]));
+    // the first observation is set by the caller
+    if (i > 0) {
+      output[i] = (missing || previous_missing) ? NA_INTEGER : signal;
     }
+
+    previous_missing = missing;
   }
 }
 

@@ -60,6 +60,17 @@ cross_over.integer <- function(
 	longSeries,
 	na.rm = FALSE
 ) {
+	## assert that 'longSeries' is a number; the method
+	## is only selected from the type of 'shortSeries'
+	assert_numeric(longSeries)
+
+	## a <double> 'longSeries' wins: the comparison is
+	## made in <double>, as an <integer> can be stored as
+	## a <double> but not the other way around
+	if (is.double(longSeries)) {
+		shortSeries <- as.double(shortSeries)
+	}
+
 	## set longSeries to the same
 	## length of the shortSeries with
 	## the same value to enable comparisions
@@ -98,6 +109,17 @@ cross_over.double <- function(
 	longSeries,
 	na.rm = FALSE
 ) {
+	## assert that 'longSeries' is a number; the method
+	## is only selected from the type of 'shortSeries'
+	assert_numeric(longSeries)
+
+	## the <double> 'shortSeries' wins: an <integer>
+	## 'longSeries', eg a level like 70L, is compared
+	## in <double>
+	if (is.integer(longSeries)) {
+		longSeries <- as.double(longSeries)
+	}
+
 	## set longSeries to the same
 	## length of the shortSeries with
 	## the same value to enable comparisions
@@ -189,6 +211,17 @@ cross_under.integer <- function(
 	longSeries,
 	na.rm = FALSE
 ) {
+	## assert that 'longSeries' is a number; the method
+	## is only selected from the type of 'shortSeries'
+	assert_numeric(longSeries)
+
+	## a <double> 'longSeries' wins: the comparison is
+	## made in <double>, as an <integer> can be stored as
+	## a <double> but not the other way around
+	if (is.double(longSeries)) {
+		shortSeries <- as.double(shortSeries)
+	}
+
 	## set longSeries to the same
 	## length of the shortSeries with
 	## the same value to enable comparisions
@@ -227,6 +260,17 @@ cross_under.double <- function(
 	longSeries,
 	na.rm = FALSE
 ) {
+	## assert that 'longSeries' is a number; the method
+	## is only selected from the type of 'shortSeries'
+	assert_numeric(longSeries)
+
+	## the <double> 'shortSeries' wins: an <integer>
+	## 'longSeries', eg a level like 70L, is compared
+	## in <double>
+	if (is.integer(longSeries)) {
+		longSeries <- as.double(longSeries)
+	}
+
 	## set longSeries to the same
 	## length of the shortSeries with
 	## the same value to enable comparisions
@@ -311,6 +355,17 @@ cross_series.integer <- function(
 	longSeries,
 	na.rm = FALSE
 ) {
+	## assert that 'longSeries' is a number; the method
+	## is only selected from the type of 'shortSeries'
+	assert_numeric(longSeries)
+
+	## a <double> 'longSeries' wins: the comparison is
+	## made in <double>, as an <integer> can be stored as
+	## a <double> but not the other way around
+	if (is.double(longSeries)) {
+		shortSeries <- as.double(shortSeries)
+	}
+
 	## set longSeries to the same
 	## length of the shortSeries with
 	## the same value to enable comparisions
@@ -349,6 +404,17 @@ cross_series.double <- function(
 	longSeries,
 	na.rm = FALSE
 ) {
+	## assert that 'longSeries' is a number; the method
+	## is only selected from the type of 'shortSeries'
+	assert_numeric(longSeries)
+
+	## the <double> 'shortSeries' wins: an <integer>
+	## 'longSeries', eg a level like 70L, is compared
+	## in <double>
+	if (is.integer(longSeries)) {
+		longSeries <- as.double(longSeries)
+	}
+
 	## set longSeries to the same
 	## length of the shortSeries with
 	## the same value to enable comparisions

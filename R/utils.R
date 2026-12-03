@@ -48,6 +48,24 @@ assert_formula <- function(x) {
 	)
 }
 
+assert_numeric <- function(x) {
+	## assert that it is <integer>
+	## or <double>
+	assert(
+		x = is.numeric(x),
+		call = sys.call(sys.parent()),
+		"Expected",
+		paste0("'", substitute(x), "'"),
+		"as <numeric>.",
+		"Got",
+		paste0(
+			"<",
+			class(x)[1L],
+			">."
+		)
+	)
+}
+
 ## assert_plotly_object(x): assert that `x` is a <plotly> OBJECT.
 ## Renamed from assert_plotly() for symmetry with assert_plotly_pkg()
 ## (which checks that the plotly PACKAGE is installed).
@@ -496,7 +514,6 @@ mapMaType <- function(x) {
 		`8` = "MAMA",
 		`9` = "T3",
 		`10` = "HMA",
-		`11` = "VWMA",
 		`13` = "ZLEMA",
 		`14` = "RMA",
 		`15` = "VIDYA",

@@ -11,12 +11,6 @@
 ## splice:documentation:start
 ## splice:documentation:end
 #'
-#' @details
-#' When passed without 'x', [volume_weighted_moving_average] functions as an 'Moving Average'-specification which is used in, for example, [stochastic] when constructing the smoothing lines.
-#'
-#' When called without 'x' it will return a named list which is used for the
-#' indicators that supports various Moving Average specifications.
-#'
 #' @template description
 #' @param volume ([numeric]). The volume series. Defaults to the 'volume' column of the 'cols' selection.
 #' @template returns
@@ -28,26 +22,6 @@ volume_weighted_moving_average <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	## if 'x' is missing volume_weighted_moving_average functions
-	## as a Moving Average Specification
-	if (missing(x)) {
-		## construct Moving Average specification
-		## from call
-		x <- structure(
-			list(
-				timePeriod = if (missing(timePeriod)) {
-					30L
-				} else {
-					as.integer(timePeriod)
-				},
-				maType = 10L
-			),
-			class = "maType"
-		)
-
-		return(x)
-	}
-
 	UseMethod("volume_weighted_moving_average")
 }
 

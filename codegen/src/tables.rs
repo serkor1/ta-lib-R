@@ -468,10 +468,16 @@ pub const MOVING_AVERAGES: &[(&str, &str)] = &[
     ("RMA",     "13L"),
     ("VIDYA",   "14L"),
     ("ALMA",    "15L"),
-
-    // Unsupported MATypes
-    ("VWMA",    "10L"),
 ];
+
+/// Moving averages that are not a TA_MAType.
+///
+/// They are rendered and charted as moving averages, but
+/// have no index to pass on, so they cannot be used as a
+/// Moving Average specification; VWMA needs the volume next
+/// to the price, which TA_MA() and the indicators with a
+/// MAType argument have no input for.
+pub const UNTYPED_MOVING_AVERAGES: &[&str] = &["VWMA"];
 
 /// The TA_MAType index literal of a moving average;
 /// None for everything that is not a moving average
@@ -480,6 +486,12 @@ pub fn ma_type(indicator: &str) -> Option<&'static str> {
         .iter()
         .find(|(abbreviation, _)| *abbreviation == indicator)
         .map(|(_, index)| *index)
+}
+
+/// Returns true if the indicator is rendered as a
+/// moving average, with or without a TA_MAType index
+pub fn is_moving_average(indicator: &str) -> bool {
+    ma_type(indicator).is_some() || UNTYPED_MOVING_AVERAGES.contains(&indicator)
 }
 
 /// Returns true if the indicator is

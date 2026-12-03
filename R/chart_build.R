@@ -101,11 +101,47 @@ build_plotly.plotly <- function(
 		traces[non_line] <- lapply(
 			traces[non_line],
 			function(tr) {
-				utils::modifyList(
+				tr <- utils::modifyList(
 					default_trace,
 					tr,
 					keep.null = TRUE
 				)
+
+				## markers are only drawn where there is a value,
+				## eg the pivots of FRACTAL; plotly warns about
+				## every missing row of a marker trace, so they
+				## are dropped before plotly sees them
+				if (
+					identical(tr[["mode"]], "markers") &&
+						inherits(tr[["y"]], "formula")
+				) {
+					values <- eval(tr[["y"]][[2L]], tr[["data"]])
+					tr[["data"]] <- tr[["data"]][!is.na(values), , drop = FALSE]
+				}
+
+				tr
+			}
+		)
+	}
+
+	## plotly reads the discrete palette of a plot from
+	## its first trace only; a reference line in front of
+	## a trace with 'colors' hides them, and the default
+	## palette is used instead - share the palette with
+	## the traces that have none
+	palettes <- Filter(
+		Negate(is.null),
+		lapply(traces, function(tr) tr[["colors"]])
+	)
+
+	if (length(palettes) > 0L) {
+		traces <- lapply(
+			traces,
+			function(tr) {
+				if (is.null(tr[["colors"]])) {
+					tr[["colors"]] <- palettes[[1L]]
+				}
+				tr
 			}
 		)
 	}
@@ -215,6 +251,11 @@ build_ggplot <- function(
 	## track whether fill scale has been used
 	## to avoid duplicate scale errors
 	has_fill_scale <- FALSE
+
+	## track whether any layer maps the colour aesthetic;
+	## bars are filled instead, so a chart made of bars
+	## only has nothing for a colour scale to match
+	has_colour_layer <- FALSE
 
 	for (layer in layers) {
 		if (inherits(layer, "ggplot_line")) {
@@ -353,6 +394,10 @@ build_ggplot <- function(
 				## mirrors plotly's line = list(dash = "dash")
 				line_type <- if (isTRUE(layer$dash)) "dashed" else "solid"
 
+				if (geom %in% c("line", "step", "point")) {
+					has_colour_layer <- TRUE
+				}
+
 				if (geom == "line") {
 					p <- p +
 						ggplot2::geom_line(
@@ -456,7 +501,7 @@ build_ggplot <- function(
 	state$color_idx <- color_idx
 
 	## add colour scale for legend entries
-	if (length(color_map) > 0L) {
+	if (length(color_map) > 0L && has_colour_layer) {
 		## remove existing colour scale to
 		## avoid ggplot2 replacement warning
 		p$scales$scales <- Filter(
