@@ -437,11 +437,8 @@ series.xts <- function(
 ## number of talib-produced leading NAs in a constructed
 ## series; 0 when the input carries no 'lookback'
 get_lead <- function(x) {
-	lookback <- attr(x, "lookback", TRUE)
-
-	if (is.null(lookback)) {
-		return(0L)
-	}
-
-	as.integer(lookback)
+	.Call(
+		C_leading_na,
+		x
+	)
 }
