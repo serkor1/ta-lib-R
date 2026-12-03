@@ -6,6 +6,7 @@
 //
 // Author: Serkan Korkmaz
 #include "crossover.h"
+#include "leading-NA.h"
 #include "routines.h"
 #include "ta_libc.h"
 #include "utils.h"
@@ -81,6 +82,7 @@ static const R_CallMethodDef CallEntries[] = {
   {"initialize_ta_lib", (DL_FUNC)&initialize_ta_lib, 0},
   {"shutdown_ta_lib", (DL_FUNC)&shutdown_ta_lib, 0},
   {"impl_simple_crossing", (DL_FUNC)&impl_simple_crossing, 4},
+  {"leading_na", (DL_FUNC)&leading_na, 1},
   {NULL, NULL, 0}};
 
 // Initialize/Unload {talib}
