@@ -216,10 +216,6 @@ coppock_curve.numeric <- function(
 		warning("'...' is passed but is unused for vectors.")
 	}
 
-	## strip talib-produced leading NAs
-	lookback <- attr(x, "lookback", exact = TRUE)
-	lead <- if (is.null(lookback)) 0L else as.integer(lookback)
-
 	## pass the argument directly
 	## to 'C'
 	x <- .Call(
@@ -228,7 +224,7 @@ coppock_curve.numeric <- function(
 		as.integer(wmaPeriod),
 		as.integer(roc1Period),
 		as.integer(roc2Period),
-		as.integer(lead),
+		as.integer(get_lead(x)),
 		as.logical(na.bridge)
 	)
 
