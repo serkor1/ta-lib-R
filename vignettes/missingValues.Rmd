@@ -1,0 +1,199 @@
+---
+title: "Handling of missing values"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Handling of missing values}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  message = FALSE
+)
+```
+
+This vignette assumes you understand how `R` handles missing values, and considers two types of missing values; mechanically missing values, and missing values.
+Both can be used interchangably, so here is a clear definition on what it means in this package.
+
+| Mechanic \<NA\>       |     \<NA\>        |
+|-----------------------|--------------|
+| A \<NA\> is mechanically occuring in, for example, the first N - 1 elements of a SMA(N) series.  |      A \<NA\> is in cases where the data are missing for a regular trading day.        |
+
+Each case are handled differently, and deserves a vignette on its own.
+This vignette describes the core logic \<NA\>-handling in both cases.
+
+
+## Mechanically missing values
+
+In this section I consider two cases;
+leading \<NA\>-values in vectors,
+and leading \<NA\>-values in objects coercible to \<data.frame\>.
+
+
+### Vectors: the trivial case
+
+Consider the following SMA(10) series with its leading `timePeriod - 1` values being mechanically \<NA\>:
+
+```{r}
+summary(
+  x <- talib::SMA(
+    talib::BTC,
+    timePeriod = 10L
+  )
+)
+```
+
+If we decide to smooth the resulting series again, we can pass it directly into the function:
+
+```{r}
+summary(
+  x <- talib::EMA(
+    x$SMA,
+    timePeriod = 10L
+  )
+)
+```
+
+By default, mechanic \<NA\>-values, are disregarded. 
+This is mainly to support chaining indicators, as above.
+
+### Other types: the non-trivial case
+
+Let us consider at \<data.frame\> that has mechanically missing values.
+
+```{r}
+summary(
+  x <- do.call(
+    cbind,
+    lapply(
+      c(14L, 21L, 28L), 
+      function(timePeriod) {
+        x <- talib::RSI(
+          x = talib::BTC,
+          timePeriod = timePeriod
+        )
+
+        names(x) <- paste0(
+          "RSI", timePeriod
+        )
+
+        x
+      })
+  )
+)
+```
+
+The following call will produce missing values for all columns:
+
+
+```{r}
+summary(
+  talib::accelerationBands(
+    x = x,
+    cols = ~RSI14 + RSI21 + RSI28
+  )
+)
+```
+
+The following call will produce correct values for all columns:
+
+```{r}
+summary(
+  talib::accelerationBands(
+    x = x,
+    cols = ~RSI28 + RSI21 + RSI14
+  )
+)
+```
+
+Under the hood all indicators will infer the leading \<NA\>-values from the first column, 
+and enforce it to all columns.
+If this equality doesn't hold, the indicator breaks down.
+
+## Missing values
+
+In this section I consider one case; randomly missing values in \<data.frame\>.
+These results extend to \<vector\> as well.
+
+
+```{r}
+summary(
+  talib::ATOM
+)
+```
+
+### Garbage values
+
+```{r}
+summary(
+  talib::bollingerBands(
+    talib::ATOM
+  )
+)
+```
+
+This produces an indicator with \<NA\>-values, or just garbage values of what happens to be in that specific memory-slot at runtime. No warning, no stoppage. Full stop.
+
+### Accounting for missing values
+
+```{r}
+summary(
+  talib::bollingerBands(
+  talib::ATOM,
+  na.bridge = TRUE
+)
+)
+```
+
+Its important to understand `na.bridge` behaves like `na.rm`;
+\<NA\>-values are completely discarded during the calculation of the indicator.
+This means indicator is calculated based on the last observed values;
+this is best illustrated using a simple indicator:
+
+```{r}
+set.seed(1903)
+actual <- runif(
+  n = 10,
+  min = 150,
+  max = 200
+)
+
+observed <- c(actual[1:4], NA, actual[6:10])
+
+cbind(
+  "actual(2)"   = talib::SMA(x = actual,   timePeriod = 2L, na.bridge = TRUE),
+  "observed(2)" = talib::SMA(x = observed, timePeriod = 2L, na.bridge = TRUE),
+  "actual(3)"   = talib::SMA(x = actual,   timePeriod = 3L, na.bridge = TRUE),
+  "observed(3)" = talib::SMA(x = observed, timePeriod = 3L, na.bridge = TRUE)
+)
+```
+
+There are three observations to made here.
+First, the length of the indicator is preserved.
+Second, the missing values are re-inserted at their original candle.
+Third, the indicator stabilizes and equals the actual series when the missing value is out of the `timePeriod`.
+
+> **NOTE:** This behaviour is different from `{TTR}` which will produce an error for non-leading \<NA\> values
+
+## The design philosophy
+
+When it comes to handling of missing values, 
+this package emphasizes freedom, flexibility and performance over safety and opinionated algorithms.
+But this comes with an above average responsibility on the end-user.
+
+Consider the error `{TTR}` emits on missing values. 
+It restricts the user, and rightfully so, of finishing the algorithm.
+Full stop.
+It forces the the user to consider *why* the values are missing.
+
+This package will happily finish the algorithm,
+because it assumes this consideration has *already* been made.
+And whether that assumption holds, must be on the one running the algorithm;
+not the algorithm.
+
+> **Warning:** Understand your data before you run these algorithms with `na.bridge = TRUE`
+
+But `na.bridge = FALSE` by default, to nudge the end-user to consider the *why*.
