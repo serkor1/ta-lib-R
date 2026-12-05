@@ -16,6 +16,18 @@ the industry since 2001.
 
 <tr>
 
+<td colspan="2" valign="top">
+
+**Interactive and Static Financial Charts**<br> Chart OHLC-V series with
+indicators using [{plotly}](https://github.com/plotly/plotly.R) or
+[{ggplot2}](https://ggplot2.tidyverse.org/).
+
+</td>
+
+</tr>
+
+<tr>
+
 <td width="50%" valign="top">
 
 **Techincal Analysis Indicators** <br> ADX, MACD, RSI, Stochastic,
