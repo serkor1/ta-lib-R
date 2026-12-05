@@ -7,10 +7,17 @@
 
 <!-- badges: end -->
 
-[{talib}](https://serkor1.github.io/ta-lib-R/) is an `R`-native
-[TA-Lib](https://github.com/TA-Lib/ta-lib)-wrapper which provides a
-stable interface to standard technical analysis algorithms used across
-the industry since 2001.
+[TA-Lib](https://github.com/TA-Lib/ta-lib) has been the reference
+implementation of technical analysis since its release in 2001: an
+open-source `C` library whose indicators and candlestick pattern
+recognition routines sit behind trading platforms, research tools and
+language bindings across the industry.
+[{talib}](https://serkor1.github.io/ta-lib-R/) makes that library
+available in `R`. Rather than reimplementing its algorithms or passing
+through an intermediate layer, it binds the TA-Lib `C` library directly
+through `R`’s native `C` API. Every value it returns is therefore
+computed by TA-Lib itself, at the speed of compiled `C`, and agrees with
+the results obtained wherever else TA-Lib is used.
 
 ## Features
 
@@ -61,17 +68,33 @@ documentation](https://serkor1.github.io/ta-lib-R/articles/charting.html)
 
 ## Installation
 
-### Latest version
+<table>
+
+<tr>
+
+<td width="50%" valign="top">
+
+**Technical Analysis Indicators** <br>
 
 ``` r
 install.packages("talib")
 ```
 
-### Development version
+</td>
+
+<td width="50%" valign="top">
+
+**Candlestick Pattern Recognition** <br>
 
 ``` r
 pak::pak("serkor1/ta-lib-R")
 ```
+
+</td>
+
+</tr>
+
+</table>
 
 ## Basic usage
 
@@ -126,10 +149,6 @@ tail(
 #> 2021-10-25           1
 #> 2021-12-14           1
 ```
-
-> \[!IMPORTANT\]
->
-> Installation requires CMake
 
 ## Code of Conduct
 
