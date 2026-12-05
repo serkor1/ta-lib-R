@@ -16,11 +16,9 @@ the industry since 2001.
 
 <tr>
 
-<td colspan="2" valign="top">
+<td colspan="2" valign="top" align="center">
 
-**Interactive and Static Financial Charts**<br> Chart OHLC-V series with
-indicators using [{plotly}](https://github.com/plotly/plotly.R) or
-[{ggplot2}](https://ggplot2.tidyverse.org/).
+**Features**
 
 </td>
 
