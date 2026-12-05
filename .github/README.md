@@ -1,54 +1,31 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# talib
+# R Bindings for TA-Lib <a href="https://serkor1.github.io/ta-lib-R/"><img src="../man/figures/logo.svg" align="right" height="170" alt="talib website" /></a>
 
 <!-- badges: start -->
 
 <!-- badges: end -->
 
-The goal of talib is to …
-
 ## Installation
 
-You can install the development version of talib from
-[GitHub](https://github.com/) with:
+### Latest version
 
 ``` r
-# install.packages("pak")
+install.packages("talib")
+```
+
+### Development version
+
+``` r
 pak::pak("serkor1/ta-lib-R")
 ```
 
-## Example
+> \[!IMPORTANT\] Installation requires CMake
 
-This is a basic example which shows you how to solve a common problem:
+## Code of Conduct
 
-``` r
-library(talib)
-#> Loading {talib} v0.9.6
-## basic example code
-```
-
-What is special about using `README.Rmd` instead of just `README.md`?
-You can include R chunks like so:
-
-``` r
-summary(cars)
-#>      speed           dist       
-#>  Min.   : 4.0   Min.   :  2.00  
-#>  1st Qu.:12.0   1st Qu.: 26.00  
-#>  Median :15.0   Median : 36.00  
-#>  Mean   :15.4   Mean   : 42.98  
-#>  3rd Qu.:19.0   3rd Qu.: 56.00  
-#>  Max.   :25.0   Max.   :120.00
-```
-
-You’ll still need to render `README.Rmd` regularly, to keep `README.md`
-up-to-date. `devtools::build_readme()` is handy for this.
-
-You can also embed plots, for example:
-
-<img src="man/figures/README-pressure-1.png" alt="" width="100%" />
-
-In that case, don’t forget to commit and push the resulting figure
-files, so they display on GitHub and CRAN.
+Please note that [{talib}](https://serkor1.github.io/ta-lib-R/) is
+released with a [Contributor Code of
+Conduct](https://contributor-covenant.org/version/2/1/CODE_OF_CONDUCT.html).
+By contributing to this project, you agree to abide by its terms.
