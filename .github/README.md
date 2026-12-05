@@ -12,31 +12,30 @@
 stable interface to standard technical analysis algorithms used across
 the industry since 2001.
 
+## Features
+
 <table>
 
 <tr>
 
-<td colspan="2" valign="top" align="center">
-
-**Features**
-
-</td>
-
-</tr>
-
-<tr>
-
 <td width="50%" valign="top">
 
-**Techincal Analysis Indicators** <br> ADX, MACD, RSI, Stochastic,
-Bollinger Bands, candlestick pattern recognition and
-[more](https://serkor1.github.io/ta-lib-R/reference/index.html).
+**Technical Analysis Indicators** <br> Over 140 indicators covering
+momentum, trend, volatility, volume and cycle analysis: ADX, MACD, RSI,
+Stochastic, Bollinger Bands and
+[more](https://serkor1.github.io/ta-lib-R/reference/index.html). Each
+one is computed by TA-Lib, the C library the industry has used as its
+reference since 2001.
 
 </td>
 
 <td width="50%" valign="top">
 
-**Candlestick Pattern Recognition** <br>
+**Candlestick Pattern Recognition** <br> All TA-Lib [candlestick
+patterns](https://serkor1.github.io/ta-lib-R/reference/index.html#candlestick-patterns),
+from Doji and Hammer to Engulfing and Morning Star. Each one scans an
+OHLC series and flags every bar where the pattern occurs as bullish or
+bearish, through the same interface as the indicators.
 
 </td>
 
@@ -46,9 +45,13 @@ Bollinger Bands, candlestick pattern recognition and
 
 <td colspan="2" valign="top">
 
-**Interactive and Static Financial Charts**<br> Chart OHLC-V series with
-indicators using [{plotly}](https://github.com/plotly/plotly.R) or
-[{ggplot2}](https://ggplot2.tidyverse.org/).
+**Interactive and Static Financial Charts**<br> Turn any OHLC-V series
+into a candlestick chart, then layer indicators and detected patterns on
+top or in their own panels. The same code renders an interactive chart
+with [{plotly}](https://github.com/plotly/plotly.R) or a
+publication-ready one with [{ggplot2}](https://ggplot2.tidyverse.org/).
+For more details see the [charting
+documentation](https://serkor1.github.io/ta-lib-R/articles/charting.html)
 
 </td>
 
