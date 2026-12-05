@@ -19,6 +19,14 @@ through `R`’s native `C` API. Every value it returns is therefore
 computed by TA-Lib itself, at the speed of compiled `C`, and agrees with
 the results obtained wherever else TA-Lib is used.
 
+> \[!NOTE\]
+>
+> Both [TA-Lib](https://github.com/TA-Lib/ta-lib) and
+> [{talib}](https://serkor1.github.io/ta-lib-R/) are under active
+> development, and a lot of features have not been ported yet. If
+> something you need is missing, please open an
+> [issue](https://github.com/serkor1/ta-lib-R/issues).
+
 ## Features
 
 <table>
@@ -59,36 +67,6 @@ with [{plotly}](https://github.com/plotly/plotly.R) or a
 publication-ready one with [{ggplot2}](https://ggplot2.tidyverse.org/).
 For more details see the [charting
 documentation](https://serkor1.github.io/ta-lib-R/articles/charting.html)
-
-</td>
-
-</tr>
-
-</table>
-
-## Installation
-
-<table>
-
-<tr>
-
-<td width="50%" valign="top">
-
-**Technical Analysis Indicators** <br>
-
-``` r
-install.packages("talib")
-```
-
-</td>
-
-<td width="50%" valign="top">
-
-**Candlestick Pattern Recognition** <br>
-
-``` r
-pak::pak("serkor1/ta-lib-R")
-```
 
 </td>
 
@@ -149,6 +127,49 @@ tail(
 #> 2021-10-25           1
 #> 2021-12-14           1
 ```
+
+## Installation and cloning
+
+<table align="center">
+
+<tr>
+
+<td width="50%" valign="top">
+
+**Stable version** <br>
+
+``` r
+install.packages("talib")
+```
+
+</td>
+
+<td width="50%" valign="top">
+
+**Development version** <br>
+
+``` r
+pak::pak("serkor1/ta-lib-R")
+```
+
+</td>
+
+</tr>
+
+<td colspan="2" valign="top">
+
+**Source** <br>
+
+``` bash
+git clone --recurse-submodules https://github.com/serkor1/ta-lib-R.git
+cd ta-lib-R
+```
+
+</td>
+
+</tr>
+
+</table>
 
 ## Code of Conduct
 
