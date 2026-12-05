@@ -13,27 +13,93 @@ knitr::opts_chunk$set(
 )
 ```
 
-# R Bindings for TA-Lib  <a href="https://serkor1.github.io/ta-lib-R/"><img src="../man/figures/logo.svg" align="right" height="170" alt="talib website" /></a>
+# {talib}: Technical Analysis Library  <a href="https://serkor1.github.io/ta-lib-R/"><img src="../man/figures/logo.svg" align="right" height="170" alt="talib website" /></a>
 
 <!-- badges: start -->
 
 <!-- badges: end -->
 
+[{talib}](https://serkor1.github.io/ta-lib-R/) is an `R`-native [TA-Lib](https://github.com/TA-Lib/ta-lib)-wrapper which provides a stable interface to standard technical analysis algorithms used across the industry since 2001.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**Techincal Analysis Indicators**
+<br>
+ADX, MACD, RSI, Stochastic, Bollinger Bands, candlestick pattern
+recognition and [more](https://serkor1.github.io/ta-lib-R/reference/index.html).
+
+</td>
+<td width="50%" valign="top">
+
+**Candlestick Pattern Recognition**
+<br>
+
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+
+**Interactive and Static Financial Charts**<br>
+Chart OHLC-V series with indicators using [{plotly}](https://github.com/plotly/plotly.R) or [{ggplot2}](https://ggplot2.tidyverse.org/).
+
+</td>
+</tr>
+</table>
+
+
 ## Installation
 
 ### Latest version
 
-``` r
+```{r install-cran, echo = TRUE, eval = FALSE}
 install.packages("talib")
 ```
 
 ### Development version
 
-``` r
+```{r install-dev, echo = TRUE, eval = FALSE}
 pak::pak("serkor1/ta-lib-R")
 ```
 
+## Basic usage
+
+All functions 
+
+### Technical indicators
+
+```{r quick-start_indicator, echo=TRUE}
+tail(
+  talib::accelerationBands(
+    talib::GOOGL
+  )
+)
+```
+
+### Candlestick patterns
+
+```{r quick-start_pattern, echo=TRUE}
+## identified patterns
+tail(
+  patterns <- talib::dojiStar(
+    talib::GOOGL
+  )
+)
+```
+
+```{r quick-start_display-pattern, echo = TRUE}
+tail(
+  patterns[
+    which(patterns$CDLDOJISTAR %in% c(-1, 1))
+  ]
+)
+```
+
 > [!IMPORTANT]
+> 
 > Installation requires CMake
 
 ## Code of Conduct
