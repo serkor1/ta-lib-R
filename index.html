@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>{talib}: Technical Analysis for R • talib</title>
+<title>The Technical Analysis Library for R • talib</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -14,10 +14,10 @@
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="{talib}: Technical Analysis for R">
-<meta name="description" content="R bindings for TA-Lib (Technical Analysis Library). Calculate 150+ technical analysis indicators, recognize candlestick patterns, and build interactive financial charts with plotly.
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="The Technical Analysis Library for R">
+<meta name="description" content="R bindings to the TA-Lib C library through R's native C API. Technical analysis indicators, candlestick pattern recognition and financial charts.
 ">
-<meta property="og:description" content="R bindings for TA-Lib (Technical Analysis Library). Calculate 150+ technical analysis indicators, recognize candlestick patterns, and build interactive financial charts with plotly.
+<meta property="og:description" content="R bindings to the TA-Lib C library through R's native C API. Technical analysis indicators, candlestick pattern recognition and financial charts.
 ">
 <meta property="og:image" content="https://serkor1.github.io/ta-lib-R/reference/figures/social-preview.png">
 <meta property="og:image:alt" content="Candlestick chart with two moving averages in the talib color palette">
@@ -72,280 +72,102 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header">
-<img src="logo.svg" class="logo" alt=""><h1 id="talib-fast-ta-lib-indicators-and-candlestick-patterns-for-r-">{talib}: Fast TA-Lib indicators and candlestick patterns for R 
-<a class="anchor" aria-label="anchor" href="#talib-fast-ta-lib-indicators-and-candlestick-patterns-for-r-"></a>
+<img src="logo.svg" class="logo" alt=""><h1 id="talib-the-technical-analysis-library-for-r-">{talib}: The Technical Analysis Library for R 
+<a class="anchor" aria-label="anchor" href="#talib-the-technical-analysis-library-for-r-"></a>
 </h1>
 </div>
 <!-- badges: start -->
 
-<p><a href="https://serkor1.github.io/ta-lib-R/">{talib}</a> provides fast R bindings to the <a href="https://github.com/TA-Lib/ta-lib" class="external-link">TA-Lib</a> C library for OHLCV data: technical indicators, candlestick pattern recognition, rolling-window utilities, and composable financial charts. It is designed for researchers, analysts, and quant developers who need technical-analysis features in R without building a heavy dependency stack. Core computations are executed in C through <code><a href="https://rdrr.io/r/base/CallExternal.html" class="external-link">.Call()</a></code>, while charting support is available through optional <a href="https://github.com/plotly/plotly.R" class="external-link">{plotly}</a> and <a href="https://ggplot2.tidyverse.org/" class="external-link">{ggplot2}</a> integrations.<a class="footnote-ref" tabindex="0" data-bs-toggle="popover" data-bs-content="&lt;p&gt;See &lt;code&gt;benchmark/&lt;/code&gt; for detailed benchmarks against &lt;a href=&quot;https://github.com/joshuaulrich/TTR&quot; class=&quot;external-link&quot;&gt;{TTR}&lt;/a&gt; and general performance across multiple indicators.&lt;/p&gt;"><sup>1</sup></a></p>
-<p>The API covers 150+ <a href="https://github.com/TA-Lib/ta-lib" class="external-link">TA-Lib</a>-backed functions across momentum, overlap, volatility, volume, cycle, price-transform, rolling-statistics, and candlestick-pattern families, including 61 candlestick pattern detectors.</p>
+<p>The goal of {talib} is to provide bindings for the <a href="https://github.com/TA-Lib/ta-lib" class="external-link">TA-Lib</a> library, which has been the reference implementation of technical analysis since its release in 2001: an open-source <code>C</code> library whose indicators and candlestick pattern recognition routines sit behind trading platforms, research tools and language bindings across the industry.</p>
 <div class="section level2">
-<h2 id="why-talib">Why {talib}?<a class="anchor" aria-label="anchor" href="#why-talib"></a>
+<h2 id="features">Features<a class="anchor" aria-label="anchor" href="#features"></a>
 </h2>
-<div align="center">
 <table class="table">
-<colgroup>
-<col width="50%">
-<col width="50%">
-</colgroup>
-<thead><tr>
-<th align="left">Need</th>
-<th align="left">{talib}</th>
-</tr></thead>
-<tbody>
 <tr>
-<td align="left">Technical indicators</td>
-<td align="left">TA-Lib-backed moving averages, momentum, volatility, volume, cycle, and overlap studies</td>
+<th width="50%" align="left" valign="middle">
+Technical Analysis Indicators
+</th>
+<th width="50%" align="left" valign="middle">
+Candlestick Pattern Recognition
+</th>
 </tr>
 <tr>
-<td align="left">Candlestick patterns</td>
-<td align="left">Built-in Japanese candlestick pattern recognition</td>
-</tr>
-<tr>
-<td align="left">OHLCV workflows</td>
-<td align="left">Works directly with open, high, low, close, and volume columns</td>
-</tr>
-<tr>
-<td align="left">Performance</td>
-<td align="left">Computation delegated to C routines through <code><a href="https://rdrr.io/r/base/CallExternal.html" class="external-link">.Call()</a></code>
+<td width="50%" valign="top">
+<p>Over 140 indicators covering momentum, trend, volatility, volume and cycle analysis: ADX, MACD, RSI, Stochastic, Bollinger Bands and <a href="https://serkor1.github.io/ta-lib-R/reference/index.html">more</a>. Each one is computed by TA-Lib, the C library the industry has used as its reference since 2001.</p>
+</td>
+<td width="50%" valign="top">
+<p>All TA-Lib <a href="https://serkor1.github.io/ta-lib-R/reference/index.html#candlestick-patterns">candlestick patterns</a>, from Doji and Hammer to Engulfing and Morning Star. Each one scans an OHLC series and flags every bar where the pattern occurs as bullish or bearish, through the same interface as the indicators.</p>
 </td>
 </tr>
 <tr>
-<td align="left">Charts</td>
-<td align="left">Composable financial charts with optional <a href="https://plotly-r.com" class="external-link">plotly</a> and <a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a> support</td>
+<th colspan="2" align="left" valign="middle">
+Interactive and Static Financial Charts
+</th>
 </tr>
-</tbody>
+<tr>
+<td colspan="2" valign="top">
+<p>Turn any OHLC-V series into a candlestick chart, then layer indicators and detected patterns on top or in their own panels. The same code renders an interactive chart with <a href="https://github.com/plotly/plotly.R" class="external-link">{plotly}</a> or a publication-ready one with <a href="https://ggplot2.tidyverse.org/" class="external-link">{ggplot2}</a>. For more details see the <a href="https://serkor1.github.io/ta-lib-R/articles/charting.html">charting documentation</a></p>
+</td>
+</tr>
 </table>
 </div>
-</div>
 <div class="section level2">
-<h2 id="installation2">Installation<a class="footnote-ref" tabindex="0" data-bs-toggle="popover" data-bs-content="&lt;p&gt;&lt;a href=&quot;https://serkor1.github.io/ta-lib-R/&quot;&gt;talib&lt;/a&gt; is a compiled package. CRAN binaries are available for standard platforms when provided by CRAN. Source installation requires a working compiler toolchain and &lt;a href=&quot;https://cmake.org/&quot; class=&quot;external-link&quot;&gt;CMake&lt;/a&gt;.&lt;/p&gt;"><sup>2</sup></a>
-<a class="anchor" aria-label="anchor" href="#installation2"></a>
+<h2 id="basic-usage">Basic usage<a class="anchor" aria-label="anchor" href="#basic-usage"></a>
 </h2>
-<p>Install the release version from CRAN:</p>
+<p>Every indicator and candlestick pattern is a single function. It takes an OHLC-V series and returns an object of the same class, with one column per output.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"talib"</span><span class="op">)</span></span></code></pre></div>
-<p>Install the development version from GitHub:</p>
+<code class="sourceCode R"><span><span class="va">patterns</span> <span class="op">&lt;-</span> <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="reference/doji_star.html">doji_star</a></span><span class="op">(</span></span>
+<span>  <span class="fu">talib</span><span class="fu">::</span><span class="va"><a href="reference/GOOGL.html">GOOGL</a></span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="va">patterns</span><span class="op">)</span></span>
+<span><span class="co">#&gt;            CDLDOJISTAR</span></span>
+<span><span class="co">#&gt; 2021-12-22           0</span></span>
+<span><span class="co">#&gt; 2021-12-23           0</span></span>
+<span><span class="co">#&gt; 2021-12-27           0</span></span>
+<span><span class="co">#&gt; 2021-12-28           0</span></span>
+<span><span class="co">#&gt; 2021-12-29           0</span></span>
+<span><span class="co">#&gt; 2021-12-30           0</span></span></code></pre></div>
+<p>Most bars match nothing, so keep only the ones that do:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"serkor1/ta-lib-R"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span></span>
+<span>  <span class="va">patterns</span><span class="op">[</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/which.html" class="external-link">which</a></span><span class="op">(</span><span class="va">patterns</span><span class="op">$</span><span class="va">CDLDOJISTAR</span> <span class="op">!=</span> <span class="fl">0</span><span class="op">)</span>,</span>
+<span>  <span class="op">]</span></span>
+<span><span class="op">)</span></span>
+<span><span class="co">#&gt;            CDLDOJISTAR</span></span>
+<span><span class="co">#&gt; 2021-03-25           1</span></span>
+<span><span class="co">#&gt; 2021-08-30          -1</span></span>
+<span><span class="co">#&gt; 2021-10-15          -1</span></span>
+<span><span class="co">#&gt; 2021-10-19          -1</span></span>
+<span><span class="co">#&gt; 2021-10-25           1</span></span>
+<span><span class="co">#&gt; 2021-12-14           1</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="quick-start">Quick start<a class="anchor" aria-label="anchor" href="#quick-start"></a>
+<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>All functions provide S3 methods for <code>&lt;xts&gt;</code>, <code>&lt;data.frame&gt;</code>, <code>&lt;matrix&gt;</code>, and—where applicable—<code>&lt;vector&gt;</code> inputs. The general convention is simple: the output uses the same container type as the input.</p>
+<table align="center" class="table">
+<tr>
+<th width="50%" align="left" valign="middle">
+Stable version
+</th>
+<th width="50%" align="left" valign="middle">
+Development version
+</th>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<p>The latest stable version can be installed from CRAN:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co">## calculate the</span></span>
-<span><span class="co">## relative strength index</span></span>
-<span><span class="va">relative_strength_index</span> <span class="op">&lt;-</span> <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="reference/relative_strength_index.html">RSI</a></span><span class="op">(</span></span>
-<span>    <span class="fu">talib</span><span class="fu">::</span><span class="va"><a href="reference/GOOGL.html">GOOGL</a></span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="co">## check class equivalence</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/class.html" class="external-link">inherits</a></span><span class="op">(</span></span>
-<span>    <span class="va">relative_strength_index</span>, </span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/class.html" class="external-link">class</a></span><span class="op">(</span><span class="fu">talib</span><span class="fu">::</span><span class="va"><a href="reference/GOOGL.html">GOOGL</a></span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] TRUE</span></span>
-<span></span>
-<span><span class="co">## display results</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span></span>
-<span>    <span class="va">relative_strength_index</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt;                 RSI</span></span>
-<span><span class="co">#&gt; 2021-12-22 53.47421</span></span>
-<span><span class="co">#&gt; 2021-12-23 54.45979</span></span>
-<span><span class="co">#&gt; 2021-12-27 56.42226</span></span>
-<span><span class="co">#&gt; 2021-12-28 53.37121</span></span>
-<span><span class="co">#&gt; 2021-12-29 53.28979</span></span>
-<span><span class="co">#&gt; 2021-12-30 52.07450</span></span></code></pre></div>
-<p>Indicator outputs preserve input length, which keeps results aligned with the original OHLCV rows.</p>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"talib"</span><span class="op">)</span></span></code></pre></div>
+</td>
+<td width="50%" valign="top">
+<p>The development version can be installed from GitHub:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co">## combine multiple</span></span>
-<span><span class="co">## indicators</span></span>
-<span><span class="va">features</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span></span>
-<span>    <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="reference/relative_strength_index.html">relative_strength_index</a></span><span class="op">(</span><span class="fu">talib</span><span class="fu">::</span><span class="va"><a href="reference/GOOGL.html">GOOGL</a></span><span class="op">)</span>,</span>
-<span>    <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="reference/bollinger_bands.html">bollinger_bands</a></span><span class="op">(</span><span class="fu">talib</span><span class="fu">::</span><span class="va"><a href="reference/GOOGL.html">GOOGL</a></span><span class="op">)</span>,</span>
-<span>    <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="reference/engulfing.html">engulfing</a></span><span class="op">(</span><span class="fu">talib</span><span class="fu">::</span><span class="va"><a href="reference/GOOGL.html">GOOGL</a></span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="va">features</span><span class="op">)</span></span>
-<span><span class="co">#&gt;                 RSI UpperBand MiddleBand LowerBand CDLENGULFING</span></span>
-<span><span class="co">#&gt; 2021-12-22 53.47421  149.1432   144.4920  139.8408            0</span></span>
-<span><span class="co">#&gt; 2021-12-23 54.45979  149.2513   144.5318  139.8124            0</span></span>
-<span><span class="co">#&gt; 2021-12-27 56.42226  149.6263   144.8180  140.0097            0</span></span>
-<span><span class="co">#&gt; 2021-12-28 53.37121  149.7444   144.8758  140.0072           -1</span></span>
-<span><span class="co">#&gt; 2021-12-29 53.28979  149.8398   145.1137  140.3876            0</span></span>
-<span><span class="co">#&gt; 2021-12-30 52.07450  149.7308   145.3711  141.0115           -1</span></span></code></pre></div>
-</div>
-<div class="section level2">
-<h2 id="charting">Charting<a class="anchor" aria-label="anchor" href="#charting"></a>
-</h2>
-<p><a href="https://serkor1.github.io/ta-lib-R/">{talib}</a> comes with a composable charting API built on two core functions: <code><a href="reference/indicator.html">indicator()</a></code> and <code><a href="reference/chart.html">chart()</a></code>—both functions are built on <code>model.frame</code> for maximum flexibility:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co">## subset data and</span></span>
-<span><span class="co">## store as 'GOOGL'</span></span>
-<span><span class="va">GOOGL</span> <span class="op">&lt;-</span> <span class="fu">talib</span><span class="fu">::</span><span class="va"><a href="reference/GOOGL.html">GOOGL</a></span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">75</span>, <span class="op">]</span></span>
-<span></span>
-<span><span class="co">## construct chart in a brace block</span></span>
-<span><span class="co">## alternatively use `|&gt;`</span></span>
-<span><span class="op">{</span></span>
-<span>    <span class="co">## initialize main chart</span></span>
-<span>    <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="reference/chart.html">chart</a></span><span class="op">(</span></span>
-<span>        x     <span class="op">=</span> <span class="va">GOOGL</span>,</span>
-<span>        title <span class="op">=</span> <span class="st">"Alphabet Inc."</span></span>
-<span>    <span class="op">)</span></span>
-<span></span>
-<span>    <span class="co">## add Bollinger Bands to</span></span>
-<span>    <span class="co">## the existing chart</span></span>
-<span>    <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="reference/indicator.html">indicator</a></span><span class="op">(</span></span>
-<span>        <span class="fu">talib</span><span class="fu">::</span><span class="va"><a href="reference/bollinger_bands.html">BBANDS</a></span></span>
-<span>    <span class="op">)</span></span>
-<span></span>
-<span>    <span class="co">## add Simple Moving Averages (SMA)</span></span>
-<span>    <span class="co">## to the chart in a loop</span></span>
-<span>    <span class="kw">for</span> <span class="op">(</span><span class="va">timePeriod</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">15</span>, by <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>        <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="reference/indicator.html">indicator</a></span><span class="op">(</span></span>
-<span>            <span class="fu">talib</span><span class="fu">::</span><span class="va"><a href="reference/simple_moving_average.html">SMA</a></span>,</span>
-<span>            timePeriod <span class="op">=</span> <span class="va">timePeriod</span></span>
-<span>        <span class="op">)</span></span>
-<span>    <span class="op">}</span></span>
-<span></span>
-<span>    <span class="co">## similar subchart indicators</span></span>
-<span>    <span class="co">## like the Relative Strength Index</span></span>
-<span>    <span class="co">## can be grouped to avoid repeated</span></span>
-<span>    <span class="co">## subpanels</span></span>
-<span>    <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="reference/indicator.html">indicator</a></span><span class="op">(</span></span>
-<span>        <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="reference/relative_strength_index.html">RSI</a></span><span class="op">(</span>timePeriod <span class="op">=</span> <span class="fl">10</span><span class="op">)</span>,</span>
-<span>        <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="reference/relative_strength_index.html">RSI</a></span><span class="op">(</span>timePeriod <span class="op">=</span> <span class="fl">14</span><span class="op">)</span>,</span>
-<span>        <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="reference/relative_strength_index.html">RSI</a></span><span class="op">(</span>timePeriod <span class="op">=</span> <span class="fl">21</span><span class="op">)</span></span>
-<span>    <span class="op">)</span></span>
-<span></span>
-<span>    <span class="co">## identify Doji patterns</span></span>
-<span>    <span class="co">## and add them to the chart</span></span>
-<span>    <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="reference/indicator.html">indicator</a></span><span class="op">(</span></span>
-<span>        <span class="fu">talib</span><span class="fu">::</span><span class="va"><a href="reference/doji.html">doji</a></span></span>
-<span>    <span class="op">)</span></span>
-<span><span class="op">}</span></span></code></pre></div>
-<p><img src="reference/figures/README-charting-example-1.png"><!-- --></p>
-</div>
-<div class="section level2">
-<h2 id="implementation-talib-vs-upstream-ta-lib-core">Implementation: {talib} vs upstream (TA-Lib Core)<a class="anchor" aria-label="anchor" href="#implementation-talib-vs-upstream-ta-lib-core"></a>
-</h2>
-<p>Functions use descriptive snake_case names; each is aliased to its <a href="https://github.com/TA-Lib/ta-lib" class="external-link">TA-Lib</a> shorthand for compatibility with the broader ecosystem, and to a camelCase name for consistency across R’s finance ecosystem:</p>
-<div align="center">
-<table class="table">
-<colgroup>
-<col width="20%">
-<col width="20%">
-<col width="20%">
-<col width="20%">
-<col width="20%">
-</colgroup>
-<thead><tr>
-<th align="left">Category</th>
-<th align="left">TA-Lib (C)</th>
-<th align="left">{talib}</th>
-<th align="left">{talib} alias</th>
-<th align="left">{talib} camelCase alias</th>
-</tr></thead>
-<tbody>
-<tr>
-<td align="left">Overlap Studies</td>
-<td align="left"><code>TA_BBANDS()</code></td>
-<td align="left"><code><a href="reference/bollinger_bands.html">bollinger_bands()</a></code></td>
-<td align="left"><code><a href="reference/bollinger_bands.html">BBANDS()</a></code></td>
-<td align="left"><code><a href="reference/bollinger_bands.html">bollingerBands()</a></code></td>
+<code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"serkor1/ta-lib-R"</span><span class="op">)</span></span></code></pre></div>
+</td>
 </tr>
-<tr>
-<td align="left">Momentum Indicators</td>
-<td align="left"><code>TA_CCI()</code></td>
-<td align="left"><code><a href="reference/commodity_channel_index.html">commodity_channel_index()</a></code></td>
-<td align="left"><code><a href="reference/commodity_channel_index.html">CCI()</a></code></td>
-<td align="left"><code><a href="reference/commodity_channel_index.html">commodityChannelIndex()</a></code></td>
-</tr>
-<tr>
-<td align="left">Volume Indicators</td>
-<td align="left"><code>TA_OBV()</code></td>
-<td align="left"><code><a href="reference/on_balance_volume.html">on_balance_volume()</a></code></td>
-<td align="left"><code><a href="reference/on_balance_volume.html">OBV()</a></code></td>
-<td align="left"><code><a href="reference/on_balance_volume.html">onBalanceVolume()</a></code></td>
-</tr>
-<tr>
-<td align="left">Volatility Indicators</td>
-<td align="left"><code>TA_ATR()</code></td>
-<td align="left"><code><a href="reference/average_true_range.html">average_true_range()</a></code></td>
-<td align="left"><code><a href="reference/average_true_range.html">ATR()</a></code></td>
-<td align="left"><code><a href="reference/average_true_range.html">averageTrueRange()</a></code></td>
-</tr>
-<tr>
-<td align="left">Price Transform</td>
-<td align="left"><code>TA_AVGPRICE()</code></td>
-<td align="left"><code><a href="reference/average_price.html">average_price()</a></code></td>
-<td align="left"><code><a href="reference/average_price.html">AVGPRICE()</a></code></td>
-<td align="left"><code><a href="reference/average_price.html">averagePrice()</a></code></td>
-</tr>
-<tr>
-<td align="left">Cycle Indicators</td>
-<td align="left"><code>TA_HT_SINE()</code></td>
-<td align="left"><code><a href="reference/sine_wave.html">sine_wave()</a></code></td>
-<td align="left"><code><a href="reference/sine_wave.html">HT_SINE()</a></code></td>
-<td align="left"><code><a href="reference/sine_wave.html">sineWave()</a></code></td>
-</tr>
-<tr>
-<td align="left">Pattern Recognition</td>
-<td align="left"><code>TA_CDLHANGINGMAN()</code></td>
-<td align="left"><code><a href="reference/hanging_man.html">hanging_man()</a></code></td>
-<td align="left"><code><a href="reference/hanging_man.html">CDLHANGINGMAN()</a></code></td>
-<td align="left"><code><a href="reference/hanging_man.html">hangingMan()</a></code></td>
-</tr>
-</tbody>
 </table>
-</div>
-<div class="section level3">
-<h3 id="interface-r-vs-python">Interface: R vs Python<a class="anchor" aria-label="anchor" href="#interface-r-vs-python"></a>
-</h3>
-<p>The main difference between the R and Python interfaces is how OHLCV series are passed into each indicator function. Below is an example of identifying <code>Doji</code> patterns in R and Python.</p>
-<p>In Python, each series is passed independently:</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="im">import</span> talib</span>
-<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>o <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>], dtype<span class="op">=</span><span class="bu">float</span>)</span>
-<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>h <span class="op">=</span> np.array([<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>], dtype<span class="op">=</span><span class="bu">float</span>)</span>
-<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>l <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>], dtype<span class="op">=</span><span class="bu">float</span>)</span>
-<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>c <span class="op">=</span> np.array([<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">1</span>], dtype<span class="op">=</span><span class="bu">float</span>)</span>
-<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a></span>
-<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="bu">print</span>(</span>
-<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a>    talib.CDLDOJI(o, h, l, c)</span>
-<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a>)</span></code></pre></div>
-<p>In R the series are passed as a tabular container:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ohlc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
-<span>    open  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span>,</span>
-<span>    high  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span>,</span>
-<span>    low   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span>,</span>
-<span>    close <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">1</span><span class="op">)</span> </span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="reference/doji.html">CDLDOJI</a></span><span class="op">(</span></span>
-<span>    <span class="va">ohlc</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<p>All default series arguments are handled internally, and the <code>R</code> interface is therefore higher-level: users pass one OHLC container rather than manually splitting the series.</p>
-</div>
-</div>
-<div class="section level2">
-<h2 id="contributing-and-cloning">Contributing and cloning<a class="anchor" aria-label="anchor" href="#contributing-and-cloning"></a>
-</h2>
-<p>Contributions are welcome. For non-trivial changes, please open an issue first to discuss the proposed design, API impact, and testing approach.</p>
-<p>This repository vendors <a href="https://github.com/TA-Lib/ta-lib" class="external-link">TA-Lib</a> as a Git submodule. Clone the repository with submodules enabled:</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--recurse-submodules</span> https://github.com/serkor1/ta-lib-R.git</span>
-<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="bu">cd</span> ta-lib-R</span></code></pre></div>
-<p>If you already cloned the repository without submodules, initialize them with:</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">git</span> submodule update <span class="at">--init</span> <span class="at">--recursive</span></span></code></pre></div>
-<p>Most indicator wrappers, helper functions, documentation fragments, and unit tests are generated from the scripts in <code>codegen/</code>. The charting interface is maintained separately.</p>
-<p>Common development tasks are exposed through Make targets:</p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="fu">make</span> help</span></code></pre></div>
-<p>See CONTRIBUTING.md for the full development workflow.</p>
 </div>
 <div class="section level2">
 <h2 id="code-of-conduct">Code of Conduct<a class="anchor" aria-label="anchor" href="#code-of-conduct"></a>
@@ -353,8 +175,6 @@
 <p>Please note that <a href="https://serkor1.github.io/ta-lib-R/">{talib}</a> is released with a <a href="https://contributor-covenant.org/version/2/1/CODE_OF_CONDUCT.html" class="external-link">Contributor Code of Conduct</a>. By contributing to this project, you agree to abide by its terms.</p>
 </div>
 </div>
-
-
   </main><aside class="col-md-3"><div class="links">
 <h2 data-toc-skip>Links</h2>
 <ul class="list-unstyled">
