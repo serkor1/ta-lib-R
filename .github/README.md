@@ -5,6 +5,15 @@
 
 <!-- badges: start -->
 
+[![CI/CD](https://github.com/serkor1/ta-lib-R/actions/workflows/ci.yaml/badge.svg)](https://github.com/serkor1/ta-lib-R/actions/workflows/ci.yaml)
+[![Remote
+Install](https://github.com/serkor1/ta-lib-R/actions/workflows/remote-install.yaml/badge.svg)](https://github.com/serkor1/ta-lib-R/actions/workflows/remote-install.yaml)
+[![Codecov test
+coverage](https://codecov.io/gh/serkor1/ta-lib-R/graph/badge.svg)](https://app.codecov.io/gh/serkor1/ta-lib-R)
+[![CRAN
+status](https://www.r-pkg.org/badges/version/talib)](https://CRAN.R-project.org/package=talib)
+[![CRAN RStudio mirror
+downloads](https://cranlogs.r-pkg.org/badges/last-month/talib?color=blue)](https://r-pkg.org/pkg/talib)
 <!-- badges: end -->
 
 [TA-Lib](https://github.com/TA-Lib/ta-lib) has been the reference
@@ -76,13 +85,23 @@ documentation](https://serkor1.github.io/ta-lib-R/articles/charting.html)
 
 ## Basic usage
 
-All functions
+Every indicator and candlestick pattern is a single function. It takes
+an OHLC-V series and returns an object of the same class, with one
+column per output. Columns are matched by name; pass a formula such as
+`cols = ~high + low + close` to select them yourself.
+
+Each function is exported under three names, so `acceleration_bands()`,
+`accelerationBands()` and TA-Lib’s own `ACCBANDS()` are the same
+function.
 
 ### Technical indicators
 
+Acceleration Bands for the bundled `GOOGL` series, using the default
+20-period window:
+
 ``` r
 tail(
-  talib::accelerationBands(
+  talib::acceleration_bands(
     talib::GOOGL
   )
 )
@@ -97,13 +116,15 @@ tail(
 
 ### Candlestick patterns
 
+Pattern functions return one value per bar: `1` for a bullish
+occurrence, `-1` for a bearish one and `0` when the pattern is absent.
+
 ``` r
-## identified patterns
-tail(
-  patterns <- talib::dojiStar(
-    talib::GOOGL
-  )
+patterns <- talib::doji_star(
+  talib::GOOGL
 )
+
+tail(patterns)
 #>            CDLDOJISTAR
 #> 2021-12-22           0
 #> 2021-12-23           0
@@ -113,10 +134,12 @@ tail(
 #> 2021-12-30           0
 ```
 
+Most bars match nothing, so keep only the ones that do:
+
 ``` r
 tail(
   patterns[
-    which(patterns$CDLDOJISTAR %in% c(-1, 1))
+    which(patterns$CDLDOJISTAR != 0),
   ]
 )
 #>            CDLDOJISTAR
