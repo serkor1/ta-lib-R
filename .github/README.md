@@ -41,17 +41,8 @@ the results obtained wherever else TA-Lib is used.
 <table>
 
 <tr>
-
-<th width="50%" align="left">
-
-Technical Analysis Indicators
-</th>
-
-<th width="50%" align="left">
-
-Candlestick Pattern Recognition
-</th>
-
+<th width="50%" align="left" valign="middle">Technical Analysis Indicators</th>
+<th width="50%" align="left" valign="middle">Candlestick Pattern Recognition</th>
 </tr>
 
 <tr>
@@ -79,12 +70,7 @@ bearish, through the same interface as the indicators.
 </tr>
 
 <tr>
-
-<th colspan="2" align="left">
-
-Interactive and Static Financial Charts
-</th>
-
+<th colspan="2" align="left" valign="middle">Interactive and Static Financial Charts</th>
 </tr>
 
 <tr>
@@ -178,17 +164,8 @@ tail(
 <table align="center">
 
 <tr>
-
-<th width="50%" align="left">
-
-Stable version
-</th>
-
-<th width="50%" align="left">
-
-Development version
-</th>
-
+<th width="50%" align="left" valign="middle">Stable version</th>
+<th width="50%" align="left" valign="middle">Development version</th>
 </tr>
 
 <tr>
@@ -216,12 +193,7 @@ pak::pak("serkor1/ta-lib-R")
 </tr>
 
 <tr>
-
-<th colspan="2" align="left">
-
-Source
-</th>
-
+<th colspan="2" align="left" valign="middle">Source</th>
 </tr>
 
 <tr>

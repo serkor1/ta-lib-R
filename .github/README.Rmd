@@ -34,10 +34,14 @@ Every value it returns is therefore computed by TA-Lib itself, at the speed of c
 ## :information_source: Features
 
 <table>
+
+```{=html}
 <tr>
-<th width="50%" align="left">Technical Analysis Indicators</th>
-<th width="50%" align="left">Candlestick Pattern Recognition</th>
+<th width="50%" align="left" valign="middle">Technical Analysis Indicators</th>
+<th width="50%" align="left" valign="middle">Candlestick Pattern Recognition</th>
 </tr>
+```
+
 <tr>
 <td width="50%" valign="top">
 
@@ -50,9 +54,13 @@ All TA-Lib [candlestick patterns](https://serkor1.github.io/ta-lib-R/reference/i
 
 </td>
 </tr>
+
+```{=html}
 <tr>
-<th colspan="2" align="left">Interactive and Static Financial Charts</th>
+<th colspan="2" align="left" valign="middle">Interactive and Static Financial Charts</th>
 </tr>
+```
+
 <tr>
 <td colspan="2" valign="top">
 
@@ -107,10 +115,14 @@ tail(
 ## :hammer_and_pick: Installation and cloning
 
 <table align="center">
+
+```{=html}
 <tr>
-<th width="50%" align="left">Stable version</th>
-<th width="50%" align="left">Development version</th>
+<th width="50%" align="left" valign="middle">Stable version</th>
+<th width="50%" align="left" valign="middle">Development version</th>
 </tr>
+```
+
 <tr>
 <td width="50%" valign="top">
 
@@ -132,9 +144,13 @@ pak::pak("serkor1/ta-lib-R")
 
 </td>
 </tr>
+
+```{=html}
 <tr>
-<th colspan="2" align="left">Source</th>
+<th colspan="2" align="left" valign="middle">Source</th>
 </tr>
+```
+
 <tr>
 <td colspan="2" valign="top">
 
