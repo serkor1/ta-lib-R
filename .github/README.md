@@ -159,17 +159,19 @@ tail(
 
 <td width="50%" valign="top">
 
-**Stable version** <br>
+**Stable version** <br> The latest stable version can be installed from
+CRAN:
 
 ``` r
-install.packages("talib")
+pak::pak("talib")
 ```
 
 </td>
 
 <td width="50%" valign="top">
 
-**Development version** <br>
+**Development version** <br> The development version can installed from
+source as follows:
 
 ``` r
 pak::pak("serkor1/ta-lib-R")
@@ -183,10 +185,15 @@ pak::pak("serkor1/ta-lib-R")
 
 **Source** <br>
 
+For contributions and cloning the repository has to be cloned with
+`--recurse-submodules`.
+
 ``` bash
 git clone --recurse-submodules https://github.com/serkor1/ta-lib-R.git
 cd ta-lib-R
 ```
+
+See [Contributing guidelines](.github/CONTRIBUTING.md) for more details.
 
 </td>
 
