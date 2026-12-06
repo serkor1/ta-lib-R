@@ -122,7 +122,7 @@ pak::pak("talib")
 
 **Development version**
 <br>
-The development version can installed from source as follows:
+The development version can installed from source:
 
 ```{r install-dev, echo = TRUE, eval = FALSE}
 pak::pak("serkor1/ta-lib-R")
@@ -134,8 +134,7 @@ pak::pak("serkor1/ta-lib-R")
 
 **Source**
 <br>
-
-For contributions and cloning the repository has to be cloned with `--recurse-submodules`.
+For contributions and cloning the repository has to be cloned with `--recurse-submodules`:
 
 ```bash
 git clone --recurse-submodules https://github.com/serkor1/ta-lib-R.git
