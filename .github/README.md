@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# {talib}: Technical Analysis Library <a href="https://serkor1.github.io/ta-lib-R/"><img src="../man/figures/logo.svg" align="right" height="170" alt="talib website" /></a>
+# {talib}: The Technical Analysis Library for R <a href="https://serkor1.github.io/ta-lib-R/"><img src="../man/figures/logo.svg" align="right" height="170" alt="talib website" /></a>
 
 <!-- badges: start -->
 
@@ -159,7 +159,7 @@ tail(
 #> 2021-12-14           1
 ```
 
-## :hammer_and_pick: Installation and cloning
+## :information_source: Installation and cloning
 
 <table align="center">
 

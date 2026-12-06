@@ -172,6 +172,7 @@ codegen: ## Generate R wrappers and unit-tests
 README:
 	@rm -rf README.md
 	@Rscript -e "rmarkdown::render('dev/README.Rmd', output_dir = '.', output_format = rmarkdown::github_document(html_preview = FALSE), clean = TRUE)"
+	@Rscript -e "rmarkdown::render('.github/README.Rmd', clean = TRUE)"
 
 .PHONY: parity
 parity: ## Generate parity data
