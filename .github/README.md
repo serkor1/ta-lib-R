@@ -163,15 +163,15 @@ tail(
 CRAN:
 
 ``` r
-pak::pak("talib")
+install.packages("talib")
 ```
 
 </td>
 
 <td width="50%" valign="top">
 
-**Development version** <br> The development version can installed from
-source:
+**Development version** <br> The development version can be installed
+from GitHub:
 
 ``` r
 pak::pak("serkor1/ta-lib-R")
@@ -181,10 +181,12 @@ pak::pak("serkor1/ta-lib-R")
 
 </tr>
 
+<tr>
+
 <td colspan="2" valign="top">
 
-**Source** <br> For contributions and cloning the repository has to be
-cloned with `--recurse-submodules`:
+**Source** <br> To contribute, clone the repository with
+`--recurse-submodules`, since TA-Lib is vendored as a Git submodule:
 
 ``` bash
 git clone --recurse-submodules https://github.com/serkor1/ta-lib-R.git
@@ -201,7 +203,9 @@ See [Contributing guidelines](CONTRIBUTING.md) for more details.
 
 > \[!NOTE\]
 >
-> CMake is required to install from source.
+> Installing from source requires [CMake](https://cmake.org/), plus
+> [Rtools](https://cran.r-project.org/bin/windows/Rtools/) on Windows or
+> the Xcode Command Line Tools on macOS.
 
 ## :information_source: Code of Conduct
 
