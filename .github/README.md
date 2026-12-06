@@ -36,7 +36,7 @@ the results obtained wherever else TA-Lib is used.
 > something you need is missing, please open an
 > [issue](https://github.com/serkor1/ta-lib-R/issues).
 
-## Features
+## :clipboard: Features
 
 <table>
 
@@ -74,7 +74,7 @@ into a candlestick chart, then layer indicators and detected patterns on
 top or in their own panels. The same code renders an interactive chart
 with [{plotly}](https://github.com/plotly/plotly.R) or a
 publication-ready one with [{ggplot2}](https://ggplot2.tidyverse.org/).
-For more details see the [charting
+For more details see the [:link: charting
 documentation](https://serkor1.github.io/ta-lib-R/articles/charting.html)
 
 </td>
@@ -83,7 +83,7 @@ documentation](https://serkor1.github.io/ta-lib-R/articles/charting.html)
 
 </table>
 
-## Basic usage
+## :information_source: Basic usage
 
 Every indicator and candlestick pattern is a single function. It takes
 an OHLC-V series and returns an object of the same class, with one
@@ -151,7 +151,7 @@ tail(
 #> 2021-12-14           1
 ```
 
-## Installation and cloning
+## :hammer_and_pick: Installation and cloning
 
 <table align="center">
 
