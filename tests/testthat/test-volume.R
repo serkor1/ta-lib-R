@@ -23,7 +23,8 @@ moving_averages <- c(
 	"ZLEMA",
 	"RMA",
 	"VIDYA",
-	"ALMA"
+	"ALMA",
+	"SSF"
 )
 
 ## check that the volume is returned as it

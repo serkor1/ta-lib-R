@@ -50,7 +50,8 @@ static const char *const MATypeNames[] = {
   "ZLEMA",
   "RMA",
   "VIDYA",
-  "ALMA"
+  "ALMA",
+  "SSF"
 };
 // clang-format on
 

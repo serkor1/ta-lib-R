@@ -31,6 +31,7 @@ pub const FUNCTION_NAMES: &[(&str, &str)] = &[
     ("MAVP",  "variable_moving_average_period"),
     ("FRAMA", "fractal_adaptive_moving_average"),
     ("MCGD",  "mcginley_dynamic"),
+    ("SSF",   "ehlers_supersmoother_filter"),
     // Smoothing functions (Moving averages) - end
 
     // Candlestick patterns - start
@@ -103,7 +104,6 @@ pub const FUNCTION_NAMES: &[(&str, &str)] = &[
     ("CKSP",         "chande_kroll_stop"),
     ("CE",           "chandelier_exit"),
     ("CPR",          "central_pivot_range"),
-    ("SSF",          "ehlers_supersmoother_filter"),
     ("DONCHIAN",     "donchian_channels"),
     ("HT_TRENDLINE", "trendline"),
     ("ICHIMOKU",     "ichimoku_kinko_hyo"),
@@ -434,7 +434,7 @@ pub fn chart_type(abbreviation: &str) -> Option<&'static ChartType> {
 /// to construct its smoothing lines)
 /// 
 /// The supported moving averages from
-/// TA-Lib are as follows (v0.8.3):
+/// TA-Lib are as follows (v0.8.5):
 /// 
 /// typedef enum {
 ///     TA_MAType_SMA      =  0,
@@ -452,7 +452,8 @@ pub fn chart_type(abbreviation: &str) -> Option<&'static ChartType> {
 ///     TA_MAType_ZLEMA    = 12,
 ///     TA_MAType_RMA      = 13,
 ///     TA_MAType_VIDYA    = 14,
-///     TA_MAType_ALMA     = 15
+///     TA_MAType_ALMA     = 15,
+///     TA_MAType_SSF      = 16
 /// } TA_MAType;
 /// 
 /// All other MAType are not supported
@@ -481,6 +482,7 @@ pub const MOVING_AVERAGES: &[(&str, &str)] = &[
     ("RMA",     "13L"),
     ("VIDYA",   "14L"),
     ("ALMA",    "15L"),
+    ("SSF",     "16L"),
 ];
 
 /// Moving averages that are not a TA_MAType.

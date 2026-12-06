@@ -518,6 +518,7 @@ mapMaType <- function(x) {
 		`14` = "RMA",
 		`15` = "VIDYA",
 		`16` = "ALMA",
+		`17` = "SSF",
 		"Unknown"
 	)
 }
