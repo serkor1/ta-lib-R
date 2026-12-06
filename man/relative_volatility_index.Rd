@@ -136,7 +136,9 @@ Other Volatility Indicators:
 \code{\link[=normalized_average_true_range]{normalized_average_true_range()}},
 \code{\link[=relative_volatility_index_refined_high_low_form]{relative_volatility_index_refined_high_low_form()}},
 \code{\link[=rogers_satchell_volatility]{rogers_satchell_volatility()}},
-\code{\link[=true_range]{true_range()}}
+\code{\link[=true_range]{true_range()}},
+\code{\link[=ulcer_index]{ulcer_index()}},
+\code{\link[=ulcer_index_rolling_high]{ulcer_index_rolling_high()}}
 }
 \author{
 Serkan Korkmaz

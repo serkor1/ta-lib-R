@@ -75,6 +75,9 @@ Other Rolling Statistics:
 \code{\link[=rolling_median]{rolling_median()}},
 \code{\link[=rolling_percent_rank]{rolling_percent_rank()}},
 \code{\link[=rolling_percentile]{rolling_percentile()}},
+\code{\link[=rolling_sharpe_ratio]{rolling_sharpe_ratio()}},
+\code{\link[=rolling_skewness]{rolling_skewness()}},
+\code{\link[=rolling_sortino_ratio]{rolling_sortino_ratio()}},
 \code{\link[=rolling_standard_deviation]{rolling_standard_deviation()}},
 \code{\link[=rolling_sum]{rolling_sum()}},
 \code{\link[=rolling_variance]{rolling_variance()}}
