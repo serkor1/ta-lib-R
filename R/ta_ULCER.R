@@ -1,0 +1,209 @@
+#' @export
+#' @family Volatility Indicators
+#'
+#' @title Ulcer Index
+#' @templateVar .title Ulcer Index
+#' @templateVar .author Serkan Korkmaz
+#' @templateVar .fun ulcer_index
+#' @templateVar .family Volatility Indicators
+#' @templateVar .formula ~close
+#'
+## splice:documentation:start
+## splice:documentation:end
+#'
+#' @template description
+#'
+#' @template returns
+ulcer_index <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	na.bridge = FALSE,
+	...
+) {
+	UseMethod("ulcer_index")
+}
+
+#' @export
+#' @usage NULL
+#' @rdname ulcer_index
+#'
+#' @aliases ulcer_index
+ULCER <- ulcer_index
+
+#' @export
+#' @usage NULL
+#' @rdname ulcer_index
+#'
+#' @aliases ulcer_index
+ulcerIndex <- ulcer_index
+
+#' @usage NULL
+#' @aliases ulcer_index
+#'
+#' @export
+ulcer_index.default <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	na.bridge = FALSE,
+	...
+) {
+	## validate 'cols'-argument
+	## if explicitly passed
+	if (!missing(cols)) {
+		assert_formula(cols)
+	}
+
+	## construct series
+	## from input
+	constructed_series <- series(
+		x = x,
+		formula = cols,
+		formula.default = ~close,
+		...
+	)
+
+	## extract rownames
+	## for later attachment
+	x_names <- index(constructed_series)
+
+	## calculate indicator and
+	## return as data.frame
+	x <- .Call(
+		C_impl_ta_ULCER,
+		constructed_series[[1]],
+		as.integer(timePeriod),
+		as.integer(get_lead(constructed_series)),
+		as.logical(na.bridge)
+	)
+
+	## readd rownames
+	set_index(x, x_names)
+
+	## return indicator
+	x
+}
+
+#' @usage NULL
+#' @aliases ulcer_index
+#'
+#' @export
+ulcer_index.data.frame <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	na.bridge = FALSE,
+	...
+) {
+	as.data.frame(
+		ulcer_index.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+#' @aliases ulcer_index
+#'
+#' @export
+ulcer_index.matrix <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	na.bridge = FALSE,
+	...
+) {
+	as.matrix(
+		ulcer_index.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+#' @aliases ulcer_index
+#'
+#' @export
+ulcer_index.xts <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	na.bridge = FALSE,
+	...
+) {
+	assert_xts()
+
+	as.xts(
+		ulcer_index.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+ULCER_lookback <- ulcerIndex_lookback <- ulcer_index_lookback <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	na.bridge = FALSE,
+	...
+) {
+	.Call(
+		C_impl_ta_ULCER_lookback,
+		as.integer(timePeriod)
+	)
+}
+
+#' @usage NULL
+#' @aliases ulcer_index
+#'
+#' @export
+ulcer_index.numeric <- function(
+	x,
+	cols,
+	timePeriod = 14,
+	na.bridge = FALSE,
+	...
+) {
+	## warn if 'cols' have been
+	## passed just to make sure
+	## the user knows its not possible
+	## or relevant
+	if (!missing(cols)) {
+		warning("'cols' is passed but is unused for vectors.")
+	}
+
+	if (...length()) {
+		warning("'...' is passed but is unused for vectors.")
+	}
+
+	## pass the argument directly
+	## to 'C'
+	x <- .Call(
+		C_impl_ta_ULCER,
+		as.double(x),
+		as.integer(timePeriod),
+		as.integer(get_lead(x)),
+		as.logical(na.bridge)
+	)
+
+	if (dim(x)[2] == 1L) {
+		dim(x) <- NULL
+	}
+	class(x) <- NULL
+
+	x
+}
