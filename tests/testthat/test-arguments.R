@@ -9,6 +9,13 @@
 
 ## arguments that do not change the output, and why
 unresponsive <- c(
+	## the shifts are a display instruction; TA-Lib
+	## writes each line at the bar that computed it,
+	## and a chart draws it that many bars ahead
+	"ALLIGATOR$jawShift",
+	"ALLIGATOR$teethShift",
+	"ALLIGATOR$lipsShift",
+
 	## the patterns do not occur in the data, so
 	## there is nothing for the penetration to change
 	"CDLABANDONEDBABY$penetration",
