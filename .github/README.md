@@ -16,12 +16,12 @@ status](https://www.r-pkg.org/badges/version/talib)](https://CRAN.R-project.org/
 downloads](https://cranlogs.r-pkg.org/badges/last-month/talib?color=blue)](https://r-pkg.org/pkg/talib)
 <!-- badges: end -->
 
-[:link:TA-Lib](https://github.com/TA-Lib/ta-lib) has been the reference
+[TA-Lib](https://github.com/TA-Lib/ta-lib) has been the reference
 implementation of technical analysis since its release in 2001: an
 open-source `C` library whose indicators and candlestick pattern
 recognition routines sit behind trading platforms, research tools and
 language bindings across the industry.
-[:link:{talib}](https://serkor1.github.io/ta-lib-R/) makes that library
+[{talib}](https://serkor1.github.io/ta-lib-R/) makes that library
 available in `R`. Rather than reimplementing its algorithms or passing
 through an intermediate layer, it binds the TA-Lib `C` library directly
 through `R`’s native `C` API. Every value it returns is therefore
@@ -30,11 +30,11 @@ the results obtained wherever else TA-Lib is used.
 
 > \[!NOTE\]
 >
-> Both [:link:TA-Lib](https://github.com/TA-Lib/ta-lib) and
-> [:link:{talib}](https://serkor1.github.io/ta-lib-R/) are under active
+> Both [TA-Lib](https://github.com/TA-Lib/ta-lib) and
+> [{talib}](https://serkor1.github.io/ta-lib-R/) are under active
 > development, and a lot of features have not been ported yet. If
 > something you need is missing, please open an
-> [:link:issue](https://github.com/serkor1/ta-lib-R/issues).
+> [issue](https://github.com/serkor1/ta-lib-R/issues).
 
 ## :information_source: Features
 
@@ -47,15 +47,15 @@ the results obtained wherever else TA-Lib is used.
 **Technical Analysis Indicators** <br> Over 140 indicators covering
 momentum, trend, volatility, volume and cycle analysis: ADX, MACD, RSI,
 Stochastic, Bollinger Bands and
-[:link:more](https://serkor1.github.io/ta-lib-R/reference/index.html).
-Each one is computed by TA-Lib, the C library the industry has used as
-its reference since 2001.
+[more](https://serkor1.github.io/ta-lib-R/reference/index.html). Each
+one is computed by TA-Lib, the C library the industry has used as its
+reference since 2001.
 
 </td>
 
 <td width="50%" valign="top">
 
-**Candlestick Pattern Recognition** <br> All TA-Lib [:link:candlestick
+**Candlestick Pattern Recognition** <br> All TA-Lib [candlestick
 patterns](https://serkor1.github.io/ta-lib-R/reference/index.html#candlestick-patterns),
 from Doji and Hammer to Engulfing and Morning Star. Each one scans an
 OHLC series and flags every bar where the pattern occurs as bullish or
@@ -72,10 +72,9 @@ bearish, through the same interface as the indicators.
 **Interactive and Static Financial Charts**<br> Turn any OHLC-V series
 into a candlestick chart, then layer indicators and detected patterns on
 top or in their own panels. The same code renders an interactive chart
-with [:link:{plotly}](https://github.com/plotly/plotly.R) or a
-publication-ready one with
-[:link:{ggplot2}](https://ggplot2.tidyverse.org/). For more details see
-the [:link:charting
+with [{plotly}](https://github.com/plotly/plotly.R) or a
+publication-ready one with [{ggplot2}](https://ggplot2.tidyverse.org/).
+For more details see the [charting
 documentation](https://serkor1.github.io/ta-lib-R/articles/charting.html)
 
 </td>
@@ -201,7 +200,7 @@ cd ta-lib-R
 
 ## :information_source: Code of Conduct
 
-Please note that [:link:{talib}](https://serkor1.github.io/ta-lib-R/) is
-released with a [:link:Contributor Code of
+Please note that [{talib}](https://serkor1.github.io/ta-lib-R/) is
+released with a [Contributor Code of
 Conduct](https://contributor-covenant.org/version/2/1/CODE_OF_CONDUCT.html).
 By contributing to this project, you agree to abide by its terms.
