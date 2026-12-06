@@ -42,11 +42,24 @@ the results obtained wherever else TA-Lib is used.
 
 <tr>
 
+<th width="50%" align="left">
+
+Technical Analysis Indicators
+</th>
+
+<th width="50%" align="left">
+
+Candlestick Pattern Recognition
+</th>
+
+</tr>
+
+<tr>
+
 <td width="50%" valign="top">
 
-**Technical Analysis Indicators** <br> Over 140 indicators covering
-momentum, trend, volatility, volume and cycle analysis: ADX, MACD, RSI,
-Stochastic, Bollinger Bands and
+Over 140 indicators covering momentum, trend, volatility, volume and
+cycle analysis: ADX, MACD, RSI, Stochastic, Bollinger Bands and
 [more](https://serkor1.github.io/ta-lib-R/reference/index.html). Each
 one is computed by TA-Lib, the C library the industry has used as its
 reference since 2001.
@@ -55,7 +68,7 @@ reference since 2001.
 
 <td width="50%" valign="top">
 
-**Candlestick Pattern Recognition** <br> All TA-Lib [candlestick
+All TA-Lib [candlestick
 patterns](https://serkor1.github.io/ta-lib-R/reference/index.html#candlestick-patterns),
 from Doji and Hammer to Engulfing and Morning Star. Each one scans an
 OHLC series and flags every bar where the pattern occurs as bullish or
@@ -67,14 +80,23 @@ bearish, through the same interface as the indicators.
 
 <tr>
 
+<th colspan="2" align="left">
+
+Interactive and Static Financial Charts
+</th>
+
+</tr>
+
+<tr>
+
 <td colspan="2" valign="top">
 
-**Interactive and Static Financial Charts**<br> Turn any OHLC-V series
-into a candlestick chart, then layer indicators and detected patterns on
-top or in their own panels. The same code renders an interactive chart
-with [{plotly}](https://github.com/plotly/plotly.R) or a
-publication-ready one with [{ggplot2}](https://ggplot2.tidyverse.org/).
-For more details see the [charting
+Turn any OHLC-V series into a candlestick chart, then layer indicators
+and detected patterns on top or in their own panels. The same code
+renders an interactive chart with
+[{plotly}](https://github.com/plotly/plotly.R) or a publication-ready
+one with [{ggplot2}](https://ggplot2.tidyverse.org/). For more details
+see the [charting
 documentation](https://serkor1.github.io/ta-lib-R/articles/charting.html)
 
 </td>
@@ -157,10 +179,23 @@ tail(
 
 <tr>
 
+<th width="50%" align="left">
+
+Stable version
+</th>
+
+<th width="50%" align="left">
+
+Development version
+</th>
+
+</tr>
+
+<tr>
+
 <td width="50%" valign="top">
 
-**Stable version** <br> The latest stable version can be installed from
-CRAN:
+The latest stable version can be installed from CRAN:
 
 ``` r
 install.packages("talib")
@@ -170,8 +205,7 @@ install.packages("talib")
 
 <td width="50%" valign="top">
 
-**Development version** <br> The development version can be installed
-from GitHub:
+The development version can be installed from GitHub:
 
 ``` r
 pak::pak("serkor1/ta-lib-R")
@@ -183,10 +217,19 @@ pak::pak("serkor1/ta-lib-R")
 
 <tr>
 
+<th colspan="2" align="left">
+
+Source
+</th>
+
+</tr>
+
+<tr>
+
 <td colspan="2" valign="top">
 
-**Source** <br> To contribute, clone the repository with
-`--recurse-submodules`, since TA-Lib is vendored as a Git submodule:
+To contribute, clone the repository with `--recurse-submodules`, since
+TA-Lib is vendored as a Git submodule:
 
 ``` bash
 git clone --recurse-submodules https://github.com/serkor1/ta-lib-R.git
