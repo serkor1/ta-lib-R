@@ -18,7 +18,7 @@
 //! After rendering, hand-edited splice regions of the existing file
 //! on disk are preserved by preserve_regions() (see main.rs).
 
-use crate::metadata::{MetaData, OptionalArg, OptionalType};
+use crate::metadata::{MetaData, OptionalType};
 use crate::tables::{
     ChartType, MOVING_AVERAGES, agnostic, camel_case_name, chart_type, function_name,
     is_candlestick, is_moving_average, ma_type,
@@ -205,18 +205,7 @@ pub fn render_indicator(f: &MetaData, t: &Templates) -> String {
     // whose C signature has no period (MAMA) so that every MA
     // spec carries one for its downstream consumers. The injected
     // formal is deliberately absent from the .Call() coercions
-    let mut formals = f.optional_input.clone();
-    if ma_index.is_some() && !formals.iter().any(|a| a.name == "timePeriod") {
-        formals.insert(
-            0,
-            OptionalArg {
-                name: "timePeriod".to_string(),
-                kind: OptionalType::Integer,
-                default: "30".to_string(),
-                description: "Number of period".to_string(),
-            },
-        );
-    }
+    let formals = f.optional_input.clone();
 
     // the ${PARAM_DOCS} roxygen lines of the generic, one @param
     // per optional input with its type, XML description and default,
