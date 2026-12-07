@@ -23,7 +23,6 @@
 #' @template returns
 mesa_adaptive_moving_average <- function(
 	x,
-	timePeriod = 30,
 	fastLimit = 0.5,
 	slowLimit = 0.05,
 	cols,
@@ -37,11 +36,6 @@ mesa_adaptive_moving_average <- function(
 		## from call
 		x <- structure(
 			list(
-				timePeriod = if (missing(timePeriod)) {
-					30L
-				} else {
-					as.integer(timePeriod)
-				},
 				fastLimit = if (missing(fastLimit)) {
 					0.5
 				} else {
@@ -83,7 +77,6 @@ mesaAdaptiveMovingAverage <- mesa_adaptive_moving_average
 #' @export
 mesa_adaptive_moving_average.default <- function(
 	x,
-	timePeriod = 30,
 	fastLimit = 0.5,
 	slowLimit = 0.05,
 	cols,
@@ -133,7 +126,6 @@ mesa_adaptive_moving_average.default <- function(
 #' @export
 mesa_adaptive_moving_average.data.frame <- function(
 	x,
-	timePeriod = 30,
 	fastLimit = 0.5,
 	slowLimit = 0.05,
 	cols,
@@ -143,7 +135,6 @@ mesa_adaptive_moving_average.data.frame <- function(
 	as.data.frame(
 		mesa_adaptive_moving_average.default(
 			x = x,
-			timePeriod = timePeriod,
 			fastLimit = fastLimit,
 			slowLimit = slowLimit,
 			cols = cols,
@@ -159,7 +150,6 @@ mesa_adaptive_moving_average.data.frame <- function(
 #' @export
 mesa_adaptive_moving_average.matrix <- function(
 	x,
-	timePeriod = 30,
 	fastLimit = 0.5,
 	slowLimit = 0.05,
 	cols,
@@ -169,7 +159,6 @@ mesa_adaptive_moving_average.matrix <- function(
 	as.matrix(
 		mesa_adaptive_moving_average.default(
 			x = x,
-			timePeriod = timePeriod,
 			fastLimit = fastLimit,
 			slowLimit = slowLimit,
 			cols = cols,
@@ -185,7 +174,6 @@ mesa_adaptive_moving_average.matrix <- function(
 #' @export
 mesa_adaptive_moving_average.xts <- function(
 	x,
-	timePeriod = 30,
 	fastLimit = 0.5,
 	slowLimit = 0.05,
 	cols,
@@ -197,7 +185,6 @@ mesa_adaptive_moving_average.xts <- function(
 	as.xts(
 		mesa_adaptive_moving_average.default(
 			x = x,
-			timePeriod = timePeriod,
 			fastLimit = fastLimit,
 			slowLimit = slowLimit,
 			cols = cols,
@@ -214,7 +201,6 @@ mesa_adaptive_moving_average.xts <- function(
 #' @export
 mesa_adaptive_moving_average.numeric <- function(
 	x,
-	timePeriod = 30,
 	fastLimit = 0.5,
 	slowLimit = 0.05,
 	cols,
@@ -255,7 +241,6 @@ mesa_adaptive_moving_average.numeric <- function(
 #' @usage NULL
 MAMA_lookback <- mesaAdaptiveMovingAverage_lookback <- mesa_adaptive_moving_average_lookback <- function(
 	x,
-	timePeriod = 30,
 	fastLimit = 0.5,
 	slowLimit = 0.05,
 	cols,
@@ -275,7 +260,6 @@ MAMA_lookback <- mesaAdaptiveMovingAverage_lookback <- mesa_adaptive_moving_aver
 #' @export
 mesa_adaptive_moving_average.plotly <- function(
 	x,
-	timePeriod = 30,
 	fastLimit = 0.5,
 	slowLimit = 0.05,
 	cols,
@@ -308,7 +292,6 @@ mesa_adaptive_moving_average.plotly <- function(
 		cols = rebuild_formula(
 			names(constructed_series)
 		),
-		timePeriod = timePeriod,
 		fastLimit = fastLimit,
 		slowLimit = slowLimit,
 		na.bridge = TRUE
@@ -369,7 +352,6 @@ mesa_adaptive_moving_average.plotly <- function(
 #' @export
 mesa_adaptive_moving_average.ggplot <- function(
 	x,
-	timePeriod = 30,
 	fastLimit = 0.5,
 	slowLimit = 0.05,
 	cols,
@@ -401,7 +383,6 @@ mesa_adaptive_moving_average.ggplot <- function(
 		cols = rebuild_formula(
 			names(constructed_series)
 		),
-		timePeriod = timePeriod,
 		fastLimit = fastLimit,
 		slowLimit = slowLimit,
 		na.bridge = TRUE
