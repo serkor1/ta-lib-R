@@ -185,6 +185,8 @@ Williams %R, and ADX.
   : Moving Average Convergence/Divergence Fix 12/26
 - [`forecast_oscillator()`](https://serkor1.github.io/ta-lib-R/reference/forecast_oscillator.md)
   : Forecast Oscillator
+- [`gator_oscillator()`](https://serkor1.github.io/ta-lib-R/reference/gator_oscillator.md)
+  : Gator Oscillator
 - [`internal_bar_strength()`](https://serkor1.github.io/ta-lib-R/reference/internal_bar_strength.md)
   : Internal Bar Strength
 - [`intraday_movement_index()`](https://serkor1.github.io/ta-lib-R/reference/intraday_movement_index.md)
@@ -207,6 +209,8 @@ Williams %R, and ADX.
   : Money Flow Index
 - [`moving_average_convergence_divergence()`](https://serkor1.github.io/ta-lib-R/reference/moving_average_convergence_divergence.md)
   : Moving Average Convergence/Divergence
+- [`moving_average_convergence_divergence_volatility_normalised_momentum()`](https://serkor1.github.io/ta-lib-R/reference/moving_average_convergence_divergence_volatility_normalised_momentum.md)
+  : MACD-V, Volatility Normalised Momentum
 - [`percentage_price_oscillator()`](https://serkor1.github.io/ta-lib-R/reference/percentage_price_oscillator.md)
   : Percentage Price Oscillator
 - [`plus_directional_indicator()`](https://serkor1.github.io/ta-lib-R/reference/plus_directional_indicator.md)
@@ -215,6 +219,8 @@ Williams %R, and ADX.
   : Plus Directional Movement
 - [`premier_stochastic_oscillator()`](https://serkor1.github.io/ta-lib-R/reference/premier_stochastic_oscillator.md)
   : Premier Stochastic Oscillator
+- [`psychological_line()`](https://serkor1.github.io/ta-lib-R/reference/psychological_line.md)
+  : Psychological Line
 - [`qstick()`](https://serkor1.github.io/ta-lib-R/reference/qstick.md) :
   Qstick
 - [`ratio_of_change()`](https://serkor1.github.io/ta-lib-R/reference/ratio_of_change.md)
@@ -266,12 +272,18 @@ trend-following overlays.
   : Arnaud Legoux Moving Average
 - [`bollinger_bands()`](https://serkor1.github.io/ta-lib-R/reference/bollinger_bands.md)
   : Bollinger Bands
+- [`central_pivot_range()`](https://serkor1.github.io/ta-lib-R/reference/central_pivot_range.md)
+  : Central Pivot Range
 - [`chande_kroll_stop()`](https://serkor1.github.io/ta-lib-R/reference/chande_kroll_stop.md)
   : Chande Kroll Stop
+- [`chandelier_exit()`](https://serkor1.github.io/ta-lib-R/reference/chandelier_exit.md)
+  : Chandelier Exit
 - [`donchian_channels()`](https://serkor1.github.io/ta-lib-R/reference/donchian_channels.md)
   : Donchian Channels
 - [`double_exponential_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/double_exponential_moving_average.md)
   : Double Exponential Moving Average
+- [`ehlers_supersmoother_filter()`](https://serkor1.github.io/ta-lib-R/reference/ehlers_supersmoother_filter.md)
+  : Ehlers SuperSmoother Filter
 - [`exponential_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/exponential_moving_average.md)
   : Exponential Moving Average
 - [`extended_parabolic_stop_and_reverse()`](https://serkor1.github.io/ta-lib-R/reference/extended_parabolic_stop_and_reverse.md)
@@ -294,6 +306,8 @@ trend-following overlays.
   : MidPoint over period
 - [`midpoint_price()`](https://serkor1.github.io/ta-lib-R/reference/midpoint_price.md)
   : Midpoint Price over period
+- [`moving_average_envelope()`](https://serkor1.github.io/ta-lib-R/reference/moving_average_envelope.md)
+  : Moving Average Envelope
 - [`parabolic_stop_and_reverse()`](https://serkor1.github.io/ta-lib-R/reference/parabolic_stop_and_reverse.md)
   : Parabolic SAR
 - [`simple_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/simple_moving_average.md)
@@ -320,6 +334,8 @@ trend-following overlays.
   : Weighted Moving Average
 - [`wilder_smoothed_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/wilder_smoothed_moving_average.md)
   : Wilder's Smoothed Moving Average
+- [`williams_alligator()`](https://serkor1.github.io/ta-lib-R/reference/williams_alligator.md)
+  : Williams Alligator
 - [`zero_lag_exponential_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/zero_lag_exponential_moving_average.md)
   : Zero-Lag Exponential Moving Average
 
@@ -410,6 +426,10 @@ Average True Range (ATR), Normalized ATR (NATR), and True Range
   : Rogers-Satchell Volatility
 - [`true_range()`](https://serkor1.github.io/ta-lib-R/reference/true_range.md)
   : True Range
+- [`ulcer_index()`](https://serkor1.github.io/ta-lib-R/reference/ulcer_index.md)
+  : Ulcer Index
+- [`ulcer_index_rolling_high()`](https://serkor1.github.io/ta-lib-R/reference/ulcer_index_rolling_high.md)
+  : Ulcer Index, rolling high
 
 ## Financial Charts
 
@@ -450,6 +470,12 @@ regression, and time series forecast.
   : Percent Rank
 - [`rolling_percentile()`](https://serkor1.github.io/ta-lib-R/reference/rolling_percentile.md)
   : Percentile (nearest rank)
+- [`rolling_sharpe_ratio()`](https://serkor1.github.io/ta-lib-R/reference/rolling_sharpe_ratio.md)
+  : Rolling Sharpe Ratio
+- [`rolling_skewness()`](https://serkor1.github.io/ta-lib-R/reference/rolling_skewness.md)
+  : Rolling Skewness
+- [`rolling_sortino_ratio()`](https://serkor1.github.io/ta-lib-R/reference/rolling_sortino_ratio.md)
+  : Rolling Sortino Ratio
 - [`rolling_standard_deviation()`](https://serkor1.github.io/ta-lib-R/reference/rolling_standard_deviation.md)
   : Standard Deviation
 - [`rolling_sum()`](https://serkor1.github.io/ta-lib-R/reference/rolling_sum.md)

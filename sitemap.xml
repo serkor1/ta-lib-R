@@ -39,12 +39,14 @@
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/bollinger_bandwidth.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/break_away.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/center_of_gravity_oscillator.html</loc></url>
+<url><loc>https://serkor1.github.io/ta-lib-R/reference/central_pivot_range.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/chaikin_accumulation_distribution_line.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/chaikin_accumulation_distribution_oscillator.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/chaikin_money_flow.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/chaikins_volatility.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/chande_kroll_stop.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/chande_momentum_oscillator.html</loc></url>
+<url><loc>https://serkor1.github.io/ta-lib-R/reference/chandelier_exit.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/chart.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/chart_themes.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/choppiness_index.html</loc></url>
@@ -70,6 +72,7 @@
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/donchian_channels.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/double_exponential_moving_average.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/dragonfly_doji.html</loc></url>
+<url><loc>https://serkor1.github.io/ta-lib-R/reference/ehlers_supersmoother_filter.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/elder_ray_index.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/elders_force_index.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/engulfing.html</loc></url>
@@ -84,6 +87,7 @@
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/forecast_oscillator.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/fractal_adaptive_moving_average.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/gaps_side_white.html</loc></url>
+<url><loc>https://serkor1.github.io/ta-lib-R/reference/gator_oscillator.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/gravestone_doji.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/hammer.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/hanging_man.html</loc></url>
@@ -132,6 +136,8 @@
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/morning_doji_star.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/morning_star.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/moving_average_convergence_divergence.html</loc></url>
+<url><loc>https://serkor1.github.io/ta-lib-R/reference/moving_average_convergence_divergence_volatility_normalised_momentum.html</loc></url>
+<url><loc>https://serkor1.github.io/ta-lib-R/reference/moving_average_envelope.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/negative_volume_index.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/normalized_average_true_range.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/on_balance_volume.html</loc></url>
@@ -146,6 +152,7 @@
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/positive_volume_index.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/premier_stochastic_oscillator.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/price_volume_trend.html</loc></url>
+<url><loc>https://serkor1.github.io/ta-lib-R/reference/psychological_line.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/qstick.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/ratio_of_change.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/relative_strength_index.html</loc></url>
@@ -164,6 +171,9 @@
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/rolling_minimum.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/rolling_percent_rank.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/rolling_percentile.html</loc></url>
+<url><loc>https://serkor1.github.io/ta-lib-R/reference/rolling_sharpe_ratio.html</loc></url>
+<url><loc>https://serkor1.github.io/ta-lib-R/reference/rolling_skewness.html</loc></url>
+<url><loc>https://serkor1.github.io/ta-lib-R/reference/rolling_sortino_ratio.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/rolling_standard_deviation.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/rolling_sum.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/rolling_variance.html</loc></url>
@@ -207,6 +217,8 @@
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/true_strength_index.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/two_crows.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/typical_price.html</loc></url>
+<url><loc>https://serkor1.github.io/ta-lib-R/reference/ulcer_index.html</loc></url>
+<url><loc>https://serkor1.github.io/ta-lib-R/reference/ulcer_index_rolling_high.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/ultimate_oscillator.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/unique_3_river.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/unsmoothed_chande_momentum_oscillator.html</loc></url>
@@ -224,6 +236,7 @@
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/wilder_smoothed_moving_average.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/wilder_swing_index.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/williams_accumulation_distribution.html</loc></url>
+<url><loc>https://serkor1.github.io/ta-lib-R/reference/williams_alligator.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/williams_fractal.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/williams_oscillator.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/xside_gap_3_methods.html</loc></url>

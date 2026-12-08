@@ -82,6 +82,9 @@ Other Rolling Statistics:
 [`rolling_median()`](https://serkor1.github.io/ta-lib-R/reference/rolling_median.md),
 [`rolling_minimum()`](https://serkor1.github.io/ta-lib-R/reference/rolling_minimum.md),
 [`rolling_percentile()`](https://serkor1.github.io/ta-lib-R/reference/rolling_percentile.md),
+[`rolling_sharpe_ratio()`](https://serkor1.github.io/ta-lib-R/reference/rolling_sharpe_ratio.md),
+[`rolling_skewness()`](https://serkor1.github.io/ta-lib-R/reference/rolling_skewness.md),
+[`rolling_sortino_ratio()`](https://serkor1.github.io/ta-lib-R/reference/rolling_sortino_ratio.md),
 [`rolling_standard_deviation()`](https://serkor1.github.io/ta-lib-R/reference/rolling_standard_deviation.md),
 [`rolling_sum()`](https://serkor1.github.io/ta-lib-R/reference/rolling_sum.md),
 [`rolling_variance()`](https://serkor1.github.io/ta-lib-R/reference/rolling_variance.md)
