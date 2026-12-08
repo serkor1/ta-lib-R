@@ -6,9 +6,9 @@
 #' Resolve indicator inputs (internal generic)
 #'
 #' All `ta_*` wrappers route through `series()` to produce the data
-#' frame that the C layer consumes. The [formula][series.formula()]
-#' method is the main path; the [ggplot][series.ggplot()] and
-#' [plotly][series.plotly()] methods exist so `chart() + indicator()`
+#' frame that the C layer consumes. The
+#' method is the main path; the  and
+#'  methods exist so `chart() + indicator()`
 #' pipelines reuse the same dispatch.
 #'
 #' Not part of the public API - call the indicator functions instead.
@@ -19,7 +19,7 @@
 #'   substituted in so dispatch always has a real target.
 #' @param formula.default The indicator's default formula
 #'   (e.g. `~close`, `~high + low + close`). Used as the fallback for
-#'   `x` and as the minimum-length check in [series.formula()].
+#'   `x` and as the minimum-length check in .
 #' @param ... Forwarded to the dispatched method - typically `data`
 #'   plus optional `subset` for [stats::model.frame()].
 #'
@@ -53,7 +53,7 @@ series.default <- function(
 }
 
 #' Chart-pipeline entry for ggplot backends. Resolves `formula` against
-#' `formula.default` and delegates to [.series_chart_dispatch()].
+#' `formula.default` and delegates to.
 #'
 #' @param x The active `ggplot` chart object dispatched on.
 #' @param formula.default The indicator's default formula (e.g.
@@ -81,8 +81,7 @@ series.ggplot <- function(
 	)
 }
 
-#' Chart-pipeline entry for plotly backends. Mirror of
-#' [series.ggplot()].
+#' Chart-pipeline entry for plotly backends.
 #'
 #' @param x The active `plotly` chart object dispatched on.
 #' @param formula.default The indicator's default formula (e.g.
@@ -110,7 +109,7 @@ series.plotly <- function(
 	)
 }
 
-#' Shared body of [series.ggplot()] / [series.plotly()].
+#' Shared body of.
 #'
 #' Captures `...` as quoted expressions so [stats::model.frame()] can
 #' lazily evaluate things like `subset = year(date) > 2020` in the data
