@@ -294,6 +294,7 @@ pub const CHART_TYPES: &[(&str, ChartType)] = &[
     ("ACCBANDS",     ChartType::Main),
     ("BBANDS",       ChartType::Main),
     ("CKSP",         ChartType::Main),
+    ("CPR",          ChartType::Main),
     ("DONCHIAN",     ChartType::Main),
     ("HT_TRENDLINE", ChartType::Main),
     ("ICHIMOKU",     ChartType::Main),
