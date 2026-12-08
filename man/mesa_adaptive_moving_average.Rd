@@ -8,7 +8,6 @@
 \usage{
 mesa_adaptive_moving_average(
   x,
-  timePeriod = 30,
   fastLimit = 0.5,
   slowLimit = 0.05,
   cols,
@@ -19,9 +18,6 @@ mesa_adaptive_moving_average(
 \arguments{
 \item{x}{An OHLC-V series coercible to \link{data.frame}.
 Alternatively, \code{x} may also be supplied as a \link{double} vector.}
-
-\item{timePeriod}{(\link{integer}). Lookback period (window size). A positive \link{integer}
-of \link{length} 1.}
 
 \item{fastLimit}{(\link{double}). Upper limit use in the adaptive algorithm. Defaults to \code{0.5}.}
 

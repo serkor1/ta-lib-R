@@ -433,12 +433,3 @@ series.xts <- function(
 
 	x[, identified_columns, drop = FALSE]
 }
-
-## number of talib-produced leading NAs in a constructed
-## series; 0 when the input carries no 'lookback'
-get_lead <- function(x) {
-	.Call(
-		C_leading_na,
-		x
-	)
-}

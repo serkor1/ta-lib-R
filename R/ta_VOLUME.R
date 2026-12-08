@@ -76,11 +76,7 @@ trading_volume.default <- function(
 		as.double(constructed_series[[1]]),
 		lapply(
 			maType,
-			function(x) {
-				as.integer(
-					x
-				)
-			}
+			as.maSpec
 		),
 		## splice:call:end
 		as.logical(na.bridge)
@@ -193,11 +189,7 @@ trading_volume.numeric <- function(
 		as.double(x),
 		lapply(
 			maType,
-			function(x) {
-				as.integer(
-					x
-				)
-			}
+			as.maSpec
 		),
 		## splice:numeric:end
 		as.logical(na.bridge)

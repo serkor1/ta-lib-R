@@ -538,6 +538,38 @@ as.maType.maType <- function(x, ...) {
 	as.integer(x$maType)
 }
 
+## maSpec
+##
+## Description:
+##  The period and the code of a Moving Average
+##  specification, in the order trading_volume()
+##  reads them in C
+##
+as.maSpec <- function(x, ...) {
+	UseMethod("as.maSpec")
+}
+
+#' @export
+as.maSpec.maType <- function(x, ...) {
+	## NOTE: MAMA has no period; TA_MA() ignores it
+	##       for MAMA but still validates it, so a
+	##       mock period (its default) is passed
+	as.integer(c(x$timePeriod %nn% 30L, x$maType))
+}
+
+#' @export
+as.maSpec.default <- function(x, ...) {
+	assert(
+		inherits(x, "maType"),
+		call = sys.call(),
+		paste0(
+			"Expected class <maType> got <",
+			class(x),
+			"> instead."
+		)
+	)
+}
+
 #' @export
 as.maType.double <- function(x, ...) {
 	as.integer(x)
