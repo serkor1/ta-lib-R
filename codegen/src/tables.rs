@@ -31,6 +31,7 @@ pub const FUNCTION_NAMES: &[(&str, &str)] = &[
     ("MAVP",  "variable_moving_average_period"),
     ("FRAMA", "fractal_adaptive_moving_average"),
     ("MCGD",  "mcginley_dynamic"),
+    ("SSF",   "ehlers_supersmoother_filter"),
     // Smoothing functions (Moving averages) - end
 
     // Candlestick patterns - start
@@ -101,10 +102,13 @@ pub const FUNCTION_NAMES: &[(&str, &str)] = &[
     ("ACCBANDS",     "acceleration_bands"),
     ("BBANDS",       "bollinger_bands"),
     ("CKSP",         "chande_kroll_stop"),
+    ("CE",           "chandelier_exit"),
+    ("CPR",          "central_pivot_range"),
     ("DONCHIAN",     "donchian_channels"),
     ("HT_TRENDLINE", "trendline"),
     ("ICHIMOKU",     "ichimoku_kinko_hyo"),
     ("KC",           "keltner_channels"),
+    ("MAENV",        "moving_average_envelope"),
     ("MIDPOINT",     "midpoint_period"),
     ("MIDPRICE",     "midpoint_price"),
     ("SAR",          "parabolic_stop_and_reverse"),
@@ -113,6 +117,7 @@ pub const FUNCTION_NAMES: &[(&str, &str)] = &[
     ("SWAK_BUTTER",  "swiss_army_knife_butterworth_filter"),
     ("SWAK_GAUSS",   "swiss_army_knife_gaussian_filter"),
     ("ZIGZAG",       "zig_zag"),
+    ("ALLIGATOR",    "williams_alligator"),
     // Overlap studies - end
 
     // Momentum indicators - start
@@ -142,6 +147,7 @@ pub const FUNCTION_NAMES: &[(&str, &str)] = &[
     ("FISHER",    "fisher_transform"),
     ("FOSC",      "forecast_oscillator"),
     ("FRACTAL",   "williams_fractal"),
+    ("GATOR",     "gator_oscillator"),
     ("IBS",       "internal_bar_strength"),
     ("IMI",       "intraday_movement_index"),
     ("KDJ",       "kdj_stochastic"),
@@ -150,6 +156,7 @@ pub const FUNCTION_NAMES: &[(&str, &str)] = &[
     ("MACD",      "moving_average_convergence_divergence"),
     ("MACDEXT",   "extended_moving_average_convergence_divergence"),
     ("MACDFIX",   "fixed_moving_average_convergence_divergence"),
+    ("MACDV",     "moving_average_convergence_divergence_volatility_normalised_momentum"),
     ("MFI",       "money_flow_index"),
     ("MINUS_DI",  "minus_directional_indicator"),
     ("MINUS_DM",  "minus_directional_movement"),
@@ -158,6 +165,7 @@ pub const FUNCTION_NAMES: &[(&str, &str)] = &[
     ("PLUS_DM",   "plus_directional_movement"),
     ("PPO",       "percentage_price_oscillator"),
     ("PSO",       "premier_stochastic_oscillator"),
+    ("PSY",       "psychological_line"),
     ("QSTICK",    "qstick"),
     ("ROCR",      "ratio_of_change"),
     ("RSI",       "relative_strength_index"),
@@ -207,6 +215,8 @@ pub const FUNCTION_NAMES: &[(&str, &str)] = &[
     ("RVI",            "relative_volatility_index"),
     ("RVIR",           "relative_volatility_index_refined_high_low_form"),
     ("TRANGE",         "true_range"),
+    ("ULCER_ROLL",     "ulcer_index_rolling_high"),
+    ("ULCER",          "ulcer_index"),
     // Volatility indicators - end
 
     // Cycle indicators - start
@@ -242,6 +252,9 @@ pub const FUNCTION_NAMES: &[(&str, &str)] = &[
     ("STDDEV",      "rolling_standard_deviation"),
     ("SUM",         "rolling_sum"),
     ("VAR",         "rolling_variance"),
+    ("SHARPE",      "rolling_sharpe_ratio"),
+    ("SKEW",        "rolling_skewness"),
+    ("SORTINO",     "rolling_sortino_ratio"),
     // Rolling statistics - end
 ];
 
@@ -281,6 +294,7 @@ pub const CHART_TYPES: &[(&str, ChartType)] = &[
     ("ACCBANDS",     ChartType::Main),
     ("BBANDS",       ChartType::Main),
     ("CKSP",         ChartType::Main),
+    ("CPR",          ChartType::Main),
     ("DONCHIAN",     ChartType::Main),
     ("HT_TRENDLINE", ChartType::Main),
     ("ICHIMOKU",     ChartType::Main),
@@ -421,7 +435,7 @@ pub fn chart_type(abbreviation: &str) -> Option<&'static ChartType> {
 /// to construct its smoothing lines)
 /// 
 /// The supported moving averages from
-/// TA-Lib are as follows (v0.8.3):
+/// TA-Lib are as follows (v0.8.5):
 /// 
 /// typedef enum {
 ///     TA_MAType_SMA      =  0,
@@ -439,7 +453,8 @@ pub fn chart_type(abbreviation: &str) -> Option<&'static ChartType> {
 ///     TA_MAType_ZLEMA    = 12,
 ///     TA_MAType_RMA      = 13,
 ///     TA_MAType_VIDYA    = 14,
-///     TA_MAType_ALMA     = 15
+///     TA_MAType_ALMA     = 15,
+///     TA_MAType_SSF      = 16
 /// } TA_MAType;
 /// 
 /// All other MAType are not supported
@@ -468,6 +483,7 @@ pub const MOVING_AVERAGES: &[(&str, &str)] = &[
     ("RMA",     "13L"),
     ("VIDYA",   "14L"),
     ("ALMA",    "15L"),
+    ("SSF",     "16L"),
 ];
 
 /// Moving averages that are not a TA_MAType.

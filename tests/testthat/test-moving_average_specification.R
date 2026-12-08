@@ -36,7 +36,8 @@ codes <- c(
 	ZLEMA = 12L,
 	RMA = 13L,
 	VIDYA = 14L,
-	ALMA = 15L
+	ALMA = 15L,
+	SSF = 16L
 )
 
 ## check that no Moving Average is added

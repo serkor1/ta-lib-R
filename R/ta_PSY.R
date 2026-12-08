@@ -1,0 +1,209 @@
+#' @export
+#' @family Momentum Indicators
+#'
+#' @title Psychological Line
+#' @templateVar .title Psychological Line
+#' @templateVar .author Serkan Korkmaz
+#' @templateVar .fun psychological_line
+#' @templateVar .family Momentum Indicators
+#' @templateVar .formula ~close
+#'
+## splice:documentation:start
+## splice:documentation:end
+#'
+#' @template description
+#'
+#' @template returns
+psychological_line <- function(
+	x,
+	cols,
+	timePeriod = 12,
+	na.bridge = FALSE,
+	...
+) {
+	UseMethod("psychological_line")
+}
+
+#' @export
+#' @usage NULL
+#' @rdname psychological_line
+#'
+#' @aliases psychological_line
+PSY <- psychological_line
+
+#' @export
+#' @usage NULL
+#' @rdname psychological_line
+#'
+#' @aliases psychological_line
+psychologicalLine <- psychological_line
+
+#' @usage NULL
+#' @aliases psychological_line
+#'
+#' @export
+psychological_line.default <- function(
+	x,
+	cols,
+	timePeriod = 12,
+	na.bridge = FALSE,
+	...
+) {
+	## validate 'cols'-argument
+	## if explicitly passed
+	if (!missing(cols)) {
+		assert_formula(cols)
+	}
+
+	## construct series
+	## from input
+	constructed_series <- series(
+		x = x,
+		formula = cols,
+		formula.default = ~close,
+		...
+	)
+
+	## extract rownames
+	## for later attachment
+	x_names <- index(constructed_series)
+
+	## calculate indicator and
+	## return as data.frame
+	x <- .Call(
+		C_impl_ta_PSY,
+		constructed_series[[1]],
+		as.integer(timePeriod),
+		as.integer(get_lead(constructed_series)),
+		as.logical(na.bridge)
+	)
+
+	## readd rownames
+	set_index(x, x_names)
+
+	## return indicator
+	x
+}
+
+#' @usage NULL
+#' @aliases psychological_line
+#'
+#' @export
+psychological_line.data.frame <- function(
+	x,
+	cols,
+	timePeriod = 12,
+	na.bridge = FALSE,
+	...
+) {
+	as.data.frame(
+		psychological_line.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+#' @aliases psychological_line
+#'
+#' @export
+psychological_line.matrix <- function(
+	x,
+	cols,
+	timePeriod = 12,
+	na.bridge = FALSE,
+	...
+) {
+	as.matrix(
+		psychological_line.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+#' @aliases psychological_line
+#'
+#' @export
+psychological_line.xts <- function(
+	x,
+	cols,
+	timePeriod = 12,
+	na.bridge = FALSE,
+	...
+) {
+	assert_xts()
+
+	as.xts(
+		psychological_line.default(
+			x = x,
+			cols = cols,
+			timePeriod = timePeriod,
+			na.bridge = na.bridge,
+			...
+		)
+	)
+}
+
+#' @usage NULL
+PSY_lookback <- psychologicalLine_lookback <- psychological_line_lookback <- function(
+	x,
+	cols,
+	timePeriod = 12,
+	na.bridge = FALSE,
+	...
+) {
+	.Call(
+		C_impl_ta_PSY_lookback,
+		as.integer(timePeriod)
+	)
+}
+
+#' @usage NULL
+#' @aliases psychological_line
+#'
+#' @export
+psychological_line.numeric <- function(
+	x,
+	cols,
+	timePeriod = 12,
+	na.bridge = FALSE,
+	...
+) {
+	## warn if 'cols' have been
+	## passed just to make sure
+	## the user knows its not possible
+	## or relevant
+	if (!missing(cols)) {
+		warning("'cols' is passed but is unused for vectors.")
+	}
+
+	if (...length()) {
+		warning("'...' is passed but is unused for vectors.")
+	}
+
+	## pass the argument directly
+	## to 'C'
+	x <- .Call(
+		C_impl_ta_PSY,
+		as.double(x),
+		as.integer(timePeriod),
+		as.integer(get_lead(x)),
+		as.logical(na.bridge)
+	)
+
+	if (dim(x)[2] == 1L) {
+		dim(x) <- NULL
+	}
+	class(x) <- NULL
+
+	x
+}

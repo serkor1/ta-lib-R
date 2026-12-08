@@ -127,9 +127,12 @@ Other Overlap Studies:
 \code{\link[=acceleration_bands]{acceleration_bands()}},
 \code{\link[=arnaud_legoux_moving_average]{arnaud_legoux_moving_average()}},
 \code{\link[=bollinger_bands]{bollinger_bands()}},
+\code{\link[=central_pivot_range]{central_pivot_range()}},
 \code{\link[=chande_kroll_stop]{chande_kroll_stop()}},
+\code{\link[=chandelier_exit]{chandelier_exit()}},
 \code{\link[=donchian_channels]{donchian_channels()}},
 \code{\link[=double_exponential_moving_average]{double_exponential_moving_average()}},
+\code{\link[=ehlers_supersmoother_filter]{ehlers_supersmoother_filter()}},
 \code{\link[=exponential_moving_average]{exponential_moving_average()}},
 \code{\link[=extended_parabolic_stop_and_reverse]{extended_parabolic_stop_and_reverse()}},
 \code{\link[=fractal_adaptive_moving_average]{fractal_adaptive_moving_average()}},
@@ -141,6 +144,7 @@ Other Overlap Studies:
 \code{\link[=mesa_adaptive_moving_average]{mesa_adaptive_moving_average()}},
 \code{\link[=midpoint_period]{midpoint_period()}},
 \code{\link[=midpoint_price]{midpoint_price()}},
+\code{\link[=moving_average_envelope]{moving_average_envelope()}},
 \code{\link[=parabolic_stop_and_reverse]{parabolic_stop_and_reverse()}},
 \code{\link[=simple_moving_average]{simple_moving_average()}},
 \code{\link[=swiss_army_knife_butterworth_filter]{swiss_army_knife_butterworth_filter()}},
@@ -153,6 +157,7 @@ Other Overlap Studies:
 \code{\link[=volume_weighted_moving_average]{volume_weighted_moving_average()}},
 \code{\link[=weighted_moving_average]{weighted_moving_average()}},
 \code{\link[=wilder_smoothed_moving_average]{wilder_smoothed_moving_average()}},
+\code{\link[=williams_alligator]{williams_alligator()}},
 \code{\link[=zero_lag_exponential_moving_average]{zero_lag_exponential_moving_average()}}
 }
 \author{
