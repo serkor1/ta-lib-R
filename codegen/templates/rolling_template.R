@@ -6,6 +6,12 @@
 #' @templateVar .author Serkan Korkmaz
 #' @templateVar .fun ${FUN}
 #'
+#' @description 
+#' \[DESCRIPTION OF THE INDICATOR\]
+#' 
+#' @section Formula:
+#' \[DESCRIPTION OF THE FORMULA\]
+#' 
 ## splice:documentation:start
 ## splice:documentation:end
 #'
