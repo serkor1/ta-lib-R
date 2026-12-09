@@ -34,7 +34,7 @@ for \code{xts} input (a warning is emitted when supplied).}
 An object of same \link{class} and \link{length} of \code{x}:
 
 \describe{
-\item{CDLDRAGONFLYDOJI}{\link{integer}}
+\item{DragonflyDoji}{\link{integer}}
 }
 
 Pattern codes depend on \code{options(talib.normalize)}:
