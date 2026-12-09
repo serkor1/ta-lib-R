@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{${ALIAS}}{[integer]}
+#'  \item{${PASCAL}}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -99,7 +99,7 @@ ${FUN}.default <- function(
 		)
 
 	## add column name
-	colnames(x) <- "${ALIAS}"
+	colnames(x) <- "${PASCAL}"
 
 	## readd rownames
 	set_index(x, x_names)
