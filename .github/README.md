@@ -133,13 +133,13 @@ patterns <- talib::doji_star(
 )
 
 tail(patterns)
-#>            CDLDOJISTAR
-#> 2021-12-22           0
-#> 2021-12-23           0
-#> 2021-12-27           0
-#> 2021-12-28           0
-#> 2021-12-29           0
-#> 2021-12-30           0
+#>            DojiStar
+#> 2021-12-22        0
+#> 2021-12-23        0
+#> 2021-12-27        0
+#> 2021-12-28        0
+#> 2021-12-29        0
+#> 2021-12-30        0
 ```
 
 Most bars match nothing, so keep only the ones that do:
@@ -147,16 +147,16 @@ Most bars match nothing, so keep only the ones that do:
 ``` r
 tail(
   patterns[
-    which(patterns$CDLDOJISTAR != 0),
+    which(patterns$DojiStar != 0),
   ]
 )
-#>            CDLDOJISTAR
-#> 2021-03-25           1
-#> 2021-08-30          -1
-#> 2021-10-15          -1
-#> 2021-10-19          -1
-#> 2021-10-25           1
-#> 2021-12-14           1
+#>            DojiStar
+#> 2021-03-25        1
+#> 2021-08-30       -1
+#> 2021-10-15       -1
+#> 2021-10-19       -1
+#> 2021-10-25        1
+#> 2021-12-14        1
 ```
 
 ## :information_source: Installation and cloning

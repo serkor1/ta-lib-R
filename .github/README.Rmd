@@ -107,7 +107,7 @@ Most bars match nothing, so keep only the ones that do:
 ```{r quick-start_display-pattern, echo = TRUE}
 tail(
   patterns[
-    which(patterns$CDLDOJISTAR != 0),
+    which(patterns$DojiStar != 0),
   ]
 )
 ```
