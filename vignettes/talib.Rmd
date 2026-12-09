@@ -210,7 +210,7 @@ While either approach produces the same result, the output class differs.
 </tr>
 </table>
 
-Which, also, highlights an important aspect of  [{talib}](https://github.com/serkor1/ta-lib-R/): class in, class out.
+Which, also, highlights an important aspect of [{talib}](https://github.com/serkor1/ta-lib-R/): class in, class out.
 However, an indicator will *only* respect this *if* the output is a univariate output too.
 To illustrate this, consider the case of the Moving Average Convergence Divergence (MACD) indicator which produces multivariate output:
 
@@ -236,7 +236,60 @@ To illustrate this, consider the case of the Moving Average Convergence Divergen
 
  This preserves the \<data.frame\>-class and the rownames.
 
-### Multivariate input: 
+### Multivariate input
+
+Of indicators that takes multivariate input series the Fast Stochastic and any candlestick patterns comes to mind (see below).
+It works the same way as with univariate series except that it does not accept \<vector\>-class input.
+
+<table style="width: 100%; table-layout: fixed;">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+
+```{=html}
+<tr>
+<th align="left" valign="middle"> Fast Stochastic </th>
+<th align="left" valign="middle"> Doji Star </th>
+</tr>
+```
+
+<tr>
+<td valign="top">
+
+ ```{r}
+ tail(
+	talib::fastStochastic(
+		talib::BTC,
+		cols = ~high + low + close
+	)
+ )
+ ```
+
+</td>
+<td valign="top">
+
+
+ ```{r}
+tail(
+	talib::dojiStar(
+		talib::BTC,
+		cols = ~open + high + low + close
+	)
+ )
+ ```
+
+</td>
+</tr>
+</table>
+
+The key take-away is that indicators are called the same way and are uniform across multivariate/univariate input and output.
+
+> **Candlestick Patterns** See `vignette("candlestick", package = "talib")` for more details on how to use candlesticks.
+
+All indicators have a [{plotly}](https://github.com/plotly/plotly.R)- and [{ggplot2}](https://github.com/tidyverse/ggplot2)-method for high-level charting routines.
+These methods are explored in depth in a separate vignette. 
+See `vignette("charting", package = "talib")` for more detais.
 
 ## Disclaimer
 
