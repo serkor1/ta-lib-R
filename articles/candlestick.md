@@ -52,7 +52,7 @@ length as the input:
 
 x <- talib::doji(talib::BTC)
 table(x)
-#> CDLDOJI
+#> Doji
 #>   0   1 
 #> 300  56
 ```
@@ -72,7 +72,7 @@ encoding (`100`/`-100`/`0`) can be restored with:
 
 options(talib.normalize = FALSE)
 table(talib::engulfing(talib::BTC))
-#> CDLENGULFING
+#> Engulfing
 #> -100  -80    0   80  100 
 #>   19   11  297   12   25
 ```
