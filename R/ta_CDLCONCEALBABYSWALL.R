@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLCONCEALBABYSWALL}{[integer]}
+#'  \item{ConcealingBabySwallow}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ concealing_baby_swallow.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLCONCEALBABYSWALL"
+	colnames(x) <- "ConcealingBabySwallow"
 
 	## readd rownames
 	set_index(x, x_names)

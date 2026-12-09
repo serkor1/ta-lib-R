@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLMATCHINGLOW}{[integer]}
+#'  \item{MatchingLow}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ matching_low.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLMATCHINGLOW"
+	colnames(x) <- "MatchingLow"
 
 	## readd rownames
 	set_index(x, x_names)

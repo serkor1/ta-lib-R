@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLBREAKAWAY}{[integer]}
+#'  \item{BreakAway}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ break_away.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLBREAKAWAY"
+	colnames(x) <- "BreakAway"
 
 	## readd rownames
 	set_index(x, x_names)

@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLSTICKSANDWICH}{[integer]}
+#'  \item{StickSandwich}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ stick_sandwich.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLSTICKSANDWICH"
+	colnames(x) <- "StickSandwich"
 
 	## readd rownames
 	set_index(x, x_names)

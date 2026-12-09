@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLHIKKAKEMOD}{[integer]}
+#'  \item{HikkakeMod}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -102,7 +102,7 @@ hikkake_mod.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLHIKKAKEMOD"
+	colnames(x) <- "HikkakeMod"
 
 	## readd rownames
 	set_index(x, x_names)

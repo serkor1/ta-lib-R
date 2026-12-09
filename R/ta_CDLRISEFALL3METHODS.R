@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLRISEFALL3METHODS}{[integer]}
+#'  \item{RiseFall3Methods}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ rise_fall_3_methods.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLRISEFALL3METHODS"
+	colnames(x) <- "RiseFall3Methods"
 
 	## readd rownames
 	set_index(x, x_names)

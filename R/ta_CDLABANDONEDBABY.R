@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLABANDONEDBABY}{[integer]}
+#'  \item{AbandonedBaby}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -104,7 +104,7 @@ abandoned_baby.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLABANDONEDBABY"
+	colnames(x) <- "AbandonedBaby"
 
 	## readd rownames
 	set_index(x, x_names)

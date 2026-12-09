@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLONNECK}{[integer]}
+#'  \item{OnNeck}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ on_neck.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLONNECK"
+	colnames(x) <- "OnNeck"
 
 	## readd rownames
 	set_index(x, x_names)

@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLLADDERBOTTOM}{[integer]}
+#'  \item{LadderBottom}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ ladder_bottom.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLLADDERBOTTOM"
+	colnames(x) <- "LadderBottom"
 
 	## readd rownames
 	set_index(x, x_names)

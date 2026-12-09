@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLKICKING}{[integer]}
+#'  \item{Kicking}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -94,7 +94,7 @@ kicking.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLKICKING"
+	colnames(x) <- "Kicking"
 
 	## readd rownames
 	set_index(x, x_names)

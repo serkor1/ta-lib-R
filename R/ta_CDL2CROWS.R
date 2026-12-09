@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDL2CROWS}{[integer]}
+#'  \item{TwoCrows}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ two_crows.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDL2CROWS"
+	colnames(x) <- "TwoCrows"
 
 	## readd rownames
 	set_index(x, x_names)

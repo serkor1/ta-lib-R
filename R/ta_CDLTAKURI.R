@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLTAKURI}{[integer]}
+#'  \item{Takuri}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -94,7 +94,7 @@ takuri.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLTAKURI"
+	colnames(x) <- "Takuri"
 
 	## readd rownames
 	set_index(x, x_names)

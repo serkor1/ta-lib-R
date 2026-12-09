@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLINVERTEDHAMMER}{[integer]}
+#'  \item{InvertedHammer}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ inverted_hammer.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLINVERTEDHAMMER"
+	colnames(x) <- "InvertedHammer"
 
 	## readd rownames
 	set_index(x, x_names)

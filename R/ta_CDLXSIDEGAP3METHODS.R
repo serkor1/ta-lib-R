@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLXSIDEGAP3METHODS}{[integer]}
+#'  \item{XsideGap3Methods}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ xside_gap_3_methods.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLXSIDEGAP3METHODS"
+	colnames(x) <- "XsideGap3Methods"
 
 	## readd rownames
 	set_index(x, x_names)

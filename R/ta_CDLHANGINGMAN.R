@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLHANGINGMAN}{[integer]}
+#'  \item{HangingMan}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ hanging_man.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLHANGINGMAN"
+	colnames(x) <- "HangingMan"
 
 	## readd rownames
 	set_index(x, x_names)

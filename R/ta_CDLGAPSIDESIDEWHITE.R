@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLGAPSIDESIDEWHITE}{[integer]}
+#'  \item{GapsSideWhite}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ gaps_side_white.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLGAPSIDESIDEWHITE"
+	colnames(x) <- "GapsSideWhite"
 
 	## readd rownames
 	set_index(x, x_names)

@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLUNIQUE3RIVER}{[integer]}
+#'  \item{Unique3River}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ unique_3_river.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLUNIQUE3RIVER"
+	colnames(x) <- "Unique3River"
 
 	## readd rownames
 	set_index(x, x_names)

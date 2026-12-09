@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDL3LINESTRIKE}{[integer]}
+#'  \item{ThreeLineStrike}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ three_line_strike.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDL3LINESTRIKE"
+	colnames(x) <- "ThreeLineStrike"
 
 	## readd rownames
 	set_index(x, x_names)

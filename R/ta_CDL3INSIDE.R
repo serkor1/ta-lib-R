@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDL3INSIDE}{[integer]}
+#'  \item{ThreeInside}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ three_inside.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDL3INSIDE"
+	colnames(x) <- "ThreeInside"
 
 	## readd rownames
 	set_index(x, x_names)

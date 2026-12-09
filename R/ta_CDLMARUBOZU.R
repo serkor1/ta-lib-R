@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLMARUBOZU}{[integer]}
+#'  \item{Marubozu}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -94,7 +94,7 @@ marubozu.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLMARUBOZU"
+	colnames(x) <- "Marubozu"
 
 	## readd rownames
 	set_index(x, x_names)

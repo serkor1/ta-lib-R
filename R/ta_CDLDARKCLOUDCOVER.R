@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLDARKCLOUDCOVER}{[integer]}
+#'  \item{DarkCloudCover}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -104,7 +104,7 @@ dark_cloud_cover.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLDARKCLOUDCOVER"
+	colnames(x) <- "DarkCloudCover"
 
 	## readd rownames
 	set_index(x, x_names)

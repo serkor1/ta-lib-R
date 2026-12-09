@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLSPINNINGTOP}{[integer]}
+#'  \item{SpinningTop}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ spinning_top.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLSPINNINGTOP"
+	colnames(x) <- "SpinningTop"
 
 	## readd rownames
 	set_index(x, x_names)

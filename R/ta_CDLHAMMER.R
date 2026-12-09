@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLHAMMER}{[integer]}
+#'  \item{Hammer}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -94,7 +94,7 @@ hammer.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLHAMMER"
+	colnames(x) <- "Hammer"
 
 	## readd rownames
 	set_index(x, x_names)

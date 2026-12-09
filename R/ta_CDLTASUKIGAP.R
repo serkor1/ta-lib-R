@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLTASUKIGAP}{[integer]}
+#'  \item{TasukiGap}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ tasuki_gap.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLTASUKIGAP"
+	colnames(x) <- "TasukiGap"
 
 	## readd rownames
 	set_index(x, x_names)

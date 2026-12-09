@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLKICKINGBYLENGTH}{[integer]}
+#'  \item{KickingByLength}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ kicking_by_length.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLKICKINGBYLENGTH"
+	colnames(x) <- "KickingByLength"
 
 	## readd rownames
 	set_index(x, x_names)

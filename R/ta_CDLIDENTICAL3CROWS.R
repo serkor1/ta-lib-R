@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLIDENTICAL3CROWS}{[integer]}
+#'  \item{ThreeIdenticalCrows}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ three_identical_crows.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLIDENTICAL3CROWS"
+	colnames(x) <- "ThreeIdenticalCrows"
 
 	## readd rownames
 	set_index(x, x_names)

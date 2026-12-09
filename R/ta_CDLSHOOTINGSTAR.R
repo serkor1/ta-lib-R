@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLSHOOTINGSTAR}{[integer]}
+#'  \item{ShootingStar}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ shooting_star.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLSHOOTINGSTAR"
+	colnames(x) <- "ShootingStar"
 
 	## readd rownames
 	set_index(x, x_names)

@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLINNECK}{[integer]}
+#'  \item{InNeck}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ in_neck.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLINNECK"
+	colnames(x) <- "InNeck"
 
 	## readd rownames
 	set_index(x, x_names)

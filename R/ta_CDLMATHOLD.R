@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLMATHOLD}{[integer]}
+#'  \item{MatHold}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -104,7 +104,7 @@ mat_hold.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLMATHOLD"
+	colnames(x) <- "MatHold"
 
 	## readd rownames
 	set_index(x, x_names)

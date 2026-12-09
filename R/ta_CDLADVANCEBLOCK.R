@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLADVANCEBLOCK}{[integer]}
+#'  \item{AdvanceBlock}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ advance_block.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLADVANCEBLOCK"
+	colnames(x) <- "AdvanceBlock"
 
 	## readd rownames
 	set_index(x, x_names)

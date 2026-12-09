@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLPIERCING}{[integer]}
+#'  \item{Piercing}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -94,7 +94,7 @@ piercing.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLPIERCING"
+	colnames(x) <- "Piercing"
 
 	## readd rownames
 	set_index(x, x_names)

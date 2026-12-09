@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLTRISTAR}{[integer]}
+#'  \item{Tristar}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -94,7 +94,7 @@ tristar.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLTRISTAR"
+	colnames(x) <- "Tristar"
 
 	## readd rownames
 	set_index(x, x_names)

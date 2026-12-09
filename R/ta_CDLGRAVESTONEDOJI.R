@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLGRAVESTONEDOJI}{[integer]}
+#'  \item{GravestoneDoji}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ gravestone_doji.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLGRAVESTONEDOJI"
+	colnames(x) <- "GravestoneDoji"
 
 	## readd rownames
 	set_index(x, x_names)

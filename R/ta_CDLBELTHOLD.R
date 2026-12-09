@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLBELTHOLD}{[integer]}
+#'  \item{BeltHold}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ belt_hold.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLBELTHOLD"
+	colnames(x) <- "BeltHold"
 
 	## readd rownames
 	set_index(x, x_names)

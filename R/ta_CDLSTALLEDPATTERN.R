@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLSTALLEDPATTERN}{[integer]}
+#'  \item{StalledPattern}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ stalled_pattern.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLSTALLEDPATTERN"
+	colnames(x) <- "StalledPattern"
 
 	## readd rownames
 	set_index(x, x_names)

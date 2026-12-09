@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLHARAMI}{[integer]}
+#'  \item{Harami}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -94,7 +94,7 @@ harami.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLHARAMI"
+	colnames(x) <- "Harami"
 
 	## readd rownames
 	set_index(x, x_names)

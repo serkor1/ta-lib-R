@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLENGULFING}{[integer]}
+#'  \item{Engulfing}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -94,7 +94,7 @@ engulfing.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLENGULFING"
+	colnames(x) <- "Engulfing"
 
 	## readd rownames
 	set_index(x, x_names)

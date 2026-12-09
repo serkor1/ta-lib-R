@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLLONGLINE}{[integer]}
+#'  \item{LongLine}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ long_line.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLLONGLINE"
+	colnames(x) <- "LongLine"
 
 	## readd rownames
 	set_index(x, x_names)

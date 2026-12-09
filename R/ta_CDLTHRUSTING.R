@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLTHRUSTING}{[integer]}
+#'  \item{Thrusting}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -94,7 +94,7 @@ thrusting.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLTHRUSTING"
+	colnames(x) <- "Thrusting"
 
 	## readd rownames
 	set_index(x, x_names)

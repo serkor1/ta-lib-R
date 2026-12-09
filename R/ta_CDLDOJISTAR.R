@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLDOJISTAR}{[integer]}
+#'  \item{DojiStar}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ doji_star.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLDOJISTAR"
+	colnames(x) <- "DojiStar"
 
 	## readd rownames
 	set_index(x, x_names)

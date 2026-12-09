@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLCOUNTERATTACK}{[integer]}
+#'  \item{CounterAttack}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ counter_attack.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLCOUNTERATTACK"
+	colnames(x) <- "CounterAttack"
 
 	## readd rownames
 	set_index(x, x_names)

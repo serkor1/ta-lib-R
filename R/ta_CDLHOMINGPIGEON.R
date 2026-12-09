@@ -12,7 +12,7 @@
 #' An object of same [class] and [length] of `x`:
 #'
 #' \describe{
-#'  \item{CDLHOMINGPIGEON}{[integer]}
+#'  \item{HomingPigeon}{[integer]}
 #' }
 #'
 #' Pattern codes depend on `options(talib.normalize)`:
@@ -101,7 +101,7 @@ homing_pigeon.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CDLHOMINGPIGEON"
+	colnames(x) <- "HomingPigeon"
 
 	## readd rownames
 	set_index(x, x_names)
