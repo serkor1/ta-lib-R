@@ -46,7 +46,7 @@ Below is a simple demonstration of the volatility normalized MACD-indicator:
 ```{r}
 tail(
 	talib::MACDV(
-		talib::BTC,
+		talib::SPY,
 		fastPeriod   = 12L,
 		slowPeriod   = 26L,
 		signalPeriod = 9L,
@@ -55,8 +55,7 @@ tail(
 )
 ```
 
-Notice that `cols` are not passed, as it is an optional argument; the underlying logic assumes that its missing by default. This is true for all indicators.
-
+Notice that `cols` are not passed, as it is an optional argument; the underlying logic assumes that its missing by default. This is true for all indicators. 
 All indicators comes with three different aliases as shown in the table below for the Bollinger Bands:
 
 <table style="width: 100%; table-layout: fixed;">
@@ -101,3 +100,221 @@ bollinger_bands()
 
 The first *TA-Lib* follows the Python and TA-Lib convention while *camelCase* and *snake_case* follows oldschool R finance packages and tidyverse-style, respectively.
 
+ [{talib}](https://github.com/serkor1/ta-lib-R/) is built on top of [TA-Lib](https://github.com/TA-Lib/ta-lib) with the philosophy of *you pay for what you order* which means that derived indicators are not included.
+ This is best illustrated as follows:
+
+<table style="width: 100%; table-layout: fixed;">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+
+```{=html}
+<tr>
+<th align="left" valign="middle">Bollinger Bands</th>
+<th align="left" valign="middle">Bollinger Bands %B</th>
+</tr>
+```
+
+<tr>
+<td valign="top">
+
+ ```{r}
+ tail(
+	bb <- talib::bollingerBands(
+		talib::SPY
+	)
+ )
+ ```
+
+</td>
+<td valign="top">
+
+
+ ```{r}
+ tail(
+	bbp <- talib::bollingerBandsPercentB(
+		talib::SPY
+	)
+ )
+ ```
+
+</td>
+</tr>
+</table>
+
+
+The Bollinger Bands %B are derived from the Bollinger Bands 
+
+$$
+\frac{price - LowerBand}{UpperBand - LowerBand}
+$$
+
+Which is a rather cheap calculation; but its excluded from the `bollingerBands()`-call nontheless.
+
+## Basic usage
+
+In this section we will use the bundled Bitcoin (BTC) which is a `<data.frame>` with dates as rownames (See below).
+We will cover indicators that requires univariate or multivariate price series, and candlestick patterns.
+
+```{r}
+head(
+	talib::BTC
+)
+```
+
+### Univariate input: Simple Moving Average (SMA)
+
+The SMA takes a univariate price series;
+this can be passed as a <data.frame> or a <vector>. 
+While either approach produces the same result, the output class differs.
+
+<table style="width: 100%; table-layout: fixed;">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+
+```{=html}
+<tr>
+<th align="left" valign="middle"> data.frame </th>
+<th align="left" valign="middle"> vector </th>
+</tr>
+```
+
+<tr>
+<td valign="top">
+
+ ```{r}
+ tail(
+	talib::SMA(
+		talib::BTC,
+		cols = ~close
+	)
+ )
+ ```
+
+</td>
+<td valign="top">
+
+
+ ```{r}
+ tail(
+	talib::SMA(
+		talib::BTC$close
+	)
+ )
+ ```
+
+</td>
+</tr>
+</table>
+
+Which, also, highlights an important aspect of  [{talib}](https://github.com/serkor1/ta-lib-R/): class in, class out.
+However, an indicator will *only* respect this *if* the output is a univariate output too.
+To illustrate this, consider the case of the Moving Average Convergence Divergence (MACD) indicator which produces multivariate output:
+
+ ```{r}
+ tail(
+	talib::MACD(
+		talib::BTC$close
+	)
+ )
+ ```
+
+ In this case it produces a \<matrix\>-object of which the vector is a special case, and the default output-class of *all* indicators.
+ If the rownames carries importance, it is best passed as a \<data.frame\>:
+
+ ```{r}
+ tail(
+	talib::MACD(
+		talib::BTC,
+		cols = ~open
+	)
+ )
+ ```
+
+ This preserves the \<data.frame\>-class and the rownames.
+
+### Multivariate input: 
+
+## Disclaimer
+
+The `cols` argument takes a \<formula\> of column names present in the input series.
+And *everything* are passed down to the C-routines in the same order as the \<formula\>; this is a deliberate design choice and it comes with *all* sorts of risks. 
+The most important risk is that there is no checks whatsoever.
+Consider the Acceleration Bands as an example, its calculated as follows:
+
+$$
+UpperBand = SMA \left(High \left(1 + 4 \frac{High - Low}{High + Low} \right)\right)
+$$
+
+$$
+LowerBand = SMA \left(Low \left(1 - 4 \frac{High - Low}{High + Low} \right)\right)
+$$
+
+Below is an illustration:
+
+<table style="width: 100%; table-layout: fixed;">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+
+```{=html}
+<tr>
+<th colspan="2" align="left" valign="middle"> default </th>
+</tr>
+```
+
+<tr>
+<td colspan="2" valign="top">
+
+ ```{r}
+ tail(
+    talib::accelerationBands(
+        talib::SPY
+    )
+ )
+ ```
+
+</td>
+</tr>
+
+```{=html}
+<tr>
+<th align="left" valign="middle"> with cols </th>
+<th align="left" valign="middle"> re-ordered </th>
+</tr>
+```
+
+<tr>
+<td valign="top">
+
+ ```{r}
+ tail(
+    talib::accelerationBands(
+        talib::SPY,
+        cols = ~high + low + close
+    )
+ )
+ ```
+
+</td>
+<td valign="top">
+
+ ```{r}
+ tail(
+    talib::accelerationBands(
+        talib::SPY,
+        cols = ~close + low + high
+    )
+ )
+ ```
+
+</td>
+</tr>
+</table>
+
+By default `accelerationBands()` uses the correct columns and order (top cell); which can also be passed explicitly (bottom left cell) - this produces the same result bit-for-bit.
+However, there is no harness against "misspecifiying" the cols and will produces non-canonical results (bottom right cell).
