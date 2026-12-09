@@ -1,8 +1,8 @@
 ---
-title: "{talib}: R bindings to TA-Lib"
+title: "{talib}: The Technical Analysis Library for R"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{{talib}: R bindings to TA-Lib}
+  %\VignetteIndexEntry{{talib}: The Technical Analysis Library for R}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -20,265 +20,84 @@ knitr::opts_chunk$set(
 )
 ```
 
-[{talib}](https://github.com/serkor1/ta-lib-R/) is an R package for Technical Analysis (TA) and interactive financial charts. The package is a wrapper of [TA-Lib](https://github.com/TA-Lib/ta-lib) and supports over 200 indicators, including candlestick patterns.
+The goal of [{talib}](https://github.com/serkor1/ta-lib-R/) is to provide bindings for the [TA-Lib](https://github.com/TA-Lib/ta-lib) library, which has been the reference implementation of technical analysis since its release in 2001: an open-source C library whose indicators and candlestick pattern recognition routines sit behind trading platforms, research tools and language bindings across the industry.
 
-## Data format
+## Overview
 
-All functions in [{talib}](https://github.com/serkor1/ta-lib-R/) expect the input `x` to be coercible to `data.frame` with columns named according to OHLC-V conventions. The package ships with several built-in datasets:
+Each function, indicator hereafter, are built as S3-function and has the same signature:
 
-```{r}
-str(talib::BTC)
+```{r, eval=FALSE}
+foo(
+	x,         	## (required): OHLC-V
+	cols,      	## (optional): Column selectors
+	fooBar,    	## (optional): Additional parameters
+	na.bridge,	## (required): <NA>-control
+	...			## (optional): Additional arguments passed to model.frame
+)
 ```
 
-### Column names are case-sensitive
+The argument `x` is treated as an object that is coercible to `<data.frame>` unless it the indicator takes a univariate series in which case `x` is taken as-is.
+`cols` is a `<fomula>` primarily used for column names that are different from OHLC-V (Open, High, Low, Close and Volume); be default it will look for lowercase names.
+All arguments between `cols` and `na.bridge` indicator-specific and will always be camelCase-named.
+`na.bridge` is a `<logical>` contral-flag for handling \<NA\>-values.
 
-Column names **must** be lowercase: `open`, `high`, `low`, `close`, and `volume`. Names such as `Close`, `CLOSE`, or `Adj.Close` will not be recognized. If your data uses different names you have two options: rename the columns, or remap them with the `cols` argument (see [Column selection with `cols`](#column-selection-with-cols)).
-
-```{r, error = TRUE}
-## rename columns to uppercase;
-## this will fail
-x <- talib::BTC
-colnames(x) <- c("Open", "High", "Low", "Close", "Volume")
-
-talib::RSI(x)
-```
-
-### Not every column is always required
-
-Different indicators use different subsets of the OHLC-V columns. The table below gives a rough guide:
-
-| Indicator type | Default columns | Example |
-|:---|:---|:---|
-| Univariate (most) | `close` | `RSI()`, `SMA()`, `EMA()` |
-| High-Low based | `high + low` | `SAR()`, `AROON()` |
-| High-Low-Close | `high + low + close` | `STOCH()`, `CCI()`, `ATR()` |
-| Full OHLC | `open + high + low + close` | All candlestick patterns |
-| Volume-based | `volume` (+ price columns) | `OBV()`, `AD()`, `MFI()` |
-
-A `data.frame` that only contains `high`, `low`, and `close` is perfectly valid input for `STOCH()` or `CCI()`---columns that are not needed are simply ignored.
-
-## Computing indicators
-
-### Basic usage
-
-Pass an OHLC-V object directly to any indicator function:
+Below is a simple demonstration of the volatility normalized MACD-indicator:
 
 ```{r}
 tail(
-	talib::bollinger_bands(talib::BTC)
-)
-```
-
-All indicator functions follow the same S3 dispatch pattern, with methods for `data.frame`, `matrix`, `numeric`, and `plotly`. The return type matches the input type:
-
-```{r}
-## data.frame in -> data.frame out
-class(
-	talib::RSI(talib::BTC)
-)
-```
-
-```{r}
-## matrix in -> matrix out
-class(
-	talib::RSI(talib::SPY)
-)
-```
-
-```{r}
-## numeric vector in -> numeric vector out
-is.double(
-	talib::RSI(talib::BTC$close)
-)
-```
-
-### Function naming
-
-Every indicator has a descriptive snake_case name and an uppercase alias that mirrors the TA-Lib C function name. Both are interchangeable:
-
-```{r}
-## these are equivalent
-identical(
-	talib::relative_strength_index(talib::BTC, timePeriod = 14),
-	talib::RSI(talib::BTC, timePeriod = 14)
-)
-```
-
-### Lookback and `NA` values
-
-Most indicators require a minimum number of observations before they can produce a value. This is called the **lookback period**. The first `lookback` rows of the result will be `NA`:
-
-```{r}
-## SMA with timePeriod = 5 has a lookback of 4
-head(
-	talib::SMA(talib::BTC, timePeriod = 5),
-	n = 7
-)
-```
-
-The lookback is stored as an attribute on the result:
-
-```{r}
-x <- talib::SMA(talib::BTC, timePeriod = 20)
-attr(x, "lookback")
-```
-
-## Column selection with `cols`
-
-The `cols` argument accepts a one-sided formula (`~`) that selects which columns to use for the calculation. Every indicator has a sensible default, but `cols` lets you override it.
-
-### Univariate indicators
-
-For indicators that operate on a single series (e.g., `RSI`, `SMA`), the default is `~close`. Pass a different column to calculate the indicator on that series instead:
-
-```{r}
-## RSI on 'high' instead of 'close'
-tail(
-	talib::RSI(talib::BTC, cols = ~high)
-)
-```
-
-### Multivariate indicators
-
-For indicators that require multiple columns, `cols` remaps which columns are used. The order in the formula must match the order expected by the indicator:
-
-```{r}
-## Stochastic defaults to ~high + low + close;
-## here we swap 'close' for 'open'
-tail(
-	talib::STOCH(
+	talib::MACDV(
 		talib::BTC,
-		cols = ~high + low + open
+		fastPeriod   = 12L,
+		slowPeriod   = 26L,
+		signalPeriod = 9L,
+		na.bridge    = TRUE
 	)
 )
 ```
 
-### Extra arguments via `...`
+Notice that `cols` are not passed, as it is an optional argument; the underlying logic assumes that its missing by default. This is true for all indicators.
 
-Additional arguments are forwarded to `model.frame()`. This is useful for computing an indicator on a subset of the data:
+All indicators comes with three different aliases as shown in the table below for the Bollinger Bands:
 
-```{r}
-## Bollinger Bands on the first 100 rows only
-tail(
-	talib::BBANDS(
-		talib::BTC,
-		subset = 1:nrow(talib::BTC) %in% 1:100
-	)
-)
+<table style="width: 100%; table-layout: fixed;">
+<colgroup>
+<col style="width: 33.33%">
+<col style="width: 33.33%">
+<col style="width: 33.33%">
+</colgroup>
+
+```{=html}
+<tr>
+<th align="left" valign="middle">TA-Lib</th>
+<th align="left" valign="middle">camelCase</th>
+<th align="left" valign="middle">snake_case</th>
+</tr>
 ```
 
-## Handling missing values with `na.bridge`
+<tr>
+<td valign="top">
 
-Real-world data often contains missing values. By default (`na.bridge = FALSE`), any `NA` in the input propagates through the entire calculation, which can fill the result with `NA`s.
-
-Setting `na.bridge = TRUE` strips `NA` rows before calculation, computes the indicator on the clean data, and then re-inserts `NA`s at their original positions:
-
-```{r}
-## inject some NAs
-x <- talib::BTC
-x$close[c(10, 50, 100)] <- NA
+```{r, eval=FALSE}
+BBANDS()
 ```
 
-```{r}
-## default: NAs propagate
-sum(is.na(
-	talib::RSI(x)
-))
+</td>
+<td valign="top">
+
+```{r, eval=FALSE}
+bollingerBands()
 ```
 
-```{r}
-## na.bridge = TRUE: NAs are skipped
-sum(is.na(
-	talib::RSI(x, na.bridge = TRUE)
-))
+</td>
+<td valign="top">
+
+```{r, eval=FALSE}
+bollinger_bands()
 ```
 
-The stripped rows are restored in the output, so the result always has the same number of rows as the input:
+</td>
+</tr>
+</table>
 
-```{r}
-nrow(talib::RSI(x, na.bridge = TRUE)) == nrow(x)
-```
+The first *TA-Lib* follows the Python and TA-Lib convention while *camelCase* and *snake_case* follows oldschool R finance packages and tidyverse-style, respectively.
 
-## Moving Average specifications
-
-Several indicators accept a **Moving Average specification** for their smoothing component. MA functions such as `SMA()`, `EMA()`, `WMA()`, `DEMA()`, `TEMA()`, `TRIMA()`, `KAMA()`, and `T3()` serve a dual purpose:
-
-- **With `x`**: compute the Moving Average on the data.
-- **Without `x`**: return a specification (a named list) that other indicators use internally.
-
-```{r}
-## SMA as a specification
-str(
-	talib::SMA(timePeriod = 20)
-)
-```
-
-This specification can be passed to indicators like `bollinger_bands()` or `stochastic()` to control the type of smoothing:
-
-```{r}
-## Bollinger Bands with an EMA(20) middle band
-tail(
-	talib::bollinger_bands(
-		talib::BTC,
-		timePeriod = 20,
-		maType = talib::EMA()
-	)
-)
-```
-
-```{r}
-## Stochastic with WMA smoothing
-tail(
-	talib::stochastic(
-		talib::BTC,
-		slowKPeriod = 5,
-		slowKMa = talib::EMA(),
-		slowDPeriod = 5,
-		slowDMa = talib::EMA()
-	)
-)
-```
-
-## Candlestick pattern recognition
-
-Candlestick pattern functions return an integer `matrix`: `1` for bullish, `-1` for bearish, and `0` for no pattern. The encoding can be changed via `options(talib.normalize = FALSE)` to use `100`/`-100` instead.
-
-```{r}
-x <- talib::harami(talib::BTC)
-tail(x)
-```
-
-```{r}
-## find all bullish occurrences
-talib::BTC[which(x == 1), ]
-```
-
-> **Note:** For a detailed treatment of candlestick lookback and sensitivity parameters, see `vignette("candlestick", package = "talib")`.
-
-## Charting
-
-The package includes interactive charting built on [{plotly}](https://github.com/plotly/plotly.R). The two main functions are `chart()` and `indicator()`, which work like `plot()` and `lines()`:
-
-```{r chart(basic)}
-{
-	## main candlestick chart
-	talib::chart(talib::BTC)
-
-	## add Bollinger Bands
-	talib::indicator(talib::bollinger_bands)
-
-	## add identified Harami patterns
-	talib::indicator(talib::harami)
-
-	## add MACD as a sub-chart
-	talib::indicator(talib::MACD)
-}
-```
-
-`indicator()` automatically determines whether a given indicator belongs on the main price chart (e.g., Bollinger Bands, SAR) or as a sub-chart (e.g., RSI, MACD).
-
-> **Note:** For themes, chart options, and advanced charting, see `vignette("charting", package = "talib")`.
-
-## Contributing and bug reports
-
-The underlying library, [TA-Lib](https://github.com/TA-Lib/ta-lib), is a long-standing and well-known library but this R wrapper is still in its early stage. All contributions, suggestions, and bug reports are welcome.
