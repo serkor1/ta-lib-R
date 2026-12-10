@@ -57,24 +57,12 @@ rsconnect/
 # Makevars
 src/Makevars
 
-# Leftover graphics-device artifact
-Rplots.pdf
-
-# Empty scratch dir from earlier builds
-figure/
-
 # Building notes
 NOTES.md
 
-# sandbox
+# sandbox and scratchpad
 sandbox/**
+scratchpad/**
 
 docs
 inst/doc
-
-/.quarto/
-
-
-
-## ignore files in benchmark
-benchmark/*.rds
