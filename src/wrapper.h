@@ -147,15 +147,20 @@
 
 // candlestick normalization seam
 //   Only CANDLESTICK indicators carry the extra SEXP s_normalize control arg.
-//   TA_NORM_ARG appends it to the signature; TA_NORM_APPLY divides the dense
-//   computed region by 100 (before padding, so NA slots are never touched);
+//   TA_NORM_ARG appends it to the signature; TA_NORM_APPLY coerces the
+//   finished integer matrix to double and divides it by 100 (attributes are
+//   kept, NA stays NA), so the +/-80 weak signals survive as +/-0.8. Without
+//   normalization the output stays integer;
 //   TA_NORM_ARITY bumps the registered .Call arity. NOT_CANDLESTICK -> nothing.
 #define TA_NORM_ARG_CANDLESTICK , SEXP s_normalize
 #define TA_NORM_ARG_NOT_CANDLESTICK
 
 #define TA_NORM_APPLY_CANDLESTICK(RT)                                          \
-  if (Rf_asLogical(s_normalize) == TRUE)                                       \
-    normalize(TA_ACC(RT)(out), nbElement, 100, 0);
+  if (Rf_asLogical(s_normalize) == TRUE) {                                     \
+    out = PROTECT(Rf_coerceVector(out, REALSXP));                              \
+    protection_counter++;                                                      \
+    normalize(REAL(out), (int)ta_n, 100, 0);                                   \
+  }
 #define TA_NORM_APPLY_NOT_CANDLESTICK(RT)
 
 #define TA_NORM_ARITY_CANDLESTICK 1
@@ -241,8 +246,6 @@
       );                                                                        \
                                                                                 \
       ta_check(return_value, "TA_" #NAME);                                      \
-                                                                                \
-      TA_CAT(TA_NORM_APPLY_, KIND)(RT)                                          \
     }                                                                           \
     if (ta_bridge) {                                                            \
       TA_OUT_SCATTER(RT, OUTS_)                                                 \
@@ -270,6 +273,8 @@
     SET_STRING_ELT(TA_CLASS, 1, Rf_mkChar("matrix"));                           \
     SET_STRING_ELT(TA_CLASS, 2, Rf_mkChar("array"));                            \
     Rf_setAttrib(out, R_ClassSymbol, TA_CLASS);                                 \
+                                                                                \
+    TA_CAT(TA_NORM_APPLY_, KIND)(RT)                                            \
                                                                                 \
     UNPROTECT(protection_counter);                                              \
     return out;                                                                 \
