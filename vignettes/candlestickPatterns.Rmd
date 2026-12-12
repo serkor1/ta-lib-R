@@ -19,6 +19,11 @@ knitr::opts_chunk$set(
 )
 ```
 
+[{talib}](https://github.com/serkor1/ta-lib-R/) provides bindings for the [TA-Lib](https://github.com/TA-Lib/ta-lib) library, and one subset of the available Technical Analysis indicators are Japanese Candlestick Patterns.
+These patterns are identified using data- and parameter driven approaches which provides a high degree of flexbility but at the cost of higher responsibility.
+
+This vignette covers the most important aspects of candlestick pattern recognition and how various sensitiivity parameters can be set correctly.
+
 ## Overview
 
 Each function, pattern hereafter, are built as S3 functions and has the same signature:
