@@ -37,9 +37,9 @@ foo(
 ```
 
 The argument `x` is treated as an object that is coercible to `<data.frame>` unless it the indicator takes a univariate series in which case `x` is taken as-is.
-`cols` is a `<fomula>` primarily used for column names that are different from OHLC-V (Open, High, Low, Close and Volume); be default it will look for lowercase names.
+`cols` is a `<formula>` primarily used for column names that are different from OHLC-V (Open, High, Low, Close and Volume); by default it will look for lowercase names.
 All arguments between `cols` and `na.bridge` indicator-specific and will always be camelCase-named.
-`na.bridge` is a `<logical>` contral-flag for handling \<NA\>-values.
+`na.bridge` is a `<logical>` control-flag for handling \<NA\>-values.
 
 Below is a simple demonstration of the volatility normalized MACD-indicator:
 
@@ -150,7 +150,7 @@ $$
 \frac{price - LowerBand}{UpperBand - LowerBand}
 $$
 
-Which is a rather cheap calculation; but its excluded from the `bollingerBands()`-call nontheless.
+Which is a rather cheap calculation; but its excluded from the `bollingerBands()`-call nonetheless.
 
 ## Basic usage
 
@@ -285,11 +285,11 @@ tail(
 
 The key take-away is that indicators are called the same way and are uniform across multivariate/univariate input and output.
 
-> **Candlestick Patterns** See `vignette("candlestick", package = "talib")` for more details on how to use candlesticks.
+> **Candlestick Patterns** See `vignette("candlestickPatterns", package = "talib")` for more details on how to use candlesticks.
 
 All indicators have a [{plotly}](https://github.com/plotly/plotly.R)- and [{ggplot2}](https://github.com/tidyverse/ggplot2)-method for high-level charting routines.
 These methods are explored in depth in a separate vignette. 
-See `vignette("charting", package = "talib")` for more detais.
+See `vignette("charting", package = "talib")` for more details.
 
 ## Disclaimer
 
@@ -370,4 +370,4 @@ Below is an illustration:
 </table>
 
 By default `accelerationBands()` uses the correct columns and order (top cell); which can also be passed explicitly (bottom left cell) - this produces the same result bit-for-bit.
-However, there is no harness against "misspecifiying" the cols and will produces non-canonical results (bottom right cell).
+However, there is no harness against "misspecifying" the cols and will produces non-canonical results (bottom right cell).

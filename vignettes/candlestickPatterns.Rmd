@@ -37,7 +37,7 @@ The `penetration`-argument is *only* relevant for some patterns.
 Patterns behaves like indicators (See `vignette("talib", package = "talib")` for a detailed walkthrough) with the only exception that there are no other optional arguments than `penetration` and all patterns requires an OHLC-object. 
 Full stop.
 
-Below is a simple demonstration of the Doji Start pattern:
+Below is a simple demonstration of the Doji Star pattern:
 
 ```{r}
 tail(
@@ -89,15 +89,15 @@ doji_star()
 </tr>
 </table>
 
-A pattern returns three disinct values; positive-, negative-, and zero-values.
-Postive values are considered bullish signal, negative values are considered bearish signals and zero-valued indices indicates no signal.
+A pattern returns three distinct values; positive-, negative-, and zero-values.
+Positive values are considered bullish signal, negative values are considered bearish signals and zero-valued indices indicates no signal.
 This is true for *all* patterns.
 
 > **NOTE:** 
 > Some patterns are inherent bullish or bearish. 
-> This means that negative and/or positive signals is not necessarily a fixed co-occurence.
+> This means that negative and/or positive signals is not necessarily a fixed co-occurrence.
 
-At the time of writing [{talib}](https://github.com/serkor1/ta-lib-R) has no high-level functions for patters - this is still a work in progess.
+At the time of writing [{talib}](https://github.com/serkor1/ta-lib-R) has no high-level functions for patterns - this is still a work in progress.
 This means that counting and summarizing patterns are done with `R`'s built-in functions.
 Below is an example of counting signals:
 
@@ -127,7 +127,7 @@ Whether you should decide to short, panic-sell or buy is out of the scope of thi
 
 ### Available options
 
-All patterns are subject to parameter senstivitiy (alpha) and the number of included number of candles (N), see the table below:
+All patterns are subject to parameter sensitivity (alpha) and the number of included number of candles (N), see the table below:
 
 <table style="width: 100%;">
   <thead>
@@ -338,10 +338,10 @@ sapply(
 )
 ```
 
-Under the hood the a Doji is identified *if* the real body of the candle is shorther than 10% of the average of the 10 previous candles' high-low range by default.
+Under the hood the a Doji is identified *if* the real body of the candle is shorter than 10% of the average of the 10 previous candles' high-low range by default.
 Increasing this parameter relaxes this restriction, and thereby identifies more Dojis.
 
-The number of previous canldes can also be adjusted via `option()` as follows:
+The number of previous candles can also be adjusted via `option()` as follows:
 `r options(talib.BodyDoji.alpha = NULL)`
 
 ```{r}
@@ -370,7 +370,7 @@ notice that there are obvious correlation between the lookback and identified pa
 
 ### Three white soldiers
 
-The defintion of Three White Soldiers is given below:
+The definition of Three White Soldiers is given below:
 
 > Three White Soldiers is a bullish candlestick pattern consisting of three consecutive long-bodied rising candles that may signal a reversal of a downtrend.
 >
@@ -388,7 +388,7 @@ table(
 
 This yields no identified patterns. 
 However, after studying the charts, changing the sensitivity of the parameters *should* yield a few identifications.
-Before we do that, let us revisit the defintion: *a pattern consisting of three consecutive long-bodied rising candles*; 
+Before we do that, let us revisit the definition: *a pattern consisting of three consecutive long-bodied rising candles*; 
 A "long-bodied rising candle" is, among other things, a candle that closes near its high, i.e. one with a *very short* upper shadow;
 this implies that we can relax the definition of a very short shadow:
 
