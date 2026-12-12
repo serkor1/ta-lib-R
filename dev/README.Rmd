@@ -82,11 +82,11 @@ For more details see the [charting documentation](https://serkor1.github.io/ta-l
 Every indicator and candlestick pattern is a single function. It takes an OHLC-V series and returns an object of the same class, with one column per output.
 
 ```{r quick-start_pattern, echo=TRUE}
-patterns <- talib::doji_star(
-  talib::GOOGL
+tail(
+	patterns <- talib::doji_star(
+		talib::GOOGL
+	)
 )
-
-tail(patterns)
 ```
 
 Most bars match nothing, so keep only the ones that do:
@@ -94,7 +94,7 @@ Most bars match nothing, so keep only the ones that do:
 ```{r quick-start_display-pattern, echo = TRUE}
 tail(
   patterns[
-    which(patterns$CDLDOJISTAR != 0),
+    which(patterns$DojiStar != 0),
   ]
 )
 ```

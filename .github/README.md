@@ -128,11 +128,11 @@ Pattern functions return one value per bar: `1` for a bullish
 occurrence, `-1` for a bearish one and `0` when the pattern is absent.
 
 ``` r
-patterns <- talib::doji_star(
-  talib::GOOGL
+tail(
+  patterns <- talib::doji_star(
+    talib::GOOGL
+  )
 )
-
-tail(patterns)
 #>            DojiStar
 #> 2021-12-22        0
 #> 2021-12-23        0

@@ -95,11 +95,11 @@ tail(
 Pattern functions return one value per bar: `1` for a bullish occurrence, `-1` for a bearish one and `0` when the pattern is absent.
 
 ```{r quick-start_pattern, echo=TRUE}
-patterns <- talib::doji_star(
-  talib::GOOGL
+tail(
+  patterns <- talib::doji_star(
+    talib::GOOGL
+  )
 )
-
-tail(patterns)
 ```
 
 Most bars match nothing, so keep only the ones that do:
