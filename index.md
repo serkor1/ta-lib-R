@@ -23,11 +23,11 @@ column per output.
 
 ``` r
 
-patterns <- talib::doji_star(
-  talib::GOOGL
+tail(
+    patterns <- talib::doji_star(
+        talib::GOOGL
+    )
 )
-
-tail(patterns)
 #>            DojiStar
 #> 2021-12-22        0
 #> 2021-12-23        0
@@ -43,10 +43,16 @@ Most bars match nothing, so keep only the ones that do:
 
 tail(
   patterns[
-    which(patterns$CDLDOJISTAR != 0),
+    which(patterns$DojiStar != 0),
   ]
 )
-#>      DojiStar
+#>            DojiStar
+#> 2021-03-25        1
+#> 2021-08-30       -1
+#> 2021-10-15       -1
+#> 2021-10-19       -1
+#> 2021-10-25        1
+#> 2021-12-14        1
 ```
 
 ## Installation
