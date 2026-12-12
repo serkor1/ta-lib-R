@@ -326,11 +326,7 @@ sapply(
 		options(talib.BodyDoji.alpha = alpha)
 
 		sum(
-			abs(
-				talib::doji(
-					talib::BTC
-				)
-			),
+			talib::doji(talib::BTC)$Doji != 0,
 			na.rm = TRUE
 		)
 	
@@ -352,11 +348,7 @@ sapply(
 		options(talib.BodyDoji.N = lookback)
 
 		sum(
-			abs(
-				talib::doji(
-					talib::BTC
-				)
-			),
+			talib::doji(talib::BTC)$Doji != 0,
 			na.rm = TRUE
 		)
 	
@@ -400,11 +392,7 @@ sapply(
 		options(talib.ShadowVeryShort.alpha = alpha)
 
 		sum(
-			abs(
-				talib::threeWhiteSoldiers(
-					talib::BTC
-				)
-			),
+			talib::threeWhiteSoldiers(talib::BTC)$ThreeWhiteSoldiers != 0,
 			na.rm = TRUE
 		)
 	
