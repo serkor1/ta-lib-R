@@ -388,6 +388,26 @@ sapply(
 
 Similar to the Doji pattern above, this changes the definition of a very short shadow to shorter than 20\% of the average of the 10 previous candle's high-low range, instead of the default value of 10\%.
 
+## Normalizing output
+
+```{r}
+options(talib.normalize = TRUE)
+table(
+	talib::engulfing(
+		talib::BTC
+	)
+)
+```
+
+```{r}
+options(talib.normalize = FALSE)
+table(
+	talib::engulfing(
+		talib::BTC
+	)
+)
+```
+
 
 
 
