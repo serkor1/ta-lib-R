@@ -16,11 +16,11 @@ knitr::opts_chunk$set(
 ```
 
 This vignette assumes you understand how `R` handles missing values, and considers two types of missing values; mechanically missing values, and missing values.
-Both can be used interchangably, so here is a clear definition on what it means in this package.
+Both can be used interchangeably, so here is a clear definition on what it means in this package.
 
 | Mechanic \<NA\>       |     \<NA\>        |
 |-----------------------|--------------|
-| A \<NA\> is mechanically occuring in, for example, the first N - 1 elements of a SMA(N) series.  |      A \<NA\> is in cases where the data are missing for a regular trading day.        |
+| A \<NA\> is mechanically occurring in, for example, the first N - 1 elements of a SMA(N) series.  |      A \<NA\> is in cases where the data are missing for a regular trading day.        |
 
 Each case are handled differently, and deserves a vignette on its own.
 This vignette describes the core logic \<NA\>-handling in both cases.
@@ -62,7 +62,7 @@ This is mainly to support chaining indicators, as above.
 
 ### Other types: the non-trivial case
 
-Let us consider at \<data.frame\> that has mechanically missing values.
+Let us consider a \<data.frame\> that has mechanically missing values.
 
 ```{r}
 summary(
@@ -138,7 +138,7 @@ summary(
 )
 ```
 
-Its important to understand `na.bridge` behaves like `na.rm`;
+It's important to understand `na.bridge` behaves like `na.rm`;
 \<NA\>-values are completely discarded during the calculation of the indicator.
 This means indicator is calculated based on the last observed values;
 this is best illustrated using a simple indicator:
@@ -161,7 +161,7 @@ cbind(
 )
 ```
 
-There are three observations to made here.
+There are three observations to be made here.
 First, the length of the indicator is preserved.
 Second, the missing values are re-inserted at their original candle.
 Third, the indicator stabilizes and equals the actual series when the missing value is out of the `timePeriod`.
@@ -177,7 +177,7 @@ But this comes with an above average responsibility on the end-user.
 Consider the error `{TTR}` emits on missing values. 
 It restricts the user, and rightfully so, of finishing the algorithm.
 Full stop.
-It forces the the user to consider *why* the values are missing.
+It forces the user to consider *why* the values are missing.
 
 This package will happily finish the algorithm,
 because it assumes this consideration has *already* been made.
