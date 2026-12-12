@@ -265,6 +265,32 @@ options(
 **Warning:** 
 These options changes the sensitivity of the pattern recognition, please understand the consequences of this, before you proceed.
 
+### Normalizing output
+
+By default the returned values are \<double\>:
+
+```{r}
+table(
+	talib::engulfing(
+		talib::BTC
+	)
+)
+```
+
+But upstream returns \<integer\> values:
+
+```{r}
+options(talib.normalize = FALSE)
+
+table(
+	talib::engulfing(
+		talib::BTC
+	)
+)
+```
+
+The underlying interpretation are the same; just different types.
+Values below 1.0 or 100 indicators signal confidence.
 
 ## Advanced usage
 
@@ -388,25 +414,6 @@ sapply(
 
 Similar to the Doji pattern above, this changes the definition of a very short shadow to shorter than 20\% of the average of the 10 previous candle's high-low range, instead of the default value of 10\%.
 
-## Normalizing output
-
-```{r}
-options(talib.normalize = TRUE)
-table(
-	talib::engulfing(
-		talib::BTC
-	)
-)
-```
-
-```{r}
-options(talib.normalize = FALSE)
-table(
-	talib::engulfing(
-		talib::BTC
-	)
-)
-```
 
 
 
