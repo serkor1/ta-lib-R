@@ -86,8 +86,8 @@ summary(
 )
 ```
 
-The following call will produce missing values for all columns:
-
+The columns have 14, 21 and 28 leading \<NA\>-values, respectively.
+Passing these columns to an indicator works the same way as in the trivial case:
 
 ```{r}
 summary(
@@ -98,20 +98,10 @@ summary(
 )
 ```
 
-The following call will produce correct values for all columns:
-
-```{r}
-summary(
-  talib::accelerationBands(
-    x = x,
-    cols = ~RSI28 + RSI21 + RSI14
-  )
-)
-```
-
-Under the hood all indicators will infer the leading \<NA\>-values from the first column, 
-and enforce it to all columns.
-If this equality doesn't hold, the indicator breaks down.
+This produces an indicator with 47 leading \<NA\>-values;
+the 28 leading \<NA\>-values of the input and the 19 from the lookback of the indicator itself.
+Under the hood all indicators will count the leading \<NA\>-values in each column,
+and enforce the highest count on all columns.
 
 ## Missing values
 
