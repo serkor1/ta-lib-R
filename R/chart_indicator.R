@@ -26,7 +26,7 @@
 #'
 #' ```r
 #' chart(BTC)
-#' indicator(RSI, n = 14)
+#' indicator(RSI, timePeriod = 14)
 #' ```
 #'
 #' ## Multi-Indicator Mode
@@ -36,14 +36,14 @@
 #'
 #' ```r
 #' chart(BTC)
-#' indicator(RSI(n = 10), RSI(n = 14), RSI(n = 21))
+#' indicator(RSI(timePeriod = 10), RSI(timePeriod = 14), RSI(timePeriod = 21))
 #' ```
 #'
 #' Each indicator retains its own arguments. Different indicator types can
 #' be freely combined on the same panel:
 #'
 #' ```r
-#' indicator(RSI(n = 14), MACD())
+#' indicator(RSI(timePeriod = 14), MACD())
 #' ```
 #'
 #' Multi-indicator mode requires an existing [chart()] — it cannot be used
@@ -55,7 +55,7 @@
 #' The `data` argument is required in this case:
 #'
 #' ```r
-#' indicator(RSI, data = BTC, n = 14)
+#' indicator(RSI, data = BTC, timePeriod = 14)
 #' ```
 #'
 #' The chart title is automatically derived from the indicator function name,
@@ -70,10 +70,10 @@
 #' @param FUN An indicator function or an indicator call. In single indicator
 #'   mode, pass the bare function (e.g., `RSI`); arguments for the indicator
 #'   go in `...`. In multi-indicator mode, pass a call with parentheses
-#'   (e.g., `RSI(n = 14)`); additional indicator calls go in `...`.
+#'   (e.g., `RSI(timePeriod = 14)`); additional indicator calls go in `...`.
 #' @param ... In single indicator mode: arguments passed to `FUN` (e.g.,
-#'   `n = 14`, `data = BTC`). In multi-indicator mode: additional indicator
-#'   calls to merge onto the same panel (e.g., `RSI(n = 21)`, `MACD()`).
+#'   `timePeriod = 14`, `data = BTC`). In multi-indicator mode: additional indicator
+#'   calls to merge onto the same panel (e.g., `RSI(timePeriod = 21)`, `MACD()`).
 #'
 #' @returns
 #' A chart object whose class depends on the active backend:
@@ -95,16 +95,16 @@ indicator <- function(FUN, ...) {
 	## Routing between SINGLE-indicator and MULTI-indicator modes.
 	##
 	## SINGLE mode (one indicator, args via ...):
-	##   indicator(RSI, n = 14)
-	##   indicator(talib::RSI, n = 14)
-	##   indicator(get("RSI"), n = 14)         # indirect lookup
-	##   indicator(match.fun(RSI), n = 14)     # also indirect
-	##   indicator(my_fn_holding_RSI, n = 14)  # bound variable
+	##   indicator(RSI, timePeriod = 14)
+	##   indicator(talib::RSI, timePeriod = 14)
+	##   indicator(get("RSI"), timePeriod = 14)         # indirect lookup
+	##   indicator(match.fun(RSI), timePeriod = 14)     # also indirect
+	##   indicator(my_fn_holding_RSI, timePeriod = 14)  # bound variable
 	##
 	## MULTI mode (merge several indicator panels - each call is re-
 	## evaluated with x = <chart> injected by indicator_multi):
-	##   indicator(RSI(n = 10), RSI(n = 14), RSI(n = 21))
-	##   indicator(RSI(n = 14), MACD())
+	##   indicator(RSI(timePeriod = 10), RSI(timePeriod = 14), RSI(timePeriod = 21))
+	##   indicator(RSI(timePeriod = 14), MACD())
 	##
 	## The disambiguation rule is:
 	##   - a bare name (`RSI`) or a namespace expression (`talib::RSI`)
@@ -117,7 +117,7 @@ indicator <- function(FUN, ...) {
 	##     re-evaluate the call with x = <chart> injected.
 	##
 	## Previously this code assumed every call-shaped FUN was an
-	## indicator call, which broke `indicator(get("RSI"), n = 14)` and
+	## indicator call, which broke `indicator(get("RSI"), timePeriod = 14)` and
 	## similar indirect-lookup forms.
 	fun_expr <- substitute(FUN)
 
