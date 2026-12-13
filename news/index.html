@@ -45,6 +45,62 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.9-6" id="version-09-6">version 0.9-6<a class="anchor" aria-label="anchor" href="#version-09-6"></a></h2>
+<blockquote>
+<p>Bundled TA-Lib: v0.8.5 commit <a href="https://github.com/TA-Lib/ta-lib/tree/3d34b29d9d4cec75f3cf7aefc6be07133a2b5153" class="external-link">3d34b29</a></p>
+</blockquote>
+<div class="section level3">
+<h3 id="improvements-0-9-6">improvements<a class="anchor" aria-label="anchor" href="#improvements-0-9-6"></a></h3>
+<ul><li><p>80 new indicators; <em>donchian channels</em>, <em>MACD-V, Volatility Normalized Momentum</em> and <em>Vortex</em> to name a few. All indicators follows the same signature as before.</p></li>
+<li><p>Leading &lt;NA&gt;-handling have been improved. All indicators now count leading &lt;NA&gt;-values from the input values themselves, instead of the <code>attribute</code>. This improvement will only be noticed by users who chain the indcators, and are working with irregular data.</p></li>
+<li><p>Candestick pattern output are now consistent with the remaining indicators. Columns are now named <code>DojiStar</code> instead of <code>CDLDOJISTAR</code>. This change is also listed under breaking changes.</p></li>
+<li><p>The vignettes have been updated, rewritten and polished. They should now be more concise, accessible and digestable. Each vignette can be read independently of eachother, but starting with <code><a href="../articles/talib.html">vignette("talib", package = "talib")</a></code> is recommended.</p></li>
+<li>
+<p>The signature of <em>all</em> moving average functions have been streamlined so it follows the same pattern as the remaining indicators.</p>
+<table style="width: 100%; table-layout: fixed;" class="table"><thead><tr><th align="left">
+<p>v0.9-6</p>
+</th>
+<th align="left">
+<p>pre v0.9-6</p>
+</th>
+</tr></thead><tbody><tr><td valign="top">
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">foo</span><span class="op">(</span></span>
+<span>  <span class="va">x</span>,</span>
+<span>  <span class="va">cols</span>,</span>
+<span>  <span class="co">## additional arguments</span></span>
+<span>  <span class="va">...</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+</td>
+<td valign="top">
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">foo</span><span class="op">(</span></span>
+<span>  <span class="va">x</span>,</span>
+<span>  <span class="co">## additional arguments</span></span>
+<span>  <span class="va">cols</span>,</span>
+<span>  <span class="va">...</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+</td>
+</tr></tbody></table></li>
+<li>
+<p>Re-arranged indicator-level documentation. All functionality have been moved to the details sections, and repeated documentation have been deferred to vignettes for more details.</p>
+<ul><li>For the time being placeholders have been added to description and formula tags. The goal is introduce indicator-specific descriptions and equations. Until a proper source of these descriptions have been identified, these placeholders will persist until the stable release.</li>
+</ul></li>
+</ul></div>
+<div class="section level3">
+<h3 id="breaking-changes-0-9-6">breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-9-6"></a></h3>
+<ul><li><p>Candestick pattern output are now consistent with the remaining indicators. Columns are now named <code>DojiStar</code> instead of <code>CDLDOJISTAR</code>. If your setup currently calls columns by name, it will fail because <code>pattern$CDLDOJISTAR</code> will produce a <code>NULL</code> instead of a &lt;numeric&gt; vector.</p></li>
+<li>
+<p>The entire charting interface have been remove with any deprecation warning. First, the API did not work as intended; the idea was to get the same behaviour as using <code>R</code> baseplot but this is simply not possible with {ggplot2} or {plotly}. Second, while it did “work” it introduced a maintanance overhead on each upstream release and even small refinements in the underlying behaviour triggers a <em>wide</em> range of changes to the charting API. As a solo-maintainer, even with AI-assistance, it becomes tedious and unmanagable becauce even if AI can introduce the fixes without any issues, it still requires <em>a lot</em> of effort review and validate. Third, the whole idea of this project was to make a light-weight and near dependency free R package; adding two packages is counter to that goal especially considering the downstream depedencies. Fourth, {talib} is still not in a stable release phase so it makes sense to just rip the bandaid off instead of prolonging the process; using {quantmod} instead of the built-in charting functionality shouldn’t require a lot of recoding after the introduction of &lt;xts&gt;-methods from v0.9-3.</p>
+<p><strong>NOTE:</strong> If there is demand for it, the charting will be re-introduced when {talib} becomes stable. Otherwise it will at most be a high-level wrapper of <code>R</code> base plots.</p>
+</li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-0-9-6">bug-fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-9-6"></a></h3>
+<ul><li>Phantom argument <code>timePeriod</code> in <code>MAMA</code> have been removed. The argument was never a part of the signature to begin with.</li>
+</ul></div>
+</div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9-5" id="version-09-5">version 0.9-5<a class="anchor" aria-label="anchor" href="#version-09-5"></a></h2><p class="text-muted">CRAN release: 2026-10-12</p>
 <ul><li>Fixed undefined behaviour when passing zero-length arrays to the underlying C routines.</li>
 </ul></div>
@@ -61,7 +117,7 @@
 <div class="section level3">
 <h3 id="improvements-0-9-3">improvements<a class="anchor" aria-label="anchor" href="#improvements-0-9-3"></a></h3>
 <ul><li>A new function for pre-calculating the lookback-period has been implemented. It can be used as follows:</li>
-</ul><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+</ul><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="../reference/lookback.html">lookback</a></span><span class="op">(</span></span>
 <span>  FUN        <span class="op">=</span> <span class="fu">talib</span><span class="fu">::</span><span class="va"><a href="../reference/simple_moving_average.html">SMA</a></span>,</span>
 <span>  timePeriod <span class="op">=</span> <span class="fl">10</span>,</span>
@@ -70,7 +126,7 @@
 <span><span class="co">#&gt; [1] 9</span></span></code></pre></div>
 <p>The function returns the required lookback for calculating the indicator. A lookback of 0 means the indicator is computable from the first observation (<code><a href="../reference/balance_of_power.html">talib::balance_of_power()</a></code>, for example). Its use-case is customized control-flows for downstream wrappers and/or packages that declares dependency on {talib}.</p>
 <ul><li>Each calculated indicator carries a <code>lookback</code> attribute: the total number of leading rows that are not computed. The attribute is cumulative, so chaining indicators sums each stage’s lookback, and it is used internally to chain indicators deterministically at full input length:</li>
-</ul><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+</ul><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span></span>
 <span>  <span class="va">output</span> <span class="op">&lt;-</span> <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="../reference/bollinger_bands.html">BBANDS</a></span><span class="op">(</span></span>
 <span>    <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="../reference/simple_moving_average.html">SMA</a></span><span class="op">(</span></span>
@@ -100,7 +156,7 @@
 <p>The chain carries RSI (14), SMA (29) and BBANDS (19)—<code>attr(output, "lookback")</code> is their sum, the leading-NA head of the final series. The per-indicator lookback remains available via <code><a href="../reference/lookback.html">talib::lookback()</a></code>.</p>
 <ul><li><p>The source code have been re-written so it generates the underlying TA-Lib wrappers using preprocessors and X-Macros, which compiles much faster than before.</p></li>
 <li><p><em><strong>&lt;xts&gt;</strong>-methods:</em>—All indicators now supports &lt;xts&gt;-objects. These methods are considered the primary entry point for <em>all</em> indicators, and can be considered stable from v1.0.0, where changes—if any—will be implemented gradually after a deprecation period. The method uses the same signature as before, see the example below:</p></li>
-</ul><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+</ul><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://joshuaulrich.github.io/xts/" class="external-link">xts</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span></span>
@@ -120,7 +176,7 @@
 <span><span class="co">#&gt; [1] "xts" "zoo"</span></span></code></pre></div>
 <ul><li>
 <em><strong>MAVP:</strong> Moving Average Variable Periods</em>—The function calculates a moving average with variable periods between candles. See below:</li>
-</ul><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+</ul><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="../reference/variable_moving_average_period.html">variable_moving_average_period</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">10</span>,</span>
 <span>  periods <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">4</span>, <span class="fl">4</span>, <span class="fl">4</span><span class="op">)</span>,</span>
@@ -132,7 +188,7 @@
 <span><span class="co">#&gt; attr(,"lookback")</span></span></code></pre></div>
 <ul><li>
 <em><strong>AVGDEV:</strong> Averge deviation</em>—The function calculates the average deviation of a series. See below:</li>
-</ul><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+</ul><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="../reference/average_deviation.html">average_deviation</a></span><span class="op">(</span></span>
 <span>x <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">10</span>,</span>
 <span>periods <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">4</span>, <span class="fl">4</span>, <span class="fl">4</span><span class="op">)</span>,</span>
@@ -143,7 +199,7 @@
 <span><span class="co">#&gt; [1] 4</span></span></code></pre></div>
 <ul><li>
 <em><strong>CMF:</strong> Chaikin Money Flow</em>—The function calculates the chaikin money flow of HLC-V series. See below:</li>
-</ul><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+</ul><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span></span>
 <span>  <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="../reference/chaikin_money_flow.html">CMF</a></span><span class="op">(</span></span>
 <span>    x <span class="op">=</span> <span class="fu">talib</span><span class="fu">::</span><span class="va"><a href="../reference/GOOGL.html">GOOGL</a></span>,</span>
@@ -160,7 +216,7 @@
 <span><span class="co">#&gt; 2021-12-30 0.16362414</span></span></code></pre></div>
 <ul><li>
 <em><strong>CMOU:</strong> Chande Momentum Oscillator (Unsmoothed)</em>—This function calculates the unsmoothed chande momentum oscillator of a series. See below:</li>
-</ul><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+</ul><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span></span>
 <span>  <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="../reference/unsmoothed_chande_momentum_oscillator.html">CMOU</a></span><span class="op">(</span></span>
 <span>    x <span class="op">=</span> <span class="fu">talib</span><span class="fu">::</span><span class="va"><a href="../reference/GOOGL.html">GOOGL</a></span>,</span>
@@ -177,7 +233,7 @@
 <span><span class="co">#&gt; 2021-12-30 17.488048</span></span></code></pre></div>
 <ul><li>
 <em><strong>HMA:</strong> Hull Moving Average</em>—This function calculates the hull moving average of a series. See below:</li>
-</ul><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+</ul><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span></span>
 <span>  <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="../reference/hull_moving_average.html">HMA</a></span><span class="op">(</span></span>
 <span>    <span class="fu">talib</span><span class="fu">::</span><span class="va"><a href="../reference/GOOGL.html">GOOGL</a></span>,</span>
@@ -194,7 +250,7 @@
 <span><span class="co">#&gt; 2021-12-30 145.5167</span></span></code></pre></div>
 <ul><li>
 <em><strong>NVI:</strong> Negative Volume Index</em>—This function calculates the negative volume index of a C-V series. See below:</li>
-</ul><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+</ul><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span></span>
 <span>  <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="../reference/negative_volume_index.html">NVI</a></span><span class="op">(</span></span>
 <span>    <span class="fu">talib</span><span class="fu">::</span><span class="va"><a href="../reference/GOOGL.html">GOOGL</a></span>,</span>
@@ -210,7 +266,7 @@
 <span><span class="co">#&gt; 2021-12-30 3097.739</span></span></code></pre></div>
 <ul><li>
 <em><strong>PVI:</strong> Positive Volume Index</em>—This function calculates the positive volume index of a C-V series. See below:</li>
-</ul><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+</ul><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span></span>
 <span>  <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="../reference/positive_volume_index.html">PVI</a></span><span class="op">(</span></span>
 <span>    <span class="fu">talib</span><span class="fu">::</span><span class="va"><a href="../reference/GOOGL.html">GOOGL</a></span>,</span>
@@ -226,7 +282,7 @@
 <span><span class="co">#&gt; 2021-12-30 894.9800</span></span></code></pre></div>
 <ul><li>
 <em><strong>VWMA:</strong> Volume Weighted Moving Average</em>—This function calculates the volume weighted moving average of a series. See below:</li>
-</ul><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+</ul><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span></span>
 <span>  <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="../reference/volume_weighted_moving_average.html">VWMA</a></span><span class="op">(</span></span>
 <span>    x <span class="op">=</span> <span class="fu">talib</span><span class="fu">::</span><span class="va"><a href="../reference/GOOGL.html">GOOGL</a></span>,</span>
@@ -242,7 +298,7 @@
 <span><span class="co">#&gt; 2021-12-29 144.6905</span></span>
 <span><span class="co">#&gt; 2021-12-30 144.9503</span></span></code></pre></div>
 <ul><li>All indicators have gotten a <code>camelCase</code> alias to introduce a form of consistency across R’s finance ecosystem and oldschool coding schemes. The indicators below produces the same output:</li>
-</ul><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+</ul><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="../reference/bollinger_bands.html">bollinger_bands</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="../reference/bollinger_bands.html">BBANDS</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="../reference/bollinger_bands.html">bollingerBands</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
@@ -252,7 +308,7 @@
 <h3 id="breaking-changes-0-9-3">breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-9-3"></a></h3>
 <ul><li>
 <strong>General:</strong> All functions now follows the naming convention of TA-Lib. All function signatures are on the following form:</li>
-</ul><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+</ul><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/indicator.html">indicator</a></span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,          <span class="co">## unchanged</span></span>
 <span>  <span class="va">cols</span>,       <span class="co">## unchanged</span></span>
@@ -266,20 +322,20 @@
 <p>This has the benefit of being transparent when comparing or reading the source code.</p>
 <ul><li>
 <strong>MATypes:</strong> Functions that used MATypes in the indicator function are now significantly different. See the <code><a href="../reference/bollinger_bands.html">bollinger_bands()</a></code> below:</li>
-</ul><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+</ul><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="../reference/bollinger_bands.html">bollinger_bands</a></span><span class="op">(</span></span>
 <span>        <span class="fu">talib</span><span class="fu">::</span><span class="va"><a href="../reference/BTC.html">BTC</a></span>,</span>
 <span>        timePeriod <span class="op">=</span> <span class="fl">20</span>,</span>
 <span>        maType <span class="op">=</span> <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="../reference/exponential_moving_average.html">EMA</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>Prior to this update, the correct call was:</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="../reference/bollinger_bands.html">bollinger_bands</a></span><span class="op">(</span></span>
 <span>        <span class="fu">talib</span><span class="fu">::</span><span class="va"><a href="../reference/BTC.html">BTC</a></span>,</span>
 <span>    ma <span class="op">=</span> <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="../reference/exponential_moving_average.html">EMA</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">20</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>While the above function call is aestethically pleasing, it did introduce some ambigiuites in other calls. See, for example, <code><a href="../reference/absolute_price_oscillator.html">APO()</a></code> (v0.9.2) below:</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/absolute_price_oscillator.html">absolute_price_oscillator</a></span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  <span class="va">cols</span>,</span>
@@ -290,7 +346,7 @@
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>In this specific case the function has three different <code>n</code> - the underlying function were discarding <code>n = 9</code> while keeping the MAType. The new call is given as:</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/absolute_price_oscillator.html">absolute_price_oscillator</a></span><span class="op">(</span></span>
 <span>    <span class="va">x</span>,</span>
 <span>    <span class="va">cols</span>,</span>
@@ -303,12 +359,12 @@
 <p>In this call the role of each argument is <em>should</em> be clearer than before.</p>
 <ul><li>
 <em><strong>Moving Average (MA) signatures:</strong></em>—the generic S3 signature of the MAs has been changed in response to the new TA-Lib (upstream) release. The release introduced the volume weighted moving average which uses the volume in its calculation. This deviates from the generic <code>x</code> + <code>timePeriod</code> signature, and breaks the <code>numeric</code>-method. One solution is to do the following:</li>
-</ul><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+</ul><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">VWMA.numeric</span><span class="op">(</span><span class="va">x</span>, <span class="va">cols</span>, <span class="va">timePeriod</span>, na.bridge <span class="op">=</span> <span class="cn">FALSE</span>, <span class="va">volume</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
 <p>To avoid breaking the S3 signature. However, given the importance of the <code>volume</code>-argument and the fact that <code>cols</code> is rarely used, the signature has been changed to accommodate future additions of MAs which take additional series. The new signature is as follows:</p>
-<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="fu">foo</span>(x, [series], timePeriod, [optional], cols, <span class="at">na.bridge =</span> <span class="cn">FALSE</span>, ...)</span></code></pre></div>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a><span class="fu">foo</span>(x, [series], timePeriod, [optional], cols, <span class="at">na.bridge =</span> <span class="cn">FALSE</span>, ...)</span></code></pre></div>
 <p>Additional <em>series</em> (the volume) lead directly after <code>x</code>, while additional <em>optional parameters</em> keep their place after <code>timePeriod</code>. In the case of VWMA this becomes:</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/volume_weighted_moving_average.html">VWMA</a></span><span class="op">(</span></span>
 <span>    <span class="va">x</span>,</span>
 <span>    <span class="va">volume</span>,</span>
@@ -318,7 +374,7 @@
 <span>    <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>And for the remaining MAs:</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">foo</span><span class="op">(</span></span>
 <span>    <span class="va">x</span>,</span>
 <span>    timePeriod <span class="op">=</span> <span class="fl">30</span>,</span>
@@ -328,7 +384,7 @@
 <span><span class="op">)</span></span></code></pre></div>
 <p>MAs with additional optional parameters retain them after <code>timePeriod</code>, e.g. <code>MAMA(x, timePeriod, fastLimit, slowLimit, cols, na.bridge, ...)</code> and <code>T3(x, timePeriod, volumeFactor, cols, na.bridge, ...)</code>.</p>
 <p>The <code>volume</code>-argument is <em>not</em> required when <code>x</code> carries a volume column: <code>VWMA(x)</code> selects it via the default formula <code>~close + volume</code> as before. An explicitly passed vector takes precedence, in which case only the <code>close</code>-column is required:</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## volume from the 'volume'-column of x</span></span>
 <span><span class="fu"><a href="../reference/volume_weighted_moving_average.html">VWMA</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span></span>
