@@ -7,6 +7,12 @@
 #' @templateVar .fun ${FUN}
 #' @templateVar .family ${FAMILY}
 #' @templateVar .formula ${FORMULA}
+#' 
+#' @description 
+#' \[DESCRIPTION OF THE INDICATOR\]
+#' 
+#' @section Formula:
+#' \[DESCRIPTION OF THE FORMULA\]
 #'
 ## splice:documentation:start
 ## splice:documentation:end

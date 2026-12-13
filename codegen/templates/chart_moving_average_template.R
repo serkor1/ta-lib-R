@@ -4,9 +4,9 @@
 #' @export
 ${FUN}.${METHOD} <- function(
 	x,
+	cols,
 	${MA_SERIES}
 	${ARGS}
-	cols,
 	na.bridge = FALSE,
 	...) {
 

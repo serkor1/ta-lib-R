@@ -70,7 +70,7 @@ renders an interactive chart with
 [{plotly}](https://github.com/plotly/plotly.R) or a publication-ready
 one with [{ggplot2}](https://ggplot2.tidyverse.org/). For more details
 see the [charting
-documentation](https://serkor1.github.io/ta-lib-R/articles/charting.html)
+documentation](https://serkor1.github.io/ta-lib-R/articles/chartingIndicators.html)
 
 </td>
 
