@@ -18,18 +18,11 @@ bollinger_bandwidth(
 )
 }
 \arguments{
-\item{x}{An OHLC-V series coercible to \link{data.frame}.
-Alternatively, \code{x} may also be supplied as a \link{double} vector.}
+\item{x}{A univariate OHLC-V series coercible to \link{data.frame} or a \link{double}-\link{vector}.}
 
-\item{cols}{(\link{formula}). An optional \code{1}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}.
-For \code{xts} input each formula variable is matched against the column
-names directly - exact matches first, then quantmod-style suffix
-matches (\code{close} matches \code{TICKER.Close}), case-insensitively - and
-columns are consumed in formula order.
-Defaults to \code{~close}.}
+\item{cols}{(\link{formula}). An optional \code{1}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~close}.}
 
-\item{timePeriod}{(\link{integer}). Lookback period (window size). A positive \link{integer}
-of \link{length} 1.}
+\item{timePeriod}{(\link{integer}). Lookback period. A positive \link{integer} of \link{length} 1.}
 
 \item{deviationsUp}{(\link{double}). Deviation multiplier for upper band. Defaults to \code{2}.}
 
@@ -38,98 +31,39 @@ of \link{length} 1.}
 \item{maType}{(\link{integer}). Type of Moving Average. Defaults to \code{0} (\link{SMA}). Can also be passed as talib::SMA.}
 
 \item{na.bridge}{(\link{logical}). A \link{logical} of \link{length} 1. \link{FALSE} by
-default. When \link{FALSE}, input \code{NA}s propagate through the TA-Lib C
-routine (most indicators will fill the remaining output with
-\code{NA}). When \link{TRUE}, input \code{NA} rows are stripped before
-computation and re-inserted at the original positions in the
-output, causing the indicator to treat non-consecutive non-\code{NA}
-observations as if they were adjacent — see the \strong{Handling of
-\code{NA} values} section above for the consequences.}
+default. If \link{TRUE} \code{NA}-values are ignored.
+See \code{vignette("missingValues", package = "talib")} for more details.}
 
-\item{...}{Additional parameters passed into \link{model.frame}. Unused
-for \code{xts} input (a warning is emitted when supplied).}
+\item{...}{Additional parameters passed into \link{model.frame}.}
 }
 \value{
-An object of same \link{class} and \link{length} of \code{x}:
+An (n \ifelse{html}{\out{&times;}}{x} 1)-object of same \link{class} of x:
 
 \describe{
 \item{BBW}{\link{double}}
 }
 }
 \description{
-\code{bollinger_bandwidth()} is a generic S3 function that preserves
-the input \link{class}: \link{data.frame} in, \link{data.frame} out; \link{matrix} in,
-\link{matrix} out; \code{xts} in, \code{xts} out. Other inputs coercible to
-\link{data.frame} (e.g. \code{zoo}) are computed on the coerced \link{data.frame}.
-
-\code{bollinger_bandwidth()} also accepts a \link{double} vector, in which case the indicator is calculated directly without column selection. When the result has a single column it is simplified to a \link{double} vector; otherwise the full \code{n} by \code{k} \link{matrix} is returned.
-\subsection{Handling of \code{NA} values}{
-
-Every indicator always emits \strong{leading \code{NA}s} for the initial
-lookback period - positions where there is not yet enough data to
-produce a result. This is separate from how \code{NA}s already present
-in the input are handled, which is controlled by the \code{na.bridge}
-argument:
-
-\describe{
-\item{\code{na.bridge = FALSE} (default)}{The input is passed to the
-underlying TA-Lib C routine as-is. Because most indicators smooth
-across time (EMA, RSI, MACD, Bollinger Bands, ...), a single
-\code{NA} in the input typically propagates forward and \strong{poisons
-every subsequent value} - it is common for one missing
-observation to produce an output that is entirely \code{NA} from that
-position onward. This mode is the right choice when you want to
-\emph{see} the missing data in the output rather than silently
-compute around it.}
-\item{\code{na.bridge = TRUE}}{\code{NA} rows are stripped from the input
-before the C routine runs; the indicator is computed on the
-resulting dense series; results are then re-expanded to the
-original length with \code{NA} inserted at every position the input
-had \code{NA}. Output length always matches input length, so the
-result can be joined back to the source \code{data.frame} by row.
-
-\strong{Consequence to understand before enabling:} bridging causes
-the indicator to treat non-consecutive observations as
-consecutive. A 14-period RSI with \code{na.bridge = TRUE} over a
-series containing a month-long gap will compute using 14
-observations that span several real-world months as if they were
-14 adjacent trading days. For sparse missing values (e.g. a
-single missing tick) this is harmless; for clustered gaps (e.g.
-a delisted period, a weekend encoded as \code{NA}) the output is
-correctly aligned \emph{by position} but economically meaningless
-across the gap. Inspect gap structure with \code{which(is.na(x))}
-before enabling on low-quality time series.}
+[DESCRIPTION OF THE INDICATOR]
 }
+\details{
+\code{bollinger_bandwidth} is a generic S3 function that preserves the \link{class} of \code{x} for exported methods.
+Otherwise it defaults to objects that are coercible to \link{data.frame}, and will return a \link{matrix}.
 }
+\section{Formula}{
+
+[DESCRIPTION OF THE FORMULA]
 }
+
 \examples{
-## load Bitcoin (BTC)
-## series
+## load Bitcoin (BTC) series
 data(BTC, package = "talib")
 
 ## calculate the indicator
-## for Bitcoin (BTC)
 output <- talib::bollinger_bandwidth(BTC)
 
 ## display the results
 utils::tail(output)
-
-## visualize the indicator
-## with talib::chart()
-##
-## see ?talib::chart or ?talib::indicator
-## for more details
-{
- ## chart OHLC-V
- ## series with talib::chart()
- talib::chart(BTC)
-
- ## chart indicator
- ## with default values
- talib::indicator(
-     talib::bollinger_bandwidth
- )
-}
 }
 \seealso{
 Other Volatility Indicators:

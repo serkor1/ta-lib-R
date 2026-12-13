@@ -9,142 +9,54 @@
 evening_star(x, cols, penetration = 0.3, na.bridge = FALSE, ...)
 }
 \arguments{
-\item{x}{An OHLC-V series coercible to \link{data.frame}.}
+\item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{4}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}.
-For \code{xts} input each formula variable is matched against the column
-names directly - exact matches first, then quantmod-style suffix
-matches (\code{close} matches \code{TICKER.Close}), case-insensitively - and
-columns are consumed in formula order.
-Defaults to \code{~open + high + low + close}.}
+\item{cols}{(\link{formula}). An optional \code{4}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~open + high + low + close}.}
 
 \item{penetration}{(\link{double}). Penetration threshold for candlestick pattern
 recognition, expressed as a fraction of the candle body. A \link{double} of
 \link{length} 1.}
 
 \item{na.bridge}{(\link{logical}). A \link{logical} of \link{length} 1. \link{FALSE} by
-default. When \link{FALSE}, input \code{NA}s propagate through the TA-Lib C
-routine (most indicators will fill the remaining output with
-\code{NA}). When \link{TRUE}, input \code{NA} rows are stripped before
-computation and re-inserted at the original positions in the
-output, causing the indicator to treat non-consecutive non-\code{NA}
-observations as if they were adjacent — see the \strong{Handling of
-\code{NA} values} section above for the consequences.}
+default. If \link{TRUE} \code{NA}-values are ignored.
+See \code{vignette("missingValues", package = "talib")} for more details.}
 
-\item{...}{Additional parameters passed into \link{model.frame}. Unused
-for \code{xts} input (a warning is emitted when supplied).}
+\item{...}{Additional parameters passed into \link{model.frame}.}
 }
 \value{
-An object of same \link{class} and \link{length} of \code{x}:
+An (n \ifelse{html}{\out{&times;}}{x} 1)-object of same \link{class} of x:
 
 \describe{
-\item{EveningStar}{\link{integer}}
+\item{EveningStar}{\link{double}}
 }
 
-Pattern codes depend on \code{options(talib.normalize)}:
-\itemize{
-\item If \code{TRUE}: \code{1} = identified pattern; \code{-1} = identified bearish pattern.
-\item If \code{FALSE}: \code{100} = identified pattern; \code{-100} = identified bearish pattern.
-\item \code{0} = no pattern.
-}
+If \code{options(talib.normalize = FALSE)} the values will be \link{integer}.
 }
 \description{
-\code{evening_star()} is a generic S3 function that preserves
-the input \link{class}: \link{data.frame} in, \link{data.frame} out; \link{matrix} in,
-\link{matrix} out; \code{xts} in, \code{xts} out. Other inputs coercible to
-\link{data.frame} (e.g. \code{zoo}) are computed on the coerced \link{data.frame}.
-\subsection{Handling of \code{NA} values}{
-
-Every indicator always emits \strong{leading \code{NA}s} for the initial
-lookback period - positions where there is not yet enough data to
-produce a result. This is separate from how \code{NA}s already present
-in the input are handled, which is controlled by the \code{na.bridge}
-argument:
-
-\describe{
-\item{\code{na.bridge = FALSE} (default)}{The input is passed to the
-underlying TA-Lib C routine as-is. Because most indicators smooth
-across time (EMA, RSI, MACD, Bollinger Bands, ...), a single
-\code{NA} in the input typically propagates forward and \strong{poisons
-every subsequent value} - it is common for one missing
-observation to produce an output that is entirely \code{NA} from that
-position onward. This mode is the right choice when you want to
-\emph{see} the missing data in the output rather than silently
-compute around it.}
-\item{\code{na.bridge = TRUE}}{\code{NA} rows are stripped from the input
-before the C routine runs; the indicator is computed on the
-resulting dense series; results are then re-expanded to the
-original length with \code{NA} inserted at every position the input
-had \code{NA}. Output length always matches input length, so the
-result can be joined back to the source \code{data.frame} by row.
-
-\strong{Consequence to understand before enabling:} bridging causes
-the indicator to treat non-consecutive observations as
-consecutive. A 14-period RSI with \code{na.bridge = TRUE} over a
-series containing a month-long gap will compute using 14
-observations that span several real-world months as if they were
-14 adjacent trading days. For sparse missing values (e.g. a
-single missing tick) this is harmless; for clustered gaps (e.g.
-a delisted period, a weekend encoded as \code{NA}) the output is
-correctly aligned \emph{by position} but economically meaningless
-across the gap. Inspect gap structure with \code{which(is.na(x))}
-before enabling on low-quality time series.}
-}
-}
+[DESCRIPTION OF THE INDICATOR]
 }
 \details{
-General options for candlestick pattern recognition:
+\code{evening_star} is a generic S3 function that preserves the \link{class} of \code{x} for exported methods.
+Otherwise it defaults to objects that are coercible to \link{data.frame}, and will return a \link{matrix}.
+}
+\note{
+The candlestick patterns recognition comes with a wide variety of options.
+See \code{vignette("candlestickPatterns", package = "talib")} for more details.
+}
+\section{Formula}{
 
-\describe{
-\item{N}{\link{integer}. Controls the number of candles to consider when identifying patterns.}
-\item{alpha}{\link{double}. A sensitivity parameter when identifying patterns.}
+[DESCRIPTION OF THE FORMULA]
 }
 
-Available options and their defaults:
-\describe{
-\item{BodyLong}{(N = 10, alpha = 1.0). Real body is long when it's longer than the average of the 10 previous candles' real body.}
-\item{BodyVeryLong}{(N = 10, alpha = 3.0). Real body is very long when it's longer than 3 times the average of the 10 previous candles' real body.}
-\item{BodyShort}{(N = 10, alpha = 1.0). Real body is short when it's shorter than the average of the 10 previous candles' real bodies.}
-\item{BodyDoji}{(N = 10, alpha = 0.1). Real body is like doji's body when it's shorter than 10\% the average of the 10 previous candles' high-low range.}
-\item{ShadowLong}{(N = 0, alpha = 1.0). Shadow is long when it's longer than the real body.}
-\item{ShadowVeryLong}{(N = 0, alpha = 2.0). Shadow is very long when it's longer than 2 times the real body.}
-\item{ShadowShort}{(N = 0, alpha = 1.0). Shadow is short when it's shorter than half the average of the 10 previous candles' sum of shadows.}
-\item{ShadowVeryShort}{(N = 10, alpha = 0.1). Shadow is very short when it's shorter than 10\% the average of the 10 previous candles' high-low range.}
-\item{Near}{(N = 5, alpha = 0.2). When measuring distance between parts of candles or width of gaps "near" means "<=20\% of the average of the 5 previous candles high low range."}
-\item{Far}{(N = 5, alpha = 0.6). When measuring distance between parts of candles or width of gaps "far" means ">= 60\% of the average of the 5 previous candles high-low range."}
-\item{Equal}{(N = 5, alpha = 0.05). When measuring distance between parts of candles or width of gaps "equal" means "<= 5\% of the average of the 5 previous candles high-low range."}
-}
-
-The options can be modified by running \code{options(talib.BodyLong.N = 5, talib.BodyLong.alpha = 0.2)}. See \code{vignette("candlestick")} for more details.
-}
 \examples{
-## load Bitcoin (BTC)
-## series
+## load Bitcoin (BTC) series
 data(BTC, package = "talib")
 
 ## calculate the indicator
-## for Bitcoin (BTC)
 output <- talib::evening_star(BTC)
 
 ## display the results
 utils::tail(output)
-
-## visualize the indicator
-## with talib::chart()
-##
-## see ?talib::chart or ?talib::indicator
-## for more details
-{
- ## chart OHLC-V
- ## series with talib::chart()
- talib::chart(BTC)
-
- ## chart indicator
- ## with default values
- talib::indicator(
-     talib::evening_star
- )
-}
 }
 \seealso{
 Other Pattern Recognition:

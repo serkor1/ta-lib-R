@@ -10,11 +10,11 @@ indicator(FUN, ...)
 \item{FUN}{An indicator function or an indicator call. In single indicator
 mode, pass the bare function (e.g., \code{RSI}); arguments for the indicator
 go in \code{...}. In multi-indicator mode, pass a call with parentheses
-(e.g., \code{RSI(n = 14)}); additional indicator calls go in \code{...}.}
+(e.g., \code{RSI(timePeriod = 14)}); additional indicator calls go in \code{...}.}
 
 \item{...}{In single indicator mode: arguments passed to \code{FUN} (e.g.,
-\code{n = 14}, \code{data = BTC}). In multi-indicator mode: additional indicator
-calls to merge onto the same panel (e.g., \code{RSI(n = 21)}, \code{MACD()}).}
+\code{timePeriod = 14}, \code{data = BTC}). In multi-indicator mode: additional indicator
+calls to merge onto the same panel (e.g., \code{RSI(timePeriod = 21)}, \code{MACD()}).}
 }
 \value{
 A chart object whose class depends on the active backend:
@@ -45,7 +45,7 @@ Pass a bare function name (without parentheses) and its arguments via
 \code{...}:
 
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{chart(BTC)
-indicator(RSI, n = 14)
+indicator(RSI, timePeriod = 14)
 }\if{html}{\out{</div>}}
 }
 
@@ -55,13 +55,13 @@ Pass one or more indicator calls (with parentheses) to merge them onto
 a single subchart panel:
 
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{chart(BTC)
-indicator(RSI(n = 10), RSI(n = 14), RSI(n = 21))
+indicator(RSI(timePeriod = 10), RSI(timePeriod = 14), RSI(timePeriod = 21))
 }\if{html}{\out{</div>}}
 
 Each indicator retains its own arguments. Different indicator types can
 be freely combined on the same panel:
 
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{indicator(RSI(n = 14), MACD())
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{indicator(RSI(timePeriod = 14), MACD())
 }\if{html}{\out{</div>}}
 
 Multi-indicator mode requires an existing \code{\link[=chart]{chart()}} — it cannot be used
@@ -73,7 +73,7 @@ standalone.
 When no \code{\link[=chart]{chart()}} has been called, a standalone indicator chart is created.
 The \code{data} argument is required in this case:
 
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{indicator(RSI, data = BTC, n = 14)
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{indicator(RSI, data = BTC, timePeriod = 14)
 }\if{html}{\out{</div>}}
 
 The chart title is automatically derived from the indicator function name,
