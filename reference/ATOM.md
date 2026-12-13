@@ -1,8 +1,10 @@
 # Cosmos (ATOM)
 
 Daily OHLCV price data for Cosmos (ATOM), denominated in USDC, covering
-2022-01-01 to 2022-12-31. Includes a full bear-market cycle useful for
-testing candlestick pattern recognition on cryptocurrency data.
+2022-01-01 to 2022-09-29. Includes a full bear-market cycle useful for
+testing candlestick pattern recognition on cryptocurrency data. 27 of
+the rows are missing ([NA](https://rdrr.io/r/base/NA.html)) in all
+columns.
 
 ## Usage
 
@@ -12,7 +14,7 @@ ATOM
 
 ## Format
 
-A [data.frame](https://rdrr.io/r/base/data.frame.html) with 366 rows and
+A [data.frame](https://rdrr.io/r/base/data.frame.html) with 272 rows and
 5 columns.
 
 - open:

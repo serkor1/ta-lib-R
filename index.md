@@ -13,7 +13,7 @@ tools and language bindings across the industry.
 |----|----|
 | Over 140 indicators covering momentum, trend, volatility, volume and cycle analysis: ADX, MACD, RSI, Stochastic, Bollinger Bands and [more](https://serkor1.github.io/ta-lib-R/reference/index.html). Each one is computed by TA-Lib, the C library the industry has used as its reference since 2001. | All TA-Lib [candlestick patterns](https://serkor1.github.io/ta-lib-R/reference/index.html#candlestick-patterns), from Doji and Hammer to Engulfing and Morning Star. Each one scans an OHLC series and flags every bar where the pattern occurs as bullish or bearish, through the same interface as the indicators. |
 | Interactive and Static Financial Charts |  |
-| Turn any OHLC-V series into a candlestick chart, then layer indicators and detected patterns on top or in their own panels. The same code renders an interactive chart with [{plotly}](https://github.com/plotly/plotly.R) or a publication-ready one with [{ggplot2}](https://ggplot2.tidyverse.org/). For more details see the [charting documentation](https://serkor1.github.io/ta-lib-R/articles/charting.html) |  |
+| Turn any OHLC-V series into a candlestick chart, then layer indicators and detected patterns on top or in their own panels. The same code renders an interactive chart with [{plotly}](https://github.com/plotly/plotly.R) or a publication-ready one with [{ggplot2}](https://ggplot2.tidyverse.org/). For more details see the [charting documentation](https://serkor1.github.io/ta-lib-R/articles/chartingIndicators.html) |  |
 
 ## Basic usage
 

@@ -1,441 +1,211 @@
-# {talib}: R bindings to TA-Lib
+# {talib}: The Technical Analysis Library for R
 
-[{talib}](https://github.com/serkor1/ta-lib-R/) is an R package for
-Technical Analysis (TA) and interactive financial charts. The package is
-a wrapper of [TA-Lib](https://github.com/TA-Lib/ta-lib) and supports
-over 200 indicators, including candlestick patterns.
+The goal of [{talib}](https://github.com/serkor1/ta-lib-R/) is to
+provide bindings for the [TA-Lib](https://github.com/TA-Lib/ta-lib)
+library, which has been the reference implementation of technical
+analysis since its release in 2001: an open-source C library whose
+indicators and candlestick pattern recognition routines sit behind
+trading platforms, research tools and language bindings across the
+industry.
 
-## Data format
+## Overview
 
-All functions in [{talib}](https://github.com/serkor1/ta-lib-R/) expect
-the input `x` to be coercible to `data.frame` with columns named
-according to OHLC-V conventions. The package ships with several built-in
-datasets:
-
-``` r
-
-str(talib::BTC)
-#> 'data.frame':    366 obs. of  5 variables:
-#>  $ open  : num  42274 44185 44966 42863 44191 ...
-#>  $ high  : num  44200 45918 45521 44799 44392 ...
-#>  $ low   : num  42181 44152 40555 42651 42362 ...
-#>  $ close : num  44185 44966 42863 44191 44179 ...
-#>  $ volume: num  831 2076 2225 1791 2483 ...
-```
-
-### Column names are case-sensitive
-
-Column names **must** be lowercase: `open`, `high`, `low`, `close`, and
-`volume`. Names such as `Close`, `CLOSE`, or `Adj.Close` will not be
-recognized. If your data uses different names you have two options:
-rename the columns, or remap them with the `cols` argument (see [Column
-selection with `cols`](#column-selection-with-cols)).
+Each function, indicator hereafter, are built as S3-function and has the
+same signature:
 
 ``` r
 
-## rename columns to uppercase;
-## this will fail
-x <- talib::BTC
-colnames(x) <- c("Open", "High", "Low", "Close", "Volume")
-
-talib::RSI(x)
-#> Error in `relative_strength_index.default()`:
-#> ! Expected to find columns 'close' similar columns found: 'Close'
+foo(
+    x,          ## (required): OHLC-V
+    cols,       ## (optional): Column selectors
+    fooBar,     ## (optional): Additional parameters
+    na.bridge,  ## (optional): <NA>-control
+    ...         ## (optional): Additional arguments passed to model.frame
+)
 ```
 
-### Not every column is always required
+The argument `x` is treated as an object that is coercible to
+`<data.frame>` unless it the indicator takes a univariate series in
+which case `x` is taken as-is. `cols` is a `<formula>` primarily used
+for column names that are different from OHLC-V (Open, High, Low, Close
+and Volume); by default it will look for lowercase names. All arguments
+between `cols` and `na.bridge` indicator-specific and will always be
+camelCase-named. `na.bridge` is a `<logical>` control-flag for handling
+\<NA\>-values.
 
-Different indicators use different subsets of the OHLC-V columns. The
-table below gives a rough guide:
-
-| Indicator type | Default columns | Example |
-|:---|:---|:---|
-| Univariate (most) | `close` | [`RSI()`](https://serkor1.github.io/ta-lib-R/reference/relative_strength_index.md), [`SMA()`](https://serkor1.github.io/ta-lib-R/reference/simple_moving_average.md), [`EMA()`](https://serkor1.github.io/ta-lib-R/reference/exponential_moving_average.md) |
-| High-Low based | `high + low` | [`SAR()`](https://serkor1.github.io/ta-lib-R/reference/parabolic_stop_and_reverse.md), [`AROON()`](https://serkor1.github.io/ta-lib-R/reference/aroon.md) |
-| High-Low-Close | `high + low + close` | [`STOCH()`](https://serkor1.github.io/ta-lib-R/reference/stochastic.md), [`CCI()`](https://serkor1.github.io/ta-lib-R/reference/commodity_channel_index.md), [`ATR()`](https://serkor1.github.io/ta-lib-R/reference/average_true_range.md) |
-| Full OHLC | `open + high + low + close` | All candlestick patterns |
-| Volume-based | `volume` (+ price columns) | [`OBV()`](https://serkor1.github.io/ta-lib-R/reference/on_balance_volume.md), [`AD()`](https://serkor1.github.io/ta-lib-R/reference/chaikin_accumulation_distribution_line.md), [`MFI()`](https://serkor1.github.io/ta-lib-R/reference/money_flow_index.md) |
-
-A `data.frame` that only contains `high`, `low`, and `close` is
-perfectly valid input for
-[`STOCH()`](https://serkor1.github.io/ta-lib-R/reference/stochastic.md)
-or
-[`CCI()`](https://serkor1.github.io/ta-lib-R/reference/commodity_channel_index.md)—columns
-that are not needed are simply ignored.
-
-## Computing indicators
-
-### Basic usage
-
-Pass an OHLC-V object directly to any indicator function:
+Below is a simple demonstration of the volatility normalized
+MACD-indicator:
 
 ``` r
 
 tail(
-    talib::bollinger_bands(talib::BTC)
+    talib::MACDV(
+        talib::SPY,
+        fastPeriod   = 12L,
+        slowPeriod   = 26L,
+        signalPeriod = 9L,
+        na.bridge    = TRUE
+    )
 )
-#>                     UpperBand MiddleBand LowerBand
-#> 2024-12-26 01:00:00  106053.7   99594.80  93135.86
-#> 2024-12-27 01:00:00  106179.5   99305.69  92431.90
-#> 2024-12-28 01:00:00  106051.3   99002.74  91954.18
-#> 2024-12-29 01:00:00  106223.8   98814.94  91406.11
-#> 2024-12-30 01:00:00  106452.7   98613.30  90773.93
-#> 2024-12-31 01:00:00  106283.3   98223.05  90162.77
+#>         MACDV MACDVSignal MACDVHist
+#> 496 13.195686    67.79246 -54.59678
+#> 497  8.045962    55.84316 -47.79720
+#> 498 12.825314    47.23959 -34.41428
+#> 499 16.674947    41.12666 -24.45172
+#> 500 10.557671    35.01286 -24.45519
+#> 501 -2.766210    27.45705 -30.22326
 ```
 
-All indicator functions follow the same S3 dispatch pattern, with
-methods for `data.frame`, `matrix`, `numeric`, and `plotly`. The return
-type matches the input type:
+Notice that `cols` are not passed, as it is an optional argument; the
+underlying logic assumes that its missing by default. This is true for
+all indicators. All indicators comes with three different aliases as
+shown in the table below for the Bollinger Bands:
+
+[TABLE]
+
+The first *TA-Lib* follows the Python and TA-Lib convention while
+*camelCase* and *snake_case* follows oldschool R finance packages and
+tidyverse-style, respectively.
+
+[{talib}](https://github.com/serkor1/ta-lib-R/) is built on top of
+[TA-Lib](https://github.com/TA-Lib/ta-lib) with the philosophy of *you
+pay for what you order* which means that derived indicators are not
+included. This is best illustrated as follows:
+
+[TABLE]
+
+The Bollinger Bands %B are derived from the Bollinger Bands
+
+``` math
+\frac{price - LowerBand}{UpperBand - LowerBand}
+```
+
+Which is a rather cheap calculation; but its excluded from the
+[`bollingerBands()`](https://serkor1.github.io/ta-lib-R/reference/bollinger_bands.md)-call
+nonetheless.
+
+## Basic usage
+
+In this section we will use the bundled Bitcoin (BTC) which is a
+`<data.frame>` with dates as rownames (See below). We will cover
+indicators that requires univariate or multivariate price series, and
+candlestick patterns.
 
 ``` r
 
-## data.frame in -> data.frame out
-class(
-    talib::RSI(talib::BTC)
-)
-#> [1] "data.frame"
-```
-
-``` r
-
-## matrix in -> matrix out
-class(
-    talib::RSI(talib::SPY)
-)
-#> [1] "matrix" "array"
-```
-
-``` r
-
-## numeric vector in -> numeric vector out
-is.double(
-    talib::RSI(talib::BTC$close)
-)
-#> [1] TRUE
-```
-
-### Function naming
-
-Every indicator has a descriptive snake_case name and an uppercase alias
-that mirrors the TA-Lib C function name. Both are interchangeable:
-
-``` r
-
-## these are equivalent
-identical(
-    talib::relative_strength_index(talib::BTC, timePeriod = 14),
-    talib::RSI(talib::BTC, timePeriod = 14)
-)
-#> [1] TRUE
-```
-
-### Lookback and `NA` values
-
-Most indicators require a minimum number of observations before they can
-produce a value. This is called the **lookback period**. The first
-`lookback` rows of the result will be `NA`:
-
-``` r
-
-## SMA with timePeriod = 5 has a lookback of 4
 head(
-    talib::SMA(talib::BTC, timePeriod = 5),
-    n = 7
+    talib::BTC
 )
-#>                          SMA
-#> 2024-01-01 01:00:00       NA
-#> 2024-01-02 01:00:00       NA
-#> 2024-01-03 01:00:00       NA
-#> 2024-01-04 01:00:00       NA
-#> 2024-01-05 01:00:00 44076.95
-#> 2024-01-06 01:00:00 44038.77
-#> 2024-01-07 01:00:00 43835.33
-```
-
-The lookback is stored as an attribute on the result:
-
-``` r
-
-x <- talib::SMA(talib::BTC, timePeriod = 20)
-attr(x, "lookback")
-#> [1] 19
-```
-
-## Column selection with `cols`
-
-The `cols` argument accepts a one-sided formula (`~`) that selects which
-columns to use for the calculation. Every indicator has a sensible
-default, but `cols` lets you override it.
-
-### Univariate indicators
-
-For indicators that operate on a single series (e.g., `RSI`, `SMA`), the
-default is `~close`. Pass a different column to calculate the indicator
-on that series instead:
-
-``` r
-
-## RSI on 'high' instead of 'close'
-tail(
-    talib::RSI(talib::BTC, cols = ~high)
-)
-#>                          RSI
-#> 2024-12-26 01:00:00 50.88773
-#> 2024-12-27 01:00:00 45.83913
-#> 2024-12-28 01:00:00 42.51414
-#> 2024-12-29 01:00:00 41.80903
-#> 2024-12-30 01:00:00 41.33147
-#> 2024-12-31 01:00:00 44.58689
-```
-
-### Multivariate indicators
-
-For indicators that require multiple columns, `cols` remaps which
-columns are used. The order in the formula must match the order expected
-by the indicator:
-
-``` r
-
-## Stochastic defaults to ~high + low + close;
-## here we swap 'close' for 'open'
-tail(
-    talib::STOCH(
-        talib::BTC,
-        cols = ~high + low + open
-    )
-)
-#>                        SlowK    SlowD
-#> 2024-12-26 01:00:00 71.97751 51.79551
-#> 2024-12-27 01:00:00 74.68050 65.64619
-#> 2024-12-28 01:00:00 49.96515 65.54105
-#> 2024-12-29 01:00:00 29.80067 51.48210
-#> 2024-12-30 01:00:00 23.91322 34.55968
-#> 2024-12-31 01:00:00 26.81634 26.84341
-```
-
-### Extra arguments via `...`
-
-Additional arguments are forwarded to
-[`model.frame()`](https://rdrr.io/r/stats/model.frame.html). This is
-useful for computing an indicator on a subset of the data:
-
-``` r
-
-## Bollinger Bands on the first 100 rows only
-tail(
-    talib::BBANDS(
-        talib::BTC,
-        subset = 1:nrow(talib::BTC) %in% 1:100
-    )
-)
-#>                     UpperBand MiddleBand LowerBand
-#> 2024-04-04 02:00:00  72705.46   67602.15  62498.83
-#> 2024-04-05 02:00:00  72720.81   67732.01  62743.21
-#> 2024-04-06 02:00:00  72768.11   67759.82  62751.52
-#> 2024-04-07 02:00:00  72902.87   67847.32  62791.77
-#> 2024-04-08 02:00:00  72849.23   68333.52  63817.81
-#> 2024-04-09 02:00:00  72920.00   68397.21  63874.42
-```
-
-## Handling missing values with `na.bridge`
-
-Real-world data often contains missing values. By default
-(`na.bridge = FALSE`), any `NA` in the input propagates through the
-entire calculation, which can fill the result with `NA`s.
-
-Setting `na.bridge = TRUE` strips `NA` rows before calculation, computes
-the indicator on the clean data, and then re-inserts `NA`s at their
-original positions:
-
-``` r
-
-## inject some NAs
-x <- talib::BTC
-x$close[c(10, 50, 100)] <- NA
-```
-
-``` r
-
-## default: NAs propagate
-sum(is.na(
-    talib::RSI(x)
-))
-#> [1] 14
-```
-
-``` r
-
-## na.bridge = TRUE: NAs are skipped
-sum(is.na(
-    talib::RSI(x, na.bridge = TRUE)
-))
-#> [1] 17
-```
-
-The stripped rows are restored in the output, so the result always has
-the same number of rows as the input:
-
-``` r
-
-nrow(talib::RSI(x, na.bridge = TRUE)) == nrow(x)
-#> [1] TRUE
-```
-
-## Moving Average specifications
-
-Several indicators accept a **Moving Average specification** for their
-smoothing component. MA functions such as
-[`SMA()`](https://serkor1.github.io/ta-lib-R/reference/simple_moving_average.md),
-[`EMA()`](https://serkor1.github.io/ta-lib-R/reference/exponential_moving_average.md),
-[`WMA()`](https://serkor1.github.io/ta-lib-R/reference/weighted_moving_average.md),
-[`DEMA()`](https://serkor1.github.io/ta-lib-R/reference/double_exponential_moving_average.md),
-[`TEMA()`](https://serkor1.github.io/ta-lib-R/reference/triple_exponential_moving_average.md),
-[`TRIMA()`](https://serkor1.github.io/ta-lib-R/reference/triangular_moving_average.md),
-[`KAMA()`](https://serkor1.github.io/ta-lib-R/reference/kaufman_adaptive_moving_average.md),
-and
-[`T3()`](https://serkor1.github.io/ta-lib-R/reference/t3_exponential_moving_average.md)
-serve a dual purpose:
-
-- **With `x`**: compute the Moving Average on the data.
-- **Without `x`**: return a specification (a named list) that other
-  indicators use internally.
-
-``` r
-
-## SMA as a specification
-str(
-    talib::SMA(timePeriod = 20)
-)
-#> List of 2
-#>  $ timePeriod: int 20
-#>  $ maType    : int 0
-#>  - attr(*, "class")= chr "maType"
-```
-
-This specification can be passed to indicators like
-[`bollinger_bands()`](https://serkor1.github.io/ta-lib-R/reference/bollinger_bands.md)
-or
-[`stochastic()`](https://serkor1.github.io/ta-lib-R/reference/stochastic.md)
-to control the type of smoothing:
-
-``` r
-
-## Bollinger Bands with an EMA(20) middle band
-tail(
-    talib::bollinger_bands(
-        talib::BTC,
-        timePeriod = 20,
-        maType = talib::EMA()
-    )
-)
-#>                     UpperBand MiddleBand LowerBand
-#> 2024-12-26 01:00:00  104645.9   98186.94  91727.99
-#> 2024-12-27 01:00:00  104677.9   97804.16  90930.38
-#> 2024-12-28 01:00:00  104597.2   97548.60  90500.04
-#> 2024-12-29 01:00:00  104577.9   97169.11  89760.28
-#> 2024-12-30 01:00:00  104576.0   96736.62  88897.26
-#> 2024-12-31 01:00:00  104478.2   96417.96  88357.68
-```
-
-``` r
-
-## Stochastic with WMA smoothing
-tail(
-    talib::stochastic(
-        talib::BTC,
-        slowKPeriod = 5,
-        slowKMa = talib::EMA(),
-        slowDPeriod = 5,
-        slowDMa = talib::EMA()
-    )
-)
-#>                        SlowK    SlowD
-#> 2024-12-26 01:00:00 57.95326 52.08347
-#> 2024-12-27 01:00:00 46.58872 50.25188
-#> 2024-12-28 01:00:00 40.20738 46.90372
-#> 2024-12-29 01:00:00 30.26784 41.35843
-#> 2024-12-30 01:00:00 25.30502 36.00729
-#> 2024-12-31 01:00:00 28.28073 33.43177
-```
-
-## Candlestick pattern recognition
-
-Candlestick pattern functions return an integer `matrix`: `1` for
-bullish, `-1` for bearish, and `0` for no pattern. The encoding can be
-changed via `options(talib.normalize = FALSE)` to use `100`/`-100`
-instead.
-
-``` r
-
-x <- talib::harami(talib::BTC)
-tail(x)
-#>                     Harami
-#> 2024-12-26 01:00:00      0
-#> 2024-12-27 01:00:00      0
-#> 2024-12-28 01:00:00      0
-#> 2024-12-29 01:00:00      0
-#> 2024-12-30 01:00:00      0
-#> 2024-12-31 01:00:00      0
-```
-
-``` r
-
-## find all bullish occurrences
-talib::BTC[which(x == 1), ]
 #>                         open     high      low    close    volume
-#> 2024-01-13 01:00:00 42770.74 43244.75 42417.54 42842.43 1389.8450
-#> 2024-01-19 01:00:00 41286.00 42144.29 40250.00 41622.00 2204.1180
-#> 2024-01-23 01:00:00 39521.03 40135.90 38508.01 39871.07 1691.9766
-#> 2024-03-06 01:00:00 63803.50 67655.97 62834.01 66112.32 2152.6899
-#> 2024-04-03 02:00:00 65477.34 66944.00 64500.00 65986.02  730.2592
-#> 2024-04-16 02:00:00 63449.24 64392.44 61641.34 63820.00  975.8047
-#> 2024-05-02 02:00:00 58267.89 59638.02 56893.92 59066.67 1608.7340
-#> 2024-06-27 02:00:00 60828.18 62346.00 60559.38 61629.99 1343.3199
-#> 2024-12-20 01:00:00 97385.63 98138.88 92129.00 97767.96 6001.8659
+#> 2024-01-01 01:00:00 42274.27 44199.99 42181.24 44185.08  831.2529
+#> 2024-01-02 01:00:00 44185.10 45917.99 44152.17 44966.40 2075.5781
+#> 2024-01-03 01:00:00 44966.40 45521.46 40555.00 42863.17 2224.9366
+#> 2024-01-04 01:00:00 42863.16 44798.85 42651.13 44190.77 1790.5560
+#> 2024-01-05 01:00:00 44190.77 44392.00 42362.50 44179.33 2482.6105
+#> 2024-01-06 01:00:00 44179.34 44250.79 43443.91 43994.18  705.4133
 ```
 
-> **Note:** For a detailed treatment of candlestick lookback and
-> sensitivity parameters, see
-> [`vignette("candlestick", package = "talib")`](https://serkor1.github.io/ta-lib-R/articles/candlestick.md).
+### Univariate input: Simple Moving Average (SMA)
 
-## Charting
+The SMA takes a univariate price series; this can be passed as a
+\<data.frame\> or a \<vector\>. While either approach produces the same
+result, the output class differs.
 
-The package includes interactive charting built on
-[{plotly}](https://github.com/plotly/plotly.R). The two main functions
-are [`chart()`](https://serkor1.github.io/ta-lib-R/reference/chart.md)
-and
-[`indicator()`](https://serkor1.github.io/ta-lib-R/reference/indicator.md),
-which work like [`plot()`](https://rdrr.io/r/graphics/plot.default.html)
-and [`lines()`](https://rdrr.io/r/graphics/lines.html):
+[TABLE]
+
+Which, also, highlights an important aspect of
+[{talib}](https://github.com/serkor1/ta-lib-R/): class in, class out.
+However, an indicator will *only* respect this *if* the output is a
+univariate output too. To illustrate this, consider the case of the
+Moving Average Convergence Divergence (MACD) indicator which produces
+multivariate output:
 
 ``` r
 
-{
-    ## main candlestick chart
-    talib::chart(talib::BTC)
-
-    ## add Bollinger Bands
-    talib::indicator(talib::bollinger_bands)
-
-    ## add identified Harami patterns
-    talib::indicator(talib::harami)
-
-    ## add MACD as a sub-chart
-    talib::indicator(talib::MACD)
-}
+tail(
+   talib::MACD(
+       talib::BTC$close
+   )
+)
+#>              MACD MACDSignal   MACDHist
+#> [361,]  608.68287  1590.9032  -982.2204
+#> [362,]  243.07106  1321.3368 -1078.2657
+#> [363,]   29.87501  1063.0444 -1033.1694
+#> [364,] -261.68536   798.0985 -1059.7838
+#> [365,] -561.79956   526.1189 -1087.9184
+#> [366,] -729.69370   274.9564 -1004.6501
 ```
 
-[`indicator()`](https://serkor1.github.io/ta-lib-R/reference/indicator.md)
-automatically determines whether a given indicator belongs on the main
-price chart (e.g., Bollinger Bands, SAR) or as a sub-chart (e.g., RSI,
-MACD).
+In this case it produces a \<matrix\>-object of which the vector is a
+special case, and the default output-class of *all* indicators. If the
+rownames carries importance, it is best passed as a \<data.frame\>:
 
-> **Note:** For themes, chart options, and advanced charting, see
-> [`vignette("charting", package = "talib")`](https://serkor1.github.io/ta-lib-R/articles/charting.md).
+``` r
 
-## Contributing and bug reports
+tail(
+   talib::MACD(
+       talib::BTC,
+       cols = ~open
+   )
+)
+#>                           MACD MACDSignal   MACDHist
+#> 2024-12-26 01:00:00  913.17748  1836.7657  -923.5882
+#> 2024-12-27 01:00:00  608.79743  1591.1720  -982.3746
+#> 2024-12-28 01:00:00  243.07132  1321.5519 -1078.4806
+#> 2024-12-29 01:00:00   30.04419  1063.2503 -1033.2062
+#> 2024-12-30 01:00:00 -261.64504   798.2713 -1059.9163
+#> 2024-12-31 01:00:00 -562.14783   526.1874 -1088.3353
+```
 
-The underlying library, [TA-Lib](https://github.com/TA-Lib/ta-lib), is a
-long-standing and well-known library but this R wrapper is still in its
-early stage. All contributions, suggestions, and bug reports are
-welcome.
+This preserves the \<data.frame\>-class and the rownames.
+
+### Multivariate input
+
+Of indicators that takes multivariate input series the Fast Stochastic
+and any candlestick patterns comes to mind (see below). It works the
+same way as with univariate series except that it does not accept
+\<vector\>-class input.
+
+[TABLE]
+
+The key take-away is that indicators are called the same way and are
+uniform across multivariate/univariate input and output.
+
+> **Candlestick Patterns** See
+> [`vignette("candlestickPatterns", package = "talib")`](https://serkor1.github.io/ta-lib-R/articles/candlestickPatterns.md)
+> for more details on how to use candlesticks.
+
+All indicators have a [{plotly}](https://github.com/plotly/plotly.R)-
+and [{ggplot2}](https://github.com/tidyverse/ggplot2)-method for
+high-level charting routines. These methods are explored in depth in a
+separate vignette. See
+[`vignette("chartingIndicators", package = "talib")`](https://serkor1.github.io/ta-lib-R/articles/chartingIndicators.md)
+for more details.
+
+## Disclaimer
+
+The `cols` argument takes a \<formula\> of column names present in the
+input series. And *everything* are passed down to the C-routines in the
+same order as the \<formula\>; this is a deliberate design choice and it
+comes with *all* sorts of risks. The most important risk is that there
+is no checks whatsoever. Consider the Acceleration Bands as an example,
+its calculated as follows:
+
+``` math
+UpperBand = SMA \left(High \left(1 + 4 \frac{High - Low}{High + Low} \right)\right)
+```
+
+``` math
+LowerBand = SMA \left(Low \left(1 - 4 \frac{High - Low}{High + Low} \right)\right)
+```
+
+Below is an illustration:
+
+[TABLE]
+
+By default
+[`accelerationBands()`](https://serkor1.github.io/ta-lib-R/reference/acceleration_bands.md)
+uses the correct columns and order (top cell); which can also be passed
+explicitly (bottom left cell) - this produces the same result
+bit-for-bit. However, there is no harness against “misspecifying” the
+cols and will produces non-canonical results (bottom right cell).
