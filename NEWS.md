@@ -1,3 +1,87 @@
+# version 0.9-6
+
+> Bundled TA-Lib: v0.8.5 commit [3d34b29](https://github.com/TA-Lib/ta-lib/tree/3d34b29d9d4cec75f3cf7aefc6be07133a2b5153)
+
+## improvements
+
+* 80 new indicators; *donchian channels*, *MACD-V, Volatility Normalized Momentum* and *Vortex* to name a few.
+All indicators follows the same signature as before.
+
+* Leading \<NA\>-handling have been improved. 
+All indicators now count leading \<NA\>-values from the input values themselves, instead of the `attribute`.
+This improvement will only be noticed by users who chain the indcators, and are working with irregular data.
+
+* Candestick pattern output are now consistent with the remaining indicators. 
+Columns are now named `DojiStar` instead of `CDLDOJISTAR`.
+This change is also listed under breaking changes.
+
+* The vignettes have been updated, rewritten and polished. They should now be more concise, accessible and digestable.
+Each vignette can be read independently of eachother, but starting with `vignette("talib", package = "talib")` is recommended.
+
+* The signature of *all* moving average functions have been streamlined so it follows the same pattern as the remaining indicators.
+
+  <table style="width: 100%; table-layout: fixed;">
+  <thead>
+  <tr>
+  <th align="left">v0.9-6</th>
+  <th align="left">pre v0.9-6</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+  <td valign="top">
+
+  ```r
+  foo(
+    x,
+    cols,
+    ## additional arguments
+    ...
+  )
+  ```
+
+  </td>
+  <td valign="top">
+
+  ```r
+  foo(
+    x,
+    ## additional arguments
+    cols,
+    ...
+  )
+  ```
+
+  </td>
+  </tr>
+  </tbody>
+  </table>
+
+* Re-arranged indicator-level documentation. All functionality have been moved to the details sections, and repeated documentation have been deferred to vignettes for more details.
+  * For the time being placeholders have been added to description and formula tags. The goal is introduce indicator-specific descriptions and equations.
+  Until a proper source of these descriptions have been identified, these placeholders will persist until the stable release. 
+
+## breaking changes
+
+* Candestick pattern output are now consistent with the remaining indicators. 
+Columns are now named `DojiStar` instead of `CDLDOJISTAR`.
+If your setup currently calls columns by name, it will fail because `pattern$CDLDOJISTAR` will produce a `NULL` instead of a \<numeric\> vector.
+
+* The entire charting interface have been remove with any deprecation warning.
+First, the API did not work as intended; the idea was to get the same behaviour as using `R` baseplot but this is simply not possible with {ggplot2} or {plotly}. 
+Second, while it did "work" it introduced a maintanance overhead on each upstream release and even small refinements in the underlying behaviour triggers a *wide* range of changes to the charting API.
+As a solo-maintainer, even with AI-assistance, it becomes tedious and unmanagable becauce even if AI can introduce the fixes without any issues, it still requires *a lot* of effort review and validate. Third, the whole idea of this project was to make a light-weight and near dependency free R package; adding two packages is counter to that goal especially considering the downstream depedencies. 
+Fourth, {talib} is still not in a stable release phase so it makes sense to just rip the bandaid off instead of prolonging the process; using {quantmod} instead of the built-in charting functionality shouldn't require a lot of recoding after the introduction of \<xts\>-methods from v0.9-3.
+
+
+  **NOTE:** If there is demand for it, the charting will be re-introduced when {talib} becomes stable.
+  Otherwise it will at most be a high-level wrapper of `R` base plots.
+
+## bug-fixes
+
+* Phantom argument `timePeriod` in `MAMA` have been removed.
+The argument was never a part of the signature to begin with. 
+
 # version 0.9-5
 
 * Fixed undefined behaviour when passing zero-length arrays to the underlying C routines.
