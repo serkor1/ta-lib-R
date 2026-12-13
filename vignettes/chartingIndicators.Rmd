@@ -39,7 +39,7 @@ indicator(
 )
 ```
 
-The argument `x` is treated as an object that is coercible to \<data.frame\>, and `FUN` is any indicator (See `vignette("talib", package = "talib")` for a detailed walkthrough).
+The argument `x` is treated as an object that is coercible to \<data.frame\>, and `FUN` is any indicator with a charting method (See `vignette("talib", package = "talib")` for a detailed walkthrough).
 
 Below is a simple demonstration of a candlestick chart with two Simple Moving Averages (SMA) and the Relative Strength Index (RSI):
 
@@ -53,11 +53,12 @@ Below is a simple demonstration of a candlestick chart with two Simple Moving Av
 ```
 
 Notice that the data is passed once; all indicators are calculated on the data from the latest `chart()`-call.
+The curly braces only prevent the intermediate charts from being printed.
 Indicators that share the scale of the price are drawn on the main chart, the remaining indicators are drawn in subcharts below it.
 This is true for all indicators.
 
 > **NOTE:**
-> `chart()` and its `indicator()`-calls must live in the same enclosing frame; the same function body, the same `{`-block, or the same session.
+> `chart()` and its `indicator()`-calls must be made in the same function body, or at the top-level of the same session.
 
 ## Basic usage
 
@@ -162,16 +163,13 @@ Calling `chart()` without arguments clears the existing chart; without it the in
 
 ### Labels and subsets
 
-By default the x-axis is the row index of the data.
+By default the x-axis is the rownames of the data, unless these are integer-like in which case it is the row index.
 The labels can be replaced by passing a \<vector\> to `idx`.
 Indicators can be restricted to parts of the chart by passing a \<logical\> vector to `subset`:
 
 ```{r}
 {
-	talib::chart(
-		x   = talib::BTC,
-		idx = rownames(talib::BTC)
-	)
+	talib::chart(talib::BTC)
 
 	talib::indicator(
 		talib::BBANDS,
