@@ -13,13 +13,6 @@
 #' 
 #' @section Formula:
 #' \[DESCRIPTION OF THE FORMULA\]
-#' 
-#' @returns
-#' An object of same [class] and [length] of `x`:
-#'
-#' \describe{
-#'  \item{${PASCAL}}{[integer]}
-#' }
 #'
 ${CONFIRMATION_CODES}
 #' @template description
