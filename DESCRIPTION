@@ -1,5 +1,5 @@
 Package: talib
-Title: Interface to 'TA-Lib' for Technical Analysis and Candlestick Patterns
+Title: The Technical Analysis Library
 Version: 0.9-6
 Authors@R: c(
     person(
@@ -13,21 +13,19 @@ Authors@R: c(
       given   = "Mario",
       family  = "Fortier",
       role    = "cph",
-      comment = "Copyright holder of the bundled TA-Lib C library (src/ta-lib/)"
+      comment = "Author of TA-Lib"
     )
   )
-Description: Interface to the 'TA-Lib' (Technical Analysis Library) 'C'
-    library, providing access to 150+ indicators (e.g. Average Directional
-    Movement Index (ADX), Moving Average Convergence Divergence (MACD),
-    Relative Strength Index (RSI), Stochastic Oscillator, Bollinger Bands),
-    candlestick pattern recognition, and rolling-window utilities. Core
-    computations are implemented in 'C' for fast Open-High-Low-Close-Volume
-    (OHLCV) time-series feature engineering and rule-based signal
-    generation, with optional interactive visualization via 'plotly'.
+Description: Bindings to 'TA-Lib' (Technical Analysis Library), an
+    open-source 'C' library for the technical analysis of financial time
+    series. The indicators and candlestick pattern recognition routines of
+    'TA-Lib' are exposed through R's 'C' interface as functions that take
+    an Open-High-Low-Close-Volume (OHLCV) series and return an object of
+    the same class, with one column per output.
 X-schema.org-keywords: technical analysis, TA-Lib, technical indicators,
     algorithmic trading, trading signals, quantitative finance,
     financial time series, OHLCV, candlestick patterns, RSI, MACD,
-    Bollinger Bands, Stochastic, moving averages, plotly
+    Bollinger Bands, Stochastic, moving averages
 X-schema.org-applicationCategory: Finance
 X-schema.org-applicationSubCategory: Algorithmic Trading
 SystemRequirements: CMake
