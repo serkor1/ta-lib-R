@@ -3,11 +3,11 @@
 #'
 #' @description
 #' Daily OHLCV price data for Cosmos (ATOM), denominated in USDC,
-#' covering 2022-01-01 to 2022-12-31. Includes a full bear-market
+#' covering 2022-01-01 to 2022-09-29. Includes a full bear-market
 #' cycle useful for testing candlestick pattern recognition on
-#' cryptocurrency data.
+#' cryptocurrency data. 27 of the rows are missing ([NA]) in all columns.
 #'
-#' @format A [data.frame] with 366 rows and 5 columns.
+#' @format A [data.frame] with 272 rows and 5 columns.
 #'
 #' \describe{
 #'  \item{open}{Opening price for the trading day.}
