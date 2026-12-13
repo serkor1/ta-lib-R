@@ -94,9 +94,9 @@ doji_star()
 </tr>
 </table>
 
-A pattern returns three distinct values; positive-, negative-, and zero-values.
-Positive values are considered bullish signal, negative values are considered bearish signals and zero-valued indices indicates no signal.
-This is true for *all* patterns.
+A pattern returns a zero, positive or negative value.
+Positive values are bullish signals, negative values are bearish signals, and zero means no signal.
+This sign convention holds for *all* patterns, although some patterns only signal in one direction.
 
 > **NOTE:** 
 > Some patterns are inherent bullish or bearish. 
