@@ -1,118 +1,33 @@
-^curly-giggle\.Rproj$
-^\.Rproj\.user$
+## Development files
+^\.claude$
+^CLAUDE\.md$
+^scratchpad$
+^\.github$
+^codegen$
 ^dev$
+^data-raw$
+^man-roxygen$
+^Makefile$
+^air\.toml$
+^tests/testthat/test-parity\.R$
+^src/README\.md$
+^man/README\.md$
+
+## pkgdown
 ^_pkgdown\.yml$
 ^docs$
 ^pkgdown$
-Makefile
-air.toml
-data-raw
-man-roxygen
-src/README.md
-man/README.md
-benchmark/
 
-## Files that must never reach CRAN
-^\.claude$
-^CLAUDE\.md$
+## CRAN
 ^cran-comments\.md$
-
-## TA-Lib
-
-### Executable files
-^src/ta-lib/bin/gen_code
-^src/ta-lib/bin/ta_regtest
-^src/ta-lib/dotnet/src/Release/TA-Lib-Core.dll
-^src/ta-lib/src/tools/gen_code/gen_code
-^src/ta-lib/src/tools/gen_code/mcpp.exe
-^src/ta-lib/src/tools/ta_regtest/.libs/ta_regtest
-^src/ta-lib/src/tools/ta_regtest/ta_regtest
-
-### Hidden files
-^src/ta-lib/.editorconfig
-^src/ta-lib/.git
-^src/ta-lib/java/.classpath
-^src/ta-lib/src/ta_abstract/frames/.dirstamp
-^src/ta-lib/src/ta_abstract/tables/.dirstamp
-^src/ta-lib/src/tools/ta_regtest/ta_test_func/.dirstamp
-^src/ta-lib/.github
-^src/ta-lib/.vscode
-^src/ta-lib/src/.libs
-^src/ta-lib/src/ta_abstract/.libs
-^src/ta-lib/src/ta_abstract/frames/.libs
-^src/ta-lib/src/ta_abstract/tables/.libs
-^src/ta-lib/src/ta_common/.libs
-^src/ta-lib/src/ta_func/.libs
-^src/ta-lib/src/tools/ta_regtest/.libs
-^src/ta-lib/_build/Makefile
-
-### Build files
-^src/ta-lib/.*\.(?:o|lo|la|so|dll)$
-^src/ta-lib/local/bin/.*\.(?:o|lo|la|so|dll)$
-^src/ta-lib/local/lib/.*\.(?:o|lo|la|so|dll)$
-# NOTE: 
-# * if .a is removed it will not install
-#       this needs to be fixed in configure (I think)
-#       .a is the static library (Or something) it makes
-#       everything work.
-#
-# * checking if this is a source package ... NOTE
-#   Found the following apparent object files/libraries:
-#   src/ta-lib/local/lib/libta-lib.a
-#
-# * When {talib} is getting ready to be submitted
-#   CRAN must make a decision as to whether this *NOTE*
-#   is acceptable, or not.
-#
-# With the current setup of the .Rbuildignore everything
-# builds and works --- this has been tested with 
-# make purge & make build & make check
-
-### Random stuff
-src/ta-lib/m4/lt~obsolete.m4
-
-### Makefiles
-src/ta-lib/Makefile
-src/ta-lib/Makefile.in
-
-### Unused upstream subtrees (we only need CMakeLists.txt + src/ + include/ + cmake/ + VERSION + LICENSE)
-^src/ta-lib/rust/
-^src/ta-lib/java/
-^src/ta-lib/dotnet/
-^src/ta-lib/swig/
-^src/ta-lib/ide/
-^src/ta-lib/docs/
-^src/ta-lib/dist/
-^src/ta-lib/scripts/
-^src/ta-lib/bin/
-^src/ta-lib/install/
-^src/ta-lib/uninstall/
-^src/ta-lib/lib/
-^src/ta-lib/m4/
-
-### Unused upstream files (README.md and LICENSE referenced by CMakeLists CPack)
-^src/ta-lib/CHANGELOG\.md$
-^src/ta-lib/README-DEVS\.md$
-^src/ta-lib/CNAME$
-^src/ta-lib/mkdocs\.yml$
-^src/ta-lib/Makefile\.am$
-^src/ta-lib/autogen\.sh$
-^src/ta-lib/ta-lib\.dpkg\.in$
-^src/ta-lib/ta-lib\.spec\.in$
-^src/ta-lib/CITATION.cff
-
-^\.github$
-^codegen$
 ^CRAN-SUBMISSION$
-^tests/testthat/test-parity.R
 
-## Claude.md
-^src/ta-lib/CLAUDE.md
-^src/ta-lib/.claude
+## TA-Lib: ship only what the CMake build reads
+^src/ta-lib/(?!(CMakeLists\.txt|VERSION|LICENSE|README\.md|configure\.ac|ta-lib\.pc\.in|cmake|include|src)(/|$))
 
-## addtional files introduced
-## by upstream
-^src/ta-lib/ta_codegen/output/java/library/.classpath
-^src/ta-lib/website/src/.vuepress
-^src/ta-lib/ta_codegen/output/java/library/src/io/github/talib/InsufficientHistoryException.java
-^src/ta-lib/ta_codegen$
+## TA-Lib: build artefacts inside the shipped directories
+^src/ta-lib/.*\.(o|lo|la|so|dll|exe)$
+^src/ta-lib/.*/\.(libs|deps|dirstamp)(/|$)
+^src/ta-lib/.*/Makefile(\.in|\.am)?$
+^src/ta-lib/src/tools/gen_code/gen_code$
+^src/ta-lib/src/tools/ta_regtest/ta_regtest$
