@@ -28,9 +28,9 @@ ${PARAM_DOCS}
 #' @template returns
 ${FUN} <- function(
 	x,
+	cols,
 	${MA_SERIES}
 	${ARGS}
-	cols,
 	na.bridge = FALSE,
 	...) {
 
@@ -73,9 +73,9 @@ ${ALIAS} <- ${FUN}
 #' @export
 ${FUN}.default <- function(
 	x,
+	cols,
 	${MA_SERIES}
 	${ARGS}
-	cols,
 	na.bridge = FALSE,
 	...) {
 
@@ -120,9 +120,9 @@ ${MA_FALLBACK}
 #' @export
 ${FUN}.data.frame <- function(
 	x,
+	cols,
 	${MA_SERIES}
 	${ARGS}
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -145,9 +145,9 @@ ${FUN}.data.frame <- function(
 #' @export
 ${FUN}.matrix <- function(
 	x,
+	cols,
 	${MA_SERIES}
 	${ARGS}
-	cols,
 	na.bridge = FALSE,
 	...) {
 as.matrix(
@@ -169,9 +169,9 @@ ${FUN}.default(
 #' @export
 ${FUN}.xts <- function(
 	x,
+	cols,
 	${MA_SERIES}
 	${ARGS}
-	cols,
 	na.bridge = FALSE,
 	...) {
 
@@ -197,9 +197,9 @@ ${FUN}.xts <- function(
 #' @export
 ${FUN}.numeric <- function(
 	x,
+	cols,
 	${MA_SERIES}
 	${ARGS}
-	cols,
 	na.bridge = FALSE,
 	...) {
 
@@ -237,9 +237,9 @@ ${FUN}.numeric <- function(
 #' @usage NULL
 ${ALIAS}_lookback <- ${CAMEL_LOOKBACK}${FUN}_lookback <- function(
 	x,
+	cols,
 	${MA_SERIES}
 	${ARGS}
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
