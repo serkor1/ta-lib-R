@@ -8,6 +8,12 @@
 #' @templateVar .family Overlap Studies
 #' @templateVar .formula ~close
 #'
+#' @description
+#' \[DESCRIPTION OF THE INDICATOR\]
+#'
+#' @section Formula:
+#' \[DESCRIPTION OF THE FORMULA\]
+#'
 ## splice:documentation:start
 ## splice:documentation:end
 #'
@@ -23,9 +29,9 @@
 #' @template returns
 mesa_adaptive_moving_average <- function(
 	x,
+	cols,
 	fastLimit = 0.5,
 	slowLimit = 0.05,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -77,9 +83,9 @@ mesaAdaptiveMovingAverage <- mesa_adaptive_moving_average
 #' @export
 mesa_adaptive_moving_average.default <- function(
 	x,
+	cols,
 	fastLimit = 0.5,
 	slowLimit = 0.05,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -126,9 +132,9 @@ mesa_adaptive_moving_average.default <- function(
 #' @export
 mesa_adaptive_moving_average.data.frame <- function(
 	x,
+	cols,
 	fastLimit = 0.5,
 	slowLimit = 0.05,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -150,9 +156,9 @@ mesa_adaptive_moving_average.data.frame <- function(
 #' @export
 mesa_adaptive_moving_average.matrix <- function(
 	x,
+	cols,
 	fastLimit = 0.5,
 	slowLimit = 0.05,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -174,9 +180,9 @@ mesa_adaptive_moving_average.matrix <- function(
 #' @export
 mesa_adaptive_moving_average.xts <- function(
 	x,
+	cols,
 	fastLimit = 0.5,
 	slowLimit = 0.05,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -201,9 +207,9 @@ mesa_adaptive_moving_average.xts <- function(
 #' @export
 mesa_adaptive_moving_average.numeric <- function(
 	x,
+	cols,
 	fastLimit = 0.5,
 	slowLimit = 0.05,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -241,9 +247,9 @@ mesa_adaptive_moving_average.numeric <- function(
 #' @usage NULL
 MAMA_lookback <- mesaAdaptiveMovingAverage_lookback <- mesa_adaptive_moving_average_lookback <- function(
 	x,
+	cols,
 	fastLimit = 0.5,
 	slowLimit = 0.05,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -260,9 +266,9 @@ MAMA_lookback <- mesaAdaptiveMovingAverage_lookback <- mesa_adaptive_moving_aver
 #' @export
 mesa_adaptive_moving_average.plotly <- function(
 	x,
+	cols,
 	fastLimit = 0.5,
 	slowLimit = 0.05,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -352,9 +358,9 @@ mesa_adaptive_moving_average.plotly <- function(
 #' @export
 mesa_adaptive_moving_average.ggplot <- function(
 	x,
+	cols,
 	fastLimit = 0.5,
 	slowLimit = 0.05,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {

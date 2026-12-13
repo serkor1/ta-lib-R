@@ -8,6 +8,12 @@
 #' @templateVar .family Overlap Studies
 #' @templateVar .formula ~close + volume
 #'
+#' @description
+#' \[DESCRIPTION OF THE INDICATOR\]
+#'
+#' @section Formula:
+#' \[DESCRIPTION OF THE FORMULA\]
+#'
 ## splice:documentation:start
 ## splice:documentation:end
 #'
@@ -16,9 +22,9 @@
 #' @template returns
 volume_weighted_moving_average <- function(
 	x,
+	cols,
 	volume,
 	timePeriod = 30,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -45,9 +51,9 @@ volumeWeightedMovingAverage <- volume_weighted_moving_average
 #' @export
 volume_weighted_moving_average.default <- function(
 	x,
+	cols,
 	volume,
 	timePeriod = 30,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -101,9 +107,9 @@ volume_weighted_moving_average.default <- function(
 #' @export
 volume_weighted_moving_average.data.frame <- function(
 	x,
+	cols,
 	volume,
 	timePeriod = 30,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -125,9 +131,9 @@ volume_weighted_moving_average.data.frame <- function(
 #' @export
 volume_weighted_moving_average.matrix <- function(
 	x,
+	cols,
 	volume,
 	timePeriod = 30,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -149,9 +155,9 @@ volume_weighted_moving_average.matrix <- function(
 #' @export
 volume_weighted_moving_average.xts <- function(
 	x,
+	cols,
 	volume,
 	timePeriod = 30,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -176,9 +182,9 @@ volume_weighted_moving_average.xts <- function(
 #' @export
 volume_weighted_moving_average.numeric <- function(
 	x,
+	cols,
 	volume,
 	timePeriod = 30,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -216,9 +222,9 @@ volume_weighted_moving_average.numeric <- function(
 #' @usage NULL
 VWMA_lookback <- volumeWeightedMovingAverage_lookback <- volume_weighted_moving_average_lookback <- function(
 	x,
+	cols,
 	volume,
 	timePeriod = 30,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -234,9 +240,9 @@ VWMA_lookback <- volumeWeightedMovingAverage_lookback <- volume_weighted_moving_
 #' @export
 volume_weighted_moving_average.plotly <- function(
 	x,
+	cols,
 	volume,
 	timePeriod = 30,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -326,9 +332,9 @@ volume_weighted_moving_average.plotly <- function(
 #' @export
 volume_weighted_moving_average.ggplot <- function(
 	x,
+	cols,
 	volume,
 	timePeriod = 30,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {

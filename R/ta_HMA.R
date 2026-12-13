@@ -8,6 +8,12 @@
 #' @templateVar .family Overlap Studies
 #' @templateVar .formula ~close
 #'
+#' @description
+#' \[DESCRIPTION OF THE INDICATOR\]
+#'
+#' @section Formula:
+#' \[DESCRIPTION OF THE FORMULA\]
+#'
 ## splice:documentation:start
 ## splice:documentation:end
 #'
@@ -22,8 +28,8 @@
 #' @template returns
 hull_moving_average <- function(
 	x,
-	timePeriod = 20,
 	cols,
+	timePeriod = 20,
 	na.bridge = FALSE,
 	...
 ) {
@@ -70,8 +76,8 @@ hullMovingAverage <- hull_moving_average
 #' @export
 hull_moving_average.default <- function(
 	x,
-	timePeriod = 20,
 	cols,
+	timePeriod = 20,
 	na.bridge = FALSE,
 	...
 ) {
@@ -117,8 +123,8 @@ hull_moving_average.default <- function(
 #' @export
 hull_moving_average.data.frame <- function(
 	x,
-	timePeriod = 20,
 	cols,
+	timePeriod = 20,
 	na.bridge = FALSE,
 	...
 ) {
@@ -139,8 +145,8 @@ hull_moving_average.data.frame <- function(
 #' @export
 hull_moving_average.matrix <- function(
 	x,
-	timePeriod = 20,
 	cols,
+	timePeriod = 20,
 	na.bridge = FALSE,
 	...
 ) {
@@ -161,8 +167,8 @@ hull_moving_average.matrix <- function(
 #' @export
 hull_moving_average.xts <- function(
 	x,
-	timePeriod = 20,
 	cols,
+	timePeriod = 20,
 	na.bridge = FALSE,
 	...
 ) {
@@ -186,8 +192,8 @@ hull_moving_average.xts <- function(
 #' @export
 hull_moving_average.numeric <- function(
 	x,
-	timePeriod = 20,
 	cols,
+	timePeriod = 20,
 	na.bridge = FALSE,
 	...
 ) {
@@ -224,8 +230,8 @@ hull_moving_average.numeric <- function(
 #' @usage NULL
 HMA_lookback <- hullMovingAverage_lookback <- hull_moving_average_lookback <- function(
 	x,
-	timePeriod = 20,
 	cols,
+	timePeriod = 20,
 	na.bridge = FALSE,
 	...
 ) {
@@ -241,8 +247,8 @@ HMA_lookback <- hullMovingAverage_lookback <- hull_moving_average_lookback <- fu
 #' @export
 hull_moving_average.plotly <- function(
 	x,
-	timePeriod = 20,
 	cols,
+	timePeriod = 20,
 	na.bridge = FALSE,
 	...
 ) {
@@ -331,8 +337,8 @@ hull_moving_average.plotly <- function(
 #' @export
 hull_moving_average.ggplot <- function(
 	x,
-	timePeriod = 20,
 	cols,
+	timePeriod = 20,
 	na.bridge = FALSE,
 	...
 ) {

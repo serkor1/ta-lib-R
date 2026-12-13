@@ -8,6 +8,12 @@
 #' @templateVar .family Price Transform
 #' @templateVar .formula ~open + high + low + close
 #'
+#' @description
+#' \[DESCRIPTION OF THE INDICATOR\]
+#'
+#' @section Formula:
+#' \[DESCRIPTION OF THE FORMULA\]
+#'
 ## splice:documentation:start
 ## splice:documentation:end
 #'

@@ -8,6 +8,12 @@
 #' @templateVar .family Overlap Studies
 #' @templateVar .formula ~close
 #'
+#' @description
+#' \[DESCRIPTION OF THE INDICATOR\]
+#'
+#' @section Formula:
+#' \[DESCRIPTION OF THE FORMULA\]
+#'
 ## splice:documentation:start
 ## splice:documentation:end
 #'
@@ -22,8 +28,8 @@
 #' @template returns
 ehlers_supersmoother_filter <- function(
 	x,
-	timePeriod = 10,
 	cols,
+	timePeriod = 10,
 	na.bridge = FALSE,
 	...
 ) {
@@ -70,8 +76,8 @@ ehlersSupersmootherFilter <- ehlers_supersmoother_filter
 #' @export
 ehlers_supersmoother_filter.default <- function(
 	x,
-	timePeriod = 10,
 	cols,
+	timePeriod = 10,
 	na.bridge = FALSE,
 	...
 ) {
@@ -117,8 +123,8 @@ ehlers_supersmoother_filter.default <- function(
 #' @export
 ehlers_supersmoother_filter.data.frame <- function(
 	x,
-	timePeriod = 10,
 	cols,
+	timePeriod = 10,
 	na.bridge = FALSE,
 	...
 ) {
@@ -139,8 +145,8 @@ ehlers_supersmoother_filter.data.frame <- function(
 #' @export
 ehlers_supersmoother_filter.matrix <- function(
 	x,
-	timePeriod = 10,
 	cols,
+	timePeriod = 10,
 	na.bridge = FALSE,
 	...
 ) {
@@ -161,8 +167,8 @@ ehlers_supersmoother_filter.matrix <- function(
 #' @export
 ehlers_supersmoother_filter.xts <- function(
 	x,
-	timePeriod = 10,
 	cols,
+	timePeriod = 10,
 	na.bridge = FALSE,
 	...
 ) {
@@ -186,8 +192,8 @@ ehlers_supersmoother_filter.xts <- function(
 #' @export
 ehlers_supersmoother_filter.numeric <- function(
 	x,
-	timePeriod = 10,
 	cols,
+	timePeriod = 10,
 	na.bridge = FALSE,
 	...
 ) {
@@ -224,8 +230,8 @@ ehlers_supersmoother_filter.numeric <- function(
 #' @usage NULL
 SSF_lookback <- ehlersSupersmootherFilter_lookback <- ehlers_supersmoother_filter_lookback <- function(
 	x,
-	timePeriod = 10,
 	cols,
+	timePeriod = 10,
 	na.bridge = FALSE,
 	...
 ) {
@@ -241,8 +247,8 @@ SSF_lookback <- ehlersSupersmootherFilter_lookback <- ehlers_supersmoother_filte
 #' @export
 ehlers_supersmoother_filter.plotly <- function(
 	x,
-	timePeriod = 10,
 	cols,
+	timePeriod = 10,
 	na.bridge = FALSE,
 	...
 ) {
@@ -331,8 +337,8 @@ ehlers_supersmoother_filter.plotly <- function(
 #' @export
 ehlers_supersmoother_filter.ggplot <- function(
 	x,
-	timePeriod = 10,
 	cols,
+	timePeriod = 10,
 	na.bridge = FALSE,
 	...
 ) {

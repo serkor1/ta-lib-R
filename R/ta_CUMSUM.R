@@ -6,6 +6,12 @@
 #' @templateVar .author Serkan Korkmaz
 #' @templateVar .fun rolling_cumulative_sum
 #'
+#' @description
+#' \[DESCRIPTION OF THE INDICATOR\]
+#'
+#' @section Formula:
+#' \[DESCRIPTION OF THE FORMULA\]
+#'
 ## splice:documentation:start
 ## splice:documentation:end
 #'

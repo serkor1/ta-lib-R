@@ -8,6 +8,12 @@
 #' @templateVar .family Volume Indicators
 #' @templateVar .formula ~close + volume
 #'
+#' @description
+#' \[DESCRIPTION OF THE INDICATOR\]
+#'
+#' @section Formula:
+#' \[DESCRIPTION OF THE FORMULA\]
+#'
 ## splice:documentation:start
 ## splice:documentation:end
 #'

@@ -8,6 +8,12 @@
 #' @templateVar .family Overlap Studies
 #' @templateVar .formula ~close
 #'
+#' @description
+#' \[DESCRIPTION OF THE INDICATOR\]
+#'
+#' @section Formula:
+#' \[DESCRIPTION OF THE FORMULA\]
+#'
 ## splice:documentation:start
 ## splice:documentation:end
 #'
@@ -23,10 +29,10 @@
 #' @template returns
 arnaud_legoux_moving_average <- function(
 	x,
+	cols,
 	timePeriod = 9,
 	sigma = 6,
 	offset = 0.85,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -75,10 +81,10 @@ arnaudLegouxMovingAverage <- arnaud_legoux_moving_average
 #' @export
 arnaud_legoux_moving_average.default <- function(
 	x,
+	cols,
 	timePeriod = 9,
 	sigma = 6,
 	offset = 0.85,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -126,10 +132,10 @@ arnaud_legoux_moving_average.default <- function(
 #' @export
 arnaud_legoux_moving_average.data.frame <- function(
 	x,
+	cols,
 	timePeriod = 9,
 	sigma = 6,
 	offset = 0.85,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -152,10 +158,10 @@ arnaud_legoux_moving_average.data.frame <- function(
 #' @export
 arnaud_legoux_moving_average.matrix <- function(
 	x,
+	cols,
 	timePeriod = 9,
 	sigma = 6,
 	offset = 0.85,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -178,10 +184,10 @@ arnaud_legoux_moving_average.matrix <- function(
 #' @export
 arnaud_legoux_moving_average.xts <- function(
 	x,
+	cols,
 	timePeriod = 9,
 	sigma = 6,
 	offset = 0.85,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -207,10 +213,10 @@ arnaud_legoux_moving_average.xts <- function(
 #' @export
 arnaud_legoux_moving_average.numeric <- function(
 	x,
+	cols,
 	timePeriod = 9,
 	sigma = 6,
 	offset = 0.85,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -249,10 +255,10 @@ arnaud_legoux_moving_average.numeric <- function(
 #' @usage NULL
 ALMA_lookback <- arnaudLegouxMovingAverage_lookback <- arnaud_legoux_moving_average_lookback <- function(
 	x,
+	cols,
 	timePeriod = 9,
 	sigma = 6,
 	offset = 0.85,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -270,10 +276,10 @@ ALMA_lookback <- arnaudLegouxMovingAverage_lookback <- arnaud_legoux_moving_aver
 #' @export
 arnaud_legoux_moving_average.plotly <- function(
 	x,
+	cols,
 	timePeriod = 9,
 	sigma = 6,
 	offset = 0.85,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -364,10 +370,10 @@ arnaud_legoux_moving_average.plotly <- function(
 #' @export
 arnaud_legoux_moving_average.ggplot <- function(
 	x,
+	cols,
 	timePeriod = 9,
 	sigma = 6,
 	offset = 0.85,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {

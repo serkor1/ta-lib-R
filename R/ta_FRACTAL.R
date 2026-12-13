@@ -8,6 +8,12 @@
 #' @templateVar .family Momentum Indicators
 #' @templateVar .formula ~high + low
 #'
+#' @description
+#' \[DESCRIPTION OF THE INDICATOR\]
+#'
+#' @section Formula:
+#' \[DESCRIPTION OF THE FORMULA\]
+#'
 ## splice:documentation:start
 ## splice:documentation:end
 #'

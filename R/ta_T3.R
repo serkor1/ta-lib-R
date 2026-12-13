@@ -8,6 +8,12 @@
 #' @templateVar .family Overlap Studies
 #' @templateVar .formula ~close
 #'
+#' @description
+#' \[DESCRIPTION OF THE INDICATOR\]
+#'
+#' @section Formula:
+#' \[DESCRIPTION OF THE FORMULA\]
+#'
 ## splice:documentation:start
 ## splice:documentation:end
 #'
@@ -22,9 +28,9 @@
 #' @template returns
 t3_exponential_moving_average <- function(
 	x,
+	cols,
 	timePeriod = 5,
 	volumeFactor = 0.7,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -76,9 +82,9 @@ t3ExponentialMovingAverage <- t3_exponential_moving_average
 #' @export
 t3_exponential_moving_average.default <- function(
 	x,
+	cols,
 	timePeriod = 5,
 	volumeFactor = 0.7,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -125,9 +131,9 @@ t3_exponential_moving_average.default <- function(
 #' @export
 t3_exponential_moving_average.data.frame <- function(
 	x,
+	cols,
 	timePeriod = 5,
 	volumeFactor = 0.7,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -149,9 +155,9 @@ t3_exponential_moving_average.data.frame <- function(
 #' @export
 t3_exponential_moving_average.matrix <- function(
 	x,
+	cols,
 	timePeriod = 5,
 	volumeFactor = 0.7,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -173,9 +179,9 @@ t3_exponential_moving_average.matrix <- function(
 #' @export
 t3_exponential_moving_average.xts <- function(
 	x,
+	cols,
 	timePeriod = 5,
 	volumeFactor = 0.7,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -200,9 +206,9 @@ t3_exponential_moving_average.xts <- function(
 #' @export
 t3_exponential_moving_average.numeric <- function(
 	x,
+	cols,
 	timePeriod = 5,
 	volumeFactor = 0.7,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -240,9 +246,9 @@ t3_exponential_moving_average.numeric <- function(
 #' @usage NULL
 T3_lookback <- t3ExponentialMovingAverage_lookback <- t3_exponential_moving_average_lookback <- function(
 	x,
+	cols,
 	timePeriod = 5,
 	volumeFactor = 0.7,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -259,9 +265,9 @@ T3_lookback <- t3ExponentialMovingAverage_lookback <- t3_exponential_moving_aver
 #' @export
 t3_exponential_moving_average.plotly <- function(
 	x,
+	cols,
 	timePeriod = 5,
 	volumeFactor = 0.7,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {
@@ -351,9 +357,9 @@ t3_exponential_moving_average.plotly <- function(
 #' @export
 t3_exponential_moving_average.ggplot <- function(
 	x,
+	cols,
 	timePeriod = 5,
 	volumeFactor = 0.7,
-	cols,
 	na.bridge = FALSE,
 	...
 ) {

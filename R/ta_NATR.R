@@ -8,6 +8,12 @@
 #' @templateVar .family Volatility Indicators
 #' @templateVar .formula ~high + low + close
 #'
+#' @description
+#' \[DESCRIPTION OF THE INDICATOR\]
+#'
+#' @section Formula:
+#' \[DESCRIPTION OF THE FORMULA\]
+#'
 ## splice:documentation:start
 ## splice:documentation:end
 #'
