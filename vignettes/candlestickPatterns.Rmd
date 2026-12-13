@@ -32,8 +32,8 @@ Each function, pattern hereafter, are built as S3 functions and has the same sig
 foo(
 	x,         	## (required): OHLC-V
 	cols,      	## (optional): Column selectors
-	penetration,## (required): Additional pattern-specific parameter
-	na.bridge,	## (required): <NA>-control
+	penetration,## (optional): Additional pattern-specific parameter
+	na.bridge,	## (optional): <NA>-control
 	...			## (optional): Additional arguments passed to model.frame
 )
 ```
@@ -307,7 +307,7 @@ Nonetheless, this process of identifying patterns in general has a data- and rul
 
 > A doji is a single candlestick pattern in which the open and close prices of the security or market are the same or very close to it.
 >
-> **Source:** [Investopedia](https://www.investopedia.com/terms/t/three_white_soldiers.asp)
+> **Source:** [Investopedia](https://www.investopedia.com/terms/d/doji.asp)
 
 Using the Doji-pattern as is below:
 

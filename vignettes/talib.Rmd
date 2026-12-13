@@ -31,7 +31,7 @@ foo(
 	x,         	## (required): OHLC-V
 	cols,      	## (optional): Column selectors
 	fooBar,    	## (optional): Additional parameters
-	na.bridge,	## (required): <NA>-control
+	na.bridge,	## (optional): <NA>-control
 	...			## (optional): Additional arguments passed to model.frame
 )
 ```
@@ -166,7 +166,7 @@ head(
 ### Univariate input: Simple Moving Average (SMA)
 
 The SMA takes a univariate price series;
-this can be passed as a <data.frame> or a <vector>. 
+this can be passed as a \<data.frame\> or a \<vector\>. 
 While either approach produces the same result, the output class differs.
 
 <table style="width: 100%; table-layout: fixed;">
