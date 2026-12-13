@@ -289,7 +289,7 @@ The key take-away is that indicators are called the same way and are uniform acr
 
 All indicators have a [{plotly}](https://github.com/plotly/plotly.R)- and [{ggplot2}](https://github.com/tidyverse/ggplot2)-method for high-level charting routines.
 These methods are explored in depth in a separate vignette. 
-See `vignette("charting", package = "talib")` for more details.
+See `vignette("chartingIndicators", package = "talib")` for more details.
 
 ## Disclaimer
 
