@@ -69,26 +69,6 @@ bearish, through the same interface as the indicators.
 
 </tr>
 
-<tr>
-<th colspan="2" align="left" valign="middle">Interactive and Static Financial Charts</th>
-</tr>
-
-<tr>
-
-<td colspan="2" valign="top">
-
-Turn any OHLC-V series into a candlestick chart, then layer indicators
-and detected patterns on top or in their own panels. The same code
-renders an interactive chart with
-[{plotly}](https://github.com/plotly/plotly.R) or a publication-ready
-one with [{ggplot2}](https://ggplot2.tidyverse.org/). For more details
-see the [charting
-documentation](https://serkor1.github.io/ta-lib-R/articles/charting.html)
-
-</td>
-
-</tr>
-
 </table>
 
 ## :information_source: Basic usage

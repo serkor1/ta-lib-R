@@ -8,9 +8,6 @@ vignette: >
 ---
 
 ```{r, include = FALSE}
-## set chart options
-options(talib.chart.dark = FALSE)
-
 knitr::opts_chunk$set(
 	collapse = TRUE,
 	comment = "#>",
@@ -286,10 +283,6 @@ tail(
 The key take-away is that indicators are called the same way and are uniform across multivariate/univariate input and output.
 
 > **Candlestick Patterns** See `vignette("candlestickPatterns", package = "talib")` for more details on how to use candlesticks.
-
-All indicators have a [{plotly}](https://github.com/plotly/plotly.R)- and [{ggplot2}](https://github.com/tidyverse/ggplot2)-method for high-level charting routines.
-These methods are explored in depth in a separate vignette. 
-See `vignette("chartingIndicators", package = "talib")` for more details.
 
 ## Disclaimer
 
