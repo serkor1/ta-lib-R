@@ -35,9 +35,7 @@ Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.2
 NeedsCompilation: yes
 Suggests:
-    ggplot2,
     knitr,
-    plotly,
     rmarkdown,
     testthat (>= 3.0.0),
     xts,
