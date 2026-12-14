@@ -6,19 +6,18 @@
   copyright holder. [](https://orcid.org/0000-0002-5052-0982)
 
 - **Mario Fortier**. Copyright holder.  
-  Copyright holder of the bundled TA-Lib C library (src/ta-lib/)
+  Author of TA-Lib
 
 ## Citation
 
 Source:
 [`DESCRIPTION`](https://github.com/serkor1/ta-lib-R/blob/devel/DESCRIPTION)
 
-Korkmaz S (2026). *talib: Interface to 'TA-Lib' for Technical Analysis
-and Candlestick Patterns*. R package version 0.9-6,
-<https://serkor1.github.io/ta-lib-R/>.
+Korkmaz S (2026). *talib: The Technical Analysis Library*. R package
+version 0.9-6, <https://serkor1.github.io/ta-lib-R/>.
 
     @Manual{,
-      title = {talib: Interface to 'TA-Lib' for Technical Analysis and Candlestick Patterns},
+      title = {talib: The Technical Analysis Library},
       author = {Serkan Korkmaz},
       year = {2026},
       note = {R package version 0.9-6},
