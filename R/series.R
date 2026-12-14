@@ -6,15 +6,12 @@
 #' Resolve indicator inputs (internal generic)
 #'
 #' All `ta_*` wrappers route through `series()` to produce the data
-#' frame that the C layer consumes. The
-#' method is the main path; the  and
-#'  methods exist so `chart() + indicator()`
-#' pipelines reuse the same dispatch.
+#' frame that the C layer consumes.
 #'
 #' Not part of the public API - call the indicator functions instead.
 #' Effectively a thin wrapper around [stats::model.frame()].
 #'
-#' @param x Dispatch target: a `formula`, `ggplot`, or `plotly` object.
+#' @param x Dispatch target: a `formula`.
 #'   May be omitted by the caller, in which case `formula.default` is
 #'   substituted in so dispatch always has a real target.
 #' @param formula.default The indicator's default formula
@@ -49,162 +46,6 @@ series.default <- function(
 		formula = formula,
 		formula.default = formula.default,
 		...
-	)
-}
-
-#' Chart-pipeline entry for ggplot backends. Resolves `formula` against
-#' `formula.default` and delegates to.
-#'
-#' @param x The active `ggplot` chart object dispatched on.
-#' @param formula.default The indicator's default formula (e.g.
-#'   `~close`).
-#' @param formula Optional explicit column formula; falls back to
-#'   `formula.default` when missing.
-#' @param ... Quoted by the dispatcher and forwarded to
-#'   [stats::model.frame()] - typically `data` and optional `subset`.
-#' @noRd
-#' @export
-series.ggplot <- function(
-	x,
-	formula,
-	formula.default,
-	...
-) {
-	if (missing(formula)) {
-		formula <- formula.default
-	}
-	.series_chart_dispatch(
-		x = x,
-		formula.default = formula.default,
-		formula = formula,
-		...
-	)
-}
-
-#' Chart-pipeline entry for plotly backends.
-#'
-#' @param x The active `plotly` chart object dispatched on.
-#' @param formula.default The indicator's default formula (e.g.
-#'   `~close`).
-#' @param formula Optional explicit column formula; falls back to
-#'   `formula.default` when missing.
-#' @param ... Quoted by the dispatcher and forwarded to
-#'   [stats::model.frame()] - typically `data` and optional `subset`.
-#' @noRd
-#' @export
-series.plotly <- function(
-	x,
-	formula,
-	formula.default,
-	...
-) {
-	if (missing(formula)) {
-		formula <- formula.default
-	}
-	.series_chart_dispatch(
-		x = x,
-		formula.default = formula.default,
-		formula = formula,
-		...
-	)
-}
-
-#' Shared body of.
-#'
-#' Captures `...` as quoted expressions so [stats::model.frame()] can
-#' lazily evaluate things like `subset = year(date) > 2020` in the data
-#' context rather than in this method's frame. Injects the active
-#' chart's data only when the caller did not pass `data` explicitly -
-#' this preserves the per-indicator data override
-#' (e.g. `chart(ETH); indicator(RSI, data = BTC)` keeps the price panel
-#' on ETH while computing RSI on BTC).
-#'
-#' @param x The chart object dispatched on (`ggplot` / `plotly`).
-#' @param formula.default The indicator's default formula.
-#' @param formula Resolved column formula (already defaulted by the
-#'   caller).
-#' @param ... Caller dots; quoted here so [stats::model.frame()] can
-#'   evaluate `subset = ...` lazily against the chart's data context.
-#' @noRd
-.series_chart_dispatch <- function(
-	x,
-	formula,
-	formula.default,
-	...
-) {
-	dots_quoted <- as.list(
-		substitute(
-			list(...)
-		)
-	)[-1L]
-	## substitute() captures the argument names alongside the
-	## expressions - base::...names() exists only from R 4.1
-	dn <- names(dots_quoted)
-	if (length(dots_quoted)) {
-		if (is.null(dn)) {
-			dn <- rep("", length(dots_quoted))
-		}
-		names(dots_quoted) <- dn
-
-		## force every argument except 'subset' through its own
-		## promise so caller-local objects (data = my_local)
-		## resolve in the caller's frame; 'subset' stays quoted
-		## for the single model.frame() evaluation downstream
-		dots_quoted[] <- lapply(seq_along(dots_quoted), function(i) {
-			if (identical(dn[[i]], "subset")) {
-				dots_quoted[[i]]
-			} else {
-				...elt(i)
-			}
-		})
-	} else {
-		dots_quoted <- list()
-	}
-
-	## model.frame() falls back to the formula environment for
-	## subset symbols that are not columns; re-parent it to the
-	## frame that called the wrapper so caller-local objects
-	## resolve (three frames up: series method -> wrapper method
-	## -> the wrapper's caller)
-	environment(formula) <- parent.frame(3L)
-
-	## Inject the chart's data only when the caller did NOT pass data
-	## explicitly. This preserves the per-indicator data override -
-	## e.g. chart(ETH); indicator(RSI, data = BTC) computes RSI on BTC
-	## while the price panel stays on ETH.
-	if (!("data" %in% names(dots_quoted))) {
-		state <- .chart_state()
-		if (is.null(state) || is.null(state$x)) {
-			stop(
-				sprintf(
-					"series.%s(): no active chart found. ",
-					class(x)[1L]
-				),
-				"Call chart() in the same frame before adding indicators.",
-				call. = FALSE
-			)
-		}
-		dots_quoted$data <- state$x
-	}
-
-	data_arg <- dots_quoted$data
-	dots_quoted$data <- NULL
-
-	## the subset attribute travels on the series result - set
-	## once by series.data.frame from what model.frame() kept
-	as.data.frame(
-		do.call(
-			series,
-			c(
-				list(
-					x = data_arg,
-					formula = formula,
-					formula.default = formula.default
-				),
-				dots_quoted
-			),
-			quote = FALSE
-		)
 	)
 }
 
@@ -279,13 +120,6 @@ series.data.frame <- function(
 			c(list(formula = formula, data = x), dots_quoted),
 			quote = FALSE
 		)
-
-		## the rows model.frame() actually kept - evaluated once,
-		## in the data context. Consumers (add_idx, the chart
-		## builders) index the chart axis with these positions.
-		if ("subset" %in% names(dots_quoted)) {
-			attr(output, "subset") <- match(rownames(output), rownames(x))
-		}
 	}
 
 	attr(output, "lookback") <- lookback_attribute
