@@ -19,21 +19,3 @@ utils::tail(
 		periods = periods
 	)
 )
-
-## visualize the indicator
-## with talib::chart()
-##
-## see ?talib::chart or ?talib::indicator
-## for more details
-{
-	## chart OHLC-V
-	## series with talib::chart()
-	talib::chart(BTC)
-
-	## chart indicator
-	## with default values
-	talib::indicator(
-		talib::variable_moving_average_period,
-		periods = periods
-	)
-}

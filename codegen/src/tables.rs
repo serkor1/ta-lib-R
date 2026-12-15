@@ -2,11 +2,11 @@
 //!
 //! Everything else is mined from the TA-Lib sources; these tables
 //! layer the per-indicator knowledge the sources cannot provide on
-//! top: the R function name, the chart type, the family
-//! classifications and the exclusions. This is the one file to
+//! top: the R function name, the family classifications and
+//! the exclusions. This is the one file to
 //! touch when customizing how an indicator is generated.
 
-use crate::metadata::{MetaData, camel_case, tag_blocks, tag_text};
+use crate::metadata::{camel_case, tag_blocks, tag_text};
 
 /// Maps <Abbreviation> to snake_case indicator names
 /// and defaults to <Abbreviation>
@@ -274,160 +274,6 @@ pub fn camel_case_name(abbreviation: &str) -> String {
     camel_case(function_name(abbreviation))
 }
 
-/// Main indicators overlay the candlestick chart itself while
-/// Sub indicators get their own panel below it. Indicators absent
-/// from CHART_TYPES are not chartable and get no chart methods
-#[derive(Debug, PartialEq)]
-pub enum ChartType {
-    Main,
-    Sub,
-}
-#[rustfmt::skip]
-pub const CHART_TYPES: &[(&str, ChartType)] = &[
-    // Smoothing functions (Moving averages) - start
-    ("FRAMA", ChartType::Main),
-    ("MAVP",  ChartType::Main),
-    ("MCGD",  ChartType::Main),
-    // Smoothing functions (Moving averages) - end
-
-    // Overlap studies - start
-    ("ACCBANDS",     ChartType::Main),
-    ("BBANDS",       ChartType::Main),
-    ("CKSP",         ChartType::Main),
-    ("CPR",          ChartType::Main),
-    ("DONCHIAN",     ChartType::Main),
-    ("HT_TRENDLINE", ChartType::Main),
-    ("ICHIMOKU",     ChartType::Main),
-    ("KC",           ChartType::Main),
-    ("MIDPOINT",     ChartType::Main),
-    ("MIDPRICE",     ChartType::Main),
-    ("SAR",          ChartType::Main),
-    ("SAREXT",       ChartType::Main),
-    ("SWAK_BUTTER",  ChartType::Main),
-    ("SWAK_GAUSS",   ChartType::Main),
-    // Overlap studies - end
-
-    // Momentum indicators - start
-    ("AC",        ChartType::Sub),
-    ("ADX",       ChartType::Sub),
-    ("ADXR",      ChartType::Sub),
-    ("AO",        ChartType::Sub),
-    ("APO",       ChartType::Sub),
-    ("AROON",     ChartType::Sub),
-    ("AROONOSC",  ChartType::Sub),
-    ("ASI",       ChartType::Sub),
-    ("BOP",       ChartType::Sub),
-    ("CCI",       ChartType::Sub),
-    ("CG",        ChartType::Sub),
-    ("CHOP",      ChartType::Sub),
-    ("CHOPTR",    ChartType::Sub),
-    ("CMO",       ChartType::Sub),
-    ("CMOU",      ChartType::Sub),
-    ("COPPOCK",   ChartType::Sub),
-    ("CRSI",      ChartType::Sub),
-    ("CTI",       ChartType::Sub),
-    ("DOSC",      ChartType::Sub),
-    ("DPO",       ChartType::Sub),
-    ("DX",        ChartType::Sub),
-    ("ER",        ChartType::Sub),
-    ("ERI",       ChartType::Sub),
-    ("FISHER",    ChartType::Sub),
-    ("FOSC",      ChartType::Sub),
-    ("FRACTAL",   ChartType::Main),
-    ("IBS",       ChartType::Sub),
-    ("IMI",       ChartType::Sub),
-    ("KDJ",       ChartType::Sub),
-    ("KST",       ChartType::Sub),
-    ("KSTEXT",    ChartType::Sub),
-    ("MACD",      ChartType::Sub),
-    ("MACDEXT",   ChartType::Sub),
-    ("MACDFIX",   ChartType::Sub),
-    ("MFI",       ChartType::Sub),
-    ("MINUS_DI",  ChartType::Sub),
-    ("MINUS_DM",  ChartType::Sub),
-    ("MOM",       ChartType::Sub),
-    ("PLUS_DI",   ChartType::Sub),
-    ("PLUS_DM",   ChartType::Sub),
-    ("PPO",       ChartType::Sub),
-    ("PSO",       ChartType::Sub),
-    ("QSTICK",    ChartType::Sub),
-    ("ROCR",      ChartType::Sub),
-    ("RSI",       ChartType::Sub),
-    ("SI",        ChartType::Sub),
-    ("SMI",       ChartType::Sub),
-    ("STC",       ChartType::Sub),
-    ("STOCH",     ChartType::Sub),
-    ("STOCHF",    ChartType::Sub),
-    ("STOCHRSI",  ChartType::Sub),
-    ("TRIX",      ChartType::Sub),
-    ("TSI",       ChartType::Sub),
-    ("ULTOSC",    ChartType::Sub),
-    ("VHF",       ChartType::Sub),
-    ("VORTEX",    ChartType::Sub),
-    ("WAD",       ChartType::Sub),
-    ("WAVETREND", ChartType::Sub),
-    ("WILLR",     ChartType::Sub),
-    // Momentum indicators - end
-
-    // Volume indicators - start
-    ("AD",       ChartType::Sub),
-    ("ADOSC",    ChartType::Sub),
-    ("CMF",      ChartType::Sub),
-    ("EFI",      ChartType::Sub),
-    ("EMV",      ChartType::Sub),
-    ("KVO",      ChartType::Sub),
-    ("MARKETFI", ChartType::Sub),
-    ("NVI",      ChartType::Sub),
-    ("OBV",      ChartType::Sub),
-    ("PVI",      ChartType::Sub),
-    ("PVO",      ChartType::Sub),
-    ("PVT",      ChartType::Sub),
-    ("RVOL",     ChartType::Sub),
-    ("VOLUME",   ChartType::Sub),
-    ("VWAP",     ChartType::Main),
-    // Volume indicators - end
-
-    // Volatility indicators - start
-    ("ADR",            ChartType::Sub),
-    ("ATR",            ChartType::Sub),
-    ("BBW",            ChartType::Sub),
-    ("CVI",            ChartType::Sub),
-    ("MASSI",          ChartType::Sub),
-    ("NATR",           ChartType::Sub),
-    ("PERCENTB",       ChartType::Sub),
-    ("ROGERSSATCHELL", ChartType::Sub),
-    ("RVI",            ChartType::Sub),
-    ("RVIR",           ChartType::Sub),
-    ("TRANGE",         ChartType::Sub),
-    // Volatility indicators - end
-
-    // Cycle indicators - start
-    ("HT_DCPERIOD",  ChartType::Sub),
-    ("HT_DCPHASE",   ChartType::Sub),
-    ("HT_PHASOR",    ChartType::Sub),
-    ("HT_SINE",      ChartType::Sub),
-    ("HT_TRENDMODE", ChartType::Sub),
-    ("SWAK_2PHP",    ChartType::Sub),
-    ("SWAK_BP",      ChartType::Sub),
-    ("SWAK_HP",      ChartType::Sub),
-    // Cycle indicators - end
-
-    // Price transforms - start
-    ("AVGPRICE", ChartType::Main),
-    ("HA",       ChartType::Main),
-    ("MEDPRICE", ChartType::Main),
-    ("TYPPRICE", ChartType::Main),
-    ("WCLPRICE", ChartType::Main),
-    // Price transforms - end
-];
-
-pub fn chart_type(abbreviation: &str) -> Option<&'static ChartType> {
-    CHART_TYPES
-        .iter()
-        .find(|(alias, _)| *alias == abbreviation)
-        .map(|(_, kind)| kind)
-}
-
 /// The TA-Lib moving averages and their TA_MAType index,
 /// rendered via 'codegen/templates/moving_average_template.R'.
 /// The index fills ${MA_TYPE} in the spec-mode list returned
@@ -488,7 +334,7 @@ pub const MOVING_AVERAGES: &[(&str, &str)] = &[
 
 /// Moving averages that are not a TA_MAType.
 ///
-/// They are rendered and charted as moving averages, but
+/// They are rendered as moving averages, but
 /// have no index to pass on, so they cannot be used as a
 /// Moving Average specification; VWMA needs the volume next
 /// to the price, which TA_MA() and the indicators with a
@@ -514,18 +360,6 @@ pub fn is_moving_average(indicator: &str) -> bool {
 /// a candlestick pattern
 pub fn is_candlestick(indicator: &str) -> bool {
     indicator.starts_with("CDL")
-}
-
-/// The R literal filling ${AGNOSTIC} in the pattern_ly()/
-/// pattern_gg() chart markers: TRUE for the neutral patterns,
-/// whose output sign is no bull/bear call. Mined from TA-Lib's
-/// output flags (TA_OUT_PATTERN_BULL_BEAR) rather than listed
-pub fn agnostic(f: &MetaData) -> &'static str {
-    if f.has_output_flag("Pattern Bull Bear") {
-        "FALSE"
-    } else {
-        "TRUE"
-    }
 }
 
 /// Indicators excluded from porting altogether, by TA-Lib

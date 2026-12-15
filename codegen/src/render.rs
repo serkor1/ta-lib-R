@@ -2,16 +2,9 @@
 //!
 //! Templates are plain R files with ${...} placeholders filled by
 //! simple string replacement (see the README for the placeholder
-//! table). The chart-method templates are *dual-backend*: one file
-//! describes both the .plotly and the .ggplot method, and
-//! render_backend() renders it once per backend by
+//! table).
 //!
-//!   - keeping '#plotly#'/'#ggplot#'-prefixed lines only for their
-//!     backend (prefix stripped), and
-//!   - filling ${METHOD} (plotly|ggplot), ${PKG} (plotly|ggplot2)
-//!     and ${SUFFIX} (ly|gg)
-//!
-//! The camelCase alias block is marker-conditional the same way:
+//! The camelCase alias block is marker-conditional:
 //! render_camel() keeps '#camel#'-prefixed lines (prefix stripped)
 //! only when the camelCase name differs from the snake_case name.
 //!
@@ -20,8 +13,7 @@
 
 use crate::metadata::{MetaData, OptionalType};
 use crate::tables::{
-    ChartType, MOVING_AVERAGES, agnostic, camel_case_name, chart_type, function_name,
-    is_candlestick, is_moving_average, ma_type,
+    MOVING_AVERAGES, camel_case_name, function_name, is_candlestick, is_moving_average, ma_type,
 };
 
 /// The template files rendered by render_indicator(),
@@ -32,10 +24,6 @@ pub struct Templates {
     pub rolling: String,
     pub moving_average: String,
     pub candlestick: String,
-    pub chart_main: String,
-    pub chart_subchart: String,
-    pub chart_moving_average: String,
-    pub chart_candlestick: String,
 }
 
 impl Templates {
@@ -51,81 +39,8 @@ impl Templates {
             rolling: read("rolling_template.R"),
             moving_average: read("moving_average_template.R"),
             candlestick: read("candlestick_template.R"),
-            chart_main: read("chart_main_template.R"),
-            chart_subchart: read("chart_subchart_template.R"),
-            chart_moving_average: read("chart_moving_average_template.R"),
-            chart_candlestick: read("chart_candlestick_template.R"),
         }
     }
-}
-
-/// One chart backend of a dual-backend template
-struct Backend {
-    /// ${METHOD}: the S3 class, and by convention also the builder
-    /// (build_plotly), the init helper (plotly_init), the local
-    /// object (plotly_object) and the splice-region names
-    /// (optional-plotly, plotly-assembly)
-    method: &'static str,
-    /// ${PKG}: the package name in comments ({ggplot2}-object)
-    pkg: &'static str,
-    /// ${SUFFIX}: the chart-helper suffix (add_last_value_ly,
-    /// pattern_gg)
-    suffix: &'static str,
-}
-
-const PLOTLY: Backend = Backend {
-    method: "plotly",
-    pkg: "plotly",
-    suffix: "ly",
-};
-
-const GGPLOT: Backend = Backend {
-    method: "ggplot",
-    pkg: "ggplot2",
-    suffix: "gg",
-};
-
-/// Render a dual-backend chart template for one backend: keep
-/// '#plotly#'/'#ggplot#'-prefixed lines only for their backend
-/// (prefix stripped), then fill the backend placeholders
-fn render_backend(template: &str, backend: &Backend) -> String {
-    let own = format!("#{}#", backend.method);
-
-    let mut out = template
-        .lines()
-        .filter_map(|line| {
-            if let Some(rest) = line.strip_prefix(&own) {
-                Some(rest)
-            } else if line.starts_with("#plotly#") || line.starts_with("#ggplot#") {
-                None
-            } else {
-                Some(line)
-            }
-        })
-        .collect::<Vec<&str>>()
-        .join("\n");
-
-    if template.ends_with('\n') {
-        out.push('\n');
-    }
-
-    // a marker-shaped line ('#word#...') surviving the filter is a
-    // typo'd or unknown backend prefix; left alone it would ship as
-    // a plain R comment, silently disabling the line in both
-    // backends
-    for line in out.lines() {
-        if let Some(rest) = line.trim_start().strip_prefix('#') {
-            if let Some(end) = rest.find('#') {
-                if end > 0 && rest[..end].chars().all(|c| c.is_ascii_alphanumeric()) {
-                    panic!("unknown backend prefix in template line: {line}");
-                }
-            }
-        }
-    }
-
-    out.replace("${METHOD}", backend.method)
-        .replace("${PKG}", backend.pkg)
-        .replace("${SUFFIX}", backend.suffix)
 }
 
 /// Keep '#camel#'-prefixed lines (prefix stripped) only when the
@@ -165,22 +80,18 @@ fn render_prefixed(template: &str, prefix: &str, keep: bool) -> String {
 /// Render the R wrapper of an indicator from its family's main
 /// template plus the conditional methods:
 ///
-///   - candlestick patterns (CDL*): 'candlestick_template.R' with
-///     the chart methods from 'chart_candlestick_template.R'
+///   - candlestick patterns (CDL*): 'candlestick_template.R'
 ///   - moving averages (see MOVING_AVERAGES): the spec-mode
-///     'moving_average_template.R' (.numeric baked in) with the
-///     chart methods from 'chart_moving_average_template.R'.
+///     'moving_average_template.R' (.numeric baked in).
 ///     MAs order their formals (x, extra series, options, cols,
 ///     na.bridge, ...) — extra input series beyond the first
 ///     (VWMA: volume) are formals of every method, falling back
 ///     to their formula column when not explicitly passed
 ///   - rolling statistics (GroupId 'Statistic Functions'):
-///     'rolling_template.R', not plotable, .numeric baked in
+///     'rolling_template.R', .numeric baked in
 ///   - everything else: 'indicator_template.R'; univariate
 ///     indicators (a single input series) get the appended
-///     .numeric method, chartable indicators (see CHART_TYPES)
-///     the methods from 'chart_main_template.R' or
-///     'chart_subchart_template.R'
+///     .numeric method
 ///
 /// Multi-entry placeholders (ARGS, PARGS) carry their own trailing
 /// comma per entry so that indicators without optional inputs
@@ -319,18 +230,6 @@ pub fn render_indicator(f: &MetaData, t: &Templates) -> String {
         .collect::<Vec<String>>()
         .join(",\n\t\t\t\t");
 
-    // the arguments of the chart label(), each with a leading
-    // comma; MA types print by name: label("APO", fastPeriod,
-    // slowPeriod, mapMaType(maType))
-    let cargs = f
-        .optional_input
-        .iter()
-        .map(|a| match a.kind {
-            OptionalType::MAType => format!(", mapMaType({})", a.name),
-            _ => format!(", {}", a.name),
-        })
-        .collect::<String>();
-
     // the coerced optional inputs of the .Call() arguments
     let coercions: Vec<String> = f
         .optional_input
@@ -422,7 +321,7 @@ pub fn render_indicator(f: &MetaData, t: &Templates) -> String {
         .collect::<Vec<String>>()
         .join("\n\t\t\t");
 
-    // the default formula of the MA .default/chart methods: when
+    // the default formula of the MA .default method: when
     // every extra series is passed explicitly only the first
     // column is selected, otherwise the full formula feeds the
     // fallback
@@ -534,29 +433,13 @@ pub fn render_indicator(f: &MetaData, t: &Templates) -> String {
             .replace("${PSERIES}", &pseries)
             .replace("${SPEC_FIELDS}", &spec_fields)
             .replace("${MA_TYPE}", ma_index.unwrap_or("-1L"))
-            .replace("${CARGS}", &cargs)
-            .replace("${AGNOSTIC}", agnostic(f))
             .replace("${CONFIRMATION_CODES}", confirmation_codes)
     };
 
-    // both chart methods from one dual-backend template,
-    // .plotly before .ggplot, matching the existing wrappers
-    let chart = |template: &str| {
-        format!(
-            "{}\n{}",
-            fill(&render_backend(template, &PLOTLY)),
-            fill(&render_backend(template, &GGPLOT))
-        )
-    };
-
     let out = if is_candlestick(&f.indicator) {
-        format!("{}\n{}", fill(&t.candlestick), chart(&t.chart_candlestick))
+        fill(&t.candlestick)
     } else if is_ma {
-        format!(
-            "{}\n{}",
-            fill(&t.moving_average),
-            chart(&t.chart_moving_average)
-        )
+        fill(&t.moving_average)
     } else if f.family == "Statistic Functions" || f.family == "Math Operators" {
         fill(&t.rolling)
     } else {
@@ -567,14 +450,6 @@ pub fn render_indicator(f: &MetaData, t: &Templates) -> String {
         if f.input.len() == 1 {
             out.push('\n');
             out.push_str(&fill(&t.numeric));
-        }
-
-        if let Some(kind) = chart_type(&f.indicator) {
-            out.push('\n');
-            out.push_str(&chart(match kind {
-                ChartType::Main => &t.chart_main,
-                ChartType::Sub => &t.chart_subchart,
-            }));
         }
 
         out
@@ -697,42 +572,6 @@ next_function\n"
     }
 
     #[test]
-    fn renders_backend_variants() {
-        let template = "\
-${FUN}.${METHOD} <- function(x) {
-#plotly#\tassert_plotly_object(x)
-#ggplot#\tassert_ggplot2()
-\t## construct {${PKG}}-object
-\tadd_last_value_${SUFFIX}(x)
-}
-";
-
-        // each backend keeps its own conditional lines (prefix
-        // stripped) and fills the backend placeholders; the
-        // indicator placeholders are left for fill()
-        assert_eq!(
-            render_backend(template, &PLOTLY),
-            "\
-${FUN}.plotly <- function(x) {
-\tassert_plotly_object(x)
-\t## construct {plotly}-object
-\tadd_last_value_ly(x)
-}
-"
-        );
-        assert_eq!(
-            render_backend(template, &GGPLOT),
-            "\
-${FUN}.ggplot <- function(x) {
-\tassert_ggplot2()
-\t## construct {ggplot2}-object
-\tadd_last_value_gg(x)
-}
-"
-        );
-    }
-
-    #[test]
     fn preserves_protected_regions() {
         let rendered = "\
 head
@@ -740,9 +579,9 @@ head
 \tdefault docs
 \t## splice:documentation:end
 mid
-\t## splice:plotly-assembly:start
-\tdefault traces
-\t## splice:plotly-assembly:end
+\t## splice:call:start
+\tdefault call
+\t## splice:call:end
 tail
 ";
         let existing = "\
@@ -752,9 +591,9 @@ old head
 \tsecond line
 \t## splice:documentation:end
 old mid
-\t## splice:plotly-assembly:start
-\tcustom traces
-\t## splice:plotly-assembly:end
+\t## splice:call:start
+\tcustom call
+\t## splice:call:end
 old tail
 ";
 
@@ -770,9 +609,9 @@ head
 \tsecond line
 \t## splice:documentation:end
 mid
-\t## splice:plotly-assembly:start
-\tcustom traces
-\t## splice:plotly-assembly:end
+\t## splice:call:start
+\tcustom call
+\t## splice:call:end
 tail
 "
         );
@@ -791,7 +630,7 @@ tail
         assert!(
             preserved.contains("\t## splice:documentation:start\n\t## splice:documentation:end")
         );
-        assert!(preserved.contains("default traces"));
+        assert!(preserved.contains("default call"));
     }
 
     #[test]
@@ -837,27 +676,8 @@ tail
             "C_impl_ta_BBANDS_lookback,\n\t\tas.integer(timePeriod),\n\t\tas.double(deviationsUp),\n\t\tas.maType(maType)\n\t)"
         ));
 
-        // BBANDS is a Main chart indicator: the plotly and ggplot
-        // methods are rendered from the dual-backend template and
-        // draw onto the main chart state
-        assert!(rendered.contains("bollinger_bands.plotly <- function("));
-        assert!(rendered.contains("bollinger_bands.ggplot <- function("));
-        assert!(rendered.contains("## splice:optional-plotly:start"));
-        assert!(rendered.contains("## splice:ggplot-assembly:start"));
-        assert!(rendered.contains("state[[\"main\"]]"));
-
-        // the default chart name carries the full specification,
-        // MA types by name
-        assert!(
-            rendered
-                .contains("name <- label(\"BBANDS\", timePeriod, deviationsUp, mapMaType(maType))")
-        );
-        assert!(!rendered.contains("#plotly#"), "unstripped backend prefix");
-        assert!(!rendered.contains("#ggplot#"), "unstripped backend prefix");
-
         // CDL* renders from the candlestick template: normalized
-        // pattern codes, the named output column and the chart
-        // methods with pattern markers
+        // pattern codes and the named output column
         let rendered = render_indicator(&funcs[1], &templates);
 
         assert!(rendered.contains("doji <- function("));
@@ -867,15 +687,6 @@ tail
         assert!(rendered.contains("colnames(x) <- \"Doji\""));
         assert!(!rendered.contains(",,"));
         assert!(!rendered.contains("${"), "unreplaced placeholder");
-
-        // CDLDOJI carries no 'Pattern Bull Bear' output flag: its
-        // markers are neutral and labelled by the title
-        assert!(rendered.contains("doji.plotly <- function("));
-        assert!(rendered.contains("doji.ggplot <- function("));
-        assert!(rendered.contains("pattern_ly("));
-        assert!(rendered.contains("pattern_gg("));
-        assert!(rendered.contains("agnostic = TRUE"));
-        assert!(rendered.contains("pattern_name = label(\"Doji\"),"));
 
         // no 'Pattern Confirm' flag: the pattern codes
         // document no confirmation level
@@ -928,11 +739,6 @@ tail
                 "unreplaced placeholder in {}",
                 f.indicator
             );
-            assert!(
-                !rendered.contains("#plotly#") && !rendered.contains("#ggplot#"),
-                "unstripped backend prefix in {}",
-                f.indicator
-            );
         }
 
         let render = |abbreviation: &str| {
@@ -946,17 +752,13 @@ tail
         };
 
         // moving averages: spec-mode list with the TA_MAType
-        // index and the main-chart methods
+        // index
         let sma = render("SMA");
         assert!(sma.contains("simple_moving_average <- function("));
         assert!(sma.contains("maType = 0L"));
         assert!(
             sma.contains("timePeriod = if (missing(timePeriod)) 30L else as.integer(timePeriod)")
         );
-        assert!(sma.contains("legendgroup = \"MovingAverage\""));
-        assert!(sma.contains("label(\"SMA\", timePeriod)"));
-        assert!(sma.contains("simple_moving_average.plotly <- function("));
-        assert!(sma.contains("simple_moving_average.ggplot <- function("));
         assert!(sma.contains("simple_moving_average.numeric <- function("));
 
         // the MA formal ordering: x, extra series, options,
@@ -975,8 +777,6 @@ tail
         assert!(!vwma.contains("#spec#"), "unstripped spec prefix");
         assert!(sma.contains("class = \"maType\""));
         assert!(!sma.contains("#spec#"), "unstripped spec prefix");
-        assert!(vwma.contains("volume_weighted_moving_average.plotly <- function("));
-        assert!(vwma.contains("legendgroup = \"MovingAverage\""));
         assert!(
             vwma.contains("\tx,\n\tvolume,\n\ttimePeriod = 30,\n\tcols,\n\tna.bridge = FALSE,")
         );
@@ -1004,13 +804,6 @@ tail
         assert!(mama.contains(
             "constructed_series[[1]],\n\t\tas.double(fastLimit),\n\t\tas.double(slowLimit)"
         ));
-
-        // outputs besides the MA itself (MAMA: FAMA) are drawn
-        // dashed with their own specification label
-        assert!(mama.contains("c(\"MAMA\", \"idx\")"));
-        assert!(mama.contains("name = label(column, fastLimit, slowLimit),"));
-        assert!(mama.contains("line = list(dash = \"dash\"),"));
-        assert!(mama.contains("dash = TRUE"));
 
         // every optional input beyond timePeriod/penetration is
         // documented with type, description and default
@@ -1050,8 +843,7 @@ tail
             "C_impl_ta_MAVP_lookback,\n\t\tas.integer(minimumPeriod),\n\t\tas.integer(maximumPeriod),\n\t\tas.maType(maType)\n\t)"
         ));
 
-        // rolling statistics: protected .Call() region,
-        // no chart methods
+        // rolling statistics: protected .Call() region
         let stddev = render("STDDEV");
         assert!(stddev.contains("rolling_standard_deviation <- function("));
         assert!(
@@ -1064,8 +856,6 @@ tail
         assert!(stddev.contains("## splice:call:start"));
         assert!(stddev.contains("as.double(x),"));
         assert!(!stddev.contains("as.double(y)"));
-        assert!(!stddev.contains(".plotly"));
-        assert!(!stddev.contains(".ggplot"));
 
         // the bivariate rolling statistics (inReal0/inReal1) take
         // the pair x/y and pass both series to the C routine
@@ -1073,19 +863,6 @@ tail
         assert!(correl.contains("rolling_correlation <- function(\n\tx,\n\ty,"));
         assert!(correl.contains("as.double(x),\n\t\tas.double(y),\n\t\tas.integer(timePeriod)"));
         assert!(correl.contains("x = x,\n\t\ty = y,"));
-
-        // candlesticks: the agnostic flag comes from
-        // the 'Pattern Bull Bear' output flag
-        assert!(render("CDLDOJI").contains("agnostic = TRUE"));
-        assert!(render("CDLSPINNINGTOP").contains("agnostic = TRUE"));
-        assert!(render("CDLHAMMER").contains("agnostic = FALSE"));
-        assert!(render("CDLPIERCING").contains("agnostic = FALSE"));
-
-        // pattern markers carry their title and specification
-        assert!(
-            render("CDLMORNINGSTAR")
-                .contains("pattern_name = label(\"Morning Star\", penetration),")
-        );
 
         // the hikkake patterns document their +-200 confirmations
         let hikkake = render("CDLHIKKAKE");

@@ -7,7 +7,6 @@ output: github_document
 ```{r setup, include = FALSE}
 # set options
 Sys.setenv(OPENSSL_CONF = "/dev/null")
-options(talib.chart.modebar = FALSE)
 
 knitr::opts_knit$set(
 	base.dir = normalizePath("..")
@@ -60,21 +59,6 @@ All TA-Lib [candlestick patterns](https://serkor1.github.io/ta-lib-R/reference/i
 </td>
 </tr>
 
-```{=html}
-<tr>
-<th colspan="2" align="left" valign="middle">Interactive and Static Financial Charts</th>
-</tr>
-```
-
-<tr>
-<td colspan="2" valign="top">
-
-Turn any OHLC-V series into a candlestick chart, then layer indicators and detected patterns on top or in their own panels. The same code renders an interactive chart with [{plotly}](https://github.com/plotly/plotly.R) or a publication-ready one with [{ggplot2}](https://ggplot2.tidyverse.org/).
-For more details see the [charting documentation](https://serkor1.github.io/ta-lib-R/articles/chartingIndicators.html)
-
-
-</td>
-</tr>
 </table>
 
 ## Basic usage

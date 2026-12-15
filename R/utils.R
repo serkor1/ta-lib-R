@@ -66,29 +66,10 @@ assert_numeric <- function(x) {
 	)
 }
 
-## assert_plotly_object(x): assert that `x` is a <plotly> OBJECT.
-## Renamed from assert_plotly() for symmetry with assert_plotly_pkg()
-## (which checks that the plotly PACKAGE is installed).
-assert_plotly_object <- function(x) {
-	assert(
-		x = is.plotly(x),
-		call = sys.call(sys.parent()),
-		"Expected",
-		paste0("'", substitute(x), "'"),
-		"as <plotly>.",
-		"Got",
-		paste0(
-			"<",
-			class(x),
-			">."
-		)
-	)
-}
-
 ## assert_xts(): assert that the xts PACKAGE is installed, and load
 ## its namespace so the [.xts / index machinery is registered even in
 ## sessions that never attached xts (deserialized objects, LazyData
-## fixtures like GOOGL). Mirrors assert_plotly_pkg()/assert_ggplot2().
+## fixtures like GOOGL).
 assert_xts <- function() {
 	if (!requireNamespace("xts", quietly = TRUE)) {
 		stop(
@@ -139,99 +120,12 @@ assert_column_names <- function(formula, available_variables) {
 			}
 		)
 	}
-
-	## Non-syntactic names (containing spaces, hyphens, starting with a
-	## digit, etc.) survive as.name() but break downstream in ggplot2's
-	## aes() via the !!as.name() rewrite used by the .ggplot methods.
-	## Fail fast here with a clear message so the user isn't hunting
-	## through tidyeval stack traces.
-	syntactic <- make.names(passed_variables)
-	non_syntactic <- passed_variables[syntactic != passed_variables]
-	if (length(non_syntactic) > 0L) {
-		assert(
-			x = FALSE,
-			call = sys.call(sys.parent(n = 2)),
-			"Column names must be syntactically valid R names.",
-			paste0(
-				"Non-syntactic names detected: ",
-				paste0("'", non_syntactic, "'", collapse = ", "),
-				"."
-			),
-			paste0(
-				"Rename the offending columns (e.g. ",
-				"names(x)[names(x) == '",
-				non_syntactic[1L],
-				"'] <- '",
-				make.names(non_syntactic[1L]),
-				"') before calling this function."
-			)
-		)
-	}
-}
-
-## small base-R replacements - kept internal
-## to avoid Imports on utils/stats just for these
-.tail <- function(x, n = 1L) {
-	len <- length(x)
-	if (len == 0L) {
-		return(x)
-	}
-	x[seq.int(max(1L, len - n + 1L), len)]
-}
-
-.set_names <- function(x, nm) {
-	names(x) <- nm
-	x
-}
-
-## base::nullfile() exists only from R 4.0
-.nullfile <- function() {
-	if (.Platform$OS.type == "windows") "nul:" else "/dev/null"
 }
 
 ## class related utility
 ## functions
 is.formula <- function(x) {
 	inherits(x, "formula")
-}
-
-is.plotly <- function(x) {
-	inherits(x, "plotly")
-}
-
-is.ggplot <- function(x) {
-	inherits(x, "gg")
-}
-
-## extract input name
-input_name <- function(x) {
-	if (is.call(x) && as.character(x[[1L]]) %in% c("::", ":::")) {
-		x <- x[[3L]]
-	}
-	deparse(x)
-}
-
-## check for args
-has_arg <- function(name) {
-	## shamelessly stolen from
-	## {methods}
-	aname <- as.character(substitute(name))
-	fnames <- names(
-		formals(
-			sys.function(sys.parent())
-		)
-	)
-
-	if (is.na(match(aname, fnames))) {
-		if (is.na(match("...", fnames))) {
-			FALSE
-		} else {
-			dotsCall <- eval(quote(substitute(list(...))), sys.parent())
-			!is.na(match(aname, names(dotsCall)))
-		}
-	} else {
-		eval(substitute(!missing(name)), sys.frame(sys.parent()))
-	}
 }
 
 ## candle settings

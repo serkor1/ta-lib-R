@@ -57,37 +57,26 @@ codegen/
     c_header.rs           Mines TA_<NAME>() / TA_<NAME>_Lookback() prototypes
                           from ta_func.h and renders the X-macro lines
     metadata.rs           XML mining: parse_api() -> Vec<MetaData>
-    render.rs             The Templates struct, render_indicator(), the
-                          dual-backend chart rendering (render_backend)
+    render.rs             The Templates struct, render_indicator()
                           and preserve_regions() (splice)
     testthat.rs           testthat file generation
     tables.rs             The hand-maintained lookup tables: FUNCTION_NAMES
-                          (BBANDS -> bollinger_bands), CHART_TYPES (Main
-                          overlay vs Sub panel; absent = not chartable),
-                          MOVING_AVERAGES (TA_MAType index, SMA = 0L),
-                          agnostic() (fills ${AGNOSTIC} from the output
-                          flags) and EXCLUDED_INDICATORS / EXCLUDED_GROUPS
+                          (BBANDS -> bollinger_bands),
+                          MOVING_AVERAGES (TA_MAType index, SMA = 0L)
+                          and EXCLUDED_INDICATORS / EXCLUDED_GROUPS
   templates/
     indicator_template.R             Standard R wrapper (most indicators)
     numeric_template.R               Appended .numeric method (univariate)
     rolling_template.R               Rolling statistics (Statistic Functions,
-                                     .numeric baked in, not plotable)
+                                     .numeric baked in)
     moving_average_template.R        Moving averages (spec-mode,
                                      .numeric baked in)
     candlestick_template.R           Candlestick patterns
-    chart_main_template.R            Chart methods — main chart overlay
-    chart_subchart_template.R        Chart methods — own subchart panel
-    chart_moving_average_template.R  Chart methods — moving averages
-    chart_candlestick_template.R     Chart methods — candlestick markers
   parity/
     btc_to_csv.R, parity_gen.c, csv_to_rds.R, test_parity_template.R
                           Parity snapshots: R output vs raw TA-Lib C calls
                           (make parity-prepare; runs in make test / check)
 ```
-
-Each `chart_*_template.R` is **dual-backend**: one file describes both the
-`.plotly` and the `.ggplot` method and is rendered once per backend (see
-[Dual-backend chart templates](#dual-backend-chart-templates)).
 
 ## The metadata source
 
@@ -109,7 +98,7 @@ Each `chart_*_template.R` is **dual-backend**: one file describes both the
 
 - **Output flags** (`<Flag>` of every `<OutputArgument>`, e.g. `Pattern
   Bull Bear`, `Pattern Confirm`) are collected into `output_flags`; they
-  fill `${AGNOSTIC}` and `${CONFIRMATION_CODES}` of the candlesticks.
+  fill `${CONFIRMATION_CODES}` of the candlesticks.
 
 The output names are not mined from the XML: the C side gets them from the
 header prototypes (see [How C generation works](#how-c-generation-works)).
@@ -119,14 +108,14 @@ hand-rolled `tag_blocks()`/`tag_text()` mining instead of an XML library.
 
 ## How R wrapper generation works
 
-`render_indicator()` picks the templates per indicator:
+`render_indicator()` picks the template per indicator:
 
-| Condition                        | Main template               | Chart template                    |
-|----------------------------------|-----------------------------|-----------------------------------|
-| Abbreviation starts with `CDL`   | `candlestick_template.R`    | `chart_candlestick_template.R`    |
-| Listed in `MOVING_AVERAGES`      | `moving_average_template.R` | `chart_moving_average_template.R` |
-| GroupId `Statistic Functions`    | `rolling_template.R`        | — (not plotable)                  |
-| Otherwise                        | `indicator_template.R`      | `chart_main_template.R` or `chart_subchart_template.R` for indicators in `CHART_TYPES` |
+| Condition                        | Template                    |
+|----------------------------------|-----------------------------|
+| Abbreviation starts with `CDL`   | `candlestick_template.R`    |
+| Listed in `MOVING_AVERAGES`      | `moving_average_template.R` |
+| GroupId `Statistic Functions`    | `rolling_template.R`        |
+| Otherwise                        | `indicator_template.R`      |
 
 The standard path additionally appends `numeric_template.R` for univariate
 indicators (a single input series); moving averages and rolling statistics
@@ -139,37 +128,6 @@ which `air` does not reformat away; truly empty separator lines are kept.
 `main.rs` then applies **`preserve_regions()`** — splicing hand-edited
 content from the existing file on disk back into the fresh render (see
 [The splice mechanism](#the-splice-mechanism)).
-
-### Dual-backend chart templates
-
-Every chart method exists in a `.plotly` and a `.ggplot` variant that share
-almost all of their body. Each `chart_*_template.R` therefore describes
-both variants in one file; `render_backend()` renders it once per backend
-(`.plotly` first). Backend divergences are expressed two ways:
-
-- **Backend placeholders**, filled per render:
-
-  | Placeholder | plotly   | ggplot   | Used for                                          |
-  |-------------|----------|----------|---------------------------------------------------|
-  | `${METHOD}` | `plotly` | `ggplot` | S3 class, `build_*`/`*_init` helpers, `*_object` locals, splice-region names |
-  | `${PKG}`    | `plotly` | `ggplot2`| the package name in comments                      |
-  | `${SUFFIX}` | `ly`     | `gg`     | helper suffixes (`add_last_value_ly`, `pattern_gg`) |
-
-- **Conditional lines** for structurally different code: a line starting
-  with `#plotly#` or `#ggplot#` (column 0) is kept only when rendering
-  that backend, with the prefix stripped:
-
-  ```r
-  #plotly#	assert_plotly_object(x)
-  #ggplot#	assert_ggplot2()
-  ```
-
-  A marker-shaped line that survives filtering (a typo'd prefix, an
-  unknown backend name) makes the render panic instead of shipping as a
-  do-nothing R comment. Note the subchart template's optional-formals
-  splice region is itself backend-conditional (the two backends order
-  `title` and the region differently), so template lines placed inside
-  those markers must carry the backend prefix too.
 
 ### Template placeholders
 
@@ -190,8 +148,6 @@ both variants in one file; `render_backend()` renders it once per backend
 | `${C_SIGNATURE_LOOKBACK}` | Lookback `.Call()` args, **leading** comma per entry | `,\n as.integer(timePeriod)`          |
 | `${SPEC_FIELDS}`          | MA spec-mode list fields                           | `timePeriod = if (missing(timePeriod)) 5L else as.integer(timePeriod)` |
 | `${MA_TYPE}`              | TA_MAType index literal (MAs only)                 | `0L`                                    |
-| `${CARGS}`                | Bare formals for `label()`, leading comma per entry | `, timePeriod`                         |
-| `${AGNOSTIC}`             | Neutral pattern without a bull/bear call: `TRUE` unless an output carries the `Pattern Bull Bear` flag (candlesticks only) | `TRUE` / `FALSE`                        |
 | `${CONFIRMATION_CODES}`   | Roxygen line documenting the `+-200` confirmation codes for outputs flagged `Pattern Confirm` (HIKKAKE, HIKKAKEMOD); a bare `#'` otherwise (candlesticks only) | `#'`                                    |
 
 The comma conventions matter: `${ARGS}`/`${PARGS}` entries carry their own
@@ -215,16 +171,13 @@ the result:
 1. **`FUNCTION_NAMES`** — add the `("ABBREV", "snake_case_name")`
    pair. Unmapped abbreviations fall back to the abbreviation itself,
    which renders a degenerate `X <- X` alias line.
-2. **`CHART_TYPES`** — add `("ABBREV", ChartType::Main | Sub)` to give the
-   indicator `.plotly`/`.ggplot` methods (and chart-method unit tests).
-3. **`MOVING_AVERAGES`** — family classification for the dedicated
-   templates. Candlestick neutrality (`agnostic()`) is mined from the
-   XML output flags, not listed.
-4. **`EXCLUDED_INDICATORS` / `EXCLUDED_GROUPS`** — add the abbreviation
+2. **`MOVING_AVERAGES`** — family classification for the dedicated
+   templates.
+3. **`EXCLUDED_INDICATORS` / `EXCLUDED_GROUPS`** — add the abbreviation
    (or its GroupId) to skip generation entirely, in both C and R.
 
 After `make gen-code`, fill the protected regions of the generated file
-(documentation, chart assembly) — the content survives every regeneration.
+(documentation) — the content survives every regeneration.
 
 ## How C generation works
 
@@ -261,9 +214,7 @@ every run). What a file contains follows from the metadata:
   BETA/CORREL.
 - **Everything else**: alias equivalence, class preservation
   (matrix/data.frame), default formula, row names, and `na.bridge` length
-  checks; plus `.plotly`/`.ggplot` method tests for chartable indicators
-  (including candlesticks and moving averages, which are always
-  chartable) and a `.numeric` test for univariate indicators.
+  checks; plus a `.numeric` test for univariate indicators.
 
 ## The splice mechanism
 
@@ -287,10 +238,6 @@ Current labels:
 - `documentation` — custom roxygen2 documentation (indicator, MA, rolling)
 - `call` — the `.Call()` arguments of the rolling `.default` method
   (prefilled with the univariate default; BETA/CORREL hand-add their `y`)
-- `optional-plotly` / `optional-ggplot` — extra chart-only formals
-  (e.g. `lower_bound = 20,` in RSI)
-- `plotly-assembly` / `ggplot-assembly` — the per-indicator `name` /
-  `decorators` / `traces` (or `layers`) construction
 
 **Warning**: if a generation run produces a file without a region that
 previously existed, the spliced content is lost. There is no recovery
@@ -315,12 +262,9 @@ R↔C binding diverges from calling TA-Lib directly.
   attribute-free, so `tag_blocks()`/`tag_text()` string scanning is
   sufficient and keeps the crate dependency-free.
 - **The XML is the metadata**: there is no hand-maintained indicator list;
-  the lookup tables in `tables.rs` (names, chart types, classifications,
+  the lookup tables in `tables.rs` (names, classifications,
   exclusions) are small Rust consts layered on top of what the XML
   provides.
-- **One template per chart method, not per backend**: the `.plotly` and
-  `.ggplot` variants of a chart method live in one dual-backend template,
-  so a change to the shared body is made once instead of twice.
 - **X-macros over generated C**: one generated header (`src/TA-Lib.h`)
   expanded by hand-written macros replaces per-indicator `.c` files, so C
   binding logic lives in exactly one place (`src/wrapper.h`).
@@ -329,7 +273,7 @@ R↔C binding diverges from calling TA-Lib directly.
   the only whitespace the generator itself fixes is the blank-indentation
   lines air would leave behind.
 - **Generator is unit-tested**: `cargo test` covers the header and XML
-  mining, the dual-backend line filtering, every template family render
-  (including the full-API sweep asserting no unreplaced `${` placeholders
-  and no unstripped backend prefixes), region preservation, and test-file
+  mining, every template family render
+  (including the full-API sweep asserting no unreplaced `${` placeholders),
+  region preservation, and test-file
   rendering.
