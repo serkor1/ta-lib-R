@@ -20,7 +20,6 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="articles/candlestickPatterns.html">Candlestick Pattern Recognition</a></li>
-    <li><a class="dropdown-item" href="articles/chartingIndicators.html">Financial Charts</a></li>
     <li><a class="dropdown-item" href="articles/missingValues.html">Handling of missing values</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
@@ -105,22 +104,22 @@
 <code>"plotly"</code> (default) — interactive HTML via <a href="https://plotly-r.com" class="external-link">plotly</a> (Suggests)</li>
 <li>
 <code>"ggplot2"</code> — static output via <a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a> (Suggests)</li>
-</ul><p><code><a href="reference/chart.html">chart()</a></code> + <code><a href="reference/indicator.html">indicator()</a></code> share per-pipeline state stashed in the caller’s evaluation frame (key <code>.talib_chart_state</code>); <code>.chart_state()</code> in <code>R/zzz.R</code> walks the call stack via <code><a href="https://rdrr.io/r/base/sys.parent.html" class="external-link">sys.frame()</a></code> / <code><a href="https://rdrr.io/r/base/sys.parent.html" class="external-link">sys.nframe()</a></code> to retrieve it. This keeps parallel pipelines (Shiny, futures, nested function bodies) isolated without depending on those packages. <code><a href="reference/chart.html">chart()</a></code> and its <code><a href="reference/indicator.html">indicator()</a></code> calls must live in the <strong>same enclosing frame</strong>.</p>
+</ul><p><code>chart()</code> + <code>indicator()</code> share per-pipeline state stashed in the caller’s evaluation frame (key <code>.talib_chart_state</code>); <code>.chart_state()</code> in <code>R/zzz.R</code> walks the call stack via <code><a href="https://rdrr.io/r/base/sys.parent.html" class="external-link">sys.frame()</a></code> / <code><a href="https://rdrr.io/r/base/sys.parent.html" class="external-link">sys.nframe()</a></code> to retrieve it. This keeps parallel pipelines (Shiny, futures, nested function bodies) isolated without depending on those packages. <code>chart()</code> and its <code>indicator()</code> calls must live in the <strong>same enclosing frame</strong>.</p>
 </div>
 <div class="section level3">
 <h3 id="key-non-generated-files">Key Non-Generated Files<a class="anchor" aria-label="anchor" href="#key-non-generated-files"></a></h3>
 <ul><li>
-<code>R/chart.R</code> — <code><a href="reference/chart.html">chart()</a></code> entry point and plotly candlestick backend</li>
+<code>R/chart.R</code> — <code>chart()</code> entry point and plotly candlestick backend</li>
 <li>
 <code>R/chart_ggplot.R</code> — ggplot2 candlestick backend, theme, axis scales</li>
 <li>
-<code>R/chart_indicator.R</code> — <code><a href="reference/indicator.html">indicator()</a></code> single/multi dispatch, panel assembly, print methods</li>
+<code>R/chart_indicator.R</code> — <code>indicator()</code> single/multi dispatch, panel assembly, print methods</li>
 <li>
 <code>R/chart_build.R</code> — shared <code>build_plotly()</code> / <code>build_ggplot()</code> used by generated wrappers</li>
 <li>
 <code>R/chart_elements.R</code>, <code>R/chart_layout.R</code>, <code>R/chart_pattern.R</code> — annotations, plotly layout decorators, candlestick pattern markers</li>
 <li>
-<code>R/chart_theme.R</code> — theme registry and <code><a href="reference/set_theme.html">set_theme()</a></code>
+<code>R/chart_theme.R</code> — theme registry and <code>set_theme()</code>
 </li>
 <li>
 <code>R/zzz.R</code> — <code>.onLoad</code>/<code>.onAttach</code> hooks, per-pipeline state helpers, package-level <code>.chart_variables</code> theme env</li>

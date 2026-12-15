@@ -93,34 +93,26 @@ Two rendering backends are selected via
 - `"ggplot2"` — static output via
   [ggplot2](https://ggplot2.tidyverse.org) (Suggests)
 
-[`chart()`](https://serkor1.github.io/ta-lib-R/reference/chart.md) +
-[`indicator()`](https://serkor1.github.io/ta-lib-R/reference/indicator.md)
-share per-pipeline state stashed in the caller’s evaluation frame (key
-`.talib_chart_state`); `.chart_state()` in `R/zzz.R` walks the call
-stack via [`sys.frame()`](https://rdrr.io/r/base/sys.parent.html) /
+`chart()` + `indicator()` share per-pipeline state stashed in the
+caller’s evaluation frame (key `.talib_chart_state`); `.chart_state()`
+in `R/zzz.R` walks the call stack via
+[`sys.frame()`](https://rdrr.io/r/base/sys.parent.html) /
 [`sys.nframe()`](https://rdrr.io/r/base/sys.parent.html) to retrieve it.
 This keeps parallel pipelines (Shiny, futures, nested function bodies)
-isolated without depending on those packages.
-[`chart()`](https://serkor1.github.io/ta-lib-R/reference/chart.md) and
-its
-[`indicator()`](https://serkor1.github.io/ta-lib-R/reference/indicator.md)
-calls must live in the **same enclosing frame**.
+isolated without depending on those packages. `chart()` and its
+`indicator()` calls must live in the **same enclosing frame**.
 
 ### Key Non-Generated Files
 
-- `R/chart.R` —
-  [`chart()`](https://serkor1.github.io/ta-lib-R/reference/chart.md)
-  entry point and plotly candlestick backend
+- `R/chart.R` — `chart()` entry point and plotly candlestick backend
 - `R/chart_ggplot.R` — ggplot2 candlestick backend, theme, axis scales
-- `R/chart_indicator.R` —
-  [`indicator()`](https://serkor1.github.io/ta-lib-R/reference/indicator.md)
-  single/multi dispatch, panel assembly, print methods
+- `R/chart_indicator.R` — `indicator()` single/multi dispatch, panel
+  assembly, print methods
 - `R/chart_build.R` — shared `build_plotly()` / `build_ggplot()` used by
   generated wrappers
 - `R/chart_elements.R`, `R/chart_layout.R`, `R/chart_pattern.R` —
   annotations, plotly layout decorators, candlestick pattern markers
-- `R/chart_theme.R` — theme registry and
-  [`set_theme()`](https://serkor1.github.io/ta-lib-R/reference/set_theme.md)
+- `R/chart_theme.R` — theme registry and `set_theme()`
 - `R/zzz.R` — `.onLoad`/`.onAttach` hooks, per-pipeline state helpers,
   package-level `.chart_variables` theme env
 - `R/series.R` — Formula-based column selection logic (`series()` S3

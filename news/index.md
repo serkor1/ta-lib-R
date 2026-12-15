@@ -588,8 +588,6 @@ CRAN release: 2026-04-21
 - Initial CRAN submission.
 - Wraps the TA-Lib C library, providing 67 technical indicators and 61
   candlestick pattern detectors.
-- Composable charting via
-  [`chart()`](https://serkor1.github.io/ta-lib-R/reference/chart.md) and
-  [`indicator()`](https://serkor1.github.io/ta-lib-R/reference/indicator.md),
-  with both `plotly` (interactive) and `ggplot2` (static) backends.
+- Composable charting via `chart()` and `indicator()`, with both
+  `plotly` (interactive) and `ggplot2` (static) backends.
 - Built-in OHLCV datasets: `BTC`, `ATOM`, `NVDA`, `SPY`.

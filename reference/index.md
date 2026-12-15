@@ -437,15 +437,6 @@ Build interactive candlestick and OHLC charts with plotly. Layer
 technical indicators directly onto charts using the S3 plotly method
 dispatch.
 
-- [`chart()`](https://serkor1.github.io/ta-lib-R/reference/chart.md) :
-  Create an OHLC Chart
-- [`chart_themes`](https://serkor1.github.io/ta-lib-R/reference/chart_themes.md)
-  : Chart Themes
-- [`indicator()`](https://serkor1.github.io/ta-lib-R/reference/indicator.md)
-  : Add Technical Indicators to a Chart
-- [`set_theme()`](https://serkor1.github.io/ta-lib-R/reference/set_theme.md)
-  : Set or List Chart Themes
-
 ## Rolling Statistics
 
 Compute rolling (moving-window) descriptive statistics over price or

@@ -12,8 +12,6 @@ tools and language bindings across the industry.
 | Technical Analysis Indicators | Candlestick Pattern Recognition |
 |----|----|
 | Over 140 indicators covering momentum, trend, volatility, volume and cycle analysis: ADX, MACD, RSI, Stochastic, Bollinger Bands and [more](https://serkor1.github.io/ta-lib-R/reference/index.html). Each one is computed by TA-Lib, the C library the industry has used as its reference since 2001. | All TA-Lib [candlestick patterns](https://serkor1.github.io/ta-lib-R/reference/index.html#candlestick-patterns), from Doji and Hammer to Engulfing and Morning Star. Each one scans an OHLC series and flags every bar where the pattern occurs as bullish or bearish, through the same interface as the indicators. |
-| Interactive and Static Financial Charts |  |
-| Turn any OHLC-V series into a candlestick chart, then layer indicators and detected patterns on top or in their own panels. The same code renders an interactive chart with [{plotly}](https://github.com/plotly/plotly.R) or a publication-ready one with [{ggplot2}](https://ggplot2.tidyverse.org/). For more details see the [charting documentation](https://serkor1.github.io/ta-lib-R/articles/chartingIndicators.html) |  |
 
 ## Basic usage
 
@@ -505,15 +503,6 @@ Build interactive candlestick and OHLC charts with plotly. Layer
 technical indicators directly onto charts using the S3 plotly method
 dispatch.
 
-- [`chart()`](https://serkor1.github.io/ta-lib-R/reference/chart.md) :
-  Create an OHLC Chart
-- [`chart_themes`](https://serkor1.github.io/ta-lib-R/reference/chart_themes.md)
-  : Chart Themes
-- [`indicator()`](https://serkor1.github.io/ta-lib-R/reference/indicator.md)
-  : Add Technical Indicators to a Chart
-- [`set_theme()`](https://serkor1.github.io/ta-lib-R/reference/set_theme.md)
-  : Set or List Chart Themes
-
 ## Rolling Statistics
 
 Compute rolling (moving-window) descriptive statistics over price or
@@ -610,8 +599,6 @@ daily price data for BTC, SPY, NVDA, and ATOM.
 
 - [Candlestick Pattern
   Recognition](https://serkor1.github.io/ta-lib-R/articles/candlestickPatterns.md):
-- [Financial
-  Charts](https://serkor1.github.io/ta-lib-R/articles/chartingIndicators.md):
 - [Handling of missing
   values](https://serkor1.github.io/ta-lib-R/articles/missingValues.md):
 - [{talib}: The Technical Analysis Library for

@@ -175,13 +175,6 @@ uniform across multivariate/univariate input and output.
 > [`vignette("candlestickPatterns", package = "talib")`](https://serkor1.github.io/ta-lib-R/articles/candlestickPatterns.md)
 > for more details on how to use candlesticks.
 
-All indicators have a [{plotly}](https://github.com/plotly/plotly.R)-
-and [{ggplot2}](https://github.com/tidyverse/ggplot2)-method for
-high-level charting routines. These methods are explored in depth in a
-separate vignette. See
-[`vignette("chartingIndicators", package = "talib")`](https://serkor1.github.io/ta-lib-R/articles/chartingIndicators.md)
-for more details.
-
 ## Disclaimer
 
 The `cols` argument takes a \<formula\> of column names present in the
