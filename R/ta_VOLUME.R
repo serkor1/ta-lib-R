@@ -157,6 +157,22 @@ trading_volume.xts <- function(
 	)
 }
 
+#' @usage NULL
+VOLUME_lookback <- tradingVolume_lookback <- trading_volume_lookback <- function(
+	x,
+	cols,
+	maType = list(SMA(timePeriod = 20)),
+	na.bridge = FALSE,
+	...
+) {
+	.Call(
+		C_impl_ta_VOLUME_lookback,
+		lapply(
+			maType,
+			as.maSpec
+		)
+	)
+}
 
 #' @usage NULL
 #' @aliases trading_volume
