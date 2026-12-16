@@ -19,7 +19,7 @@
 //! hand-rolled tag_blocks()/tag_text() mining below is sufficient
 //! and keeps the crate dependency-free.
 
-use crate::tables::{EXCLUDED_GROUPS, is_excluded};
+use crate::tables::{EXCLUDED_GROUPS, is_excluded, normalized_ma_type};
 
 /// A <FinancialFunction> reduced to what the R generation needs
 #[derive(Debug, Default, PartialEq)]
@@ -207,7 +207,18 @@ pub fn parse_api(xml: &str) -> Vec<MetaData> {
 
                 let (kind, default) = match tag_text(arg, "Type").expect("optional Type") {
                     "Integer" => (OptionalType::Integer, default.to_string()),
-                    "MA Type" => (OptionalType::MAType, default.to_string()),
+                    // the XML carries the TA_MAType value of TA-Lib;
+                    // the wrapper works with the normalized codes
+                    // (see MOVING_AVERAGES)
+                    "MA Type" => (
+                        OptionalType::MAType,
+                        default
+                            .parse()
+                            .ok()
+                            .and_then(normalized_ma_type)
+                            .unwrap_or_else(|| panic!("no moving average for TA_MAType {default}"))
+                            .to_string(),
+                    ),
                     "Double" => (
                         OptionalType::Double,
                         format!("{}", default.parse::<f64>().expect("double default")),

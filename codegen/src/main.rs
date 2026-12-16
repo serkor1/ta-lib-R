@@ -3,12 +3,15 @@
 //! One `cargo run` regenerates everything the codegen owns:
 //!
 //!   1. `src/TA-Lib.h` — the C X-macro lines (see c_header.rs)
-//!   2. `R/ta_<ALIAS>.R` — the R wrappers (see render.rs), with
+//!   2. `src/MAType.h` and `R/MAType.R` — the normalized Moving
+//!      Average codes and their TA_MAType mapping (see matype.rs)
+//!   3. `R/ta_<ALIAS>.R` — the R wrappers (see render.rs), with
 //!      hand-edited splice regions of the existing files preserved
-//!   3. `tests/testthat/test-ta_<ALIAS>.R` — the unit tests
+//!   4. `tests/testthat/test-ta_<ALIAS>.R` — the unit tests
 //!      (see testthat.rs), overwritten on every run
 
 mod c_header;
+mod matype;
 mod metadata;
 mod render;
 mod tables;
@@ -34,7 +37,11 @@ fn main() {
     fs::write("src/TA-Lib.h", c_header::render_header(&names, &header))
         .expect("write src/TA-Lib.h");
 
+    fs::write("src/MAType.h", matype::render_header()).expect("write src/MAType.h");
+
     let templates = render::Templates::load("codegen/templates");
+
+    fs::write("R/MAType.R", matype::render_r(&templates.matype)).expect("write R/MAType.R");
 
     for f in metadata::parse_api(&xml) {
         let path = format!("R/ta_{}.R", f.indicator);

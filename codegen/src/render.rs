@@ -24,6 +24,7 @@ pub struct Templates {
     pub rolling: String,
     pub moving_average: String,
     pub candlestick: String,
+    pub matype: String,
 }
 
 impl Templates {
@@ -39,6 +40,7 @@ impl Templates {
             rolling: read("rolling_template.R"),
             moving_average: read("moving_average_template.R"),
             candlestick: read("candlestick_template.R"),
+            matype: read("matype_template.R"),
         }
     }
 }
@@ -100,7 +102,7 @@ pub fn render_indicator(f: &MetaData, t: &Templates) -> String {
     // the R function name, e.g. BBANDS -> bollinger_bands
     let fun = function_name(&f.indicator);
 
-    // the TA_MAType index literal, Some for the nine
+    // the normalized MAType code, Some for the
     // moving averages rendered in spec-mode
     let ma_index = ma_type(&f.indicator);
 
@@ -154,14 +156,18 @@ pub fn render_indicator(f: &MetaData, t: &Templates) -> String {
             .filter(|a| a.name != "timePeriod" && a.name != "penetration")
             .map(|a| match a.kind {
                 OptionalType::MAType => {
-                    let default_ma = MOVING_AVERAGES
-                        .iter()
-                        .find(|(_, index)| index.trim_end_matches('L') == a.default)
+                    // the default is a normalized code,
+                    // ie. a position in MOVING_AVERAGES
+                    let default_ma = a
+                        .default
+                        .parse::<usize>()
+                        .ok()
+                        .and_then(|index| MOVING_AVERAGES.get(index))
                         .map(|(ma, _)| *ma)
-                        .unwrap_or_else(|| panic!("no moving average for TA_MAType {}", a.default));
+                        .unwrap_or_else(|| panic!("no moving average for code {}", a.default));
 
                     format!(
-                        "#' @param {} ([integer]). {}. Defaults to `{}` ([{}]). Can also be passed as talib::{}.",
+                        "#' @param {} ([integer]). {}. Defaults to `{}` ([{}]). Can also be passed as talib::{}. See [maType] for the available codes.",
                         a.name, a.description, a.default, default_ma, default_ma
                     )
                 }
@@ -432,7 +438,10 @@ pub fn render_indicator(f: &MetaData, t: &Templates) -> String {
             .replace("${SERIES_GUARD}", &series_guard)
             .replace("${PSERIES}", &pseries)
             .replace("${SPEC_FIELDS}", &spec_fields)
-            .replace("${MA_TYPE}", ma_index.unwrap_or("-1L"))
+            .replace(
+                "${MA_TYPE}",
+                &ma_index.map_or("-1L".to_string(), |index| format!("{index}L")),
+            )
             .replace("${CONFIRMATION_CODES}", confirmation_codes)
     };
 
@@ -661,7 +670,7 @@ tail
         // MAType formals carry the TA_MAType legend with the
         // default's moving average spelled out inline
         assert!(rendered.contains(
-            "#' @param maType ([integer]). Type of Moving Average. Defaults to `0` ([SMA]). Can also be passed as talib::SMA."
+            "#' @param maType ([integer]). Type of Moving Average. Defaults to `0` ([SMA]). Can also be passed as talib::SMA. See [maType] for the available codes."
         ));
 
         // univariate: the numeric method is appended

@@ -274,15 +274,12 @@ pub fn camel_case_name(abbreviation: &str) -> String {
     camel_case(function_name(abbreviation))
 }
 
-/// The TA-Lib moving averages and their TA_MAType index,
-/// rendered via 'codegen/templates/moving_average_template.R'.
-/// The index fills ${MA_TYPE} in the spec-mode list returned
-/// when the MA is called without 'x' (used by e.g. stochastic()
-/// to construct its smoothing lines)
-/// 
+/// The TA-Lib moving averages and their TA_MAType value in
+/// TA-Lib, rendered via 'codegen/templates/moving_average_template.R'.
+///
 /// The supported moving averages from
 /// TA-Lib are as follows (v0.8.5):
-/// 
+///
 /// typedef enum {
 ///     TA_MAType_SMA      =  0,
 ///     TA_MAType_EMA      =  1,
@@ -302,34 +299,47 @@ pub fn camel_case_name(abbreviation: &str) -> String {
 ///     TA_MAType_ALMA     = 15,
 ///     TA_MAType_SSF      = 16
 /// } TA_MAType;
-/// 
+///
+/// The wrapper does not expose the TA-Lib values: DISABLED and
+/// DEFAULT are not supported, and leave a gap in the numbering.
+/// The *position* in this table is the normalized code the R
+/// side works with (0:(N_MA - 1), SMA = 0, ..., SSF = 14); it
+/// fills ${MA_TYPE} in the spec-mode list returned when the MA
+/// is called without 'x', and the defaults of the MAType formals.
+/// The generated 'src/MAType.h' maps the normalized code back
+/// to its TA_MAType on the C side, and the generated
+/// 'R/MAType.R' documents the codes (see matype.rs).
+///
+/// The TA-Lib value is only used to translate the MAType
+/// defaults of 'ta_func_api.xml' into normalized codes.
+///
 /// All other MAType are not supported
 /// downstream; ie. the underlying source function
 /// do not accept it in the functions.
 #[rustfmt::skip]
-pub const MOVING_AVERAGES: &[(&str, &str)] = &[
+pub const MOVING_AVERAGES: &[(&str, u32)] = &[
     // supported MATypes
-    ("SMA",     "0L"),
-    ("EMA",     "1L"),
-    ("WMA",     "2L"),
-    ("DEMA",    "3L"),
-    ("TEMA",    "4L"),
-    ("TRIMA",   "5L"),
-    ("KAMA",    "6L"),
-    ("MAMA",    "7L"),
-    ("T3",      "8L"),
-    ("HMA",     "9L"),
+    ("SMA",     0),
+    ("EMA",     1),
+    ("WMA",     2),
+    ("DEMA",    3),
+    ("TEMA",    4),
+    ("TRIMA",   5),
+    ("KAMA",    6),
+    ("MAMA",    7),
+    ("T3",      8),
+    ("HMA",     9),
     // NOTE:
-    //     TA_MAType_DISABLED 10L
-    //     TA_MAType_DEFAULT  11L
+    //     TA_MAType_DISABLED 10
+    //     TA_MAType_DEFAULT  11
     //
     // Is defined in upstream with version
     // 0.8.3
-    ("ZLEMA",   "12L"),
-    ("RMA",     "13L"),
-    ("VIDYA",   "14L"),
-    ("ALMA",    "15L"),
-    ("SSF",     "16L"),
+    ("ZLEMA",   12),
+    ("RMA",     13),
+    ("VIDYA",   14),
+    ("ALMA",    15),
+    ("SSF",     16),
 ];
 
 /// Moving averages that are not a TA_MAType.
@@ -341,13 +351,22 @@ pub const MOVING_AVERAGES: &[(&str, &str)] = &[
 /// MAType argument have no input for.
 pub const UNTYPED_MOVING_AVERAGES: &[&str] = &["VWMA"];
 
-/// The TA_MAType index literal of a moving average;
-/// None for everything that is not a moving average
-pub fn ma_type(indicator: &str) -> Option<&'static str> {
+/// The normalized code of a moving average, ie. its position
+/// in MOVING_AVERAGES; None for everything that is not a
+/// moving average with a TA_MAType
+pub fn ma_type(indicator: &str) -> Option<usize> {
     MOVING_AVERAGES
         .iter()
-        .find(|(abbreviation, _)| *abbreviation == indicator)
-        .map(|(_, index)| *index)
+        .position(|(abbreviation, _)| *abbreviation == indicator)
+}
+
+/// The normalized code of a TA_MAType value in TA-Lib,
+/// e.g. 13 (TA_MAType_RMA) -> 11; None for the values that
+/// are not supported (DISABLED, DEFAULT) or unknown
+pub fn normalized_ma_type(talib: u32) -> Option<usize> {
+    MOVING_AVERAGES
+        .iter()
+        .position(|(_, value)| *value == talib)
 }
 
 /// Returns true if the indicator is rendered as a
@@ -433,6 +452,54 @@ mod tests {
         assert_eq!(camel_case_name("RSI"), "relativeStrengthIndex");
         assert_eq!(camel_case_name("CDLRISEFALL3METHODS"), "riseFall3Methods");
         assert_eq!(camel_case_name("T3"), "t3ExponentialMovingAverage");
+    }
+
+    #[test]
+    fn normalizes_ma_types() {
+        // the normalized codes are gapless positions
+        assert_eq!(ma_type("SMA"), Some(0));
+        assert_eq!(ma_type("HMA"), Some(9));
+        assert_eq!(ma_type("ZLEMA"), Some(10));
+        assert_eq!(ma_type("SSF"), Some(MOVING_AVERAGES.len() - 1));
+        assert_eq!(ma_type("VWMA"), None);
+
+        // TA-Lib values translate to their normalized code;
+        // DISABLED (10) and DEFAULT (11) are not supported
+        assert_eq!(normalized_ma_type(9), Some(9));
+        assert_eq!(normalized_ma_type(10), None);
+        assert_eq!(normalized_ma_type(11), None);
+        assert_eq!(normalized_ma_type(13), Some(11));
+        assert_eq!(normalized_ma_type(16), Some(14));
+    }
+
+    #[test]
+    fn moving_averages_match_ta_defs() {
+        // every TA_MAType of the bundled TA-Lib, except DISABLED
+        // and DEFAULT, is listed with its value and in order
+        let defs = std::fs::read_to_string(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../src/ta-lib/include/ta_defs.h"
+        ))
+        .expect("read ta_defs.h");
+
+        let mined: Vec<(String, u32)> = defs
+            .lines()
+            .filter_map(|line| {
+                let (name, value) = line.trim().strip_prefix("TA_MAType_")?.split_once('=')?;
+                Some((
+                    name.trim().to_string(),
+                    value.trim().trim_end_matches(',').parse().ok()?,
+                ))
+            })
+            .filter(|(name, _)| name != "DISABLED" && name != "DEFAULT")
+            .collect();
+
+        let listed: Vec<(String, u32)> = MOVING_AVERAGES
+            .iter()
+            .map(|(name, value)| (name.to_string(), *value))
+            .collect();
+
+        assert_eq!(mined, listed);
     }
 
     #[test]
