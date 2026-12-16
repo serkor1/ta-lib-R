@@ -30,6 +30,10 @@ talib::lookback(
 )
 
 }
+\seealso{
+Other Utility:
+\code{\link{maType}}
+}
 \author{
 Serkan Korkmaz
 }

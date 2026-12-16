@@ -28,7 +28,7 @@ stochastic_relative_strength_index(
 
 \item{fastDPeriod}{(\link{integer}). Smoothing for making the Fast-D line. Usually set to 3. Defaults to \code{3}.}
 
-\item{fastDMa}{(\link{integer}). Type of Moving Average for Fast-D. Defaults to \code{0} (\link{SMA}). Can also be passed as talib::SMA.}
+\item{fastDMa}{(\link{integer}). Type of Moving Average for Fast-D. Defaults to \code{0} (\link{SMA}). Can also be passed as talib::SMA. See \link{maType} for the available codes.}
 
 \item{na.bridge}{(\link{logical}). A \link{logical} of \link{length} 1. \link{FALSE} by
 default. If \link{TRUE} \code{NA}-values are ignored.

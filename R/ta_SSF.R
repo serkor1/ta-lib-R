@@ -45,7 +45,7 @@ ehlers_supersmoother_filter <- function(
 				} else {
 					as.integer(timePeriod)
 				},
-				maType = 16L
+				maType = 14L
 			),
 			class = "maType"
 		)

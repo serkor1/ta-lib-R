@@ -11,9 +11,9 @@ kdj_stochastic(
   cols,
   fastKPeriod = 9,
   slowKPeriod = 3,
-  slowKMa = 13,
+  slowKMa = 11,
   slowDPeriod = 3,
-  slowDMa = 13,
+  slowDMa = 11,
   na.bridge = FALSE,
   ...
 )
@@ -27,11 +27,11 @@ kdj_stochastic(
 
 \item{slowKPeriod}{(\link{integer}). Smoothing for making the Slow-K line. Usually set to 3. Defaults to \code{3}.}
 
-\item{slowKMa}{(\link{integer}). Type of Moving Average for Slow-K. Defaults to \code{13} (\link{RMA}). Can also be passed as talib::RMA.}
+\item{slowKMa}{(\link{integer}). Type of Moving Average for Slow-K. Defaults to \code{11} (\link{RMA}). Can also be passed as talib::RMA. See \link{maType} for the available codes.}
 
 \item{slowDPeriod}{(\link{integer}). Smoothing for making the Slow-D line. Defaults to \code{3}.}
 
-\item{slowDMa}{(\link{integer}). Type of Moving Average for Slow-D. Defaults to \code{13} (\link{RMA}). Can also be passed as talib::RMA.}
+\item{slowDMa}{(\link{integer}). Type of Moving Average for Slow-D. Defaults to \code{11} (\link{RMA}). Can also be passed as talib::RMA. See \link{maType} for the available codes.}
 
 \item{na.bridge}{(\link{logical}). A \link{logical} of \link{length} 1. \link{FALSE} by
 default. If \link{TRUE} \code{NA}-values are ignored.

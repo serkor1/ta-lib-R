@@ -28,7 +28,7 @@ bollinger_bandwidth(
 
 \item{deviationsDown}{(\link{double}). Deviation multiplier for lower band. Defaults to \code{2}.}
 
-\item{maType}{(\link{integer}). Type of Moving Average. Defaults to \code{0} (\link{SMA}). Can also be passed as talib::SMA.}
+\item{maType}{(\link{integer}). Type of Moving Average. Defaults to \code{0} (\link{SMA}). Can also be passed as talib::SMA. See \link{maType} for the available codes.}
 
 \item{na.bridge}{(\link{logical}). A \link{logical} of \link{length} 1. \link{FALSE} by
 default. If \link{TRUE} \code{NA}-values are ignored.

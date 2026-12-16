@@ -28,7 +28,7 @@ moving_average_envelope(
 
 \item{percentDown}{(\link{double}). Percent of the moving average subtracted to form the lower band. Defaults to \code{10}.}
 
-\item{maType}{(\link{integer}). Type of Moving Average. Defaults to \code{0} (\link{SMA}). Can also be passed as talib::SMA.}
+\item{maType}{(\link{integer}). Type of Moving Average. Defaults to \code{0} (\link{SMA}). Can also be passed as talib::SMA. See \link{maType} for the available codes.}
 
 \item{na.bridge}{(\link{logical}). A \link{logical} of \link{length} 1. \link{FALSE} by
 default. If \link{TRUE} \code{NA}-values are ignored.

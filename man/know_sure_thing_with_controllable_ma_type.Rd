@@ -47,9 +47,9 @@ know_sure_thing_with_controllable_ma_type(
 
 \item{signalPeriod}{(\link{integer}). Smoothing period of the signal line. Defaults to \code{9}.}
 
-\item{rocMa}{(\link{integer}). Type of Moving Average smoothing the four legs. Defaults to \code{0} (\link{SMA}). Can also be passed as talib::SMA.}
+\item{rocMa}{(\link{integer}). Type of Moving Average smoothing the four legs. Defaults to \code{0} (\link{SMA}). Can also be passed as talib::SMA. See \link{maType} for the available codes.}
 
-\item{signalMa}{(\link{integer}). Type of Moving Average for signal line. Defaults to \code{0} (\link{SMA}). Can also be passed as talib::SMA.}
+\item{signalMa}{(\link{integer}). Type of Moving Average for signal line. Defaults to \code{0} (\link{SMA}). Can also be passed as talib::SMA. See \link{maType} for the available codes.}
 
 \item{na.bridge}{(\link{logical}). A \link{logical} of \link{length} 1. \link{FALSE} by
 default. If \link{TRUE} \code{NA}-values are ignored.

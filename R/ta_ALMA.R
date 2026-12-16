@@ -50,7 +50,7 @@ arnaud_legoux_moving_average <- function(
 				},
 				sigma = if (missing(sigma)) 6 else as.double(sigma),
 				offset = if (missing(offset)) 0.85 else as.double(offset),
-				maType = 15L
+				maType = 13L
 			),
 			class = "maType"
 		)

@@ -25,7 +25,7 @@ percentage_volume_oscillator(
 
 \item{slowPeriod}{(\link{integer}). Period of the slow MA. Defaults to \code{26}.}
 
-\item{maType}{(\link{integer}). Type of Moving Average. Defaults to \code{1} (\link{EMA}). Can also be passed as talib::EMA.}
+\item{maType}{(\link{integer}). Type of Moving Average. Defaults to \code{1} (\link{EMA}). Can also be passed as talib::EMA. See \link{maType} for the available codes.}
 
 \item{na.bridge}{(\link{logical}). A \link{logical} of \link{length} 1. \link{FALSE} by
 default. If \link{TRUE} \code{NA}-values are ignored.

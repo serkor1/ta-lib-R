@@ -20,7 +20,7 @@
 #' @template description
 #' @param percentUp ([double]). Percent of the moving average added to form the upper band. Defaults to `10`.
 #' @param percentDown ([double]). Percent of the moving average subtracted to form the lower band. Defaults to `10`.
-#' @param maType ([integer]). Type of Moving Average. Defaults to `0` ([SMA]). Can also be passed as talib::SMA.
+#' @param maType ([integer]). Type of Moving Average. Defaults to `0` ([SMA]). Can also be passed as talib::SMA. See [maType] for the available codes.
 #' @template returns
 moving_average_envelope <- function(
 	x,

@@ -27,8 +27,8 @@
 #' @param ma3Period ([integer]). Smoothing period of leg 3. Defaults to `10`.
 #' @param ma4Period ([integer]). Smoothing period of leg 4. Defaults to `15`.
 #' @param signalPeriod ([integer]). Smoothing period of the signal line. Defaults to `9`.
-#' @param rocMa ([integer]). Type of Moving Average smoothing the four legs. Defaults to `0` ([SMA]). Can also be passed as talib::SMA.
-#' @param signalMa ([integer]). Type of Moving Average for signal line. Defaults to `0` ([SMA]). Can also be passed as talib::SMA.
+#' @param rocMa ([integer]). Type of Moving Average smoothing the four legs. Defaults to `0` ([SMA]). Can also be passed as talib::SMA. See [maType] for the available codes.
+#' @param signalMa ([integer]). Type of Moving Average for signal line. Defaults to `0` ([SMA]). Can also be passed as talib::SMA. See [maType] for the available codes.
 #' @template returns
 know_sure_thing_with_controllable_ma_type <- function(
 	x,

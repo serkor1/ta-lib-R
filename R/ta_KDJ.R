@@ -20,18 +20,18 @@
 #' @template description
 #' @param fastKPeriod ([integer]). Time period for building the Fast-K line. Defaults to `9`.
 #' @param slowKPeriod ([integer]). Smoothing for making the Slow-K line. Usually set to 3. Defaults to `3`.
-#' @param slowKMa ([integer]). Type of Moving Average for Slow-K. Defaults to `13` ([RMA]). Can also be passed as talib::RMA.
+#' @param slowKMa ([integer]). Type of Moving Average for Slow-K. Defaults to `11` ([RMA]). Can also be passed as talib::RMA. See [maType] for the available codes.
 #' @param slowDPeriod ([integer]). Smoothing for making the Slow-D line. Defaults to `3`.
-#' @param slowDMa ([integer]). Type of Moving Average for Slow-D. Defaults to `13` ([RMA]). Can also be passed as talib::RMA.
+#' @param slowDMa ([integer]). Type of Moving Average for Slow-D. Defaults to `11` ([RMA]). Can also be passed as talib::RMA. See [maType] for the available codes.
 #' @template returns
 kdj_stochastic <- function(
 	x,
 	cols,
 	fastKPeriod = 9,
 	slowKPeriod = 3,
-	slowKMa = 13,
+	slowKMa = 11,
 	slowDPeriod = 3,
-	slowDMa = 13,
+	slowDMa = 11,
 	na.bridge = FALSE,
 	...
 ) {
@@ -61,9 +61,9 @@ kdj_stochastic.default <- function(
 	cols,
 	fastKPeriod = 9,
 	slowKPeriod = 3,
-	slowKMa = 13,
+	slowKMa = 11,
 	slowDPeriod = 3,
-	slowDMa = 13,
+	slowDMa = 11,
 	na.bridge = FALSE,
 	...
 ) {
@@ -118,9 +118,9 @@ kdj_stochastic.data.frame <- function(
 	cols,
 	fastKPeriod = 9,
 	slowKPeriod = 3,
-	slowKMa = 13,
+	slowKMa = 11,
 	slowDPeriod = 3,
-	slowDMa = 13,
+	slowDMa = 11,
 	na.bridge = FALSE,
 	...
 ) {
@@ -148,9 +148,9 @@ kdj_stochastic.matrix <- function(
 	cols,
 	fastKPeriod = 9,
 	slowKPeriod = 3,
-	slowKMa = 13,
+	slowKMa = 11,
 	slowDPeriod = 3,
-	slowDMa = 13,
+	slowDMa = 11,
 	na.bridge = FALSE,
 	...
 ) {
@@ -178,9 +178,9 @@ kdj_stochastic.xts <- function(
 	cols,
 	fastKPeriod = 9,
 	slowKPeriod = 3,
-	slowKMa = 13,
+	slowKMa = 11,
 	slowDPeriod = 3,
-	slowDMa = 13,
+	slowDMa = 11,
 	na.bridge = FALSE,
 	...
 ) {
@@ -207,9 +207,9 @@ KDJ_lookback <- kdjStochastic_lookback <- kdj_stochastic_lookback <- function(
 	cols,
 	fastKPeriod = 9,
 	slowKPeriod = 3,
-	slowKMa = 13,
+	slowKMa = 11,
 	slowDPeriod = 3,
-	slowDMa = 13,
+	slowDMa = 11,
 	na.bridge = FALSE,
 	...
 ) {

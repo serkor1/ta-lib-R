@@ -23,7 +23,7 @@
 #' @param periods ([numeric]). Vector of periods, one per observation of the input series.
 #' @param minimumPeriod ([integer]). Value less than minimum will be changed to Minimum period. Defaults to `2`.
 #' @param maximumPeriod ([integer]). Value higher than maximum will be changed to Maximum period. Defaults to `30`.
-#' @param maType ([integer]). Type of Moving Average. Defaults to `0` ([SMA]). Can also be passed as talib::SMA.
+#' @param maType ([integer]). Type of Moving Average. Defaults to `0` ([SMA]). Can also be passed as talib::SMA. See [maType] for the available codes.
 #' @template returns
 variable_moving_average_period <- function(
 	x,

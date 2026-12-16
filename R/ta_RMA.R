@@ -45,7 +45,7 @@ wilder_smoothed_moving_average <- function(
 				} else {
 					as.integer(timePeriod)
 				},
-				maType = 13L
+				maType = 11L
 			),
 			class = "maType"
 		)

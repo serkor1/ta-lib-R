@@ -51,7 +51,7 @@ variable_index_dynamic_moving_average <- function(
 				} else {
 					as.integer(cmoPeriod)
 				},
-				maType = 14L
+				maType = 12L
 			),
 			class = "maType"
 		)

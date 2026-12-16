@@ -26,15 +26,15 @@ extended_moving_average_convergence_divergence(
 
 \item{fastPeriod}{(\link{integer}). Period of the fast MA. Defaults to \code{12}.}
 
-\item{fastMa}{(\link{integer}). Type of Moving Average for fast MA. Defaults to \code{0} (\link{SMA}). Can also be passed as talib::SMA.}
+\item{fastMa}{(\link{integer}). Type of Moving Average for fast MA. Defaults to \code{0} (\link{SMA}). Can also be passed as talib::SMA. See \link{maType} for the available codes.}
 
 \item{slowPeriod}{(\link{integer}). Period of the slow MA. Defaults to \code{26}.}
 
-\item{slowMa}{(\link{integer}). Type of Moving Average for slow MA. Defaults to \code{0} (\link{SMA}). Can also be passed as talib::SMA.}
+\item{slowMa}{(\link{integer}). Type of Moving Average for slow MA. Defaults to \code{0} (\link{SMA}). Can also be passed as talib::SMA. See \link{maType} for the available codes.}
 
 \item{signalPeriod}{(\link{integer}). Smoothing for the signal line (period length). Defaults to \code{9}.}
 
-\item{signalMa}{(\link{integer}). Type of Moving Average for signal line. Defaults to \code{0} (\link{SMA}). Can also be passed as talib::SMA.}
+\item{signalMa}{(\link{integer}). Type of Moving Average for signal line. Defaults to \code{0} (\link{SMA}). Can also be passed as talib::SMA. See \link{maType} for the available codes.}
 
 \item{na.bridge}{(\link{logical}). A \link{logical} of \link{length} 1. \link{FALSE} by
 default. If \link{TRUE} \code{NA}-values are ignored.

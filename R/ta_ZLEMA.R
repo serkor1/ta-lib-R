@@ -45,7 +45,7 @@ zero_lag_exponential_moving_average <- function(
 				} else {
 					as.integer(timePeriod)
 				},
-				maType = 12L
+				maType = 10L
 			),
 			class = "maType"
 		)

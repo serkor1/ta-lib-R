@@ -20,7 +20,7 @@
 #' @template description
 #' @param fastPeriod ([integer]). Period of the fast MA. Defaults to `12`.
 #' @param slowPeriod ([integer]). Period of the slow MA. Defaults to `26`.
-#' @param maType ([integer]). Type of Moving Average. Defaults to `1` ([EMA]). Can also be passed as talib::EMA.
+#' @param maType ([integer]). Type of Moving Average. Defaults to `1` ([EMA]). Can also be passed as talib::EMA. See [maType] for the available codes.
 #' @template returns
 percentage_volume_oscillator <- function(
 	x,

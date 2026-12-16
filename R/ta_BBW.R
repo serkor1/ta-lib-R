@@ -20,7 +20,7 @@
 #' @template description
 #' @param deviationsUp ([double]). Deviation multiplier for upper band. Defaults to `2`.
 #' @param deviationsDown ([double]). Deviation multiplier for lower band. Defaults to `2`.
-#' @param maType ([integer]). Type of Moving Average. Defaults to `0` ([SMA]). Can also be passed as talib::SMA.
+#' @param maType ([integer]). Type of Moving Average. Defaults to `0` ([SMA]). Can also be passed as talib::SMA. See [maType] for the available codes.
 #' @template returns
 bollinger_bandwidth <- function(
 	x,
