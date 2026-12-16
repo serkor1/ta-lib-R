@@ -26,6 +26,7 @@
 // crossed where it moves on, one that turns back has not.
 //
 // Author: Serkan Korkmaz
+#include <stdbool.h>
 #include "R_ext/Arith.h"
 #include "Rinternals.h"
 
