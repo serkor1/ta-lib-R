@@ -63,19 +63,6 @@ build: document
 install: build ## Install the R package
 	@R CMD INSTALL $(tarball_location) --no-multiarch
 
-## benchmarking
-## 	This target runs the full benchmark suite
-##  against {TTR} - if there is a need for modifying
-##  plots and such do it in the folder
-.PHONY: bench
-bench: ## Run benchmark(s) against {TTR}
-	@echo -e "Running full benchmark suite (overhead + TTR comparison)..."
-	@echo -e ""
-	@Rscript ./benchmark/run-all.R
-	@echo -e ""
-	@echo -e "Rendering benchmark/README.Rmd..."
-	@cd benchmark && Rscript -e "rmarkdown::render('README.Rmd', output_format = rmarkdown::github_document(html_preview = FALSE), clean = TRUE)"
-
 ## Checks
 ## 	check:
 ##  	This target is for R CMD checks during
