@@ -93,7 +93,9 @@ Fourth, {talib} is still not in a stable release phase so it makes sense to just
 ## bug-fixes
 
 * Phantom argument `timePeriod` in `MAMA` have been removed.
-The argument was never a part of the signature to begin with. 
+The argument was never a part of the signature to begin with.
+
+* The lookback of `tradingVolume()` were not implemented. The lookback of `tradingVolume()` is equal to the maximum of the passed `maType` in the list. 
 
 # version 0.9-5
 
