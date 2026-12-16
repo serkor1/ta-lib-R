@@ -183,8 +183,7 @@ which can be fine-tuned.
 > A doji is a single candlestick pattern in which the open and close
 > prices of the security or market are the same or very close to it.
 >
-> **Source:**
-> [Investopedia](https://www.investopedia.com/terms/d/doji.asp)
+> **Source:** [Investopedia](https://en.wikipedia.org/wiki/Doji)
 
 Using the Doji-pattern as is below:
 
@@ -262,7 +261,7 @@ The definition of Three White Soldiers is given below:
 > reversal of a downtrend.
 >
 > **Source:**
-> [Investopedia](https://www.investopedia.com/terms/t/three_white_soldiers.asp)
+> [Investopedia](https://en.wikipedia.org/wiki/Three_white_soldiers)
 
 Using the pattern as-is below:
 
@@ -281,10 +280,11 @@ table(
 This yields no identified patterns. However, after studying the charts,
 changing the sensitivity of the parameters *should* yield a few
 identifications. Before we do that, let us revisit the definition: *a
-pattern consisting of three consecutive long-bodied rising candles*; A
-“long-bodied rising candle” is, among other things, a candle that closes
-near its high, i.e. one with a *very short* upper shadow; this implies
-that we can relax the definition of a very short shadow:
+pattern consists of three long candlesticks that trend upward like a
+staircase*; “Long candlesticks” or “long-bodied candlesticks” are, among
+other things, a candle that closes near its high, i.e. one with a *very
+short* upper shadow; this implies that we can relax the definition of a
+very short shadow:
 
 ``` r
 

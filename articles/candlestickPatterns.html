@@ -460,7 +460,7 @@ which can be fine-tuned.</p>
 <blockquote>
 <p>A doji is a single candlestick pattern in which the open and close
 prices of the security or market are the same or very close to it.</p>
-<p><strong>Source:</strong> <a href="https://www.investopedia.com/terms/d/doji.asp" class="external-link">Investopedia</a></p>
+<p><strong>Source:</strong> <a href="https://en.wikipedia.org/wiki/Doji" class="external-link">Investopedia</a></p>
 </blockquote>
 <p>Using the Doji-pattern as is below:</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
@@ -524,7 +524,7 @@ obvious correlation between the lookback and identified patterns.</p>
 <p>Three White Soldiers is a bullish candlestick pattern consisting of
 three consecutive long-bodied rising candles that may signal a reversal
 of a downtrend.</p>
-<p><strong>Source:</strong> <a href="https://www.investopedia.com/terms/t/three_white_soldiers.asp" class="external-link">Investopedia</a></p>
+<p><strong>Source:</strong> <a href="https://en.wikipedia.org/wiki/Three_white_soldiers" class="external-link">Investopedia</a></p>
 </blockquote>
 <p>Using the pattern as-is below:</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
@@ -539,11 +539,11 @@ of a downtrend.</p>
 <p>This yields no identified patterns. However, after studying the
 charts, changing the sensitivity of the parameters <em>should</em> yield
 a few identifications. Before we do that, let us revisit the definition:
-<em>a pattern consisting of three consecutive long-bodied rising
-candles</em>; A “long-bodied rising candle” is, among other things, a
-candle that closes near its high, i.e. one with a <em>very short</em>
-upper shadow; this implies that we can relax the definition of a very
-short shadow:</p>
+<em>a pattern consists of three long candlesticks that trend upward like
+a staircase</em>; “Long candlesticks” or “long-bodied candlesticks” are,
+among other things, a candle that closes near its high, i.e. one with a
+<em>very short</em> upper shadow; this implies that we can relax the
+definition of a very short shadow:</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span></span>
 <span>    X <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.15</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span>, <span class="fl">0.4</span><span class="op">)</span>,</span>
