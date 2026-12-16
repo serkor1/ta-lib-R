@@ -95,6 +95,12 @@
 - Phantom argument `timePeriod` in `MAMA` have been removed. The
   argument was never a part of the signature to begin with.
 
+- The lookback of
+  [`tradingVolume()`](https://serkor1.github.io/ta-lib-R/reference/trading_volume.md)
+  were not implemented. The lookback of
+  [`tradingVolume()`](https://serkor1.github.io/ta-lib-R/reference/trading_volume.md)
+  is equal to the maximum of the passed `maType` in the list.
+
 ## version 0.9-5
 
 CRAN release: 2026-10-12
