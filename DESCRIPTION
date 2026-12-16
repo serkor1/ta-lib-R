@@ -19,7 +19,7 @@ Authors@R: c(
 Description: Bindings to 'TA-Lib' (Technical Analysis Library), an
     open-source 'C' library for the technical analysis of financial time
     series. The indicators and candlestick pattern recognition routines of
-    'TA-Lib' are exposed through R's 'C' interface as functions that take
+    'TA-Lib' are exposed through the 'C' API as functions that take
     an Open-High-Low-Close-Volume (OHLCV) series and return an object of
     the same class, with one column per output.
 X-schema.org-keywords: technical analysis, TA-Lib, technical indicators,
