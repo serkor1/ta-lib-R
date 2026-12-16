@@ -19,9 +19,11 @@ moving_averages <- Filter(
 	indicators
 )
 
-## the codes of TA_MAType in TA-Lib
+## the normalized codes of the Moving Averages; they
+## run from 0 to the number of Moving Averages minus 1
 ##
-## NOTE: 10 and 11 are 'disabled' and 'default'
+## NOTE: these are not the codes of TA_MAType in TA-Lib,
+##       which skips 10 and 11 ('disabled' and 'default')
 codes <- c(
 	SMA = 0L,
 	EMA = 1L,
@@ -33,12 +35,26 @@ codes <- c(
 	MAMA = 7L,
 	T3 = 8L,
 	HMA = 9L,
-	ZLEMA = 12L,
-	RMA = 13L,
-	VIDYA = 14L,
-	ALMA = 15L,
-	SSF = 16L
+	ZLEMA = 10L,
+	RMA = 11L,
+	VIDYA = 12L,
+	ALMA = 13L,
+	SSF = 14L
 )
+
+## check that the exported codes are the
+## normalized codes, without gaps
+testthat::test_that(desc = "maType holds the normalized codes", code = {
+	testthat::expect_identical(
+		object = maType,
+		expected = codes
+	)
+
+	testthat::expect_identical(
+		object = unname(maType),
+		expected = seq_along(maType) - 1L
+	)
+})
 
 ## check that no Moving Average is added
 ## or removed without updating the codes
@@ -117,17 +133,37 @@ for (name in moving_averages) {
 
 ## check against the Moving Average itself; the middle
 ## band of the Bollinger Bands is the Moving Average
-testthat::test_that(desc = "The specification selects the Moving Average", code = {
-	testthat::expect_equal(
-		object = BBANDS(BTC, timePeriod = 20, maType = EMA())$MiddleBand,
-		expected = EMA(BTC, timePeriod = 20)$EMA
-	)
+for (name in moving_averages) {
+	testthat::test_that(
+		desc = paste("The specification selects", name),
+		code = {
+			moving_average <- get(name)
 
-	testthat::expect_equal(
-		object = BBANDS(BTC, timePeriod = 20, maType = WMA())$MiddleBand,
-		expected = WMA(BTC, timePeriod = 20)$WMA
+			arguments <- switch(
+				name,
+				MAMA = list(),
+				VIDYA = list(timePeriod = 20, cmoPeriod = 15),
+				list(timePeriod = 20)
+			)
+
+			band <- bollingerBands(
+				BTC,
+				timePeriod = 20,
+				maType = moving_average()
+			)$MiddleBand
+
+			average <- do.call(moving_average, c(list(BTC), arguments))[[1L]]
+
+			computed <- !is.na(band)
+
+			testthat::expect_true(any(computed))
+			testthat::expect_equal(
+				object = band[computed],
+				expected = average[computed]
+			)
+		}
 	)
-})
+}
 
 ## check that VWMA is not a specification; it is not a
 ## TA_MAType, as it needs the volume next to the price,
