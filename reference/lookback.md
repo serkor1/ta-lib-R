@@ -30,6 +30,11 @@ indicator specification and input data are invalid the function returns
 [integer](https://rdrr.io/r/base/integer.html) of
 [length](https://rdrr.io/r/base/length.html) 1.
 
+## See also
+
+Other Utility:
+[`maType`](https://serkor1.github.io/ta-lib-R/reference/maType.md)
+
 ## Author
 
 Serkan Korkmaz

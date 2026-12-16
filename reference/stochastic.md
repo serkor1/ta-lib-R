@@ -48,7 +48,9 @@ stochastic(
   ([integer](https://rdrr.io/r/base/integer.html)). Type of Moving
   Average for Slow-K. Defaults to `0`
   ([SMA](https://serkor1.github.io/ta-lib-R/reference/simple_moving_average.md)).
-  Can also be passed as talib::SMA.
+  Can also be passed as talib::SMA. See
+  [maType](https://serkor1.github.io/ta-lib-R/reference/maType.md) for
+  the available codes.
 
 - slowDPeriod:
 
@@ -60,7 +62,9 @@ stochastic(
   ([integer](https://rdrr.io/r/base/integer.html)). Type of Moving
   Average for Slow-D. Defaults to `0`
   ([SMA](https://serkor1.github.io/ta-lib-R/reference/simple_moving_average.md)).
-  Can also be passed as talib::SMA.
+  Can also be passed as talib::SMA. See
+  [maType](https://serkor1.github.io/ta-lib-R/reference/maType.md) for
+  the available codes.
 
 - na.bridge:
 

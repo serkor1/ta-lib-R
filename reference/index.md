@@ -510,6 +510,8 @@ improves and simplifies the control-flow.
 
 - [`lookback()`](https://serkor1.github.io/ta-lib-R/reference/lookback.md)
   : Calculate lookback period
+- [`maType`](https://serkor1.github.io/ta-lib-R/reference/maType.md) :
+  Moving Average Types
 
 ## Financial Data
 

@@ -45,7 +45,9 @@ extended_moving_average_convergence_divergence(
   ([integer](https://rdrr.io/r/base/integer.html)). Type of Moving
   Average for fast MA. Defaults to `0`
   ([SMA](https://serkor1.github.io/ta-lib-R/reference/simple_moving_average.md)).
-  Can also be passed as talib::SMA.
+  Can also be passed as talib::SMA. See
+  [maType](https://serkor1.github.io/ta-lib-R/reference/maType.md) for
+  the available codes.
 
 - slowPeriod:
 
@@ -57,7 +59,9 @@ extended_moving_average_convergence_divergence(
   ([integer](https://rdrr.io/r/base/integer.html)). Type of Moving
   Average for slow MA. Defaults to `0`
   ([SMA](https://serkor1.github.io/ta-lib-R/reference/simple_moving_average.md)).
-  Can also be passed as talib::SMA.
+  Can also be passed as talib::SMA. See
+  [maType](https://serkor1.github.io/ta-lib-R/reference/maType.md) for
+  the available codes.
 
 - signalPeriod:
 
@@ -69,7 +73,9 @@ extended_moving_average_convergence_divergence(
   ([integer](https://rdrr.io/r/base/integer.html)). Type of Moving
   Average for signal line. Defaults to `0`
   ([SMA](https://serkor1.github.io/ta-lib-R/reference/simple_moving_average.md)).
-  Can also be passed as talib::SMA.
+  Can also be passed as talib::SMA. See
+  [maType](https://serkor1.github.io/ta-lib-R/reference/maType.md) for
+  the available codes.
 
 - na.bridge:
 

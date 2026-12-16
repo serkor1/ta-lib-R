@@ -10,9 +10,9 @@ kdj_stochastic(
   cols,
   fastKPeriod = 9,
   slowKPeriod = 3,
-  slowKMa = 13,
+  slowKMa = 11,
   slowDPeriod = 3,
-  slowDMa = 13,
+  slowDMa = 11,
   na.bridge = FALSE,
   ...
 )
@@ -46,9 +46,11 @@ kdj_stochastic(
 - slowKMa:
 
   ([integer](https://rdrr.io/r/base/integer.html)). Type of Moving
-  Average for Slow-K. Defaults to `13`
+  Average for Slow-K. Defaults to `11`
   ([RMA](https://serkor1.github.io/ta-lib-R/reference/wilder_smoothed_moving_average.md)).
-  Can also be passed as talib::RMA.
+  Can also be passed as talib::RMA. See
+  [maType](https://serkor1.github.io/ta-lib-R/reference/maType.md) for
+  the available codes.
 
 - slowDPeriod:
 
@@ -58,9 +60,11 @@ kdj_stochastic(
 - slowDMa:
 
   ([integer](https://rdrr.io/r/base/integer.html)). Type of Moving
-  Average for Slow-D. Defaults to `13`
+  Average for Slow-D. Defaults to `11`
   ([RMA](https://serkor1.github.io/ta-lib-R/reference/wilder_smoothed_moving_average.md)).
-  Can also be passed as talib::RMA.
+  Can also be passed as talib::RMA. See
+  [maType](https://serkor1.github.io/ta-lib-R/reference/maType.md) for
+  the available codes.
 
 - na.bridge:
 

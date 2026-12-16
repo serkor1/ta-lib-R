@@ -47,7 +47,9 @@ percentage_volume_oscillator(
   ([integer](https://rdrr.io/r/base/integer.html)). Type of Moving
   Average. Defaults to `1`
   ([EMA](https://serkor1.github.io/ta-lib-R/reference/exponential_moving_average.md)).
-  Can also be passed as talib::EMA.
+  Can also be passed as talib::EMA. See
+  [maType](https://serkor1.github.io/ta-lib-R/reference/maType.md) for
+  the available codes.
 
 - na.bridge:
 

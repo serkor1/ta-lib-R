@@ -41,6 +41,25 @@
     identified, these placeholders will persist until the stable
     release.
 
+- Moving Average types are now consecutive integers, and documented in
+  [`?maType`](https://serkor1.github.io/ta-lib-R/reference/maType.md).
+  The new exported `maType` holds the code of each Moving Average,
+  running from `0` the number of available MATypes from TA-Lib; so a
+  type can be passed as a moving average specification, by name or as an
+  integer:
+
+  ``` r
+
+  ## the following calls are equivalent
+  talib::bollinger_bands(talib::BTC, maType = talib::RMA())
+  talib::bollinger_bands(talib::BTC, maType = talib::maType[["RMA"]])
+  talib::bollinger_bands(talib::BTC, maType = 11)
+  ```
+
+  The codes are *not* the values of `TA_MAType` in TA-Lib, which skips
+  `10` and `11`; each code is mapped to its TA-Lib counterpart
+  internally. A code outside `0` to `14` is now an error.
+
 ### breaking changes
 
 - Candestick pattern output are now consistent with the remaining
