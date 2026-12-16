@@ -8,7 +8,8 @@
 //
 // Parameters
 //   inReal     REALSXP  the volume series
-//   maSpec     VECSXP   list of integer(2) specs: c(period, maType); may be
+//   maSpec     VECSXP   list of integer(2) specs: c(period, maType), with
+//                       maType as a normalized code (see MAType.h); may be
 //   NULL na_bridge  LGLSXP   drop NA rows, compute on the dense series, scatter
 //   back
 //
@@ -20,6 +21,7 @@
 //   every column (the leading-NA head of the maximum-lookback column); the
 //   "VOLUME" column itself is always computed everywhere.
 //
+#include "MAType.h"
 #include "NA-handling.h"
 #include "attributes.h"
 #include "names.h"
@@ -31,29 +33,6 @@
 #include <limits.h>
 #include <stdio.h>
 #include <string.h>
-
-// MAType names mapped by indices
-// clang-format off
-static const char *const MATypeNames[] = {
-  "SMA", 
-  "EMA",
-  "WMA", 
-  "DEMA", 
-  "TEMA",
-  "TRIMA",
-  "KAMA",
-  "MAMA",
-  "T3",
-  "HMA",
-  "DISABLED",
-  "DEFAULT",
-  "ZLEMA",
-  "RMA",
-  "VIDYA",
-  "ALMA",
-  "SSF"
-};
-// clang-format on
 
 // Trading Volume lookback
 // clang-format off
@@ -86,7 +65,7 @@ SEXP impl_ta_VOLUME_lookback(
 
       const int timePeriod = specification_ptr[0];
       const TA_MAType maType =
-        (TA_MAType)specification_ptr[specification_len - 1];
+        ta_maType(specification_ptr[specification_len - 1]);
 
       // calculate lookback
       // clang-format off
@@ -183,8 +162,8 @@ SEXP impl_ta_VOLUME(
     const int specification_len = LENGTH(specification);
 
     const int timePeriod = specification_ptr[0];
-    const TA_MAType maType =
-      (TA_MAType)specification_ptr[specification_len - 1];
+    const int maCode = specification_ptr[specification_len - 1];
+    const TA_MAType maType = ta_maType(maCode);
 
     // track the largest lookback seen so far
     const int ma_lookback = TA_MA_Lookback(timePeriod, maType);
@@ -220,7 +199,7 @@ SEXP impl_ta_VOLUME(
     }
 
     char *buffer = (char *)R_alloc(32, sizeof(char));
-    snprintf(buffer, 32, "%s%d", MATypeNames[maType], timePeriod);
+    snprintf(buffer, 32, "%s%d", ta_maType_name(maCode), timePeriod);
     colname[j + 1] = buffer;
   }
 

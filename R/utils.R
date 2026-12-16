@@ -396,25 +396,11 @@ map_dfr.integer <- function(x) {
 }
 
 mapMaType <- function(x) {
-	switch(
-		as.character(as.maType(x) + 1),
-		`1` = "SMA",
-		`2` = "EMA",
-		`3` = "WMA",
-		`4` = "DEMA",
-		`5` = "TEMA",
-		`6` = "TRIMA",
-		`7` = "KAMA",
-		`8` = "MAMA",
-		`9` = "T3",
-		`10` = "HMA",
-		`13` = "ZLEMA",
-		`14` = "RMA",
-		`15` = "VIDYA",
-		`16` = "ALMA",
-		`17` = "SSF",
-		"Unknown"
-	)
+	## see R/MAType.R for the
+	## available codes
+	name <- names(maType)[match(as.maType(x), maType)]
+
+	if (is.na(name)) "Unknown" else name
 }
 
 ## maType

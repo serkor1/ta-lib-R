@@ -7,6 +7,7 @@
 #ifndef WRAPPER_H
 #define WRAPPER_H
 
+#include "MAType.h"
 #include "NA-handling.h"
 #include "Rinternals.h"
 #include "attributes.h"
@@ -27,7 +28,9 @@
 // their R counterpart
 #define OPTIONAL_INTEGER(n) (int, Rf_asInteger, n, )
 #define OPTIONAL_DOUBLE(n) (double, Rf_asReal, n, )
-#define OPTIONAL_MATYPE(n) (int, Rf_asInteger, n, (TA_MAType))
+// NOTE: MATypes are passed from R as normalized codes and are
+//       mapped to their TA_MAType in MAType.h
+#define OPTIONAL_MATYPE(n) (TA_MAType, as_TA_MAType, n, )
 
 // output element type tag (TA_DOUBLE|TA_INTEGER) -> R type/accessor
 #define TA_SXP(RT) TA_CAT(TA_SXP_, RT)
