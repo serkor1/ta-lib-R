@@ -2,4 +2,7 @@
 ## cleanup: UNIX
 rm -rf src/Makevars     # from configure
 rm -rf src/ta-lib/local # from CMake
-rm -f Rplots.pdf        # leftover from default graphics device
+
+# See Issue https://github.com/serkor1/ta-lib-R/issues/115
+offending_file=src/ta-lib/src/ta_func/ta_utility.h
+[ -f "$offending_file" ] && sed '/#pragma clang diagnostic ignored/d' "$offending_file" > "$offending_file.tmp" && mv "$offending_file.tmp" "$offending_file"
