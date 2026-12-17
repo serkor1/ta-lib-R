@@ -1,6 +1,6 @@
 Package: talib
 Title: The Technical Analysis Library
-Version: 0.9-6
+Version: 0.9-6.9
 Authors@R: c(
     person(
       given   = "Serkan",
