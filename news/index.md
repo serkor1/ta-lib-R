@@ -1,5 +1,10 @@
 # Changelog
 
+## version 0.9-7
+
+> Bundled TA-Lib: v0.8.5 commit
+> [3d34b29](https://github.com/TA-Lib/ta-lib/tree/3d34b29d9d4cec75f3cf7aefc6be07133a2b5153)
+
 ## version 0.9-6
 
 > Bundled TA-Lib: v0.8.5 commit
