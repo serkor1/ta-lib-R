@@ -7,7 +7,7 @@
 ``` r
 moving_average_convergence_divergence_volatility_normalised_momentum(
   x,
-  cols,
+  formula,
   fastPeriod = 12,
   slowPeriod = 26,
   signalPeriod = 9,
@@ -23,7 +23,7 @@ moving_average_convergence_divergence_volatility_normalised_momentum(
   A OHLC-V series coercible to
   [data.frame](https://rdrr.io/r/base/data.frame.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `3`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting

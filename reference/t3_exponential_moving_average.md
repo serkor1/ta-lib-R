@@ -7,7 +7,7 @@
 ``` r
 t3_exponential_moving_average(
   x,
-  cols,
+  formula,
   timePeriod = 5,
   volumeFactor = 0.7,
   na.bridge = FALSE,
@@ -23,7 +23,7 @@ t3_exponential_moving_average(
   [data.frame](https://rdrr.io/r/base/data.frame.html) or a
   [double](https://rdrr.io/r/base/double.html)-[vector](https://rdrr.io/r/base/vector.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `1`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting

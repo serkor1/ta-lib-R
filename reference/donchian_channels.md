@@ -5,7 +5,7 @@
 ## Usage
 
 ``` r
-donchian_channels(x, cols, timePeriod = 20, na.bridge = FALSE, ...)
+donchian_channels(x, formula, timePeriod = 20, na.bridge = FALSE, ...)
 ```
 
 ## Arguments
@@ -15,7 +15,7 @@ donchian_channels(x, cols, timePeriod = 20, na.bridge = FALSE, ...)
   A OHLC-V series coercible to
   [data.frame](https://rdrr.io/r/base/data.frame.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `2`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting

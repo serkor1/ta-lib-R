@@ -5,7 +5,7 @@
 ## Usage
 
 ``` r
-heikin_ashi_candles(x, cols, na.bridge = FALSE, ...)
+heikin_ashi_candles(x, formula, na.bridge = FALSE, ...)
 ```
 
 ## Arguments
@@ -15,7 +15,7 @@ heikin_ashi_candles(x, cols, na.bridge = FALSE, ...)
   A OHLC-V series coercible to
   [data.frame](https://rdrr.io/r/base/data.frame.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `4`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting

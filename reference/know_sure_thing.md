@@ -7,7 +7,7 @@
 ``` r
 know_sure_thing(
   x,
-  cols,
+  formula,
   roc1Period = 10,
   roc2Period = 15,
   roc3Period = 20,
@@ -30,7 +30,7 @@ know_sure_thing(
   [data.frame](https://rdrr.io/r/base/data.frame.html) or a
   [double](https://rdrr.io/r/base/double.html)-[vector](https://rdrr.io/r/base/vector.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `1`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting

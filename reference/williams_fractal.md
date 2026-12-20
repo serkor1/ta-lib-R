@@ -5,7 +5,14 @@
 ## Usage
 
 ``` r
-williams_fractal(x, cols, leftBars = 2, rightBars = 2, na.bridge = FALSE, ...)
+williams_fractal(
+  x,
+  formula,
+  leftBars = 2,
+  rightBars = 2,
+  na.bridge = FALSE,
+  ...
+)
 ```
 
 ## Arguments
@@ -15,7 +22,7 @@ williams_fractal(x, cols, leftBars = 2, rightBars = 2, na.bridge = FALSE, ...)
   A OHLC-V series coercible to
   [data.frame](https://rdrr.io/r/base/data.frame.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `2`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting

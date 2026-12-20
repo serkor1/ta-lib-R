@@ -17,7 +17,7 @@ same signature:
 
 foo(
     x,          ## (required): OHLC-V
-    cols,       ## (optional): Column selectors
+    formula,        ## (optional): Column selectors
     fooBar,     ## (optional): Additional parameters
     na.bridge,  ## (optional): <NA>-control
     ...         ## (optional): Additional arguments passed to model.frame
@@ -26,10 +26,10 @@ foo(
 
 The argument `x` is treated as an object that is coercible to
 `<data.frame>` unless it the indicator takes a univariate series in
-which case `x` is taken as-is. `cols` is a `<formula>` primarily used
+which case `x` is taken as-is. `formula` is a `<formula>` primarily used
 for column names that are different from OHLC-V (Open, High, Low, Close
 and Volume); by default it will look for lowercase names. All arguments
-between `cols` and `na.bridge` indicator-specific and will always be
+between `formula` and `na.bridge` indicator-specific and will always be
 camelCase-named. `na.bridge` is a `<logical>` control-flag for handling
 \<NA\>-values.
 
@@ -56,7 +56,7 @@ tail(
 #> 501 -2.766210    27.45705 -30.22326
 ```
 
-Notice that `cols` are not passed, as it is an optional argument; the
+Notice that `formula` are not passed, as it is an optional argument; the
 underlying logic assumes that its missing by default. This is true for
 all indicators. All indicators comes with three different aliases as
 shown in the table below for the Bollinger Bands:
@@ -145,7 +145,7 @@ rownames carries importance, it is best passed as a \<data.frame\>:
 tail(
    talib::MACD(
        talib::BTC,
-       cols = ~open
+       formula = ~open
    )
 )
 #>                           MACD MACDSignal   MACDHist
@@ -177,12 +177,12 @@ uniform across multivariate/univariate input and output.
 
 ## Disclaimer
 
-The `cols` argument takes a \<formula\> of column names present in the
-input series. And *everything* are passed down to the C-routines in the
-same order as the \<formula\>; this is a deliberate design choice and it
-comes with *all* sorts of risks. The most important risk is that there
-is no checks whatsoever. Consider the Acceleration Bands as an example,
-its calculated as follows:
+The `formula` argument takes a \<formula\> of column names present in
+the input series. And *everything* are passed down to the C-routines in
+the same order as the \<formula\>; this is a deliberate design choice
+and it comes with *all* sorts of risks. The most important risk is that
+there is no checks whatsoever. Consider the Acceleration Bands as an
+example, its calculated as follows:
 
 ``` math
 UpperBand = SMA \left(High \left(1 + 4 \frac{High - Low}{High + Low} \right)\right)
@@ -201,4 +201,4 @@ By default
 uses the correct columns and order (top cell); which can also be passed
 explicitly (bottom left cell) - this produces the same result
 bit-for-bit. However, there is no harness against “misspecifying” the
-cols and will produces non-canonical results (bottom right cell).
+formula and will produces non-canonical results (bottom right cell).

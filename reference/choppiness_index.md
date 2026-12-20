@@ -5,7 +5,7 @@
 ## Usage
 
 ``` r
-choppiness_index(x, cols, timePeriod = 14, na.bridge = FALSE, ...)
+choppiness_index(x, formula, timePeriod = 14, na.bridge = FALSE, ...)
 ```
 
 ## Arguments
@@ -15,7 +15,7 @@ choppiness_index(x, cols, timePeriod = 14, na.bridge = FALSE, ...)
   A OHLC-V series coercible to
   [data.frame](https://rdrr.io/r/base/data.frame.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `3`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting

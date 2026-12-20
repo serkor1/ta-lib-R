@@ -7,7 +7,7 @@
 ``` r
 true_strength_index(
   x,
-  cols,
+  formula,
   firstSmoothingPeriod = 25,
   secondSmoothingPeriod = 13,
   na.bridge = FALSE,
@@ -23,7 +23,7 @@ true_strength_index(
   [data.frame](https://rdrr.io/r/base/data.frame.html) or a
   [double](https://rdrr.io/r/base/double.html)-[vector](https://rdrr.io/r/base/vector.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `1`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting

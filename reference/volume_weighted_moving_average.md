@@ -7,7 +7,7 @@
 ``` r
 volume_weighted_moving_average(
   x,
-  cols,
+  formula,
   volume,
   timePeriod = 30,
   na.bridge = FALSE,
@@ -22,7 +22,7 @@ volume_weighted_moving_average(
   A OHLC-V series coercible to
   [data.frame](https://rdrr.io/r/base/data.frame.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `2`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting
@@ -33,7 +33,7 @@ volume_weighted_moving_average(
 - volume:
 
   ([numeric](https://rdrr.io/r/base/numeric.html)). The volume series.
-  Defaults to the 'volume' column of the 'cols' selection.
+  Defaults to the 'volume' column of the 'formula' selection.
 
 - timePeriod:
 

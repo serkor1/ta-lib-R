@@ -20,7 +20,7 @@ same signature:
 
 foo(
     x,          ## (required): OHLC-V
-    cols,       ## (optional): Column selectors
+    formula,        ## (optional): Column selectors
     penetration,## (optional): Additional pattern-specific parameter
     na.bridge,  ## (optional): <NA>-control
     ...         ## (optional): Additional arguments passed to model.frame

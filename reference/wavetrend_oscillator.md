@@ -7,7 +7,7 @@
 ``` r
 wavetrend_oscillator(
   x,
-  cols,
+  formula,
   channelPeriod = 10,
   averagePeriod = 21,
   signalPeriod = 4,
@@ -23,7 +23,7 @@ wavetrend_oscillator(
   A OHLC-V series coercible to
   [data.frame](https://rdrr.io/r/base/data.frame.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `3`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting

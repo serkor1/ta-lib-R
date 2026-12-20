@@ -5,6 +5,40 @@
 > Bundled TA-Lib: v0.8.5 commit
 > [3d34b29](https://github.com/TA-Lib/ta-lib/tree/3d34b29d9d4cec75f3cf7aefc6be07133a2b5153)
 
+### improvements
+
+- All indicator methods now supports `...` being passed downstream to
+  the internal `series`-function which uses
+  [`model.frame()`](https://rdrr.io/r/stats/model.frame.html) to subset
+  and transform variable. Prior to `v0.9-7` this was, for example, not
+  possible for \<xts\>-objects.
+
+- The function signature of all exported indicator functions are now
+  representative of what its role are in the calculation - the
+  `formula`-argument (`cols` prior to v0.9-7) was always meant to be
+  passed down to
+  [`model.frame()`](https://rdrr.io/r/stats/model.frame.html) but the
+  original name persisted throughout updates and development stages. But
+  now it has been renamed so it follows the syntax of its downstream
+  wrapping function, and base `R` naming of variables.
+
+### bug-fixes
+
+- When passing `formula` explicitly with transformations, ie.
+  `formula = ~log(open)`, are now correctly resolved so the indicator
+  are calculated on `log(open)` instead of `open`. See below:
+
+  [TABLE]
+
+### breaking changes
+
+- The `cols`-argument have been renamed to `formula` without a
+  deprecation period as the package is still in its pre-stable release
+  cycle. It has been renamed to reflect its actual role in the calls;
+  all arguments are passed through
+  [`model.frame()`](https://rdrr.io/r/stats/model.frame.html) and the
+  new argument name is more canonical than `cols`.
+
 ## version 0.9-6
 
 CRAN release: 2026-12-17

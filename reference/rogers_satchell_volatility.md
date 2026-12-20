@@ -7,7 +7,7 @@
 ``` r
 rogers_satchell_volatility(
   x,
-  cols,
+  formula,
   timePeriod = 10,
   annualization = 252,
   na.bridge = FALSE,
@@ -22,7 +22,7 @@ rogers_satchell_volatility(
   A OHLC-V series coercible to
   [data.frame](https://rdrr.io/r/base/data.frame.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `4`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting

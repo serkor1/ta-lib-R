@@ -7,7 +7,7 @@
 ``` r
 ichimoku_kinko_hyo(
   x,
-  cols,
+  formula,
   tenkanPeriod = 9,
   kijunPeriod = 26,
   senkouBPeriod = 52,
@@ -23,7 +23,7 @@ ichimoku_kinko_hyo(
   A OHLC-V series coercible to
   [data.frame](https://rdrr.io/r/base/data.frame.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `2`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting

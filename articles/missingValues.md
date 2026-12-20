@@ -102,7 +102,7 @@ trivial case:
 summary(
   talib::accelerationBands(
     x = x,
-    cols = ~RSI14 + RSI21 + RSI28
+    formula = ~RSI14 + RSI21 + RSI28
   )
 )
 #>    UpperBand       MiddleBand      LowerBand    

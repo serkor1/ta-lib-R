@@ -93,7 +93,7 @@ the same signature:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">foo</span><span class="op">(</span></span>
 <span>    <span class="va">x</span>,          <span class="co">## (required): OHLC-V</span></span>
-<span>    <span class="va">cols</span>,       <span class="co">## (optional): Column selectors</span></span>
+<span>    <span class="va">formula</span>,        <span class="co">## (optional): Column selectors</span></span>
 <span>    <span class="va">fooBar</span>,     <span class="co">## (optional): Additional parameters</span></span>
 <span>    <span class="va">na.bridge</span>,  <span class="co">## (optional): &lt;NA&gt;-control</span></span>
 <span>    <span class="va">...</span>         <span class="co">## (optional): Additional arguments passed to model.frame</span></span>
@@ -101,13 +101,13 @@ the same signature:</p>
 <p>The argument <code>x</code> is treated as an object that is coercible
 to <code>&lt;data.frame&gt;</code> unless it the indicator takes a
 univariate series in which case <code>x</code> is taken as-is.
-<code>cols</code> is a <code>&lt;formula&gt;</code> primarily used for
-column names that are different from OHLC-V (Open, High, Low, Close and
-Volume); by default it will look for lowercase names. All arguments
-between <code>cols</code> and <code>na.bridge</code> indicator-specific
-and will always be camelCase-named. <code>na.bridge</code> is a
-<code>&lt;logical&gt;</code> control-flag for handling
-&lt;NA&gt;-values.</p>
+<code>formula</code> is a <code>&lt;formula&gt;</code> primarily used
+for column names that are different from OHLC-V (Open, High, Low, Close
+and Volume); by default it will look for lowercase names. All arguments
+between <code>formula</code> and <code>na.bridge</code>
+indicator-specific and will always be camelCase-named.
+<code>na.bridge</code> is a <code>&lt;logical&gt;</code> control-flag
+for handling &lt;NA&gt;-values.</p>
 <p>Below is a simple demonstration of the volatility normalized
 MACD-indicator:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
@@ -127,7 +127,7 @@ MACD-indicator:</p>
 <span><span class="co">#&gt; 499 16.674947    41.12666 -24.45172</span></span>
 <span><span class="co">#&gt; 500 10.557671    35.01286 -24.45519</span></span>
 <span><span class="co">#&gt; 501 -2.766210    27.45705 -30.22326</span></span></code></pre></div>
-<p>Notice that <code>cols</code> are not passed, as it is an optional
+<p>Notice that <code>formula</code> are not passed, as it is an optional
 argument; the underlying logic assumes that its missing by default. This
 is true for all indicators. All indicators comes with three different
 aliases as shown in the table below for the Bollinger Bands:</p>
@@ -253,7 +253,7 @@ the same result, the output class differs.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span></span>
 <span>   <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="../reference/simple_moving_average.html">SMA</a></span><span class="op">(</span></span>
 <span>       <span class="fu">talib</span><span class="fu">::</span><span class="va"><a href="../reference/BTC.html">BTC</a></span>,</span>
-<span>       cols <span class="op">=</span> <span class="op">~</span><span class="va">close</span></span>
+<span>       formula <span class="op">=</span> <span class="op">~</span><span class="va">close</span></span>
 <span>   <span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt;                          SMA</span></span>
@@ -301,7 +301,7 @@ indicators. If the rownames carries importance, it is best passed as a
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span></span>
 <span>   <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="../reference/moving_average_convergence_divergence.html">MACD</a></span><span class="op">(</span></span>
 <span>       <span class="fu">talib</span><span class="fu">::</span><span class="va"><a href="../reference/BTC.html">BTC</a></span>,</span>
-<span>       cols <span class="op">=</span> <span class="op">~</span><span class="va">open</span></span>
+<span>       formula <span class="op">=</span> <span class="op">~</span><span class="va">open</span></span>
 <span>   <span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt;                           MACD MACDSignal   MACDHist</span></span>
@@ -335,7 +335,7 @@ accept &lt;vector&gt;-class input.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span></span>
 <span>   <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="../reference/fast_stochastic.html">fastStochastic</a></span><span class="op">(</span></span>
 <span>       <span class="fu">talib</span><span class="fu">::</span><span class="va"><a href="../reference/BTC.html">BTC</a></span>,</span>
-<span>       cols <span class="op">=</span> <span class="op">~</span><span class="va">high</span> <span class="op">+</span> <span class="va">low</span> <span class="op">+</span> <span class="va">close</span></span>
+<span>       formula <span class="op">=</span> <span class="op">~</span><span class="va">high</span> <span class="op">+</span> <span class="va">low</span> <span class="op">+</span> <span class="va">close</span></span>
 <span>   <span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt;                        FastK    FastD</span></span>
@@ -351,7 +351,7 @@ accept &lt;vector&gt;-class input.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span></span>
 <span>   <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="../reference/doji_star.html">dojiStar</a></span><span class="op">(</span></span>
 <span>       <span class="fu">talib</span><span class="fu">::</span><span class="va"><a href="../reference/BTC.html">BTC</a></span>,</span>
-<span>       cols <span class="op">=</span> <span class="op">~</span><span class="va">open</span> <span class="op">+</span> <span class="va">high</span> <span class="op">+</span> <span class="va">low</span> <span class="op">+</span> <span class="va">close</span></span>
+<span>       formula <span class="op">=</span> <span class="op">~</span><span class="va">open</span> <span class="op">+</span> <span class="va">high</span> <span class="op">+</span> <span class="va">low</span> <span class="op">+</span> <span class="va">close</span></span>
 <span>   <span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt;                     DojiStar</span></span>
@@ -376,7 +376,7 @@ details on how to use candlesticks.</p>
 <div class="section level2">
 <h2 id="disclaimer">Disclaimer<a class="anchor" aria-label="anchor" href="#disclaimer"></a>
 </h2>
-<p>The <code>cols</code> argument takes a &lt;formula&gt; of column
+<p>The <code>formula</code> argument takes a &lt;formula&gt; of column
 names present in the input series. And <em>everything</em> are passed
 down to the C-routines in the same order as the &lt;formula&gt;; this is
 a deliberate design choice and it comes with <em>all</em> sorts of
@@ -416,7 +416,7 @@ LowerBand = SMA \left(Low \left(1 - 4 \frac{High - Low}{High + Low} \right)\righ
 </td>
 </tr>
 <tr>
-<th align="left" valign="middle"> with cols </th>
+<th align="left" valign="middle"> with formula </th>
 <th align="left" valign="middle"> re-ordered </th>
 </tr>
 <tr>
@@ -425,7 +425,7 @@ LowerBand = SMA \left(Low \left(1 - 4 \frac{High - Low}{High + Low} \right)\righ
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span></span>
 <span>   <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="../reference/acceleration_bands.html">accelerationBands</a></span><span class="op">(</span></span>
 <span>       <span class="fu">talib</span><span class="fu">::</span><span class="va"><a href="../reference/SPY.html">SPY</a></span>,</span>
-<span>       cols <span class="op">=</span> <span class="op">~</span><span class="va">high</span> <span class="op">+</span> <span class="va">low</span> <span class="op">+</span> <span class="va">close</span></span>
+<span>       formula <span class="op">=</span> <span class="op">~</span><span class="va">high</span> <span class="op">+</span> <span class="va">low</span> <span class="op">+</span> <span class="va">close</span></span>
 <span>   <span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt;     UpperBand MiddleBand LowerBand</span></span>
@@ -441,7 +441,7 @@ LowerBand = SMA \left(Low \left(1 - 4 \frac{High - Low}{High + Low} \right)\righ
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span></span>
 <span>   <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="../reference/acceleration_bands.html">accelerationBands</a></span><span class="op">(</span></span>
 <span>       <span class="fu">talib</span><span class="fu">::</span><span class="va"><a href="../reference/SPY.html">SPY</a></span>,</span>
-<span>       cols <span class="op">=</span> <span class="op">~</span><span class="va">close</span> <span class="op">+</span> <span class="va">low</span> <span class="op">+</span> <span class="va">high</span></span>
+<span>       formula <span class="op">=</span> <span class="op">~</span><span class="va">close</span> <span class="op">+</span> <span class="va">low</span> <span class="op">+</span> <span class="va">high</span></span>
 <span>   <span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt;     UpperBand MiddleBand LowerBand</span></span>
@@ -457,8 +457,8 @@ LowerBand = SMA \left(Low \left(1 - 4 \frac{High - Low}{High + Low} \right)\righ
 <p>By default <code><a href="../reference/acceleration_bands.html">accelerationBands()</a></code> uses the correct columns
 and order (top cell); which can also be passed explicitly (bottom left
 cell) - this produces the same result bit-for-bit. However, there is no
-harness against “misspecifying” the cols and will produces non-canonical
-results (bottom right cell).</p>
+harness against “misspecifying” the formula and will produces
+non-canonical results (bottom right cell).</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

@@ -7,7 +7,7 @@
 ``` r
 relative_volatility_index_refined_high_low_form(
   x,
-  cols,
+  formula,
   timePeriod = 14,
   stddevPeriod = 10,
   na.bridge = FALSE,
@@ -22,7 +22,7 @@ relative_volatility_index_refined_high_low_form(
   A OHLC-V series coercible to
   [data.frame](https://rdrr.io/r/base/data.frame.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `2`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting

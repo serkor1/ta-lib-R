@@ -7,7 +7,7 @@
 ``` r
 chande_kroll_stop(
   x,
-  cols,
+  formula,
   timePeriod = 10,
   multiplier = 1,
   stopPeriod = 9,
@@ -23,7 +23,7 @@ chande_kroll_stop(
   A OHLC-V series coercible to
   [data.frame](https://rdrr.io/r/base/data.frame.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `3`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting

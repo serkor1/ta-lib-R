@@ -5,7 +5,7 @@
 ## Usage
 
 ``` r
-triple_exponential_average(x, cols, timePeriod = 30, na.bridge = FALSE, ...)
+triple_exponential_average(x, formula, timePeriod = 30, na.bridge = FALSE, ...)
 ```
 
 ## Arguments
@@ -16,7 +16,7 @@ triple_exponential_average(x, cols, timePeriod = 30, na.bridge = FALSE, ...)
   [data.frame](https://rdrr.io/r/base/data.frame.html) or a
   [double](https://rdrr.io/r/base/double.html)-[vector](https://rdrr.io/r/base/vector.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `1`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting

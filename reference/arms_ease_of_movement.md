@@ -7,7 +7,7 @@
 ``` r
 arms_ease_of_movement(
   x,
-  cols,
+  formula,
   timePeriod = 14,
   volumeDivisor = 10000,
   na.bridge = FALSE,
@@ -22,7 +22,7 @@ arms_ease_of_movement(
   A OHLC-V series coercible to
   [data.frame](https://rdrr.io/r/base/data.frame.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `3`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting

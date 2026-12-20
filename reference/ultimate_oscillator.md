@@ -7,7 +7,7 @@
 ``` r
 ultimate_oscillator(
   x,
-  cols,
+  formula,
   firstPeriod = 7,
   secondPeriod = 14,
   thirdPeriod = 28,
@@ -23,7 +23,7 @@ ultimate_oscillator(
   A OHLC-V series coercible to
   [data.frame](https://rdrr.io/r/base/data.frame.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `3`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting

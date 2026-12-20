@@ -5,7 +5,7 @@
 ## Usage
 
 ``` r
-fisher_transform(x, cols, timePeriod = 10, na.bridge = FALSE, ...)
+fisher_transform(x, formula, timePeriod = 10, na.bridge = FALSE, ...)
 ```
 
 ## Arguments
@@ -15,7 +15,7 @@ fisher_transform(x, cols, timePeriod = 10, na.bridge = FALSE, ...)
   A OHLC-V series coercible to
   [data.frame](https://rdrr.io/r/base/data.frame.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `2`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting

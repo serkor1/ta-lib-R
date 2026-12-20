@@ -5,7 +5,7 @@
 ## Usage
 
 ``` r
-phasor_components(x, cols, na.bridge = FALSE, ...)
+phasor_components(x, formula, na.bridge = FALSE, ...)
 ```
 
 ## Arguments
@@ -16,7 +16,7 @@ phasor_components(x, cols, na.bridge = FALSE, ...)
   [data.frame](https://rdrr.io/r/base/data.frame.html) or a
   [double](https://rdrr.io/r/base/double.html)-[vector](https://rdrr.io/r/base/vector.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `1`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting

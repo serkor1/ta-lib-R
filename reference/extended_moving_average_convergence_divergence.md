@@ -7,7 +7,7 @@
 ``` r
 extended_moving_average_convergence_divergence(
   x,
-  cols,
+  formula,
   fastPeriod = 12,
   fastMa = 0,
   slowPeriod = 26,
@@ -27,7 +27,7 @@ extended_moving_average_convergence_divergence(
   [data.frame](https://rdrr.io/r/base/data.frame.html) or a
   [double](https://rdrr.io/r/base/double.html)-[vector](https://rdrr.io/r/base/vector.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `1`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting

@@ -7,7 +7,7 @@
 ``` r
 percentage_price_oscillator(
   x,
-  cols,
+  formula,
   fastPeriod = 12,
   slowPeriod = 26,
   maType = 1,
@@ -24,7 +24,7 @@ percentage_price_oscillator(
   [data.frame](https://rdrr.io/r/base/data.frame.html) or a
   [double](https://rdrr.io/r/base/double.html)-[vector](https://rdrr.io/r/base/vector.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `1`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting

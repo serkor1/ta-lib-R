@@ -5,7 +5,13 @@
 ## Usage
 
 ``` r
-minus_directional_indicator(x, cols, timePeriod = 14, na.bridge = FALSE, ...)
+minus_directional_indicator(
+  x,
+  formula,
+  timePeriod = 14,
+  na.bridge = FALSE,
+  ...
+)
 ```
 
 ## Arguments
@@ -15,7 +21,7 @@ minus_directional_indicator(x, cols, timePeriod = 14, na.bridge = FALSE, ...)
   A OHLC-V series coercible to
   [data.frame](https://rdrr.io/r/base/data.frame.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `3`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting

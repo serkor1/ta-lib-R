@@ -7,7 +7,7 @@
 ``` r
 chaikins_volatility(
   x,
-  cols,
+  formula,
   timePeriod = 10,
   rocPeriod = 10,
   na.bridge = FALSE,
@@ -22,7 +22,7 @@ chaikins_volatility(
   A OHLC-V series coercible to
   [data.frame](https://rdrr.io/r/base/data.frame.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `2`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting

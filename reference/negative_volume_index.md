@@ -5,7 +5,7 @@
 ## Usage
 
 ``` r
-negative_volume_index(x, cols, na.bridge = FALSE, ...)
+negative_volume_index(x, formula, na.bridge = FALSE, ...)
 ```
 
 ## Arguments
@@ -15,7 +15,7 @@ negative_volume_index(x, cols, na.bridge = FALSE, ...)
   A OHLC-V series coercible to
   [data.frame](https://rdrr.io/r/base/data.frame.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `2`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting

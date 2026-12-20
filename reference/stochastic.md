@@ -7,7 +7,7 @@
 ``` r
 stochastic(
   x,
-  cols,
+  formula,
   fastKPeriod = 5,
   slowKPeriod = 3,
   slowKMa = 0,
@@ -25,7 +25,7 @@ stochastic(
   A OHLC-V series coercible to
   [data.frame](https://rdrr.io/r/base/data.frame.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `3`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting

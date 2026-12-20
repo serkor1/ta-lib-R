@@ -7,7 +7,7 @@
 ``` r
 klinger_volume_oscillator(
   x,
-  cols,
+  formula,
   fastPeriod = 34,
   slowPeriod = 55,
   signalPeriod = 13,
@@ -23,7 +23,7 @@ klinger_volume_oscillator(
   A OHLC-V series coercible to
   [data.frame](https://rdrr.io/r/base/data.frame.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `4`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting

@@ -5,7 +5,7 @@
 ## Usage
 
 ``` r
-relative_strength_index(x, cols, timePeriod = 14, na.bridge = FALSE, ...)
+relative_strength_index(x, formula, timePeriod = 14, na.bridge = FALSE, ...)
 ```
 
 ## Arguments
@@ -16,7 +16,7 @@ relative_strength_index(x, cols, timePeriod = 14, na.bridge = FALSE, ...)
   [data.frame](https://rdrr.io/r/base/data.frame.html) or a
   [double](https://rdrr.io/r/base/double.html)-[vector](https://rdrr.io/r/base/vector.html).
 
-- cols:
+- formula:
 
   ([formula](https://rdrr.io/r/stats/formula.html)). An optional
   `1`-variable [formula](https://rdrr.io/r/stats/formula.html) selecting
