@@ -86,7 +86,7 @@ series.default <- function(
 			vapply(
 				X = as.list(
 					attr(
-						terms(formula),
+						stats::terms(formula),
 						"variables"
 					)
 				),
@@ -111,7 +111,7 @@ series.default <- function(
 			drop = FALSE ## NOTE: This ensures output is <data.frame>
 		]
 	} else {
-		output <- model.frame(
+		output <- stats::model.frame(
 			formula = formula,
 			data = x,
 			...
@@ -217,7 +217,7 @@ series.xts <- function(
 
 		## overwrite the default.formula before
 		## passing into series()
-		formula.default <- reformulate(
+		formula.default <- stats::reformulate(
 			termlabels = termlabels
 		)
 	}
