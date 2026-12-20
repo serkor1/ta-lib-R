@@ -26,7 +26,7 @@ Each function, indicator hereafter, are built as S3-function and has the same si
 ```{r, eval=FALSE}
 foo(
 	x,         	## (required): OHLC-V
-	cols,      	## (optional): Column selectors
+	formula,      	## (optional): Column selectors
 	fooBar,    	## (optional): Additional parameters
 	na.bridge,	## (optional): <NA>-control
 	...			## (optional): Additional arguments passed to model.frame
@@ -34,8 +34,8 @@ foo(
 ```
 
 The argument `x` is treated as an object that is coercible to `<data.frame>` unless it the indicator takes a univariate series in which case `x` is taken as-is.
-`cols` is a `<formula>` primarily used for column names that are different from OHLC-V (Open, High, Low, Close and Volume); by default it will look for lowercase names.
-All arguments between `cols` and `na.bridge` indicator-specific and will always be camelCase-named.
+`formula` is a `<formula>` primarily used for column names that are different from OHLC-V (Open, High, Low, Close and Volume); by default it will look for lowercase names.
+All arguments between `formula` and `na.bridge` indicator-specific and will always be camelCase-named.
 `na.bridge` is a `<logical>` control-flag for handling \<NA\>-values.
 
 Below is a simple demonstration of the volatility normalized MACD-indicator:
@@ -52,7 +52,7 @@ tail(
 )
 ```
 
-Notice that `cols` are not passed, as it is an optional argument; the underlying logic assumes that its missing by default. This is true for all indicators. 
+Notice that `formula` are not passed, as it is an optional argument; the underlying logic assumes that its missing by default. This is true for all indicators. 
 All indicators comes with three different aliases as shown in the table below for the Bollinger Bands:
 
 <table style="width: 100%; table-layout: fixed;">
@@ -186,7 +186,7 @@ While either approach produces the same result, the output class differs.
  tail(
 	talib::SMA(
 		talib::BTC,
-		cols = ~close
+		formula = ~close
 	)
  )
  ```
@@ -226,7 +226,7 @@ To illustrate this, consider the case of the Moving Average Convergence Divergen
  tail(
 	talib::MACD(
 		talib::BTC,
-		cols = ~open
+		formula = ~open
 	)
  )
  ```
@@ -258,7 +258,7 @@ It works the same way as with univariate series except that it does not accept \
  tail(
 	talib::fastStochastic(
 		talib::BTC,
-		cols = ~high + low + close
+		formula = ~high + low + close
 	)
  )
  ```
@@ -271,7 +271,7 @@ It works the same way as with univariate series except that it does not accept \
 tail(
 	talib::dojiStar(
 		talib::BTC,
-		cols = ~open + high + low + close
+		formula = ~open + high + low + close
 	)
  )
  ```
@@ -286,7 +286,7 @@ The key take-away is that indicators are called the same way and are uniform acr
 
 ## Disclaimer
 
-The `cols` argument takes a \<formula\> of column names present in the input series.
+The `formula` argument takes a \<formula\> of column names present in the input series.
 And *everything* are passed down to the C-routines in the same order as the \<formula\>; this is a deliberate design choice and it comes with *all* sorts of risks. 
 The most important risk is that there is no checks whatsoever.
 Consider the Acceleration Bands as an example, its calculated as follows:
@@ -329,7 +329,7 @@ Below is an illustration:
 
 ```{=html}
 <tr>
-<th align="left" valign="middle"> with cols </th>
+<th align="left" valign="middle"> with formula </th>
 <th align="left" valign="middle"> re-ordered </th>
 </tr>
 ```
@@ -341,7 +341,7 @@ Below is an illustration:
  tail(
     talib::accelerationBands(
         talib::SPY,
-        cols = ~high + low + close
+        formula = ~high + low + close
     )
  )
  ```
@@ -353,7 +353,7 @@ Below is an illustration:
  tail(
     talib::accelerationBands(
         talib::SPY,
-        cols = ~close + low + high
+        formula = ~close + low + high
     )
  )
  ```
@@ -363,4 +363,4 @@ Below is an illustration:
 </table>
 
 By default `accelerationBands()` uses the correct columns and order (top cell); which can also be passed explicitly (bottom left cell) - this produces the same result bit-for-bit.
-However, there is no harness against "misspecifying" the cols and will produces non-canonical results (bottom right cell).
+However, there is no harness against "misspecifying" the formula and will produces non-canonical results (bottom right cell).

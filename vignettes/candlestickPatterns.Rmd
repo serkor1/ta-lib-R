@@ -31,7 +31,7 @@ Each function, pattern hereafter, are built as S3 functions and has the same sig
 ```{r, eval = FALSE}
 foo(
 	x,         	## (required): OHLC-V
-	cols,      	## (optional): Column selectors
+	formula,      	## (optional): Column selectors
 	penetration,## (optional): Additional pattern-specific parameter
 	na.bridge,	## (optional): <NA>-control
 	...			## (optional): Additional arguments passed to model.frame

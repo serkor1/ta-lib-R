@@ -76,7 +76,7 @@ bearish, through the same interface as the indicators.
 Every indicator and candlestick pattern is a single function. It takes
 an OHLC-V series and returns an object of the same class, with one
 column per output. Columns are matched by name; pass a formula such as
-`cols = ~high + low + close` to select them yourself.
+`formula = ~high + low + close` to select them yourself.
 
 Each function is exported under three names, so `acceleration_bands()`,
 `accelerationBands()` and TA-Lib’s own `ACCBANDS()` are the same

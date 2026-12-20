@@ -123,7 +123,7 @@ carry their own `.numeric` method inside their main template.
 
 The rendered output ends with **`strip_blank_indentation()`** — dropping
 whitespace-only lines left behind by empty multi-entry placeholders (e.g.
-the gap between `cols,` and `na.bridge` for argument-less indicators),
+the gap between `formula,` and `na.bridge` for argument-less indicators),
 which `air` does not reformat away; truly empty separator lines are kept.
 `main.rs` then applies **`preserve_regions()`** — splicing hand-edited
 content from the existing file on disk back into the fresh render (see

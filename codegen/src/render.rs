@@ -85,7 +85,7 @@ fn render_prefixed(template: &str, prefix: &str, keep: bool) -> String {
 ///   - candlestick patterns (CDL*): 'candlestick_template.R'
 ///   - moving averages (see MOVING_AVERAGES): the spec-mode
 ///     'moving_average_template.R' (.numeric baked in).
-///     MAs order their formals (x, extra series, options, cols,
+///     MAs order their formals (x, extra series, options, formula,
 ///     na.bridge, ...) — extra input series beyond the first
 ///     (VWMA: volume) are formals of every method, falling back
 ///     to their formula column when not explicitly passed
@@ -141,7 +141,7 @@ pub fn render_indicator(f: &MetaData, t: &Templates) -> String {
             .iter()
             .map(|s| {
                 format!(
-                    "#' @param {s} ([numeric]). The {s} series. Defaults to the '{s}' column of the 'cols' selection."
+                    "#' @param {s} ([numeric]). The {s} series. Defaults to the '{s}' column of the 'formula' selection."
                 )
             })
             .chain(f.passthrough
@@ -469,7 +469,7 @@ pub fn render_indicator(f: &MetaData, t: &Templates) -> String {
 
 /// Empty multi-entry placeholders (${ARGS}, ${PARGS}) leave their
 /// line's bare indentation behind, e.g. a whitespace-only line
-/// between 'cols,' and 'na.bridge = FALSE,' for indicators without
+/// between 'formula,' and 'na.bridge = FALSE,' for indicators without
 /// optional inputs, which air does not reformat away. Drop those
 /// lines; truly empty lines (paragraph separators) are kept
 fn strip_blank_indentation(rendered: &str) -> String {
@@ -771,7 +771,7 @@ tail
         assert!(sma.contains("simple_moving_average.numeric <- function("));
 
         // the MA formal ordering: x, extra series, options,
-        // cols, na.bridge
+        // formula, na.bridge
         assert!(sma.contains("\tx,\n\ttimePeriod = 30,\n\tcols,\n\tna.bridge = FALSE,"));
         assert!(sma.contains("formula.default = ~close,"));
 
@@ -801,7 +801,7 @@ tail
         assert!(vwma.contains("volume_weighted_moving_average.numeric <- function("));
         assert!(vwma.contains("as.double(x),\n\t\tas.double(volume),\n\t\tas.integer(timePeriod)"));
         assert!(vwma.contains(
-            "#' @param volume ([numeric]). The volume series. Defaults to the 'volume' column of the 'cols' selection."
+            "#' @param volume ([numeric]). The volume series. Defaults to the 'volume' column of the 'formula' selection."
         ));
 
         // MAMA: the injected spec-only timePeriod is a formal and

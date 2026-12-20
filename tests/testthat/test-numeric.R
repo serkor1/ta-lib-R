@@ -57,7 +57,7 @@ for (name in numeric_indicators) {
 				c(
 					list(
 						BTC,
-						cols = if (is.null(arguments$volume)) {
+						formula = if (is.null(arguments$volume)) {
 							~close
 						} else {
 							~ close + volume

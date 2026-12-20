@@ -23,8 +23,8 @@ call_indicator <- function(name, x, ...) {
 		return(indicator(x[, "high"], x[, "low"], ...))
 	}
 
-	## rolling functions take a vector instead of 'cols'
-	if (!"cols" %in% names(formals(indicator))) {
+	## rolling functions take a vector instead of 'formula'
+	if (!"formula" %in% names(formals(indicator))) {
 		return(indicator(x[, "close"], ...))
 	}
 

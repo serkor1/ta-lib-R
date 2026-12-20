@@ -47,13 +47,13 @@ impl MetaData {
     /// Default column formula, deduplicated in input order,
     /// e.g. [high, low, close] -> ~high + low + close
     pub fn default_formula(&self) -> String {
-        let mut cols: Vec<&str> = Vec::new();
+        let mut formula: Vec<&str> = Vec::new();
         for col in &self.input {
-            if !cols.contains(&col.as_str()) {
-                cols.push(col);
+            if !formula.contains(&col.as_str()) {
+                formula.push(col);
             }
         }
-        format!("~{}", cols.join(" + "))
+        format!("~{}", formula.join(" + "))
     }
 }
 

@@ -93,7 +93,7 @@ Passing these columns to an indicator works the same way as in the trivial case:
 summary(
   talib::accelerationBands(
     x = x,
-    cols = ~RSI14 + RSI21 + RSI28
+    formula = ~RSI14 + RSI21 + RSI28
   )
 )
 ```

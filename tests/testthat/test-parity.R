@@ -29,8 +29,8 @@ call_default <- function(name, indicator) {
 		return(indicator(BTC$high, BTC$low))
 	}
 
-	## rolling functions take a vector instead of 'cols'
-	if (!"cols" %in% names(formals(indicator))) {
+	## rolling functions take a vector instead of 'formula'
+	if (!"formula" %in% names(formals(indicator))) {
 		return(indicator(BTC$close))
 	}
 

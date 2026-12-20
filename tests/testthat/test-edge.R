@@ -52,9 +52,9 @@ testthat::test_that("column selection is case-sensitive", {
 testthat::test_that("data.frame methods accept formula remap", {
 	df <- data.frame(price = as.double(1:30))
 
-	## remap price -> close via cols
+	## remap price -> close via formula
 	testthat::expect_no_error(
-		relative_strength_index(df, cols = ~price)
+		relative_strength_index(df, formula = ~price)
 	)
 })
 

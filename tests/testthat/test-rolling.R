@@ -1,7 +1,7 @@
 ## script: Rolling statistics
 ## objective:
 ##	Check the interface of the rolling statistics; they
-##  take a vector instead of a <data.frame> with 'cols',
+##  take a vector instead of a <data.frame> with 'formula',
 ##  so they do not share the checks of the other indicators
 rolling_statistics <- grep(
 	"^rolling_",

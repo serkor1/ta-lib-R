@@ -144,7 +144,7 @@ for (name in indicators) {
 	## bridge path is most likely to misalign them
 	##
 	## NOTE: rolling functions return a vector
-	if ("cols" %in% names(formals(get(name)))) {
+	if ("formula" %in% names(formals(get(name)))) {
 		testthat::test_that(
 			desc = paste(name, "preserves row names"),
 			code = {
@@ -209,7 +209,7 @@ for (name in indicators) {
 	testthat::test_that(
 		desc = paste(name, "returns the class of its input"),
 		code = {
-			rolling <- !"cols" %in% names(formals(get(name)))
+			rolling <- !"formula" %in% names(formals(get(name)))
 
 			testthat::expect_true(
 				inherits(
@@ -248,7 +248,7 @@ for (name in indicators) {
 ## values of the first instead of calculating on them
 testthat::test_that(desc = "Chained indicators accumulate the lookback", code = {
 	for (input in list(BTC, as.matrix(BTC))) {
-		chained <- SMA(RSI(input), cols = ~RSI)
+		chained <- SMA(RSI(input), formula = ~RSI)
 
 		testthat::expect_equal(
 			object = leading_missing(chained),
