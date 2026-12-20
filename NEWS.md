@@ -2,6 +2,70 @@
 
 > Bundled TA-Lib: v0.8.5 commit [3d34b29](https://github.com/TA-Lib/ta-lib/tree/3d34b29d9d4cec75f3cf7aefc6be07133a2b5153)
 
+## improvements
+
+* All indicator methods now supports `...` being passed downstream to the internal
+  `series`-function which uses `model.frame()` to subset and transform variable.
+  Prior to `v0.9-7` this was, for example, not possible for \<xts\>-objects.
+
+## bug-fixes
+
+* When passing `cols` explicitly with transformations, ie. `cols = ~log(open)`, are now correctly resolved so the indicator are calculated on `log(open)` instead of `open`. See below:
+
+  <table style="width: 100%; table-layout: fixed;">
+  <thead>
+  <tr>
+  <th align="left">With transforming</th>
+  <th align="left">Without transforming</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+  <td valign="top">
+
+  ``` r
+  tail(
+    talib::SMA(
+      x = talib::GOOGL,
+      cols = ~ log(GOOGL.Open)
+    )
+  )
+  #>                 SMA
+  #> 2021-12-22 4.981079
+  #> 2021-12-23 4.980852
+  #> 2021-12-27 4.981026
+  #> 2021-12-28 4.981392
+  #> 2021-12-29 4.980883
+  #> 2021-12-30 4.980554
+  ```
+
+  <sup>Created on 2026-12-20 with [reprex v2.1.1](https://reprex.tidyverse.org)</sup>
+  </td>
+  <td valign="top">
+
+  ``` r
+  tail(
+    talib::SMA(
+      x = talib::GOOGL,
+      cols = ~GOOGL.Open
+    )
+  )
+  #>                 SMA
+  #> 2021-12-22 145.6540
+  #> 2021-12-23 145.6207
+  #> 2021-12-27 145.6462
+  #> 2021-12-28 145.7003
+  #> 2021-12-29 145.6251
+  #> 2021-12-30 145.5765
+  ```
+
+  <sup>Created on 2026-12-20 with [reprex v2.1.1](https://reprex.tidyverse.org)</sup>
+
+  </td>
+  </tr>
+  </tbody>
+  </table>
+
 # version 0.9-6
 
 > Bundled TA-Lib: v0.8.5 commit [3d34b29](https://github.com/TA-Lib/ta-lib/tree/3d34b29d9d4cec75f3cf7aefc6be07133a2b5153)
