@@ -168,7 +168,13 @@ moving_average_convergence_divergence_volatility_normalised_momentum.xts <- func
 	na.bridge = FALSE,
 	...
 ) {
-	assert_xts()
+	if (!requireNamespace("xts", quietly = TRUE)) {
+		stop(
+			"Package 'xts' is required for <xts> input. ",
+			"Install it with install.packages('xts').",
+			call. = FALSE
+		)
+	}
 
 	as.xts(
 		moving_average_convergence_divergence_volatility_normalised_momentum.default(
@@ -179,7 +185,8 @@ moving_average_convergence_divergence_volatility_normalised_momentum.xts <- func
 			signalPeriod = signalPeriod,
 			na.bridge = na.bridge,
 			...
-		)
+		),
+		attributes = xts::xtsAttributes(x)
 	)
 }
 

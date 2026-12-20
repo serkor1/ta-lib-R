@@ -139,7 +139,13 @@ price_volume_trend.xts <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	assert_xts()
+	if (!requireNamespace("xts", quietly = TRUE)) {
+		stop(
+			"Package 'xts' is required for <xts> input. ",
+			"Install it with install.packages('xts').",
+			call. = FALSE
+		)
+	}
 
 	as.xts(
 		price_volume_trend.default(
@@ -147,7 +153,8 @@ price_volume_trend.xts <- function(
 			cols = cols,
 			na.bridge = na.bridge,
 			...
-		)
+		),
+		attributes = xts::xtsAttributes(x)
 	)
 }
 

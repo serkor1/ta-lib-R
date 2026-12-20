@@ -138,7 +138,13 @@ dominant_cycle_period.xts <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	assert_xts()
+	if (!requireNamespace("xts", quietly = TRUE)) {
+		stop(
+			"Package 'xts' is required for <xts> input. ",
+			"Install it with install.packages('xts').",
+			call. = FALSE
+		)
+	}
 
 	as.xts(
 		dominant_cycle_period.default(
@@ -146,7 +152,8 @@ dominant_cycle_period.xts <- function(
 			cols = cols,
 			na.bridge = na.bridge,
 			...
-		)
+		),
+		attributes = xts::xtsAttributes(x)
 	)
 }
 

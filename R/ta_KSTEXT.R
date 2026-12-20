@@ -236,7 +236,13 @@ know_sure_thing_with_controllable_ma_type.xts <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	assert_xts()
+	if (!requireNamespace("xts", quietly = TRUE)) {
+		stop(
+			"Package 'xts' is required for <xts> input. ",
+			"Install it with install.packages('xts').",
+			call. = FALSE
+		)
+	}
 
 	as.xts(
 		know_sure_thing_with_controllable_ma_type.default(
@@ -255,7 +261,8 @@ know_sure_thing_with_controllable_ma_type.xts <- function(
 			signalMa = signalMa,
 			na.bridge = na.bridge,
 			...
-		)
+		),
+		attributes = xts::xtsAttributes(x)
 	)
 }
 

@@ -164,7 +164,13 @@ schaff_trend_cycle.xts <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	assert_xts()
+	if (!requireNamespace("xts", quietly = TRUE)) {
+		stop(
+			"Package 'xts' is required for <xts> input. ",
+			"Install it with install.packages('xts').",
+			call. = FALSE
+		)
+	}
 
 	as.xts(
 		schaff_trend_cycle.default(
@@ -175,7 +181,8 @@ schaff_trend_cycle.xts <- function(
 			cyclePeriod = cyclePeriod,
 			na.bridge = na.bridge,
 			...
-		)
+		),
+		attributes = xts::xtsAttributes(x)
 	)
 }
 

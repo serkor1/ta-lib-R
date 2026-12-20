@@ -133,7 +133,13 @@ rolling_correlation.xts <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	assert_xts()
+	if (!requireNamespace("xts", quietly = TRUE)) {
+		stop(
+			"Package 'xts' is required for <xts> input. ",
+			"Install it with install.packages('xts').",
+			call. = FALSE
+		)
+	}
 
 	## rolling statistics are univariate -
 	## multi-column input is rejected instead
@@ -156,6 +162,10 @@ rolling_correlation.xts <- function(
 	## for later attachment
 	x_names <- index(x)
 
+	## extract the user attributes (src, updated, ...)
+	## before 'x' is overwritten by the indicator
+	x_attributes <- xts::xtsAttributes(x)
+
 	## calculate indicator and
 	## return as <xts>
 	x <- .Call(
@@ -171,7 +181,7 @@ rolling_correlation.xts <- function(
 	set_index(x, x_names)
 
 	## return indicator
-	as.xts(x)
+	as.xts(x, attributes = x_attributes)
 }
 
 #' @usage NULL

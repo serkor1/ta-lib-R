@@ -154,7 +154,13 @@ relative_volatility_index.xts <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	assert_xts()
+	if (!requireNamespace("xts", quietly = TRUE)) {
+		stop(
+			"Package 'xts' is required for <xts> input. ",
+			"Install it with install.packages('xts').",
+			call. = FALSE
+		)
+	}
 
 	as.xts(
 		relative_volatility_index.default(
@@ -164,7 +170,8 @@ relative_volatility_index.xts <- function(
 			stddevPeriod = stddevPeriod,
 			na.bridge = na.bridge,
 			...
-		)
+		),
+		attributes = xts::xtsAttributes(x)
 	)
 }
 

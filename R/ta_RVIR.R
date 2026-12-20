@@ -155,7 +155,13 @@ relative_volatility_index_refined_high_low_form.xts <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	assert_xts()
+	if (!requireNamespace("xts", quietly = TRUE)) {
+		stop(
+			"Package 'xts' is required for <xts> input. ",
+			"Install it with install.packages('xts').",
+			call. = FALSE
+		)
+	}
 
 	as.xts(
 		relative_volatility_index_refined_high_low_form.default(
@@ -165,7 +171,8 @@ relative_volatility_index_refined_high_low_form.xts <- function(
 			stddevPeriod = stddevPeriod,
 			na.bridge = na.bridge,
 			...
-		)
+		),
+		attributes = xts::xtsAttributes(x)
 	)
 }
 

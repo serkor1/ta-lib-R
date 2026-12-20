@@ -163,7 +163,13 @@ connors_relative_strength_index.xts <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	assert_xts()
+	if (!requireNamespace("xts", quietly = TRUE)) {
+		stop(
+			"Package 'xts' is required for <xts> input. ",
+			"Install it with install.packages('xts').",
+			call. = FALSE
+		)
+	}
 
 	as.xts(
 		connors_relative_strength_index.default(
@@ -174,7 +180,8 @@ connors_relative_strength_index.xts <- function(
 			rankPeriod = rankPeriod,
 			na.bridge = na.bridge,
 			...
-		)
+		),
+		attributes = xts::xtsAttributes(x)
 	)
 }
 
