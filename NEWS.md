@@ -8,9 +8,13 @@
   `series`-function which uses `model.frame()` to subset and transform variable.
   Prior to `v0.9-7` this was, for example, not possible for \<xts\>-objects.
 
+* The function signature of all exported indicator functions are now representative
+  of what its role are in the calculation - the `formula`-argument (`cols` prior to v0.9-7) was always meant to be passed down to `model.frame()` but the original name persisted throughout updates and development stages.
+  But now it has been renamed so it follows the syntax of its downstream wrapping function, and base `R` naming of variables.
+
 ## bug-fixes
 
-* When passing `cols` explicitly with transformations, ie. `cols = ~log(open)`, are now correctly resolved so the indicator are calculated on `log(open)` instead of `open`. See below:
+* When passing `formula` explicitly with transformations, ie. `formula = ~log(open)`, are now correctly resolved so the indicator are calculated on `log(open)` instead of `open`. See below:
 
   <table style="width: 100%; table-layout: fixed;">
   <thead>
@@ -27,7 +31,7 @@
   tail(
     talib::SMA(
       x = talib::GOOGL,
-      cols = ~ log(GOOGL.Open)
+      formula = ~ log(GOOGL.Open)
     )
   )
   #>                 SMA
@@ -47,7 +51,7 @@
   tail(
     talib::SMA(
       x = talib::GOOGL,
-      cols = ~GOOGL.Open
+      formula = ~GOOGL.Open
     )
   )
   #>                 SMA
@@ -65,6 +69,10 @@
   </tr>
   </tbody>
   </table>
+
+## breaking changes
+
+* The `cols`-argument have been renamed to `formula` without a deprecation period as the package is still in its pre-stable release cycle. It has been renamed to reflect its actual role in the calls; all arguments are passed through `model.frame()` and the new argument name is more canonical than `cols`.
 
 # version 0.9-6
 
