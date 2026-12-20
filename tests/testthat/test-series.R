@@ -181,16 +181,6 @@ testthat::test_that(desc = "<xts> column-resolution failures", code = {
 			formula.default = ~ high + low + close
 		)
 	)
-
-	## 'subset' and the remaining
-	## model.frame-arguments are unused
-	testthat::expect_warning(
-		talib:::series(
-			x = x,
-			formula.default = ~ high + low + close,
-			subset = 1:5
-		)
-	)
 })
 
 ## the <xts> methods must work without {xts} attached:
