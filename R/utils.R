@@ -66,20 +66,6 @@ assert_numeric <- function(x) {
 	)
 }
 
-## assert_xts(): assert that the xts PACKAGE is installed, and load
-## its namespace so the [.xts / index machinery is registered even in
-## sessions that never attached xts (deserialized objects, LazyData
-## fixtures like GOOGL).
-assert_xts <- function() {
-	if (!requireNamespace("xts", quietly = TRUE)) {
-		stop(
-			"Package 'xts' is required for <xts> input. ",
-			"Install it with install.packages('xts').",
-			call. = FALSE
-		)
-	}
-}
-
 assert_column_names <- function(formula, available_variables) {
 	## this assert function will give an error
 	## if the variables are not found. If it finds
@@ -458,12 +444,33 @@ as.maType.double <- function(x, ...) {
 #' @export
 as.maType.integer <- as.maType.double
 
-as.xts <- function(x) {
+as.xts <- function(
+	x,
+	attributes = NULL
+) {
 	UseMethod("as.xts")
 }
 
 #' @export
-as.xts.ta_object <- function(x) {
+as.xts.ta_object <- function(
+	x,
+	attributes = NULL
+) {
+	## preseve the class of 'x'
 	class(x) <- c("xts", "zoo")
+
+	## carry the user attributes of the input
+	## <xts> (src, updated, ...) over to the output
+	## without overwriting the lookbac if it exists
+	attributes <- attributes[
+		setdiff(names(attributes), "lookback")
+	]
+
+	## append the attributes conditionally
+	## to avoid shenanigans
+	if (length(attributes) > 0L) {
+		xts::xtsAttributes(x) <- attributes
+	}
+
 	x
 }
