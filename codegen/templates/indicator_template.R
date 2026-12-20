@@ -145,17 +145,24 @@ ${FUN}.xts <- function(
 	na.bridge = FALSE,
 	...) {
 
-		assert_xts()
-
-		as.xts(
-			${FUN}.default(
-				x = x,
-				cols = cols,
-				${PARGS}
-				na.bridge = na.bridge,
-				...
-			)
+	if (!requireNamespace("xts", quietly = TRUE)) {
+		stop(
+			"Package 'xts' is required for <xts> input. ",
+			"Install it with install.packages('xts').",
+			call. = FALSE
 		)
+	}
+
+	as.xts(
+		${FUN}.default(
+			x = x,
+			cols = cols,
+			${PARGS}
+			na.bridge = na.bridge,
+			...
+		),
+		attributes = xts::xtsAttributes(x)
+	)
 	
 }
 
