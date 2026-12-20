@@ -28,7 +28,7 @@ ${PARAM_DOCS}
 #' @template returns
 ${FUN} <- function(
 	x,
-	cols,
+	formula,
 	${MA_SERIES}
 	${ARGS}
 	na.bridge = FALSE,
@@ -73,16 +73,16 @@ ${ALIAS} <- ${FUN}
 #' @export
 ${FUN}.default <- function(
 	x,
-	cols,
+	formula,
 	${MA_SERIES}
 	${ARGS}
 	na.bridge = FALSE,
 	...) {
 
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
@@ -90,7 +90,7 @@ ${FUN}.default <- function(
 	constructed_series <- series(
 		x = x,
 		formula.default = ${MA_FORMULA},
-		formula = cols,
+		formula = formula,
 		...
 	)
 
@@ -120,7 +120,7 @@ ${MA_FALLBACK}
 #' @export
 ${FUN}.data.frame <- function(
 	x,
-	cols,
+	formula,
 	${MA_SERIES}
 	${ARGS}
 	na.bridge = FALSE,
@@ -131,7 +131,7 @@ ${FUN}.data.frame <- function(
 			x = x,
 			${MA_PSERIES}
 			${PARGS}
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -145,7 +145,7 @@ ${FUN}.data.frame <- function(
 #' @export
 ${FUN}.matrix <- function(
 	x,
-	cols,
+	formula,
 	${MA_SERIES}
 	${ARGS}
 	na.bridge = FALSE,
@@ -155,7 +155,7 @@ ${FUN}.default(
 			x = x,
 			${MA_PSERIES}
 			${PARGS}
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -169,7 +169,7 @@ ${FUN}.default(
 #' @export
 ${FUN}.xts <- function(
 	x,
-	cols,
+	formula,
 	${MA_SERIES}
 	${ARGS}
 	na.bridge = FALSE,
@@ -188,7 +188,7 @@ ${FUN}.xts <- function(
 				x = x,
 				${MA_PSERIES}
 				${PARGS}
-				cols = cols,
+				formula = formula,
 				na.bridge = na.bridge,
 				...
 			),
@@ -204,18 +204,18 @@ ${FUN}.xts <- function(
 #' @export
 ${FUN}.numeric <- function(
 	x,
-	cols,
+	formula,
 	${MA_SERIES}
 	${ARGS}
 	na.bridge = FALSE,
 	...) {
 
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {
@@ -244,7 +244,7 @@ ${FUN}.numeric <- function(
 #' @usage NULL
 ${ALIAS}_lookback <- ${CAMEL_LOOKBACK}${FUN}_lookback <- function(
 	x,
-	cols,
+	formula,
 	${MA_SERIES}
 	${ARGS}
 	na.bridge = FALSE,

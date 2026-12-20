@@ -4,17 +4,17 @@
 #' @export
 ${FUN}.numeric <- function(
 	x,
-	cols,
+	formula,
 	${ARGS}
 	na.bridge = FALSE,
 	...) {
 
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

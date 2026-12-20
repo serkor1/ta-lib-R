@@ -1,4 +1,4 @@
-<% if (any(grepl(pattern = "cols", x = names(formals(.fun))))) { %>
+<% if (any(grepl(pattern = "formula", x = names(formals(.fun))))) { %>
 <% n_vars <- length(all.vars(as.formula(.formula))) %>
 #' @details
 #' `<%= tolower(.fun) %>` is a generic S3 function that preserves the [class] of `x` for exported methods.
@@ -11,7 +11,7 @@
 #' @param x A OHLC-V series coercible to [data.frame].
 <% } %>
 #'
-#' @param cols ([formula]). An optional `<%= length(all.vars(as.formula(.formula))) %>`-variable [formula] selecting columns from `x` via [model.frame]. Defaults to `<%= deparse(as.formula(.formula)) %>`. 
+#' @param formula ([formula]). An optional `<%= length(all.vars(as.formula(.formula))) %>`-variable [formula] selecting columns from `x` via [model.frame]. Defaults to `<%= deparse(as.formula(.formula)) %>`. 
 #'
 <% } %>
 #'

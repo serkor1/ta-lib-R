@@ -71,7 +71,7 @@ series.default <- function(
 			##       to be longer than the default
 			x = formula_length >= default_length,
 			call = sys.call(sys.parent()),
-			paste0("Expected 'cols' length to be ", default_length, "."),
+			paste0("Expected 'formula' length to be ", default_length, "."),
 			paste0("Got length ", formula_length, "."),
 			paste0(
 				"Uses ",
