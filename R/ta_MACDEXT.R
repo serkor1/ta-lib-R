@@ -27,7 +27,7 @@
 #' @template returns
 extended_moving_average_convergence_divergence <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	fastMa = 0,
 	slowPeriod = 26,
@@ -60,7 +60,7 @@ extendedMovingAverageConvergenceDivergence <- extended_moving_average_convergenc
 #' @export
 extended_moving_average_convergence_divergence.default <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	fastMa = 0,
 	slowPeriod = 26,
@@ -70,17 +70,17 @@ extended_moving_average_convergence_divergence.default <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~close,
 		...
 	)
@@ -117,7 +117,7 @@ extended_moving_average_convergence_divergence.default <- function(
 #' @export
 extended_moving_average_convergence_divergence.data.frame <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	fastMa = 0,
 	slowPeriod = 26,
@@ -130,7 +130,7 @@ extended_moving_average_convergence_divergence.data.frame <- function(
 	as.data.frame(
 		extended_moving_average_convergence_divergence.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			fastMa = fastMa,
 			slowPeriod = slowPeriod,
@@ -149,7 +149,7 @@ extended_moving_average_convergence_divergence.data.frame <- function(
 #' @export
 extended_moving_average_convergence_divergence.matrix <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	fastMa = 0,
 	slowPeriod = 26,
@@ -162,7 +162,7 @@ extended_moving_average_convergence_divergence.matrix <- function(
 	as.matrix(
 		extended_moving_average_convergence_divergence.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			fastMa = fastMa,
 			slowPeriod = slowPeriod,
@@ -181,7 +181,7 @@ extended_moving_average_convergence_divergence.matrix <- function(
 #' @export
 extended_moving_average_convergence_divergence.xts <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	fastMa = 0,
 	slowPeriod = 26,
@@ -202,7 +202,7 @@ extended_moving_average_convergence_divergence.xts <- function(
 	as.xts(
 		extended_moving_average_convergence_divergence.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			fastMa = fastMa,
 			slowPeriod = slowPeriod,
@@ -219,7 +219,7 @@ extended_moving_average_convergence_divergence.xts <- function(
 #' @usage NULL
 MACDEXT_lookback <- extendedMovingAverageConvergenceDivergence_lookback <- extended_moving_average_convergence_divergence_lookback <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	fastMa = 0,
 	slowPeriod = 26,
@@ -246,7 +246,7 @@ MACDEXT_lookback <- extendedMovingAverageConvergenceDivergence_lookback <- exten
 #' @export
 extended_moving_average_convergence_divergence.numeric <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	fastMa = 0,
 	slowPeriod = 26,
@@ -256,12 +256,12 @@ extended_moving_average_convergence_divergence.numeric <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

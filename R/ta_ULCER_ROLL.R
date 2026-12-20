@@ -22,7 +22,7 @@
 #' @template returns
 ulcer_index_rolling_high <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -50,22 +50,22 @@ ulcerIndexRollingHigh <- ulcer_index_rolling_high
 #' @export
 ulcer_index_rolling_high.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~close,
 		...
 	)
@@ -97,7 +97,7 @@ ulcer_index_rolling_high.default <- function(
 #' @export
 ulcer_index_rolling_high.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -105,7 +105,7 @@ ulcer_index_rolling_high.data.frame <- function(
 	as.data.frame(
 		ulcer_index_rolling_high.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -119,7 +119,7 @@ ulcer_index_rolling_high.data.frame <- function(
 #' @export
 ulcer_index_rolling_high.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -127,7 +127,7 @@ ulcer_index_rolling_high.matrix <- function(
 	as.matrix(
 		ulcer_index_rolling_high.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -141,7 +141,7 @@ ulcer_index_rolling_high.matrix <- function(
 #' @export
 ulcer_index_rolling_high.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -157,7 +157,7 @@ ulcer_index_rolling_high.xts <- function(
 	as.xts(
 		ulcer_index_rolling_high.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -169,7 +169,7 @@ ulcer_index_rolling_high.xts <- function(
 #' @usage NULL
 ULCER_ROLL_lookback <- ulcerIndexRollingHigh_lookback <- ulcer_index_rolling_high_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -186,17 +186,17 @@ ULCER_ROLL_lookback <- ulcerIndexRollingHigh_lookback <- ulcer_index_rolling_hig
 #' @export
 ulcer_index_rolling_high.numeric <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

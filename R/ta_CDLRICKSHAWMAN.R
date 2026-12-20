@@ -19,7 +19,7 @@
 #' @template candlestick
 rickshaw_man <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -46,7 +46,7 @@ rickshawMan <- rickshaw_man
 #' @export
 rickshaw_man.default <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -62,10 +62,10 @@ rickshaw_man.default <- function(
 		getOption("talib.normalize", TRUE)
 	)
 
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
@@ -73,7 +73,7 @@ rickshaw_man.default <- function(
 	constructed_series <- series(
 		x = x,
 		formula.default = ~ open + high + low + close,
-		formula = cols,
+		formula = formula,
 		...
 	)
 
@@ -110,14 +110,14 @@ rickshaw_man.default <- function(
 #' @export
 rickshaw_man.data.frame <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
 		rickshaw_man.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -130,14 +130,14 @@ rickshaw_man.data.frame <- function(
 #' @export
 rickshaw_man.matrix <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
 		rickshaw_man.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -150,7 +150,7 @@ rickshaw_man.matrix <- function(
 #' @export
 rickshaw_man.xts <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -165,7 +165,7 @@ rickshaw_man.xts <- function(
 	as.xts(
 		rickshaw_man.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -177,7 +177,7 @@ rickshaw_man.xts <- function(
 #' @usage NULL
 CDLRICKSHAWMAN_lookback <- rickshawMan_lookback <- rickshaw_man_lookback <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {

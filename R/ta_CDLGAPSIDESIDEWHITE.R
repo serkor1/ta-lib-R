@@ -19,7 +19,7 @@
 #' @template candlestick
 gaps_side_white <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -46,7 +46,7 @@ gapsSideWhite <- gaps_side_white
 #' @export
 gaps_side_white.default <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -62,10 +62,10 @@ gaps_side_white.default <- function(
 		getOption("talib.normalize", TRUE)
 	)
 
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
@@ -73,7 +73,7 @@ gaps_side_white.default <- function(
 	constructed_series <- series(
 		x = x,
 		formula.default = ~ open + high + low + close,
-		formula = cols,
+		formula = formula,
 		...
 	)
 
@@ -110,14 +110,14 @@ gaps_side_white.default <- function(
 #' @export
 gaps_side_white.data.frame <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
 		gaps_side_white.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -130,14 +130,14 @@ gaps_side_white.data.frame <- function(
 #' @export
 gaps_side_white.matrix <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
 		gaps_side_white.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -150,7 +150,7 @@ gaps_side_white.matrix <- function(
 #' @export
 gaps_side_white.xts <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -165,7 +165,7 @@ gaps_side_white.xts <- function(
 	as.xts(
 		gaps_side_white.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -177,7 +177,7 @@ gaps_side_white.xts <- function(
 #' @usage NULL
 CDLGAPSIDESIDEWHITE_lookback <- gapsSideWhite_lookback <- gaps_side_white_lookback <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {

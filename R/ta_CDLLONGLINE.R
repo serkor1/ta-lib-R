@@ -19,7 +19,7 @@
 #' @template candlestick
 long_line <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -46,7 +46,7 @@ longLine <- long_line
 #' @export
 long_line.default <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -62,10 +62,10 @@ long_line.default <- function(
 		getOption("talib.normalize", TRUE)
 	)
 
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
@@ -73,7 +73,7 @@ long_line.default <- function(
 	constructed_series <- series(
 		x = x,
 		formula.default = ~ open + high + low + close,
-		formula = cols,
+		formula = formula,
 		...
 	)
 
@@ -110,14 +110,14 @@ long_line.default <- function(
 #' @export
 long_line.data.frame <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
 		long_line.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -130,14 +130,14 @@ long_line.data.frame <- function(
 #' @export
 long_line.matrix <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
 		long_line.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -150,7 +150,7 @@ long_line.matrix <- function(
 #' @export
 long_line.xts <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -165,7 +165,7 @@ long_line.xts <- function(
 	as.xts(
 		long_line.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -177,7 +177,7 @@ long_line.xts <- function(
 #' @usage NULL
 CDLLONGLINE_lookback <- longLine_lookback <- long_line_lookback <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {

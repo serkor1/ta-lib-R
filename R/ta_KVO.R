@@ -24,7 +24,7 @@
 #' @template returns
 klinger_volume_oscillator <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 34,
 	slowPeriod = 55,
 	signalPeriod = 13,
@@ -54,24 +54,24 @@ klingerVolumeOscillator <- klinger_volume_oscillator
 #' @export
 klinger_volume_oscillator.default <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 34,
 	slowPeriod = 55,
 	signalPeriod = 13,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low + close + volume,
 		...
 	)
@@ -108,7 +108,7 @@ klinger_volume_oscillator.default <- function(
 #' @export
 klinger_volume_oscillator.data.frame <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 34,
 	slowPeriod = 55,
 	signalPeriod = 13,
@@ -118,7 +118,7 @@ klinger_volume_oscillator.data.frame <- function(
 	as.data.frame(
 		klinger_volume_oscillator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			slowPeriod = slowPeriod,
 			signalPeriod = signalPeriod,
@@ -134,7 +134,7 @@ klinger_volume_oscillator.data.frame <- function(
 #' @export
 klinger_volume_oscillator.matrix <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 34,
 	slowPeriod = 55,
 	signalPeriod = 13,
@@ -144,7 +144,7 @@ klinger_volume_oscillator.matrix <- function(
 	as.matrix(
 		klinger_volume_oscillator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			slowPeriod = slowPeriod,
 			signalPeriod = signalPeriod,
@@ -160,7 +160,7 @@ klinger_volume_oscillator.matrix <- function(
 #' @export
 klinger_volume_oscillator.xts <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 34,
 	slowPeriod = 55,
 	signalPeriod = 13,
@@ -178,7 +178,7 @@ klinger_volume_oscillator.xts <- function(
 	as.xts(
 		klinger_volume_oscillator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			slowPeriod = slowPeriod,
 			signalPeriod = signalPeriod,
@@ -192,7 +192,7 @@ klinger_volume_oscillator.xts <- function(
 #' @usage NULL
 KVO_lookback <- klingerVolumeOscillator_lookback <- klinger_volume_oscillator_lookback <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 34,
 	slowPeriod = 55,
 	signalPeriod = 13,

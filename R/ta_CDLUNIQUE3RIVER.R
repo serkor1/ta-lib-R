@@ -19,7 +19,7 @@
 #' @template candlestick
 unique_3_river <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -46,7 +46,7 @@ unique3River <- unique_3_river
 #' @export
 unique_3_river.default <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -62,10 +62,10 @@ unique_3_river.default <- function(
 		getOption("talib.normalize", TRUE)
 	)
 
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
@@ -73,7 +73,7 @@ unique_3_river.default <- function(
 	constructed_series <- series(
 		x = x,
 		formula.default = ~ open + high + low + close,
-		formula = cols,
+		formula = formula,
 		...
 	)
 
@@ -110,14 +110,14 @@ unique_3_river.default <- function(
 #' @export
 unique_3_river.data.frame <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
 		unique_3_river.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -130,14 +130,14 @@ unique_3_river.data.frame <- function(
 #' @export
 unique_3_river.matrix <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
 		unique_3_river.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -150,7 +150,7 @@ unique_3_river.matrix <- function(
 #' @export
 unique_3_river.xts <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -165,7 +165,7 @@ unique_3_river.xts <- function(
 	as.xts(
 		unique_3_river.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -177,7 +177,7 @@ unique_3_river.xts <- function(
 #' @usage NULL
 CDLUNIQUE3RIVER_lookback <- unique3River_lookback <- unique_3_river_lookback <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {

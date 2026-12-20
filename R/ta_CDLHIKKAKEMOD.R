@@ -20,7 +20,7 @@
 #' @template candlestick
 hikkake_mod <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -47,7 +47,7 @@ hikkakeMod <- hikkake_mod
 #' @export
 hikkake_mod.default <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -63,10 +63,10 @@ hikkake_mod.default <- function(
 		getOption("talib.normalize", TRUE)
 	)
 
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
@@ -74,7 +74,7 @@ hikkake_mod.default <- function(
 	constructed_series <- series(
 		x = x,
 		formula.default = ~ open + high + low + close,
-		formula = cols,
+		formula = formula,
 		...
 	)
 
@@ -111,14 +111,14 @@ hikkake_mod.default <- function(
 #' @export
 hikkake_mod.data.frame <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
 		hikkake_mod.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -131,14 +131,14 @@ hikkake_mod.data.frame <- function(
 #' @export
 hikkake_mod.matrix <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
 		hikkake_mod.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -151,7 +151,7 @@ hikkake_mod.matrix <- function(
 #' @export
 hikkake_mod.xts <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -166,7 +166,7 @@ hikkake_mod.xts <- function(
 	as.xts(
 		hikkake_mod.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -178,7 +178,7 @@ hikkake_mod.xts <- function(
 #' @usage NULL
 CDLHIKKAKEMOD_lookback <- hikkakeMod_lookback <- hikkake_mod_lookback <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {

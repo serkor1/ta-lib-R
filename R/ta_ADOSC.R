@@ -23,7 +23,7 @@
 #' @template returns
 chaikin_accumulation_distribution_oscillator <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 3,
 	slowPeriod = 10,
 	na.bridge = FALSE,
@@ -52,23 +52,23 @@ chaikinAccumulationDistributionOscillator <- chaikin_accumulation_distribution_o
 #' @export
 chaikin_accumulation_distribution_oscillator.default <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 3,
 	slowPeriod = 10,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low + close + volume,
 		...
 	)
@@ -104,7 +104,7 @@ chaikin_accumulation_distribution_oscillator.default <- function(
 #' @export
 chaikin_accumulation_distribution_oscillator.data.frame <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 3,
 	slowPeriod = 10,
 	na.bridge = FALSE,
@@ -113,7 +113,7 @@ chaikin_accumulation_distribution_oscillator.data.frame <- function(
 	as.data.frame(
 		chaikin_accumulation_distribution_oscillator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			slowPeriod = slowPeriod,
 			na.bridge = na.bridge,
@@ -128,7 +128,7 @@ chaikin_accumulation_distribution_oscillator.data.frame <- function(
 #' @export
 chaikin_accumulation_distribution_oscillator.matrix <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 3,
 	slowPeriod = 10,
 	na.bridge = FALSE,
@@ -137,7 +137,7 @@ chaikin_accumulation_distribution_oscillator.matrix <- function(
 	as.matrix(
 		chaikin_accumulation_distribution_oscillator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			slowPeriod = slowPeriod,
 			na.bridge = na.bridge,
@@ -152,7 +152,7 @@ chaikin_accumulation_distribution_oscillator.matrix <- function(
 #' @export
 chaikin_accumulation_distribution_oscillator.xts <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 3,
 	slowPeriod = 10,
 	na.bridge = FALSE,
@@ -169,7 +169,7 @@ chaikin_accumulation_distribution_oscillator.xts <- function(
 	as.xts(
 		chaikin_accumulation_distribution_oscillator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			slowPeriod = slowPeriod,
 			na.bridge = na.bridge,
@@ -182,7 +182,7 @@ chaikin_accumulation_distribution_oscillator.xts <- function(
 #' @usage NULL
 ADOSC_lookback <- chaikinAccumulationDistributionOscillator_lookback <- chaikin_accumulation_distribution_oscillator_lookback <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 3,
 	slowPeriod = 10,
 	na.bridge = FALSE,

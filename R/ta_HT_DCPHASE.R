@@ -22,7 +22,7 @@
 #' @template returns
 dominant_cycle_phase <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -49,21 +49,21 @@ dominantCyclePhase <- dominant_cycle_phase
 #' @export
 dominant_cycle_phase.default <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~close,
 		...
 	)
@@ -94,14 +94,14 @@ dominant_cycle_phase.default <- function(
 #' @export
 dominant_cycle_phase.data.frame <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
 		dominant_cycle_phase.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -114,14 +114,14 @@ dominant_cycle_phase.data.frame <- function(
 #' @export
 dominant_cycle_phase.matrix <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
 		dominant_cycle_phase.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -134,7 +134,7 @@ dominant_cycle_phase.matrix <- function(
 #' @export
 dominant_cycle_phase.xts <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -149,7 +149,7 @@ dominant_cycle_phase.xts <- function(
 	as.xts(
 		dominant_cycle_phase.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -160,7 +160,7 @@ dominant_cycle_phase.xts <- function(
 #' @usage NULL
 HT_DCPHASE_lookback <- dominantCyclePhase_lookback <- dominant_cycle_phase_lookback <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -175,16 +175,16 @@ HT_DCPHASE_lookback <- dominantCyclePhase_lookback <- dominant_cycle_phase_lookb
 #' @export
 dominant_cycle_phase.numeric <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

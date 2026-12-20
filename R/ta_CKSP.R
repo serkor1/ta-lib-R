@@ -23,7 +23,7 @@
 #' @template returns
 chande_kroll_stop <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	multiplier = 1,
 	stopPeriod = 9,
@@ -53,24 +53,24 @@ chandeKrollStop <- chande_kroll_stop
 #' @export
 chande_kroll_stop.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	multiplier = 1,
 	stopPeriod = 9,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low + close,
 		...
 	)
@@ -106,7 +106,7 @@ chande_kroll_stop.default <- function(
 #' @export
 chande_kroll_stop.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	multiplier = 1,
 	stopPeriod = 9,
@@ -116,7 +116,7 @@ chande_kroll_stop.data.frame <- function(
 	as.data.frame(
 		chande_kroll_stop.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			multiplier = multiplier,
 			stopPeriod = stopPeriod,
@@ -132,7 +132,7 @@ chande_kroll_stop.data.frame <- function(
 #' @export
 chande_kroll_stop.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	multiplier = 1,
 	stopPeriod = 9,
@@ -142,7 +142,7 @@ chande_kroll_stop.matrix <- function(
 	as.matrix(
 		chande_kroll_stop.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			multiplier = multiplier,
 			stopPeriod = stopPeriod,
@@ -158,7 +158,7 @@ chande_kroll_stop.matrix <- function(
 #' @export
 chande_kroll_stop.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	multiplier = 1,
 	stopPeriod = 9,
@@ -176,7 +176,7 @@ chande_kroll_stop.xts <- function(
 	as.xts(
 		chande_kroll_stop.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			multiplier = multiplier,
 			stopPeriod = stopPeriod,
@@ -190,7 +190,7 @@ chande_kroll_stop.xts <- function(
 #' @usage NULL
 CKSP_lookback <- chandeKrollStop_lookback <- chande_kroll_stop_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	multiplier = 1,
 	stopPeriod = 9,

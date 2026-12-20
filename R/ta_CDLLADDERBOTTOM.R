@@ -19,7 +19,7 @@
 #' @template candlestick
 ladder_bottom <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -46,7 +46,7 @@ ladderBottom <- ladder_bottom
 #' @export
 ladder_bottom.default <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -62,10 +62,10 @@ ladder_bottom.default <- function(
 		getOption("talib.normalize", TRUE)
 	)
 
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
@@ -73,7 +73,7 @@ ladder_bottom.default <- function(
 	constructed_series <- series(
 		x = x,
 		formula.default = ~ open + high + low + close,
-		formula = cols,
+		formula = formula,
 		...
 	)
 
@@ -110,14 +110,14 @@ ladder_bottom.default <- function(
 #' @export
 ladder_bottom.data.frame <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
 		ladder_bottom.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -130,14 +130,14 @@ ladder_bottom.data.frame <- function(
 #' @export
 ladder_bottom.matrix <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
 		ladder_bottom.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -150,7 +150,7 @@ ladder_bottom.matrix <- function(
 #' @export
 ladder_bottom.xts <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -165,7 +165,7 @@ ladder_bottom.xts <- function(
 	as.xts(
 		ladder_bottom.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -177,7 +177,7 @@ ladder_bottom.xts <- function(
 #' @usage NULL
 CDLLADDERBOTTOM_lookback <- ladderBottom_lookback <- ladder_bottom_lookback <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {

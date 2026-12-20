@@ -22,7 +22,7 @@
 #' @template returns
 negative_volume_index <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -49,21 +49,21 @@ negativeVolumeIndex <- negative_volume_index
 #' @export
 negative_volume_index.default <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ close + volume,
 		...
 	)
@@ -95,14 +95,14 @@ negative_volume_index.default <- function(
 #' @export
 negative_volume_index.data.frame <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
 		negative_volume_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -115,14 +115,14 @@ negative_volume_index.data.frame <- function(
 #' @export
 negative_volume_index.matrix <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
 		negative_volume_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -135,7 +135,7 @@ negative_volume_index.matrix <- function(
 #' @export
 negative_volume_index.xts <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -150,7 +150,7 @@ negative_volume_index.xts <- function(
 	as.xts(
 		negative_volume_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -161,7 +161,7 @@ negative_volume_index.xts <- function(
 #' @usage NULL
 NVI_lookback <- negativeVolumeIndex_lookback <- negative_volume_index_lookback <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {

@@ -22,7 +22,7 @@
 #' @template returns
 average_price <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -49,21 +49,21 @@ averagePrice <- average_price
 #' @export
 average_price.default <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ open + high + low + close,
 		...
 	)
@@ -97,14 +97,14 @@ average_price.default <- function(
 #' @export
 average_price.data.frame <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
 		average_price.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -117,14 +117,14 @@ average_price.data.frame <- function(
 #' @export
 average_price.matrix <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
 		average_price.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -137,7 +137,7 @@ average_price.matrix <- function(
 #' @export
 average_price.xts <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -152,7 +152,7 @@ average_price.xts <- function(
 	as.xts(
 		average_price.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -163,7 +163,7 @@ average_price.xts <- function(
 #' @usage NULL
 AVGPRICE_lookback <- averagePrice_lookback <- average_price_lookback <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {

@@ -24,7 +24,7 @@
 #' @template returns
 bollinger_bandwidth <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	deviationsUp = 2,
 	deviationsDown = 2,
@@ -55,7 +55,7 @@ bollingerBandwidth <- bollinger_bandwidth
 #' @export
 bollinger_bandwidth.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	deviationsUp = 2,
 	deviationsDown = 2,
@@ -63,17 +63,17 @@ bollinger_bandwidth.default <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~close,
 		...
 	)
@@ -108,7 +108,7 @@ bollinger_bandwidth.default <- function(
 #' @export
 bollinger_bandwidth.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	deviationsUp = 2,
 	deviationsDown = 2,
@@ -119,7 +119,7 @@ bollinger_bandwidth.data.frame <- function(
 	as.data.frame(
 		bollinger_bandwidth.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			deviationsUp = deviationsUp,
 			deviationsDown = deviationsDown,
@@ -136,7 +136,7 @@ bollinger_bandwidth.data.frame <- function(
 #' @export
 bollinger_bandwidth.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	deviationsUp = 2,
 	deviationsDown = 2,
@@ -147,7 +147,7 @@ bollinger_bandwidth.matrix <- function(
 	as.matrix(
 		bollinger_bandwidth.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			deviationsUp = deviationsUp,
 			deviationsDown = deviationsDown,
@@ -164,7 +164,7 @@ bollinger_bandwidth.matrix <- function(
 #' @export
 bollinger_bandwidth.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	deviationsUp = 2,
 	deviationsDown = 2,
@@ -183,7 +183,7 @@ bollinger_bandwidth.xts <- function(
 	as.xts(
 		bollinger_bandwidth.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			deviationsUp = deviationsUp,
 			deviationsDown = deviationsDown,
@@ -198,7 +198,7 @@ bollinger_bandwidth.xts <- function(
 #' @usage NULL
 BBW_lookback <- bollingerBandwidth_lookback <- bollinger_bandwidth_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	deviationsUp = 2,
 	deviationsDown = 2,
@@ -221,7 +221,7 @@ BBW_lookback <- bollingerBandwidth_lookback <- bollinger_bandwidth_lookback <- f
 #' @export
 bollinger_bandwidth.numeric <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	deviationsUp = 2,
 	deviationsDown = 2,
@@ -229,12 +229,12 @@ bollinger_bandwidth.numeric <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

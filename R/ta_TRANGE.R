@@ -22,7 +22,7 @@
 #' @template returns
 true_range <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -49,21 +49,21 @@ trueRange <- true_range
 #' @export
 true_range.default <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low + close,
 		...
 	)
@@ -96,14 +96,14 @@ true_range.default <- function(
 #' @export
 true_range.data.frame <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
 		true_range.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -116,14 +116,14 @@ true_range.data.frame <- function(
 #' @export
 true_range.matrix <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
 		true_range.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -136,7 +136,7 @@ true_range.matrix <- function(
 #' @export
 true_range.xts <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -151,7 +151,7 @@ true_range.xts <- function(
 	as.xts(
 		true_range.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -162,7 +162,7 @@ true_range.xts <- function(
 #' @usage NULL
 TRANGE_lookback <- trueRange_lookback <- true_range_lookback <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {

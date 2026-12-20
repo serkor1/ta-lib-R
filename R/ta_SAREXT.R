@@ -29,7 +29,7 @@
 #' @template returns
 extended_parabolic_stop_and_reverse <- function(
 	x,
-	cols,
+	formula,
 	startValue = 0,
 	offsetOnReverse = 0,
 	afInitLong = 0.02,
@@ -64,7 +64,7 @@ extendedParabolicStopAndReverse <- extended_parabolic_stop_and_reverse
 #' @export
 extended_parabolic_stop_and_reverse.default <- function(
 	x,
-	cols,
+	formula,
 	startValue = 0,
 	offsetOnReverse = 0,
 	afInitLong = 0.02,
@@ -76,17 +76,17 @@ extended_parabolic_stop_and_reverse.default <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low,
 		...
 	)
@@ -126,7 +126,7 @@ extended_parabolic_stop_and_reverse.default <- function(
 #' @export
 extended_parabolic_stop_and_reverse.data.frame <- function(
 	x,
-	cols,
+	formula,
 	startValue = 0,
 	offsetOnReverse = 0,
 	afInitLong = 0.02,
@@ -141,7 +141,7 @@ extended_parabolic_stop_and_reverse.data.frame <- function(
 	as.data.frame(
 		extended_parabolic_stop_and_reverse.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			startValue = startValue,
 			offsetOnReverse = offsetOnReverse,
 			afInitLong = afInitLong,
@@ -162,7 +162,7 @@ extended_parabolic_stop_and_reverse.data.frame <- function(
 #' @export
 extended_parabolic_stop_and_reverse.matrix <- function(
 	x,
-	cols,
+	formula,
 	startValue = 0,
 	offsetOnReverse = 0,
 	afInitLong = 0.02,
@@ -177,7 +177,7 @@ extended_parabolic_stop_and_reverse.matrix <- function(
 	as.matrix(
 		extended_parabolic_stop_and_reverse.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			startValue = startValue,
 			offsetOnReverse = offsetOnReverse,
 			afInitLong = afInitLong,
@@ -198,7 +198,7 @@ extended_parabolic_stop_and_reverse.matrix <- function(
 #' @export
 extended_parabolic_stop_and_reverse.xts <- function(
 	x,
-	cols,
+	formula,
 	startValue = 0,
 	offsetOnReverse = 0,
 	afInitLong = 0.02,
@@ -221,7 +221,7 @@ extended_parabolic_stop_and_reverse.xts <- function(
 	as.xts(
 		extended_parabolic_stop_and_reverse.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			startValue = startValue,
 			offsetOnReverse = offsetOnReverse,
 			afInitLong = afInitLong,
@@ -240,7 +240,7 @@ extended_parabolic_stop_and_reverse.xts <- function(
 #' @usage NULL
 SAREXT_lookback <- extendedParabolicStopAndReverse_lookback <- extended_parabolic_stop_and_reverse_lookback <- function(
 	x,
-	cols,
+	formula,
 	startValue = 0,
 	offsetOnReverse = 0,
 	afInitLong = 0.02,

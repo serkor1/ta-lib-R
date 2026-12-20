@@ -22,7 +22,7 @@
 #' @template returns
 weighted_close_price <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -49,21 +49,21 @@ weightedClosePrice <- weighted_close_price
 #' @export
 weighted_close_price.default <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low + close,
 		...
 	)
@@ -96,14 +96,14 @@ weighted_close_price.default <- function(
 #' @export
 weighted_close_price.data.frame <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
 		weighted_close_price.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -116,14 +116,14 @@ weighted_close_price.data.frame <- function(
 #' @export
 weighted_close_price.matrix <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
 		weighted_close_price.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -136,7 +136,7 @@ weighted_close_price.matrix <- function(
 #' @export
 weighted_close_price.xts <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -151,7 +151,7 @@ weighted_close_price.xts <- function(
 	as.xts(
 		weighted_close_price.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -162,7 +162,7 @@ weighted_close_price.xts <- function(
 #' @usage NULL
 WCLPRICE_lookback <- weightedClosePrice_lookback <- weighted_close_price_lookback <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {

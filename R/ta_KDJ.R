@@ -26,7 +26,7 @@
 #' @template returns
 kdj_stochastic <- function(
 	x,
-	cols,
+	formula,
 	fastKPeriod = 9,
 	slowKPeriod = 3,
 	slowKMa = 11,
@@ -58,7 +58,7 @@ kdjStochastic <- kdj_stochastic
 #' @export
 kdj_stochastic.default <- function(
 	x,
-	cols,
+	formula,
 	fastKPeriod = 9,
 	slowKPeriod = 3,
 	slowKMa = 11,
@@ -67,17 +67,17 @@ kdj_stochastic.default <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low + close,
 		...
 	)
@@ -115,7 +115,7 @@ kdj_stochastic.default <- function(
 #' @export
 kdj_stochastic.data.frame <- function(
 	x,
-	cols,
+	formula,
 	fastKPeriod = 9,
 	slowKPeriod = 3,
 	slowKMa = 11,
@@ -127,7 +127,7 @@ kdj_stochastic.data.frame <- function(
 	as.data.frame(
 		kdj_stochastic.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastKPeriod = fastKPeriod,
 			slowKPeriod = slowKPeriod,
 			slowKMa = slowKMa,
@@ -145,7 +145,7 @@ kdj_stochastic.data.frame <- function(
 #' @export
 kdj_stochastic.matrix <- function(
 	x,
-	cols,
+	formula,
 	fastKPeriod = 9,
 	slowKPeriod = 3,
 	slowKMa = 11,
@@ -157,7 +157,7 @@ kdj_stochastic.matrix <- function(
 	as.matrix(
 		kdj_stochastic.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastKPeriod = fastKPeriod,
 			slowKPeriod = slowKPeriod,
 			slowKMa = slowKMa,
@@ -175,7 +175,7 @@ kdj_stochastic.matrix <- function(
 #' @export
 kdj_stochastic.xts <- function(
 	x,
-	cols,
+	formula,
 	fastKPeriod = 9,
 	slowKPeriod = 3,
 	slowKMa = 11,
@@ -195,7 +195,7 @@ kdj_stochastic.xts <- function(
 	as.xts(
 		kdj_stochastic.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastKPeriod = fastKPeriod,
 			slowKPeriod = slowKPeriod,
 			slowKMa = slowKMa,
@@ -211,7 +211,7 @@ kdj_stochastic.xts <- function(
 #' @usage NULL
 KDJ_lookback <- kdjStochastic_lookback <- kdj_stochastic_lookback <- function(
 	x,
-	cols,
+	formula,
 	fastKPeriod = 9,
 	slowKPeriod = 3,
 	slowKMa = 11,

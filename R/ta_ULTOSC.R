@@ -24,7 +24,7 @@
 #' @template returns
 ultimate_oscillator <- function(
 	x,
-	cols,
+	formula,
 	firstPeriod = 7,
 	secondPeriod = 14,
 	thirdPeriod = 28,
@@ -54,24 +54,24 @@ ultimateOscillator <- ultimate_oscillator
 #' @export
 ultimate_oscillator.default <- function(
 	x,
-	cols,
+	formula,
 	firstPeriod = 7,
 	secondPeriod = 14,
 	thirdPeriod = 28,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low + close,
 		...
 	)
@@ -107,7 +107,7 @@ ultimate_oscillator.default <- function(
 #' @export
 ultimate_oscillator.data.frame <- function(
 	x,
-	cols,
+	formula,
 	firstPeriod = 7,
 	secondPeriod = 14,
 	thirdPeriod = 28,
@@ -117,7 +117,7 @@ ultimate_oscillator.data.frame <- function(
 	as.data.frame(
 		ultimate_oscillator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			firstPeriod = firstPeriod,
 			secondPeriod = secondPeriod,
 			thirdPeriod = thirdPeriod,
@@ -133,7 +133,7 @@ ultimate_oscillator.data.frame <- function(
 #' @export
 ultimate_oscillator.matrix <- function(
 	x,
-	cols,
+	formula,
 	firstPeriod = 7,
 	secondPeriod = 14,
 	thirdPeriod = 28,
@@ -143,7 +143,7 @@ ultimate_oscillator.matrix <- function(
 	as.matrix(
 		ultimate_oscillator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			firstPeriod = firstPeriod,
 			secondPeriod = secondPeriod,
 			thirdPeriod = thirdPeriod,
@@ -159,7 +159,7 @@ ultimate_oscillator.matrix <- function(
 #' @export
 ultimate_oscillator.xts <- function(
 	x,
-	cols,
+	formula,
 	firstPeriod = 7,
 	secondPeriod = 14,
 	thirdPeriod = 28,
@@ -177,7 +177,7 @@ ultimate_oscillator.xts <- function(
 	as.xts(
 		ultimate_oscillator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			firstPeriod = firstPeriod,
 			secondPeriod = secondPeriod,
 			thirdPeriod = thirdPeriod,
@@ -191,7 +191,7 @@ ultimate_oscillator.xts <- function(
 #' @usage NULL
 ULTOSC_lookback <- ultimateOscillator_lookback <- ultimate_oscillator_lookback <- function(
 	x,
-	cols,
+	formula,
 	firstPeriod = 7,
 	secondPeriod = 14,
 	thirdPeriod = 28,

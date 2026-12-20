@@ -28,7 +28,7 @@
 #' @template returns
 ehlers_supersmoother_filter <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -76,15 +76,15 @@ ehlersSupersmootherFilter <- ehlers_supersmoother_filter
 #' @export
 ehlers_supersmoother_filter.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
@@ -92,7 +92,7 @@ ehlers_supersmoother_filter.default <- function(
 	constructed_series <- series(
 		x = x,
 		formula.default = ~close,
-		formula = cols,
+		formula = formula,
 		...
 	)
 
@@ -123,7 +123,7 @@ ehlers_supersmoother_filter.default <- function(
 #' @export
 ehlers_supersmoother_filter.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -132,7 +132,7 @@ ehlers_supersmoother_filter.data.frame <- function(
 		ehlers_supersmoother_filter.default(
 			x = x,
 			timePeriod = timePeriod,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -145,7 +145,7 @@ ehlers_supersmoother_filter.data.frame <- function(
 #' @export
 ehlers_supersmoother_filter.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -154,7 +154,7 @@ ehlers_supersmoother_filter.matrix <- function(
 		ehlers_supersmoother_filter.default(
 			x = x,
 			timePeriod = timePeriod,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -167,7 +167,7 @@ ehlers_supersmoother_filter.matrix <- function(
 #' @export
 ehlers_supersmoother_filter.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -184,7 +184,7 @@ ehlers_supersmoother_filter.xts <- function(
 		ehlers_supersmoother_filter.default(
 			x = x,
 			timePeriod = timePeriod,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -199,17 +199,17 @@ ehlers_supersmoother_filter.xts <- function(
 #' @export
 ehlers_supersmoother_filter.numeric <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {
@@ -237,7 +237,7 @@ ehlers_supersmoother_filter.numeric <- function(
 #' @usage NULL
 SSF_lookback <- ehlersSupersmootherFilter_lookback <- ehlers_supersmoother_filter_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...

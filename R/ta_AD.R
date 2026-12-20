@@ -22,7 +22,7 @@
 #' @template returns
 chaikin_accumulation_distribution_line <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -49,21 +49,21 @@ chaikinAccumulationDistributionLine <- chaikin_accumulation_distribution_line
 #' @export
 chaikin_accumulation_distribution_line.default <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low + close + volume,
 		...
 	)
@@ -97,14 +97,14 @@ chaikin_accumulation_distribution_line.default <- function(
 #' @export
 chaikin_accumulation_distribution_line.data.frame <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
 		chaikin_accumulation_distribution_line.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -117,14 +117,14 @@ chaikin_accumulation_distribution_line.data.frame <- function(
 #' @export
 chaikin_accumulation_distribution_line.matrix <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
 		chaikin_accumulation_distribution_line.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -137,7 +137,7 @@ chaikin_accumulation_distribution_line.matrix <- function(
 #' @export
 chaikin_accumulation_distribution_line.xts <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -152,7 +152,7 @@ chaikin_accumulation_distribution_line.xts <- function(
 	as.xts(
 		chaikin_accumulation_distribution_line.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -163,7 +163,7 @@ chaikin_accumulation_distribution_line.xts <- function(
 #' @usage NULL
 AD_lookback <- chaikinAccumulationDistributionLine_lookback <- chaikin_accumulation_distribution_line_lookback <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {

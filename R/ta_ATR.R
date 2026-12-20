@@ -22,7 +22,7 @@
 #' @template returns
 average_true_range <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -50,22 +50,22 @@ averageTrueRange <- average_true_range
 #' @export
 average_true_range.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low + close,
 		...
 	)
@@ -99,7 +99,7 @@ average_true_range.default <- function(
 #' @export
 average_true_range.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -107,7 +107,7 @@ average_true_range.data.frame <- function(
 	as.data.frame(
 		average_true_range.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -121,7 +121,7 @@ average_true_range.data.frame <- function(
 #' @export
 average_true_range.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -129,7 +129,7 @@ average_true_range.matrix <- function(
 	as.matrix(
 		average_true_range.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -143,7 +143,7 @@ average_true_range.matrix <- function(
 #' @export
 average_true_range.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -159,7 +159,7 @@ average_true_range.xts <- function(
 	as.xts(
 		average_true_range.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -171,7 +171,7 @@ average_true_range.xts <- function(
 #' @usage NULL
 ATR_lookback <- averageTrueRange_lookback <- average_true_range_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...

@@ -30,7 +30,7 @@
 #' @template returns
 know_sure_thing <- function(
 	x,
-	cols,
+	formula,
 	roc1Period = 10,
 	roc2Period = 15,
 	roc3Period = 20,
@@ -66,7 +66,7 @@ knowSureThing <- know_sure_thing
 #' @export
 know_sure_thing.default <- function(
 	x,
-	cols,
+	formula,
 	roc1Period = 10,
 	roc2Period = 15,
 	roc3Period = 20,
@@ -79,17 +79,17 @@ know_sure_thing.default <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~close,
 		...
 	)
@@ -129,7 +129,7 @@ know_sure_thing.default <- function(
 #' @export
 know_sure_thing.data.frame <- function(
 	x,
-	cols,
+	formula,
 	roc1Period = 10,
 	roc2Period = 15,
 	roc3Period = 20,
@@ -145,7 +145,7 @@ know_sure_thing.data.frame <- function(
 	as.data.frame(
 		know_sure_thing.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			roc1Period = roc1Period,
 			roc2Period = roc2Period,
 			roc3Period = roc3Period,
@@ -167,7 +167,7 @@ know_sure_thing.data.frame <- function(
 #' @export
 know_sure_thing.matrix <- function(
 	x,
-	cols,
+	formula,
 	roc1Period = 10,
 	roc2Period = 15,
 	roc3Period = 20,
@@ -183,7 +183,7 @@ know_sure_thing.matrix <- function(
 	as.matrix(
 		know_sure_thing.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			roc1Period = roc1Period,
 			roc2Period = roc2Period,
 			roc3Period = roc3Period,
@@ -205,7 +205,7 @@ know_sure_thing.matrix <- function(
 #' @export
 know_sure_thing.xts <- function(
 	x,
-	cols,
+	formula,
 	roc1Period = 10,
 	roc2Period = 15,
 	roc3Period = 20,
@@ -229,7 +229,7 @@ know_sure_thing.xts <- function(
 	as.xts(
 		know_sure_thing.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			roc1Period = roc1Period,
 			roc2Period = roc2Period,
 			roc3Period = roc3Period,
@@ -249,7 +249,7 @@ know_sure_thing.xts <- function(
 #' @usage NULL
 KST_lookback <- knowSureThing_lookback <- know_sure_thing_lookback <- function(
 	x,
-	cols,
+	formula,
 	roc1Period = 10,
 	roc2Period = 15,
 	roc3Period = 20,
@@ -282,7 +282,7 @@ KST_lookback <- knowSureThing_lookback <- know_sure_thing_lookback <- function(
 #' @export
 know_sure_thing.numeric <- function(
 	x,
-	cols,
+	formula,
 	roc1Period = 10,
 	roc2Period = 15,
 	roc3Period = 20,
@@ -295,12 +295,12 @@ know_sure_thing.numeric <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

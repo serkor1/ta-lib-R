@@ -22,7 +22,7 @@
 #' @template returns
 kaufman_efficiency_ratio <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -50,22 +50,22 @@ kaufmanEfficiencyRatio <- kaufman_efficiency_ratio
 #' @export
 kaufman_efficiency_ratio.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~close,
 		...
 	)
@@ -97,7 +97,7 @@ kaufman_efficiency_ratio.default <- function(
 #' @export
 kaufman_efficiency_ratio.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -105,7 +105,7 @@ kaufman_efficiency_ratio.data.frame <- function(
 	as.data.frame(
 		kaufman_efficiency_ratio.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -119,7 +119,7 @@ kaufman_efficiency_ratio.data.frame <- function(
 #' @export
 kaufman_efficiency_ratio.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -127,7 +127,7 @@ kaufman_efficiency_ratio.matrix <- function(
 	as.matrix(
 		kaufman_efficiency_ratio.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -141,7 +141,7 @@ kaufman_efficiency_ratio.matrix <- function(
 #' @export
 kaufman_efficiency_ratio.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -157,7 +157,7 @@ kaufman_efficiency_ratio.xts <- function(
 	as.xts(
 		kaufman_efficiency_ratio.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -169,7 +169,7 @@ kaufman_efficiency_ratio.xts <- function(
 #' @usage NULL
 ER_lookback <- kaufmanEfficiencyRatio_lookback <- kaufman_efficiency_ratio_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -186,17 +186,17 @@ ER_lookback <- kaufmanEfficiencyRatio_lookback <- kaufman_efficiency_ratio_lookb
 #' @export
 kaufman_efficiency_ratio.numeric <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

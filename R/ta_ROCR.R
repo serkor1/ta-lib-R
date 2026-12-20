@@ -22,7 +22,7 @@
 #' @template returns
 ratio_of_change <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -50,22 +50,22 @@ ratioOfChange <- ratio_of_change
 #' @export
 ratio_of_change.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~close,
 		...
 	)
@@ -97,7 +97,7 @@ ratio_of_change.default <- function(
 #' @export
 ratio_of_change.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -105,7 +105,7 @@ ratio_of_change.data.frame <- function(
 	as.data.frame(
 		ratio_of_change.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -119,7 +119,7 @@ ratio_of_change.data.frame <- function(
 #' @export
 ratio_of_change.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -127,7 +127,7 @@ ratio_of_change.matrix <- function(
 	as.matrix(
 		ratio_of_change.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -141,7 +141,7 @@ ratio_of_change.matrix <- function(
 #' @export
 ratio_of_change.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -157,7 +157,7 @@ ratio_of_change.xts <- function(
 	as.xts(
 		ratio_of_change.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -169,7 +169,7 @@ ratio_of_change.xts <- function(
 #' @usage NULL
 ROCR_lookback <- ratioOfChange_lookback <- ratio_of_change_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -186,17 +186,17 @@ ROCR_lookback <- ratioOfChange_lookback <- ratio_of_change_lookback <- function(
 #' @export
 ratio_of_change.numeric <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

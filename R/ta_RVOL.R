@@ -22,7 +22,7 @@
 #' @template returns
 relative_volume <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	na.bridge = FALSE,
 	...
@@ -50,22 +50,22 @@ relativeVolume <- relative_volume
 #' @export
 relative_volume.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~volume,
 		...
 	)
@@ -97,7 +97,7 @@ relative_volume.default <- function(
 #' @export
 relative_volume.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	na.bridge = FALSE,
 	...
@@ -105,7 +105,7 @@ relative_volume.data.frame <- function(
 	as.data.frame(
 		relative_volume.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -119,7 +119,7 @@ relative_volume.data.frame <- function(
 #' @export
 relative_volume.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	na.bridge = FALSE,
 	...
@@ -127,7 +127,7 @@ relative_volume.matrix <- function(
 	as.matrix(
 		relative_volume.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -141,7 +141,7 @@ relative_volume.matrix <- function(
 #' @export
 relative_volume.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	na.bridge = FALSE,
 	...
@@ -157,7 +157,7 @@ relative_volume.xts <- function(
 	as.xts(
 		relative_volume.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -169,7 +169,7 @@ relative_volume.xts <- function(
 #' @usage NULL
 RVOL_lookback <- relativeVolume_lookback <- relative_volume_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	na.bridge = FALSE,
 	...
@@ -186,17 +186,17 @@ RVOL_lookback <- relativeVolume_lookback <- relative_volume_lookback <- function
 #' @export
 relative_volume.numeric <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

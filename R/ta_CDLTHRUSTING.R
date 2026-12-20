@@ -19,7 +19,7 @@
 #' @template candlestick
 thrusting <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -39,7 +39,7 @@ CDLTHRUSTING <- thrusting
 #' @export
 thrusting.default <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -55,10 +55,10 @@ thrusting.default <- function(
 		getOption("talib.normalize", TRUE)
 	)
 
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
@@ -66,7 +66,7 @@ thrusting.default <- function(
 	constructed_series <- series(
 		x = x,
 		formula.default = ~ open + high + low + close,
-		formula = cols,
+		formula = formula,
 		...
 	)
 
@@ -103,14 +103,14 @@ thrusting.default <- function(
 #' @export
 thrusting.data.frame <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
 		thrusting.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -123,14 +123,14 @@ thrusting.data.frame <- function(
 #' @export
 thrusting.matrix <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
 		thrusting.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -143,7 +143,7 @@ thrusting.matrix <- function(
 #' @export
 thrusting.xts <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -158,7 +158,7 @@ thrusting.xts <- function(
 	as.xts(
 		thrusting.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -170,7 +170,7 @@ thrusting.xts <- function(
 #' @usage NULL
 CDLTHRUSTING_lookback <- thrusting_lookback <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {

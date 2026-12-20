@@ -22,7 +22,7 @@
 #' @template returns
 money_flow_index <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -50,22 +50,22 @@ moneyFlowIndex <- money_flow_index
 #' @export
 money_flow_index.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low + close + volume,
 		...
 	)
@@ -100,7 +100,7 @@ money_flow_index.default <- function(
 #' @export
 money_flow_index.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -108,7 +108,7 @@ money_flow_index.data.frame <- function(
 	as.data.frame(
 		money_flow_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -122,7 +122,7 @@ money_flow_index.data.frame <- function(
 #' @export
 money_flow_index.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -130,7 +130,7 @@ money_flow_index.matrix <- function(
 	as.matrix(
 		money_flow_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -144,7 +144,7 @@ money_flow_index.matrix <- function(
 #' @export
 money_flow_index.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -160,7 +160,7 @@ money_flow_index.xts <- function(
 	as.xts(
 		money_flow_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -172,7 +172,7 @@ money_flow_index.xts <- function(
 #' @usage NULL
 MFI_lookback <- moneyFlowIndex_lookback <- money_flow_index_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...

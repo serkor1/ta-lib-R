@@ -22,7 +22,7 @@
 #' @template returns
 relative_volatility_index_refined_high_low_form <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	stddevPeriod = 10,
 	na.bridge = FALSE,
@@ -51,23 +51,23 @@ relativeVolatilityIndexRefinedHighLowForm <- relative_volatility_index_refined_h
 #' @export
 relative_volatility_index_refined_high_low_form.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	stddevPeriod = 10,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low,
 		...
 	)
@@ -101,7 +101,7 @@ relative_volatility_index_refined_high_low_form.default <- function(
 #' @export
 relative_volatility_index_refined_high_low_form.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	stddevPeriod = 10,
 	na.bridge = FALSE,
@@ -110,7 +110,7 @@ relative_volatility_index_refined_high_low_form.data.frame <- function(
 	as.data.frame(
 		relative_volatility_index_refined_high_low_form.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			stddevPeriod = stddevPeriod,
 			na.bridge = na.bridge,
@@ -125,7 +125,7 @@ relative_volatility_index_refined_high_low_form.data.frame <- function(
 #' @export
 relative_volatility_index_refined_high_low_form.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	stddevPeriod = 10,
 	na.bridge = FALSE,
@@ -134,7 +134,7 @@ relative_volatility_index_refined_high_low_form.matrix <- function(
 	as.matrix(
 		relative_volatility_index_refined_high_low_form.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			stddevPeriod = stddevPeriod,
 			na.bridge = na.bridge,
@@ -149,7 +149,7 @@ relative_volatility_index_refined_high_low_form.matrix <- function(
 #' @export
 relative_volatility_index_refined_high_low_form.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	stddevPeriod = 10,
 	na.bridge = FALSE,
@@ -166,7 +166,7 @@ relative_volatility_index_refined_high_low_form.xts <- function(
 	as.xts(
 		relative_volatility_index_refined_high_low_form.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			stddevPeriod = stddevPeriod,
 			na.bridge = na.bridge,
@@ -179,7 +179,7 @@ relative_volatility_index_refined_high_low_form.xts <- function(
 #' @usage NULL
 RVIR_lookback <- relativeVolatilityIndexRefinedHighLowForm_lookback <- relative_volatility_index_refined_high_low_form_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	stddevPeriod = 10,
 	na.bridge = FALSE,

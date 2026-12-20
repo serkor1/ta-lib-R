@@ -22,7 +22,7 @@
 #' @template returns
 commodity_channel_index <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -50,22 +50,22 @@ commodityChannelIndex <- commodity_channel_index
 #' @export
 commodity_channel_index.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low + close,
 		...
 	)
@@ -99,7 +99,7 @@ commodity_channel_index.default <- function(
 #' @export
 commodity_channel_index.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -107,7 +107,7 @@ commodity_channel_index.data.frame <- function(
 	as.data.frame(
 		commodity_channel_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -121,7 +121,7 @@ commodity_channel_index.data.frame <- function(
 #' @export
 commodity_channel_index.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -129,7 +129,7 @@ commodity_channel_index.matrix <- function(
 	as.matrix(
 		commodity_channel_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -143,7 +143,7 @@ commodity_channel_index.matrix <- function(
 #' @export
 commodity_channel_index.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -159,7 +159,7 @@ commodity_channel_index.xts <- function(
 	as.xts(
 		commodity_channel_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -171,7 +171,7 @@ commodity_channel_index.xts <- function(
 #' @usage NULL
 CCI_lookback <- commodityChannelIndex_lookback <- commodity_channel_index_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...

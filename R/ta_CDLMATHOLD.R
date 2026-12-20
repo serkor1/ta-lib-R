@@ -19,7 +19,7 @@
 #' @template candlestick
 mat_hold <- function(
 	x,
-	cols,
+	formula,
 	penetration = 0.5,
 	na.bridge = FALSE,
 	...
@@ -47,7 +47,7 @@ matHold <- mat_hold
 #' @export
 mat_hold.default <- function(
 	x,
-	cols,
+	formula,
 	penetration = 0.5,
 	na.bridge = FALSE,
 	...
@@ -64,10 +64,10 @@ mat_hold.default <- function(
 		getOption("talib.normalize", TRUE)
 	)
 
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
@@ -75,7 +75,7 @@ mat_hold.default <- function(
 	constructed_series <- series(
 		x = x,
 		formula.default = ~ open + high + low + close,
-		formula = cols,
+		formula = formula,
 		...
 	)
 
@@ -113,7 +113,7 @@ mat_hold.default <- function(
 #' @export
 mat_hold.data.frame <- function(
 	x,
-	cols,
+	formula,
 	penetration = 0.5,
 	na.bridge = FALSE,
 	...
@@ -121,7 +121,7 @@ mat_hold.data.frame <- function(
 	as.data.frame(
 		mat_hold.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			penetration = penetration,
 			na.bridge = na.bridge,
 			...
@@ -135,7 +135,7 @@ mat_hold.data.frame <- function(
 #' @export
 mat_hold.matrix <- function(
 	x,
-	cols,
+	formula,
 	penetration = 0.5,
 	na.bridge = FALSE,
 	...
@@ -143,7 +143,7 @@ mat_hold.matrix <- function(
 	as.matrix(
 		mat_hold.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			penetration = penetration,
 			na.bridge = na.bridge,
 			...
@@ -157,7 +157,7 @@ mat_hold.matrix <- function(
 #' @export
 mat_hold.xts <- function(
 	x,
-	cols,
+	formula,
 	penetration = 0.5,
 	na.bridge = FALSE,
 	...
@@ -173,7 +173,7 @@ mat_hold.xts <- function(
 	as.xts(
 		mat_hold.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			penetration = penetration,
 			na.bridge = na.bridge,
 			...
@@ -186,7 +186,7 @@ mat_hold.xts <- function(
 #' @usage NULL
 CDLMATHOLD_lookback <- matHold_lookback <- mat_hold_lookback <- function(
 	x,
-	cols,
+	formula,
 	penetration = 0.5,
 	na.bridge = FALSE,
 	...

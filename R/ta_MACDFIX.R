@@ -22,7 +22,7 @@
 #' @template returns
 fixed_moving_average_convergence_divergence <- function(
 	x,
-	cols,
+	formula,
 	signalPeriod = 9,
 	na.bridge = FALSE,
 	...
@@ -50,22 +50,22 @@ fixedMovingAverageConvergenceDivergence <- fixed_moving_average_convergence_dive
 #' @export
 fixed_moving_average_convergence_divergence.default <- function(
 	x,
-	cols,
+	formula,
 	signalPeriod = 9,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~close,
 		...
 	)
@@ -97,7 +97,7 @@ fixed_moving_average_convergence_divergence.default <- function(
 #' @export
 fixed_moving_average_convergence_divergence.data.frame <- function(
 	x,
-	cols,
+	formula,
 	signalPeriod = 9,
 	na.bridge = FALSE,
 	...
@@ -105,7 +105,7 @@ fixed_moving_average_convergence_divergence.data.frame <- function(
 	as.data.frame(
 		fixed_moving_average_convergence_divergence.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			signalPeriod = signalPeriod,
 			na.bridge = na.bridge,
 			...
@@ -119,7 +119,7 @@ fixed_moving_average_convergence_divergence.data.frame <- function(
 #' @export
 fixed_moving_average_convergence_divergence.matrix <- function(
 	x,
-	cols,
+	formula,
 	signalPeriod = 9,
 	na.bridge = FALSE,
 	...
@@ -127,7 +127,7 @@ fixed_moving_average_convergence_divergence.matrix <- function(
 	as.matrix(
 		fixed_moving_average_convergence_divergence.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			signalPeriod = signalPeriod,
 			na.bridge = na.bridge,
 			...
@@ -141,7 +141,7 @@ fixed_moving_average_convergence_divergence.matrix <- function(
 #' @export
 fixed_moving_average_convergence_divergence.xts <- function(
 	x,
-	cols,
+	formula,
 	signalPeriod = 9,
 	na.bridge = FALSE,
 	...
@@ -157,7 +157,7 @@ fixed_moving_average_convergence_divergence.xts <- function(
 	as.xts(
 		fixed_moving_average_convergence_divergence.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			signalPeriod = signalPeriod,
 			na.bridge = na.bridge,
 			...
@@ -169,7 +169,7 @@ fixed_moving_average_convergence_divergence.xts <- function(
 #' @usage NULL
 MACDFIX_lookback <- fixedMovingAverageConvergenceDivergence_lookback <- fixed_moving_average_convergence_divergence_lookback <- function(
 	x,
-	cols,
+	formula,
 	signalPeriod = 9,
 	na.bridge = FALSE,
 	...
@@ -186,17 +186,17 @@ MACDFIX_lookback <- fixedMovingAverageConvergenceDivergence_lookback <- fixed_mo
 #' @export
 fixed_moving_average_convergence_divergence.numeric <- function(
 	x,
-	cols,
+	formula,
 	signalPeriod = 9,
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

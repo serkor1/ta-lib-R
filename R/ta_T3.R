@@ -28,7 +28,7 @@
 #' @template returns
 t3_exponential_moving_average <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 5,
 	volumeFactor = 0.7,
 	na.bridge = FALSE,
@@ -82,16 +82,16 @@ t3ExponentialMovingAverage <- t3_exponential_moving_average
 #' @export
 t3_exponential_moving_average.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 5,
 	volumeFactor = 0.7,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
@@ -99,7 +99,7 @@ t3_exponential_moving_average.default <- function(
 	constructed_series <- series(
 		x = x,
 		formula.default = ~close,
-		formula = cols,
+		formula = formula,
 		...
 	)
 
@@ -131,7 +131,7 @@ t3_exponential_moving_average.default <- function(
 #' @export
 t3_exponential_moving_average.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 5,
 	volumeFactor = 0.7,
 	na.bridge = FALSE,
@@ -142,7 +142,7 @@ t3_exponential_moving_average.data.frame <- function(
 			x = x,
 			timePeriod = timePeriod,
 			volumeFactor = volumeFactor,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -155,7 +155,7 @@ t3_exponential_moving_average.data.frame <- function(
 #' @export
 t3_exponential_moving_average.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 5,
 	volumeFactor = 0.7,
 	na.bridge = FALSE,
@@ -166,7 +166,7 @@ t3_exponential_moving_average.matrix <- function(
 			x = x,
 			timePeriod = timePeriod,
 			volumeFactor = volumeFactor,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -179,7 +179,7 @@ t3_exponential_moving_average.matrix <- function(
 #' @export
 t3_exponential_moving_average.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 5,
 	volumeFactor = 0.7,
 	na.bridge = FALSE,
@@ -198,7 +198,7 @@ t3_exponential_moving_average.xts <- function(
 			x = x,
 			timePeriod = timePeriod,
 			volumeFactor = volumeFactor,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -213,18 +213,18 @@ t3_exponential_moving_average.xts <- function(
 #' @export
 t3_exponential_moving_average.numeric <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 5,
 	volumeFactor = 0.7,
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {
@@ -253,7 +253,7 @@ t3_exponential_moving_average.numeric <- function(
 #' @usage NULL
 T3_lookback <- t3ExponentialMovingAverage_lookback <- t3_exponential_moving_average_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 5,
 	volumeFactor = 0.7,
 	na.bridge = FALSE,

@@ -22,7 +22,7 @@
 #' @template returns
 psychological_line <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 12,
 	na.bridge = FALSE,
 	...
@@ -50,22 +50,22 @@ psychologicalLine <- psychological_line
 #' @export
 psychological_line.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 12,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~close,
 		...
 	)
@@ -97,7 +97,7 @@ psychological_line.default <- function(
 #' @export
 psychological_line.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 12,
 	na.bridge = FALSE,
 	...
@@ -105,7 +105,7 @@ psychological_line.data.frame <- function(
 	as.data.frame(
 		psychological_line.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -119,7 +119,7 @@ psychological_line.data.frame <- function(
 #' @export
 psychological_line.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 12,
 	na.bridge = FALSE,
 	...
@@ -127,7 +127,7 @@ psychological_line.matrix <- function(
 	as.matrix(
 		psychological_line.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -141,7 +141,7 @@ psychological_line.matrix <- function(
 #' @export
 psychological_line.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 12,
 	na.bridge = FALSE,
 	...
@@ -157,7 +157,7 @@ psychological_line.xts <- function(
 	as.xts(
 		psychological_line.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -169,7 +169,7 @@ psychological_line.xts <- function(
 #' @usage NULL
 PSY_lookback <- psychologicalLine_lookback <- psychological_line_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 12,
 	na.bridge = FALSE,
 	...
@@ -186,17 +186,17 @@ PSY_lookback <- psychologicalLine_lookback <- psychological_line_lookback <- fun
 #' @export
 psychological_line.numeric <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 12,
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

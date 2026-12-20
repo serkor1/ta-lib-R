@@ -22,7 +22,7 @@
 #' @template returns
 acceleration_bands <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	na.bridge = FALSE,
 	...
@@ -50,22 +50,22 @@ accelerationBands <- acceleration_bands
 #' @export
 acceleration_bands.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low + close,
 		...
 	)
@@ -99,7 +99,7 @@ acceleration_bands.default <- function(
 #' @export
 acceleration_bands.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	na.bridge = FALSE,
 	...
@@ -107,7 +107,7 @@ acceleration_bands.data.frame <- function(
 	as.data.frame(
 		acceleration_bands.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -121,7 +121,7 @@ acceleration_bands.data.frame <- function(
 #' @export
 acceleration_bands.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	na.bridge = FALSE,
 	...
@@ -129,7 +129,7 @@ acceleration_bands.matrix <- function(
 	as.matrix(
 		acceleration_bands.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -143,7 +143,7 @@ acceleration_bands.matrix <- function(
 #' @export
 acceleration_bands.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	na.bridge = FALSE,
 	...
@@ -159,7 +159,7 @@ acceleration_bands.xts <- function(
 	as.xts(
 		acceleration_bands.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -171,7 +171,7 @@ acceleration_bands.xts <- function(
 #' @usage NULL
 ACCBANDS_lookback <- accelerationBands_lookback <- acceleration_bands_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	na.bridge = FALSE,
 	...

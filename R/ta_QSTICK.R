@@ -22,7 +22,7 @@
 #' @template returns
 qstick <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -43,22 +43,22 @@ QSTICK <- qstick
 #' @export
 qstick.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ open + close,
 		...
 	)
@@ -91,7 +91,7 @@ qstick.default <- function(
 #' @export
 qstick.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -99,7 +99,7 @@ qstick.data.frame <- function(
 	as.data.frame(
 		qstick.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -113,7 +113,7 @@ qstick.data.frame <- function(
 #' @export
 qstick.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -121,7 +121,7 @@ qstick.matrix <- function(
 	as.matrix(
 		qstick.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -135,7 +135,7 @@ qstick.matrix <- function(
 #' @export
 qstick.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -151,7 +151,7 @@ qstick.xts <- function(
 	as.xts(
 		qstick.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -163,7 +163,7 @@ qstick.xts <- function(
 #' @usage NULL
 QSTICK_lookback <- qstick_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...

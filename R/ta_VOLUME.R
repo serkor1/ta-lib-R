@@ -16,7 +16,7 @@
 #' @template returns
 trading_volume <- function(
 	x,
-	cols,
+	formula,
 	maType = list(SMA(timePeriod = 20)),
 	na.bridge = FALSE,
 	...
@@ -44,15 +44,15 @@ tradingVolume <- trading_volume
 #' @export
 trading_volume.default <- function(
 	x,
-	cols,
+	formula,
 	maType = list(SMA(timePeriod = 20)),
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
@@ -60,7 +60,7 @@ trading_volume.default <- function(
 	constructed_series <- series(
 		x = x,
 		formula.default = ~ volume + open + close,
-		formula = cols,
+		formula = formula,
 		...
 	)
 
@@ -95,7 +95,7 @@ trading_volume.default <- function(
 #' @export
 trading_volume.data.frame <- function(
 	x,
-	cols,
+	formula,
 	maType = list(SMA(timePeriod = 20)),
 	na.bridge = FALSE,
 	...
@@ -103,7 +103,7 @@ trading_volume.data.frame <- function(
 	map_dfr(
 		trading_volume.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			maType = maType,
 			na.bridge = na.bridge,
 			...
@@ -117,7 +117,7 @@ trading_volume.data.frame <- function(
 #' @export
 trading_volume.matrix <- function(
 	x,
-	cols,
+	formula,
 	maType = list(SMA(timePeriod = 20)),
 	na.bridge = FALSE,
 	...
@@ -125,7 +125,7 @@ trading_volume.matrix <- function(
 	as.matrix(
 		trading_volume.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			maType = maType,
 			na.bridge = na.bridge,
 			...
@@ -139,7 +139,7 @@ trading_volume.matrix <- function(
 #' @export
 trading_volume.xts <- function(
 	x,
-	cols,
+	formula,
 	maType = list(SMA(timePeriod = 20)),
 	na.bridge = FALSE,
 	...
@@ -155,7 +155,7 @@ trading_volume.xts <- function(
 	as.xts(
 		trading_volume.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			maType = maType,
 			na.bridge = na.bridge,
 			...
@@ -167,7 +167,7 @@ trading_volume.xts <- function(
 #' @usage NULL
 VOLUME_lookback <- tradingVolume_lookback <- trading_volume_lookback <- function(
 	x,
-	cols,
+	formula,
 	maType = list(SMA(timePeriod = 20)),
 	na.bridge = FALSE,
 	...
@@ -187,17 +187,17 @@ VOLUME_lookback <- tradingVolume_lookback <- trading_volume_lookback <- function
 #' @export
 trading_volume.numeric <- function(
 	x,
-	cols,
+	formula,
 	maType = list(SMA(timePeriod = 20)),
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

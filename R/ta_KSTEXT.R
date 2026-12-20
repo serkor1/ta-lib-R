@@ -32,7 +32,7 @@
 #' @template returns
 know_sure_thing_with_controllable_ma_type <- function(
 	x,
-	cols,
+	formula,
 	roc1Period = 10,
 	roc2Period = 15,
 	roc3Period = 20,
@@ -70,7 +70,7 @@ knowSureThingWithControllableMaType <- know_sure_thing_with_controllable_ma_type
 #' @export
 know_sure_thing_with_controllable_ma_type.default <- function(
 	x,
-	cols,
+	formula,
 	roc1Period = 10,
 	roc2Period = 15,
 	roc3Period = 20,
@@ -85,17 +85,17 @@ know_sure_thing_with_controllable_ma_type.default <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~close,
 		...
 	)
@@ -137,7 +137,7 @@ know_sure_thing_with_controllable_ma_type.default <- function(
 #' @export
 know_sure_thing_with_controllable_ma_type.data.frame <- function(
 	x,
-	cols,
+	formula,
 	roc1Period = 10,
 	roc2Period = 15,
 	roc3Period = 20,
@@ -155,7 +155,7 @@ know_sure_thing_with_controllable_ma_type.data.frame <- function(
 	as.data.frame(
 		know_sure_thing_with_controllable_ma_type.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			roc1Period = roc1Period,
 			roc2Period = roc2Period,
 			roc3Period = roc3Period,
@@ -179,7 +179,7 @@ know_sure_thing_with_controllable_ma_type.data.frame <- function(
 #' @export
 know_sure_thing_with_controllable_ma_type.matrix <- function(
 	x,
-	cols,
+	formula,
 	roc1Period = 10,
 	roc2Period = 15,
 	roc3Period = 20,
@@ -197,7 +197,7 @@ know_sure_thing_with_controllable_ma_type.matrix <- function(
 	as.matrix(
 		know_sure_thing_with_controllable_ma_type.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			roc1Period = roc1Period,
 			roc2Period = roc2Period,
 			roc3Period = roc3Period,
@@ -221,7 +221,7 @@ know_sure_thing_with_controllable_ma_type.matrix <- function(
 #' @export
 know_sure_thing_with_controllable_ma_type.xts <- function(
 	x,
-	cols,
+	formula,
 	roc1Period = 10,
 	roc2Period = 15,
 	roc3Period = 20,
@@ -247,7 +247,7 @@ know_sure_thing_with_controllable_ma_type.xts <- function(
 	as.xts(
 		know_sure_thing_with_controllable_ma_type.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			roc1Period = roc1Period,
 			roc2Period = roc2Period,
 			roc3Period = roc3Period,
@@ -269,7 +269,7 @@ know_sure_thing_with_controllable_ma_type.xts <- function(
 #' @usage NULL
 KSTEXT_lookback <- knowSureThingWithControllableMaType_lookback <- know_sure_thing_with_controllable_ma_type_lookback <- function(
 	x,
-	cols,
+	formula,
 	roc1Period = 10,
 	roc2Period = 15,
 	roc3Period = 20,
@@ -306,7 +306,7 @@ KSTEXT_lookback <- knowSureThingWithControllableMaType_lookback <- know_sure_thi
 #' @export
 know_sure_thing_with_controllable_ma_type.numeric <- function(
 	x,
-	cols,
+	formula,
 	roc1Period = 10,
 	roc2Period = 15,
 	roc3Period = 20,
@@ -321,12 +321,12 @@ know_sure_thing_with_controllable_ma_type.numeric <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

@@ -22,7 +22,7 @@
 #' @template returns
 on_balance_volume <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -49,21 +49,21 @@ onBalanceVolume <- on_balance_volume
 #' @export
 on_balance_volume.default <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ close + volume,
 		...
 	)
@@ -95,14 +95,14 @@ on_balance_volume.default <- function(
 #' @export
 on_balance_volume.data.frame <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
 		on_balance_volume.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -115,14 +115,14 @@ on_balance_volume.data.frame <- function(
 #' @export
 on_balance_volume.matrix <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
 		on_balance_volume.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -135,7 +135,7 @@ on_balance_volume.matrix <- function(
 #' @export
 on_balance_volume.xts <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -150,7 +150,7 @@ on_balance_volume.xts <- function(
 	as.xts(
 		on_balance_volume.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -161,7 +161,7 @@ on_balance_volume.xts <- function(
 #' @usage NULL
 OBV_lookback <- onBalanceVolume_lookback <- on_balance_volume_lookback <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {

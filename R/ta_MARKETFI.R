@@ -22,7 +22,7 @@
 #' @template returns
 market_facilitation_index <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -49,21 +49,21 @@ marketFacilitationIndex <- market_facilitation_index
 #' @export
 market_facilitation_index.default <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low + volume,
 		...
 	)
@@ -96,14 +96,14 @@ market_facilitation_index.default <- function(
 #' @export
 market_facilitation_index.data.frame <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
 		market_facilitation_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -116,14 +116,14 @@ market_facilitation_index.data.frame <- function(
 #' @export
 market_facilitation_index.matrix <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
 		market_facilitation_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -136,7 +136,7 @@ market_facilitation_index.matrix <- function(
 #' @export
 market_facilitation_index.xts <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -151,7 +151,7 @@ market_facilitation_index.xts <- function(
 	as.xts(
 		market_facilitation_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -162,7 +162,7 @@ market_facilitation_index.xts <- function(
 #' @usage NULL
 MARKETFI_lookback <- marketFacilitationIndex_lookback <- market_facilitation_index_lookback <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {

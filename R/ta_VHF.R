@@ -22,7 +22,7 @@
 #' @template returns
 vertical_horizontal_filter <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 28,
 	na.bridge = FALSE,
 	...
@@ -50,22 +50,22 @@ verticalHorizontalFilter <- vertical_horizontal_filter
 #' @export
 vertical_horizontal_filter.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 28,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~close,
 		...
 	)
@@ -97,7 +97,7 @@ vertical_horizontal_filter.default <- function(
 #' @export
 vertical_horizontal_filter.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 28,
 	na.bridge = FALSE,
 	...
@@ -105,7 +105,7 @@ vertical_horizontal_filter.data.frame <- function(
 	as.data.frame(
 		vertical_horizontal_filter.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -119,7 +119,7 @@ vertical_horizontal_filter.data.frame <- function(
 #' @export
 vertical_horizontal_filter.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 28,
 	na.bridge = FALSE,
 	...
@@ -127,7 +127,7 @@ vertical_horizontal_filter.matrix <- function(
 	as.matrix(
 		vertical_horizontal_filter.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -141,7 +141,7 @@ vertical_horizontal_filter.matrix <- function(
 #' @export
 vertical_horizontal_filter.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 28,
 	na.bridge = FALSE,
 	...
@@ -157,7 +157,7 @@ vertical_horizontal_filter.xts <- function(
 	as.xts(
 		vertical_horizontal_filter.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -169,7 +169,7 @@ vertical_horizontal_filter.xts <- function(
 #' @usage NULL
 VHF_lookback <- verticalHorizontalFilter_lookback <- vertical_horizontal_filter_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 28,
 	na.bridge = FALSE,
 	...
@@ -186,17 +186,17 @@ VHF_lookback <- verticalHorizontalFilter_lookback <- vertical_horizontal_filter_
 #' @export
 vertical_horizontal_filter.numeric <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 28,
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

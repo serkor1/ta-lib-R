@@ -22,7 +22,7 @@
 #' @template returns
 rogers_satchell_volatility <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	annualization = 252,
 	na.bridge = FALSE,
@@ -51,23 +51,23 @@ rogersSatchellVolatility <- rogers_satchell_volatility
 #' @export
 rogers_satchell_volatility.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	annualization = 252,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ open + high + low + close,
 		...
 	)
@@ -103,7 +103,7 @@ rogers_satchell_volatility.default <- function(
 #' @export
 rogers_satchell_volatility.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	annualization = 252,
 	na.bridge = FALSE,
@@ -112,7 +112,7 @@ rogers_satchell_volatility.data.frame <- function(
 	as.data.frame(
 		rogers_satchell_volatility.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			annualization = annualization,
 			na.bridge = na.bridge,
@@ -127,7 +127,7 @@ rogers_satchell_volatility.data.frame <- function(
 #' @export
 rogers_satchell_volatility.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	annualization = 252,
 	na.bridge = FALSE,
@@ -136,7 +136,7 @@ rogers_satchell_volatility.matrix <- function(
 	as.matrix(
 		rogers_satchell_volatility.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			annualization = annualization,
 			na.bridge = na.bridge,
@@ -151,7 +151,7 @@ rogers_satchell_volatility.matrix <- function(
 #' @export
 rogers_satchell_volatility.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	annualization = 252,
 	na.bridge = FALSE,
@@ -168,7 +168,7 @@ rogers_satchell_volatility.xts <- function(
 	as.xts(
 		rogers_satchell_volatility.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			annualization = annualization,
 			na.bridge = na.bridge,
@@ -181,7 +181,7 @@ rogers_satchell_volatility.xts <- function(
 #' @usage NULL
 ROGERSSATCHELL_lookback <- rogersSatchellVolatility_lookback <- rogers_satchell_volatility_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	annualization = 252,
 	na.bridge = FALSE,

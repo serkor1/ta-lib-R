@@ -22,7 +22,7 @@
 #' @template returns
 fisher_transform <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -50,22 +50,22 @@ fisherTransform <- fisher_transform
 #' @export
 fisher_transform.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low,
 		...
 	)
@@ -98,7 +98,7 @@ fisher_transform.default <- function(
 #' @export
 fisher_transform.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -106,7 +106,7 @@ fisher_transform.data.frame <- function(
 	as.data.frame(
 		fisher_transform.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -120,7 +120,7 @@ fisher_transform.data.frame <- function(
 #' @export
 fisher_transform.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -128,7 +128,7 @@ fisher_transform.matrix <- function(
 	as.matrix(
 		fisher_transform.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -142,7 +142,7 @@ fisher_transform.matrix <- function(
 #' @export
 fisher_transform.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -158,7 +158,7 @@ fisher_transform.xts <- function(
 	as.xts(
 		fisher_transform.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -170,7 +170,7 @@ fisher_transform.xts <- function(
 #' @usage NULL
 FISHER_lookback <- fisherTransform_lookback <- fisher_transform_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...

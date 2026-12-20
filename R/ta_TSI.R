@@ -23,7 +23,7 @@
 #' @template returns
 true_strength_index <- function(
 	x,
-	cols,
+	formula,
 	firstSmoothingPeriod = 25,
 	secondSmoothingPeriod = 13,
 	na.bridge = FALSE,
@@ -52,23 +52,23 @@ trueStrengthIndex <- true_strength_index
 #' @export
 true_strength_index.default <- function(
 	x,
-	cols,
+	formula,
 	firstSmoothingPeriod = 25,
 	secondSmoothingPeriod = 13,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~close,
 		...
 	)
@@ -101,7 +101,7 @@ true_strength_index.default <- function(
 #' @export
 true_strength_index.data.frame <- function(
 	x,
-	cols,
+	formula,
 	firstSmoothingPeriod = 25,
 	secondSmoothingPeriod = 13,
 	na.bridge = FALSE,
@@ -110,7 +110,7 @@ true_strength_index.data.frame <- function(
 	as.data.frame(
 		true_strength_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			firstSmoothingPeriod = firstSmoothingPeriod,
 			secondSmoothingPeriod = secondSmoothingPeriod,
 			na.bridge = na.bridge,
@@ -125,7 +125,7 @@ true_strength_index.data.frame <- function(
 #' @export
 true_strength_index.matrix <- function(
 	x,
-	cols,
+	formula,
 	firstSmoothingPeriod = 25,
 	secondSmoothingPeriod = 13,
 	na.bridge = FALSE,
@@ -134,7 +134,7 @@ true_strength_index.matrix <- function(
 	as.matrix(
 		true_strength_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			firstSmoothingPeriod = firstSmoothingPeriod,
 			secondSmoothingPeriod = secondSmoothingPeriod,
 			na.bridge = na.bridge,
@@ -149,7 +149,7 @@ true_strength_index.matrix <- function(
 #' @export
 true_strength_index.xts <- function(
 	x,
-	cols,
+	formula,
 	firstSmoothingPeriod = 25,
 	secondSmoothingPeriod = 13,
 	na.bridge = FALSE,
@@ -166,7 +166,7 @@ true_strength_index.xts <- function(
 	as.xts(
 		true_strength_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			firstSmoothingPeriod = firstSmoothingPeriod,
 			secondSmoothingPeriod = secondSmoothingPeriod,
 			na.bridge = na.bridge,
@@ -179,7 +179,7 @@ true_strength_index.xts <- function(
 #' @usage NULL
 TSI_lookback <- trueStrengthIndex_lookback <- true_strength_index_lookback <- function(
 	x,
-	cols,
+	formula,
 	firstSmoothingPeriod = 25,
 	secondSmoothingPeriod = 13,
 	na.bridge = FALSE,
@@ -198,18 +198,18 @@ TSI_lookback <- trueStrengthIndex_lookback <- true_strength_index_lookback <- fu
 #' @export
 true_strength_index.numeric <- function(
 	x,
-	cols,
+	formula,
 	firstSmoothingPeriod = 25,
 	secondSmoothingPeriod = 13,
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

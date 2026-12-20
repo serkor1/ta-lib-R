@@ -19,7 +19,7 @@
 #' @template candlestick
 dark_cloud_cover <- function(
 	x,
-	cols,
+	formula,
 	penetration = 0.5,
 	na.bridge = FALSE,
 	...
@@ -47,7 +47,7 @@ darkCloudCover <- dark_cloud_cover
 #' @export
 dark_cloud_cover.default <- function(
 	x,
-	cols,
+	formula,
 	penetration = 0.5,
 	na.bridge = FALSE,
 	...
@@ -64,10 +64,10 @@ dark_cloud_cover.default <- function(
 		getOption("talib.normalize", TRUE)
 	)
 
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
@@ -75,7 +75,7 @@ dark_cloud_cover.default <- function(
 	constructed_series <- series(
 		x = x,
 		formula.default = ~ open + high + low + close,
-		formula = cols,
+		formula = formula,
 		...
 	)
 
@@ -113,7 +113,7 @@ dark_cloud_cover.default <- function(
 #' @export
 dark_cloud_cover.data.frame <- function(
 	x,
-	cols,
+	formula,
 	penetration = 0.5,
 	na.bridge = FALSE,
 	...
@@ -121,7 +121,7 @@ dark_cloud_cover.data.frame <- function(
 	as.data.frame(
 		dark_cloud_cover.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			penetration = penetration,
 			na.bridge = na.bridge,
 			...
@@ -135,7 +135,7 @@ dark_cloud_cover.data.frame <- function(
 #' @export
 dark_cloud_cover.matrix <- function(
 	x,
-	cols,
+	formula,
 	penetration = 0.5,
 	na.bridge = FALSE,
 	...
@@ -143,7 +143,7 @@ dark_cloud_cover.matrix <- function(
 	as.matrix(
 		dark_cloud_cover.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			penetration = penetration,
 			na.bridge = na.bridge,
 			...
@@ -157,7 +157,7 @@ dark_cloud_cover.matrix <- function(
 #' @export
 dark_cloud_cover.xts <- function(
 	x,
-	cols,
+	formula,
 	penetration = 0.5,
 	na.bridge = FALSE,
 	...
@@ -173,7 +173,7 @@ dark_cloud_cover.xts <- function(
 	as.xts(
 		dark_cloud_cover.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			penetration = penetration,
 			na.bridge = na.bridge,
 			...
@@ -186,7 +186,7 @@ dark_cloud_cover.xts <- function(
 #' @usage NULL
 CDLDARKCLOUDCOVER_lookback <- darkCloudCover_lookback <- dark_cloud_cover_lookback <- function(
 	x,
-	cols,
+	formula,
 	penetration = 0.5,
 	na.bridge = FALSE,
 	...

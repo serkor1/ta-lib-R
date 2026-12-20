@@ -24,7 +24,7 @@
 #' @template returns
 stochastic_relative_strength_index <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	fastKPeriod = 5,
 	fastDPeriod = 3,
@@ -55,7 +55,7 @@ stochasticRelativeStrengthIndex <- stochastic_relative_strength_index
 #' @export
 stochastic_relative_strength_index.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	fastKPeriod = 5,
 	fastDPeriod = 3,
@@ -63,17 +63,17 @@ stochastic_relative_strength_index.default <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~close,
 		...
 	)
@@ -108,7 +108,7 @@ stochastic_relative_strength_index.default <- function(
 #' @export
 stochastic_relative_strength_index.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	fastKPeriod = 5,
 	fastDPeriod = 3,
@@ -119,7 +119,7 @@ stochastic_relative_strength_index.data.frame <- function(
 	as.data.frame(
 		stochastic_relative_strength_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			fastKPeriod = fastKPeriod,
 			fastDPeriod = fastDPeriod,
@@ -136,7 +136,7 @@ stochastic_relative_strength_index.data.frame <- function(
 #' @export
 stochastic_relative_strength_index.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	fastKPeriod = 5,
 	fastDPeriod = 3,
@@ -147,7 +147,7 @@ stochastic_relative_strength_index.matrix <- function(
 	as.matrix(
 		stochastic_relative_strength_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			fastKPeriod = fastKPeriod,
 			fastDPeriod = fastDPeriod,
@@ -164,7 +164,7 @@ stochastic_relative_strength_index.matrix <- function(
 #' @export
 stochastic_relative_strength_index.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	fastKPeriod = 5,
 	fastDPeriod = 3,
@@ -183,7 +183,7 @@ stochastic_relative_strength_index.xts <- function(
 	as.xts(
 		stochastic_relative_strength_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			fastKPeriod = fastKPeriod,
 			fastDPeriod = fastDPeriod,
@@ -198,7 +198,7 @@ stochastic_relative_strength_index.xts <- function(
 #' @usage NULL
 STOCHRSI_lookback <- stochasticRelativeStrengthIndex_lookback <- stochastic_relative_strength_index_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	fastKPeriod = 5,
 	fastDPeriod = 3,
@@ -221,7 +221,7 @@ STOCHRSI_lookback <- stochasticRelativeStrengthIndex_lookback <- stochastic_rela
 #' @export
 stochastic_relative_strength_index.numeric <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	fastKPeriod = 5,
 	fastDPeriod = 3,
@@ -229,12 +229,12 @@ stochastic_relative_strength_index.numeric <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

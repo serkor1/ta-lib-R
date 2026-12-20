@@ -19,7 +19,7 @@
 #' @template candlestick
 morning_star <- function(
 	x,
-	cols,
+	formula,
 	penetration = 0.3,
 	na.bridge = FALSE,
 	...
@@ -47,7 +47,7 @@ morningStar <- morning_star
 #' @export
 morning_star.default <- function(
 	x,
-	cols,
+	formula,
 	penetration = 0.3,
 	na.bridge = FALSE,
 	...
@@ -64,10 +64,10 @@ morning_star.default <- function(
 		getOption("talib.normalize", TRUE)
 	)
 
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
@@ -75,7 +75,7 @@ morning_star.default <- function(
 	constructed_series <- series(
 		x = x,
 		formula.default = ~ open + high + low + close,
-		formula = cols,
+		formula = formula,
 		...
 	)
 
@@ -113,7 +113,7 @@ morning_star.default <- function(
 #' @export
 morning_star.data.frame <- function(
 	x,
-	cols,
+	formula,
 	penetration = 0.3,
 	na.bridge = FALSE,
 	...
@@ -121,7 +121,7 @@ morning_star.data.frame <- function(
 	as.data.frame(
 		morning_star.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			penetration = penetration,
 			na.bridge = na.bridge,
 			...
@@ -135,7 +135,7 @@ morning_star.data.frame <- function(
 #' @export
 morning_star.matrix <- function(
 	x,
-	cols,
+	formula,
 	penetration = 0.3,
 	na.bridge = FALSE,
 	...
@@ -143,7 +143,7 @@ morning_star.matrix <- function(
 	as.matrix(
 		morning_star.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			penetration = penetration,
 			na.bridge = na.bridge,
 			...
@@ -157,7 +157,7 @@ morning_star.matrix <- function(
 #' @export
 morning_star.xts <- function(
 	x,
-	cols,
+	formula,
 	penetration = 0.3,
 	na.bridge = FALSE,
 	...
@@ -173,7 +173,7 @@ morning_star.xts <- function(
 	as.xts(
 		morning_star.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			penetration = penetration,
 			na.bridge = na.bridge,
 			...
@@ -186,7 +186,7 @@ morning_star.xts <- function(
 #' @usage NULL
 CDLMORNINGSTAR_lookback <- morningStar_lookback <- morning_star_lookback <- function(
 	x,
-	cols,
+	formula,
 	penetration = 0.3,
 	na.bridge = FALSE,
 	...

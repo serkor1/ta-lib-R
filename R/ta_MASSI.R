@@ -23,7 +23,7 @@
 #' @template returns
 mass_index <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 9,
 	slowPeriod = 25,
 	na.bridge = FALSE,
@@ -52,23 +52,23 @@ massIndex <- mass_index
 #' @export
 mass_index.default <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 9,
 	slowPeriod = 25,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low,
 		...
 	)
@@ -102,7 +102,7 @@ mass_index.default <- function(
 #' @export
 mass_index.data.frame <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 9,
 	slowPeriod = 25,
 	na.bridge = FALSE,
@@ -111,7 +111,7 @@ mass_index.data.frame <- function(
 	as.data.frame(
 		mass_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			slowPeriod = slowPeriod,
 			na.bridge = na.bridge,
@@ -126,7 +126,7 @@ mass_index.data.frame <- function(
 #' @export
 mass_index.matrix <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 9,
 	slowPeriod = 25,
 	na.bridge = FALSE,
@@ -135,7 +135,7 @@ mass_index.matrix <- function(
 	as.matrix(
 		mass_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			slowPeriod = slowPeriod,
 			na.bridge = na.bridge,
@@ -150,7 +150,7 @@ mass_index.matrix <- function(
 #' @export
 mass_index.xts <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 9,
 	slowPeriod = 25,
 	na.bridge = FALSE,
@@ -167,7 +167,7 @@ mass_index.xts <- function(
 	as.xts(
 		mass_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			slowPeriod = slowPeriod,
 			na.bridge = na.bridge,
@@ -180,7 +180,7 @@ mass_index.xts <- function(
 #' @usage NULL
 MASSI_lookback <- massIndex_lookback <- mass_index_lookback <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 9,
 	slowPeriod = 25,
 	na.bridge = FALSE,

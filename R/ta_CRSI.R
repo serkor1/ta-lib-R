@@ -23,7 +23,7 @@
 #' @template returns
 connors_relative_strength_index <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 3,
 	streakPeriod = 2,
 	rankPeriod = 100,
@@ -53,24 +53,24 @@ connorsRelativeStrengthIndex <- connors_relative_strength_index
 #' @export
 connors_relative_strength_index.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 3,
 	streakPeriod = 2,
 	rankPeriod = 100,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~close,
 		...
 	)
@@ -104,7 +104,7 @@ connors_relative_strength_index.default <- function(
 #' @export
 connors_relative_strength_index.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 3,
 	streakPeriod = 2,
 	rankPeriod = 100,
@@ -114,7 +114,7 @@ connors_relative_strength_index.data.frame <- function(
 	as.data.frame(
 		connors_relative_strength_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			streakPeriod = streakPeriod,
 			rankPeriod = rankPeriod,
@@ -130,7 +130,7 @@ connors_relative_strength_index.data.frame <- function(
 #' @export
 connors_relative_strength_index.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 3,
 	streakPeriod = 2,
 	rankPeriod = 100,
@@ -140,7 +140,7 @@ connors_relative_strength_index.matrix <- function(
 	as.matrix(
 		connors_relative_strength_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			streakPeriod = streakPeriod,
 			rankPeriod = rankPeriod,
@@ -156,7 +156,7 @@ connors_relative_strength_index.matrix <- function(
 #' @export
 connors_relative_strength_index.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 3,
 	streakPeriod = 2,
 	rankPeriod = 100,
@@ -174,7 +174,7 @@ connors_relative_strength_index.xts <- function(
 	as.xts(
 		connors_relative_strength_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			streakPeriod = streakPeriod,
 			rankPeriod = rankPeriod,
@@ -188,7 +188,7 @@ connors_relative_strength_index.xts <- function(
 #' @usage NULL
 CRSI_lookback <- connorsRelativeStrengthIndex_lookback <- connors_relative_strength_index_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 3,
 	streakPeriod = 2,
 	rankPeriod = 100,
@@ -209,19 +209,19 @@ CRSI_lookback <- connorsRelativeStrengthIndex_lookback <- connors_relative_stren
 #' @export
 connors_relative_strength_index.numeric <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 3,
 	streakPeriod = 2,
 	rankPeriod = 100,
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

@@ -27,7 +27,7 @@
 #' @template returns
 williams_alligator <- function(
 	x,
-	cols,
+	formula,
 	jawPeriod = 13,
 	jawShift = 8,
 	teethPeriod = 8,
@@ -60,7 +60,7 @@ williamsAlligator <- williams_alligator
 #' @export
 williams_alligator.default <- function(
 	x,
-	cols,
+	formula,
 	jawPeriod = 13,
 	jawShift = 8,
 	teethPeriod = 8,
@@ -70,17 +70,17 @@ williams_alligator.default <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low,
 		...
 	)
@@ -118,7 +118,7 @@ williams_alligator.default <- function(
 #' @export
 williams_alligator.data.frame <- function(
 	x,
-	cols,
+	formula,
 	jawPeriod = 13,
 	jawShift = 8,
 	teethPeriod = 8,
@@ -131,7 +131,7 @@ williams_alligator.data.frame <- function(
 	as.data.frame(
 		williams_alligator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			jawPeriod = jawPeriod,
 			jawShift = jawShift,
 			teethPeriod = teethPeriod,
@@ -150,7 +150,7 @@ williams_alligator.data.frame <- function(
 #' @export
 williams_alligator.matrix <- function(
 	x,
-	cols,
+	formula,
 	jawPeriod = 13,
 	jawShift = 8,
 	teethPeriod = 8,
@@ -163,7 +163,7 @@ williams_alligator.matrix <- function(
 	as.matrix(
 		williams_alligator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			jawPeriod = jawPeriod,
 			jawShift = jawShift,
 			teethPeriod = teethPeriod,
@@ -182,7 +182,7 @@ williams_alligator.matrix <- function(
 #' @export
 williams_alligator.xts <- function(
 	x,
-	cols,
+	formula,
 	jawPeriod = 13,
 	jawShift = 8,
 	teethPeriod = 8,
@@ -203,7 +203,7 @@ williams_alligator.xts <- function(
 	as.xts(
 		williams_alligator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			jawPeriod = jawPeriod,
 			jawShift = jawShift,
 			teethPeriod = teethPeriod,
@@ -220,7 +220,7 @@ williams_alligator.xts <- function(
 #' @usage NULL
 ALLIGATOR_lookback <- williamsAlligator_lookback <- williams_alligator_lookback <- function(
 	x,
-	cols,
+	formula,
 	jawPeriod = 13,
 	jawShift = 8,
 	teethPeriod = 8,

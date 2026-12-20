@@ -22,7 +22,7 @@
 #' @template returns
 swiss_army_knife_band_pass_filter <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	delta = 0.1,
 	na.bridge = FALSE,
@@ -51,23 +51,23 @@ swissArmyKnifeBandPassFilter <- swiss_army_knife_band_pass_filter
 #' @export
 swiss_army_knife_band_pass_filter.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	delta = 0.1,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~close,
 		...
 	)
@@ -100,7 +100,7 @@ swiss_army_knife_band_pass_filter.default <- function(
 #' @export
 swiss_army_knife_band_pass_filter.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	delta = 0.1,
 	na.bridge = FALSE,
@@ -109,7 +109,7 @@ swiss_army_knife_band_pass_filter.data.frame <- function(
 	as.data.frame(
 		swiss_army_knife_band_pass_filter.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			delta = delta,
 			na.bridge = na.bridge,
@@ -124,7 +124,7 @@ swiss_army_knife_band_pass_filter.data.frame <- function(
 #' @export
 swiss_army_knife_band_pass_filter.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	delta = 0.1,
 	na.bridge = FALSE,
@@ -133,7 +133,7 @@ swiss_army_knife_band_pass_filter.matrix <- function(
 	as.matrix(
 		swiss_army_knife_band_pass_filter.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			delta = delta,
 			na.bridge = na.bridge,
@@ -148,7 +148,7 @@ swiss_army_knife_band_pass_filter.matrix <- function(
 #' @export
 swiss_army_knife_band_pass_filter.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	delta = 0.1,
 	na.bridge = FALSE,
@@ -165,7 +165,7 @@ swiss_army_knife_band_pass_filter.xts <- function(
 	as.xts(
 		swiss_army_knife_band_pass_filter.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			delta = delta,
 			na.bridge = na.bridge,
@@ -178,7 +178,7 @@ swiss_army_knife_band_pass_filter.xts <- function(
 #' @usage NULL
 SWAK_BP_lookback <- swissArmyKnifeBandPassFilter_lookback <- swiss_army_knife_band_pass_filter_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	delta = 0.1,
 	na.bridge = FALSE,
@@ -197,18 +197,18 @@ SWAK_BP_lookback <- swissArmyKnifeBandPassFilter_lookback <- swiss_army_knife_ba
 #' @export
 swiss_army_knife_band_pass_filter.numeric <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	delta = 0.1,
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

@@ -24,7 +24,7 @@
 #' @template returns
 moving_average_convergence_divergence_volatility_normalised_momentum <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	slowPeriod = 26,
 	signalPeriod = 9,
@@ -56,24 +56,24 @@ movingAverageConvergenceDivergenceVolatilityNormalisedMomentum <- moving_average
 #' @export
 moving_average_convergence_divergence_volatility_normalised_momentum.default <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	slowPeriod = 26,
 	signalPeriod = 9,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low + close,
 		...
 	)
@@ -109,7 +109,7 @@ moving_average_convergence_divergence_volatility_normalised_momentum.default <- 
 #' @export
 moving_average_convergence_divergence_volatility_normalised_momentum.data.frame <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	slowPeriod = 26,
 	signalPeriod = 9,
@@ -119,7 +119,7 @@ moving_average_convergence_divergence_volatility_normalised_momentum.data.frame 
 	as.data.frame(
 		moving_average_convergence_divergence_volatility_normalised_momentum.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			slowPeriod = slowPeriod,
 			signalPeriod = signalPeriod,
@@ -135,7 +135,7 @@ moving_average_convergence_divergence_volatility_normalised_momentum.data.frame 
 #' @export
 moving_average_convergence_divergence_volatility_normalised_momentum.matrix <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	slowPeriod = 26,
 	signalPeriod = 9,
@@ -145,7 +145,7 @@ moving_average_convergence_divergence_volatility_normalised_momentum.matrix <- f
 	as.matrix(
 		moving_average_convergence_divergence_volatility_normalised_momentum.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			slowPeriod = slowPeriod,
 			signalPeriod = signalPeriod,
@@ -161,7 +161,7 @@ moving_average_convergence_divergence_volatility_normalised_momentum.matrix <- f
 #' @export
 moving_average_convergence_divergence_volatility_normalised_momentum.xts <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	slowPeriod = 26,
 	signalPeriod = 9,
@@ -179,7 +179,7 @@ moving_average_convergence_divergence_volatility_normalised_momentum.xts <- func
 	as.xts(
 		moving_average_convergence_divergence_volatility_normalised_momentum.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			slowPeriod = slowPeriod,
 			signalPeriod = signalPeriod,
@@ -193,7 +193,7 @@ moving_average_convergence_divergence_volatility_normalised_momentum.xts <- func
 #' @usage NULL
 MACDV_lookback <- movingAverageConvergenceDivergenceVolatilityNormalisedMomentum_lookback <- moving_average_convergence_divergence_volatility_normalised_momentum_lookback <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	slowPeriod = 26,
 	signalPeriod = 9,

@@ -23,7 +23,7 @@
 #' @template returns
 premier_stochastic_oscillator <- function(
 	x,
-	cols,
+	formula,
 	fastKPeriod = 8,
 	emaPeriod = 5,
 	na.bridge = FALSE,
@@ -52,23 +52,23 @@ premierStochasticOscillator <- premier_stochastic_oscillator
 #' @export
 premier_stochastic_oscillator.default <- function(
 	x,
-	cols,
+	formula,
 	fastKPeriod = 8,
 	emaPeriod = 5,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low + close,
 		...
 	)
@@ -103,7 +103,7 @@ premier_stochastic_oscillator.default <- function(
 #' @export
 premier_stochastic_oscillator.data.frame <- function(
 	x,
-	cols,
+	formula,
 	fastKPeriod = 8,
 	emaPeriod = 5,
 	na.bridge = FALSE,
@@ -112,7 +112,7 @@ premier_stochastic_oscillator.data.frame <- function(
 	as.data.frame(
 		premier_stochastic_oscillator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastKPeriod = fastKPeriod,
 			emaPeriod = emaPeriod,
 			na.bridge = na.bridge,
@@ -127,7 +127,7 @@ premier_stochastic_oscillator.data.frame <- function(
 #' @export
 premier_stochastic_oscillator.matrix <- function(
 	x,
-	cols,
+	formula,
 	fastKPeriod = 8,
 	emaPeriod = 5,
 	na.bridge = FALSE,
@@ -136,7 +136,7 @@ premier_stochastic_oscillator.matrix <- function(
 	as.matrix(
 		premier_stochastic_oscillator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastKPeriod = fastKPeriod,
 			emaPeriod = emaPeriod,
 			na.bridge = na.bridge,
@@ -151,7 +151,7 @@ premier_stochastic_oscillator.matrix <- function(
 #' @export
 premier_stochastic_oscillator.xts <- function(
 	x,
-	cols,
+	formula,
 	fastKPeriod = 8,
 	emaPeriod = 5,
 	na.bridge = FALSE,
@@ -168,7 +168,7 @@ premier_stochastic_oscillator.xts <- function(
 	as.xts(
 		premier_stochastic_oscillator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastKPeriod = fastKPeriod,
 			emaPeriod = emaPeriod,
 			na.bridge = na.bridge,
@@ -181,7 +181,7 @@ premier_stochastic_oscillator.xts <- function(
 #' @usage NULL
 PSO_lookback <- premierStochasticOscillator_lookback <- premier_stochastic_oscillator_lookback <- function(
 	x,
-	cols,
+	formula,
 	fastKPeriod = 8,
 	emaPeriod = 5,
 	na.bridge = FALSE,

@@ -22,7 +22,7 @@
 #' @template returns
 average_directional_movement_index_rating <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -50,22 +50,22 @@ averageDirectionalMovementIndexRating <- average_directional_movement_index_rati
 #' @export
 average_directional_movement_index_rating.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low + close,
 		...
 	)
@@ -99,7 +99,7 @@ average_directional_movement_index_rating.default <- function(
 #' @export
 average_directional_movement_index_rating.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -107,7 +107,7 @@ average_directional_movement_index_rating.data.frame <- function(
 	as.data.frame(
 		average_directional_movement_index_rating.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -121,7 +121,7 @@ average_directional_movement_index_rating.data.frame <- function(
 #' @export
 average_directional_movement_index_rating.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -129,7 +129,7 @@ average_directional_movement_index_rating.matrix <- function(
 	as.matrix(
 		average_directional_movement_index_rating.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -143,7 +143,7 @@ average_directional_movement_index_rating.matrix <- function(
 #' @export
 average_directional_movement_index_rating.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -159,7 +159,7 @@ average_directional_movement_index_rating.xts <- function(
 	as.xts(
 		average_directional_movement_index_rating.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -171,7 +171,7 @@ average_directional_movement_index_rating.xts <- function(
 #' @usage NULL
 ADXR_lookback <- averageDirectionalMovementIndexRating_lookback <- average_directional_movement_index_rating_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...

@@ -22,7 +22,7 @@
 #' @template returns
 mcginley_dynamic <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -50,22 +50,22 @@ mcginleyDynamic <- mcginley_dynamic
 #' @export
 mcginley_dynamic.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~close,
 		...
 	)
@@ -97,7 +97,7 @@ mcginley_dynamic.default <- function(
 #' @export
 mcginley_dynamic.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -105,7 +105,7 @@ mcginley_dynamic.data.frame <- function(
 	as.data.frame(
 		mcginley_dynamic.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -119,7 +119,7 @@ mcginley_dynamic.data.frame <- function(
 #' @export
 mcginley_dynamic.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -127,7 +127,7 @@ mcginley_dynamic.matrix <- function(
 	as.matrix(
 		mcginley_dynamic.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -141,7 +141,7 @@ mcginley_dynamic.matrix <- function(
 #' @export
 mcginley_dynamic.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -157,7 +157,7 @@ mcginley_dynamic.xts <- function(
 	as.xts(
 		mcginley_dynamic.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -169,7 +169,7 @@ mcginley_dynamic.xts <- function(
 #' @usage NULL
 MCGD_lookback <- mcginleyDynamic_lookback <- mcginley_dynamic_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -186,17 +186,17 @@ MCGD_lookback <- mcginleyDynamic_lookback <- mcginley_dynamic_lookback <- functi
 #' @export
 mcginley_dynamic.numeric <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

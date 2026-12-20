@@ -27,7 +27,7 @@
 #' @template returns
 variable_moving_average_period <- function(
 	x,
-	cols,
+	formula,
 	periods,
 	minimumPeriod = 2,
 	maximumPeriod = 30,
@@ -58,7 +58,7 @@ variableMovingAveragePeriod <- variable_moving_average_period
 #' @export
 variable_moving_average_period.default <- function(
 	x,
-	cols,
+	formula,
 	periods,
 	minimumPeriod = 2,
 	maximumPeriod = 30,
@@ -66,17 +66,17 @@ variable_moving_average_period.default <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~close,
 		...
 	)
@@ -111,7 +111,7 @@ variable_moving_average_period.default <- function(
 #' @export
 variable_moving_average_period.data.frame <- function(
 	x,
-	cols,
+	formula,
 	periods,
 	minimumPeriod = 2,
 	maximumPeriod = 30,
@@ -122,7 +122,7 @@ variable_moving_average_period.data.frame <- function(
 	as.data.frame(
 		variable_moving_average_period.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			periods = periods,
 			minimumPeriod = minimumPeriod,
 			maximumPeriod = maximumPeriod,
@@ -139,7 +139,7 @@ variable_moving_average_period.data.frame <- function(
 #' @export
 variable_moving_average_period.matrix <- function(
 	x,
-	cols,
+	formula,
 	periods,
 	minimumPeriod = 2,
 	maximumPeriod = 30,
@@ -150,7 +150,7 @@ variable_moving_average_period.matrix <- function(
 	as.matrix(
 		variable_moving_average_period.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			periods = periods,
 			minimumPeriod = minimumPeriod,
 			maximumPeriod = maximumPeriod,
@@ -167,7 +167,7 @@ variable_moving_average_period.matrix <- function(
 #' @export
 variable_moving_average_period.xts <- function(
 	x,
-	cols,
+	formula,
 	periods,
 	minimumPeriod = 2,
 	maximumPeriod = 30,
@@ -186,7 +186,7 @@ variable_moving_average_period.xts <- function(
 	as.xts(
 		variable_moving_average_period.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			periods = periods,
 			minimumPeriod = minimumPeriod,
 			maximumPeriod = maximumPeriod,
@@ -201,7 +201,7 @@ variable_moving_average_period.xts <- function(
 #' @usage NULL
 MAVP_lookback <- variableMovingAveragePeriod_lookback <- variable_moving_average_period_lookback <- function(
 	x,
-	cols,
+	formula,
 	periods,
 	minimumPeriod = 2,
 	maximumPeriod = 30,
@@ -223,7 +223,7 @@ MAVP_lookback <- variableMovingAveragePeriod_lookback <- variable_moving_average
 #' @export
 variable_moving_average_period.numeric <- function(
 	x,
-	cols,
+	formula,
 	periods,
 	minimumPeriod = 2,
 	maximumPeriod = 30,
@@ -231,12 +231,12 @@ variable_moving_average_period.numeric <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

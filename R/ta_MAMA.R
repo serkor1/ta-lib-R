@@ -29,7 +29,7 @@
 #' @template returns
 mesa_adaptive_moving_average <- function(
 	x,
-	cols,
+	formula,
 	fastLimit = 0.5,
 	slowLimit = 0.05,
 	na.bridge = FALSE,
@@ -83,16 +83,16 @@ mesaAdaptiveMovingAverage <- mesa_adaptive_moving_average
 #' @export
 mesa_adaptive_moving_average.default <- function(
 	x,
-	cols,
+	formula,
 	fastLimit = 0.5,
 	slowLimit = 0.05,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
@@ -100,7 +100,7 @@ mesa_adaptive_moving_average.default <- function(
 	constructed_series <- series(
 		x = x,
 		formula.default = ~close,
-		formula = cols,
+		formula = formula,
 		...
 	)
 
@@ -132,7 +132,7 @@ mesa_adaptive_moving_average.default <- function(
 #' @export
 mesa_adaptive_moving_average.data.frame <- function(
 	x,
-	cols,
+	formula,
 	fastLimit = 0.5,
 	slowLimit = 0.05,
 	na.bridge = FALSE,
@@ -143,7 +143,7 @@ mesa_adaptive_moving_average.data.frame <- function(
 			x = x,
 			fastLimit = fastLimit,
 			slowLimit = slowLimit,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -156,7 +156,7 @@ mesa_adaptive_moving_average.data.frame <- function(
 #' @export
 mesa_adaptive_moving_average.matrix <- function(
 	x,
-	cols,
+	formula,
 	fastLimit = 0.5,
 	slowLimit = 0.05,
 	na.bridge = FALSE,
@@ -167,7 +167,7 @@ mesa_adaptive_moving_average.matrix <- function(
 			x = x,
 			fastLimit = fastLimit,
 			slowLimit = slowLimit,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -180,7 +180,7 @@ mesa_adaptive_moving_average.matrix <- function(
 #' @export
 mesa_adaptive_moving_average.xts <- function(
 	x,
-	cols,
+	formula,
 	fastLimit = 0.5,
 	slowLimit = 0.05,
 	na.bridge = FALSE,
@@ -199,7 +199,7 @@ mesa_adaptive_moving_average.xts <- function(
 			x = x,
 			fastLimit = fastLimit,
 			slowLimit = slowLimit,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -214,18 +214,18 @@ mesa_adaptive_moving_average.xts <- function(
 #' @export
 mesa_adaptive_moving_average.numeric <- function(
 	x,
-	cols,
+	formula,
 	fastLimit = 0.5,
 	slowLimit = 0.05,
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {
@@ -254,7 +254,7 @@ mesa_adaptive_moving_average.numeric <- function(
 #' @usage NULL
 MAMA_lookback <- mesaAdaptiveMovingAverage_lookback <- mesa_adaptive_moving_average_lookback <- function(
 	x,
-	cols,
+	formula,
 	fastLimit = 0.5,
 	slowLimit = 0.05,
 	na.bridge = FALSE,

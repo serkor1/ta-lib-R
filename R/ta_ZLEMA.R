@@ -28,7 +28,7 @@
 #' @template returns
 zero_lag_exponential_moving_average <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 30,
 	na.bridge = FALSE,
 	...
@@ -76,15 +76,15 @@ zeroLagExponentialMovingAverage <- zero_lag_exponential_moving_average
 #' @export
 zero_lag_exponential_moving_average.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 30,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
@@ -92,7 +92,7 @@ zero_lag_exponential_moving_average.default <- function(
 	constructed_series <- series(
 		x = x,
 		formula.default = ~close,
-		formula = cols,
+		formula = formula,
 		...
 	)
 
@@ -123,7 +123,7 @@ zero_lag_exponential_moving_average.default <- function(
 #' @export
 zero_lag_exponential_moving_average.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 30,
 	na.bridge = FALSE,
 	...
@@ -132,7 +132,7 @@ zero_lag_exponential_moving_average.data.frame <- function(
 		zero_lag_exponential_moving_average.default(
 			x = x,
 			timePeriod = timePeriod,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -145,7 +145,7 @@ zero_lag_exponential_moving_average.data.frame <- function(
 #' @export
 zero_lag_exponential_moving_average.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 30,
 	na.bridge = FALSE,
 	...
@@ -154,7 +154,7 @@ zero_lag_exponential_moving_average.matrix <- function(
 		zero_lag_exponential_moving_average.default(
 			x = x,
 			timePeriod = timePeriod,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -167,7 +167,7 @@ zero_lag_exponential_moving_average.matrix <- function(
 #' @export
 zero_lag_exponential_moving_average.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 30,
 	na.bridge = FALSE,
 	...
@@ -184,7 +184,7 @@ zero_lag_exponential_moving_average.xts <- function(
 		zero_lag_exponential_moving_average.default(
 			x = x,
 			timePeriod = timePeriod,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -199,17 +199,17 @@ zero_lag_exponential_moving_average.xts <- function(
 #' @export
 zero_lag_exponential_moving_average.numeric <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 30,
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {
@@ -237,7 +237,7 @@ zero_lag_exponential_moving_average.numeric <- function(
 #' @usage NULL
 ZLEMA_lookback <- zeroLagExponentialMovingAverage_lookback <- zero_lag_exponential_moving_average_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 30,
 	na.bridge = FALSE,
 	...

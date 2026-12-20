@@ -24,7 +24,7 @@
 #' @template returns
 accelerator_decelerator_oscillator <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 5,
 	slowPeriod = 34,
 	signalPeriod = 5,
@@ -54,24 +54,24 @@ acceleratorDeceleratorOscillator <- accelerator_decelerator_oscillator
 #' @export
 accelerator_decelerator_oscillator.default <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 5,
 	slowPeriod = 34,
 	signalPeriod = 5,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low,
 		...
 	)
@@ -106,7 +106,7 @@ accelerator_decelerator_oscillator.default <- function(
 #' @export
 accelerator_decelerator_oscillator.data.frame <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 5,
 	slowPeriod = 34,
 	signalPeriod = 5,
@@ -116,7 +116,7 @@ accelerator_decelerator_oscillator.data.frame <- function(
 	as.data.frame(
 		accelerator_decelerator_oscillator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			slowPeriod = slowPeriod,
 			signalPeriod = signalPeriod,
@@ -132,7 +132,7 @@ accelerator_decelerator_oscillator.data.frame <- function(
 #' @export
 accelerator_decelerator_oscillator.matrix <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 5,
 	slowPeriod = 34,
 	signalPeriod = 5,
@@ -142,7 +142,7 @@ accelerator_decelerator_oscillator.matrix <- function(
 	as.matrix(
 		accelerator_decelerator_oscillator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			slowPeriod = slowPeriod,
 			signalPeriod = signalPeriod,
@@ -158,7 +158,7 @@ accelerator_decelerator_oscillator.matrix <- function(
 #' @export
 accelerator_decelerator_oscillator.xts <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 5,
 	slowPeriod = 34,
 	signalPeriod = 5,
@@ -176,7 +176,7 @@ accelerator_decelerator_oscillator.xts <- function(
 	as.xts(
 		accelerator_decelerator_oscillator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			slowPeriod = slowPeriod,
 			signalPeriod = signalPeriod,
@@ -190,7 +190,7 @@ accelerator_decelerator_oscillator.xts <- function(
 #' @usage NULL
 AC_lookback <- acceleratorDeceleratorOscillator_lookback <- accelerator_decelerator_oscillator_lookback <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 5,
 	slowPeriod = 34,
 	signalPeriod = 5,

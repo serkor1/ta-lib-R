@@ -22,7 +22,7 @@
 #' @template returns
 heikin_ashi_candles <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -49,21 +49,21 @@ heikinAshiCandles <- heikin_ashi_candles
 #' @export
 heikin_ashi_candles.default <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ open + high + low + close,
 		...
 	)
@@ -97,14 +97,14 @@ heikin_ashi_candles.default <- function(
 #' @export
 heikin_ashi_candles.data.frame <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
 		heikin_ashi_candles.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -117,14 +117,14 @@ heikin_ashi_candles.data.frame <- function(
 #' @export
 heikin_ashi_candles.matrix <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
 		heikin_ashi_candles.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -137,7 +137,7 @@ heikin_ashi_candles.matrix <- function(
 #' @export
 heikin_ashi_candles.xts <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -152,7 +152,7 @@ heikin_ashi_candles.xts <- function(
 	as.xts(
 		heikin_ashi_candles.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -163,7 +163,7 @@ heikin_ashi_candles.xts <- function(
 #' @usage NULL
 HA_lookback <- heikinAshiCandles_lookback <- heikin_ashi_candles_lookback <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {

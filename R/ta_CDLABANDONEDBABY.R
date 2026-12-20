@@ -19,7 +19,7 @@
 #' @template candlestick
 abandoned_baby <- function(
 	x,
-	cols,
+	formula,
 	penetration = 0.3,
 	na.bridge = FALSE,
 	...
@@ -47,7 +47,7 @@ abandonedBaby <- abandoned_baby
 #' @export
 abandoned_baby.default <- function(
 	x,
-	cols,
+	formula,
 	penetration = 0.3,
 	na.bridge = FALSE,
 	...
@@ -64,10 +64,10 @@ abandoned_baby.default <- function(
 		getOption("talib.normalize", TRUE)
 	)
 
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
@@ -75,7 +75,7 @@ abandoned_baby.default <- function(
 	constructed_series <- series(
 		x = x,
 		formula.default = ~ open + high + low + close,
-		formula = cols,
+		formula = formula,
 		...
 	)
 
@@ -113,7 +113,7 @@ abandoned_baby.default <- function(
 #' @export
 abandoned_baby.data.frame <- function(
 	x,
-	cols,
+	formula,
 	penetration = 0.3,
 	na.bridge = FALSE,
 	...
@@ -121,7 +121,7 @@ abandoned_baby.data.frame <- function(
 	as.data.frame(
 		abandoned_baby.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			penetration = penetration,
 			na.bridge = na.bridge,
 			...
@@ -135,7 +135,7 @@ abandoned_baby.data.frame <- function(
 #' @export
 abandoned_baby.matrix <- function(
 	x,
-	cols,
+	formula,
 	penetration = 0.3,
 	na.bridge = FALSE,
 	...
@@ -143,7 +143,7 @@ abandoned_baby.matrix <- function(
 	as.matrix(
 		abandoned_baby.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			penetration = penetration,
 			na.bridge = na.bridge,
 			...
@@ -157,7 +157,7 @@ abandoned_baby.matrix <- function(
 #' @export
 abandoned_baby.xts <- function(
 	x,
-	cols,
+	formula,
 	penetration = 0.3,
 	na.bridge = FALSE,
 	...
@@ -173,7 +173,7 @@ abandoned_baby.xts <- function(
 	as.xts(
 		abandoned_baby.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			penetration = penetration,
 			na.bridge = na.bridge,
 			...
@@ -186,7 +186,7 @@ abandoned_baby.xts <- function(
 #' @usage NULL
 CDLABANDONEDBABY_lookback <- abandonedBaby_lookback <- abandoned_baby_lookback <- function(
 	x,
-	cols,
+	formula,
 	penetration = 0.3,
 	na.bridge = FALSE,
 	...

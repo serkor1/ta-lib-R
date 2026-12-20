@@ -22,7 +22,7 @@
 #' @template returns
 price_volume_trend <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -49,21 +49,21 @@ priceVolumeTrend <- price_volume_trend
 #' @export
 price_volume_trend.default <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ close + volume,
 		...
 	)
@@ -95,14 +95,14 @@ price_volume_trend.default <- function(
 #' @export
 price_volume_trend.data.frame <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
 		price_volume_trend.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -115,14 +115,14 @@ price_volume_trend.data.frame <- function(
 #' @export
 price_volume_trend.matrix <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
 		price_volume_trend.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -135,7 +135,7 @@ price_volume_trend.matrix <- function(
 #' @export
 price_volume_trend.xts <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -150,7 +150,7 @@ price_volume_trend.xts <- function(
 	as.xts(
 		price_volume_trend.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -161,7 +161,7 @@ price_volume_trend.xts <- function(
 #' @usage NULL
 PVT_lookback <- priceVolumeTrend_lookback <- price_volume_trend_lookback <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {

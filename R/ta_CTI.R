@@ -22,7 +22,7 @@
 #' @template returns
 correlation_trend_indicator <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	na.bridge = FALSE,
 	...
@@ -50,22 +50,22 @@ correlationTrendIndicator <- correlation_trend_indicator
 #' @export
 correlation_trend_indicator.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~close,
 		...
 	)
@@ -97,7 +97,7 @@ correlation_trend_indicator.default <- function(
 #' @export
 correlation_trend_indicator.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	na.bridge = FALSE,
 	...
@@ -105,7 +105,7 @@ correlation_trend_indicator.data.frame <- function(
 	as.data.frame(
 		correlation_trend_indicator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -119,7 +119,7 @@ correlation_trend_indicator.data.frame <- function(
 #' @export
 correlation_trend_indicator.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	na.bridge = FALSE,
 	...
@@ -127,7 +127,7 @@ correlation_trend_indicator.matrix <- function(
 	as.matrix(
 		correlation_trend_indicator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -141,7 +141,7 @@ correlation_trend_indicator.matrix <- function(
 #' @export
 correlation_trend_indicator.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	na.bridge = FALSE,
 	...
@@ -157,7 +157,7 @@ correlation_trend_indicator.xts <- function(
 	as.xts(
 		correlation_trend_indicator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -169,7 +169,7 @@ correlation_trend_indicator.xts <- function(
 #' @usage NULL
 CTI_lookback <- correlationTrendIndicator_lookback <- correlation_trend_indicator_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	na.bridge = FALSE,
 	...
@@ -186,17 +186,17 @@ CTI_lookback <- correlationTrendIndicator_lookback <- correlation_trend_indicato
 #' @export
 correlation_trend_indicator.numeric <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

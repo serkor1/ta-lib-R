@@ -24,7 +24,7 @@
 #' @template returns
 wavetrend_oscillator <- function(
 	x,
-	cols,
+	formula,
 	channelPeriod = 10,
 	averagePeriod = 21,
 	signalPeriod = 4,
@@ -54,24 +54,24 @@ wavetrendOscillator <- wavetrend_oscillator
 #' @export
 wavetrend_oscillator.default <- function(
 	x,
-	cols,
+	formula,
 	channelPeriod = 10,
 	averagePeriod = 21,
 	signalPeriod = 4,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low + close,
 		...
 	)
@@ -107,7 +107,7 @@ wavetrend_oscillator.default <- function(
 #' @export
 wavetrend_oscillator.data.frame <- function(
 	x,
-	cols,
+	formula,
 	channelPeriod = 10,
 	averagePeriod = 21,
 	signalPeriod = 4,
@@ -117,7 +117,7 @@ wavetrend_oscillator.data.frame <- function(
 	as.data.frame(
 		wavetrend_oscillator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			channelPeriod = channelPeriod,
 			averagePeriod = averagePeriod,
 			signalPeriod = signalPeriod,
@@ -133,7 +133,7 @@ wavetrend_oscillator.data.frame <- function(
 #' @export
 wavetrend_oscillator.matrix <- function(
 	x,
-	cols,
+	formula,
 	channelPeriod = 10,
 	averagePeriod = 21,
 	signalPeriod = 4,
@@ -143,7 +143,7 @@ wavetrend_oscillator.matrix <- function(
 	as.matrix(
 		wavetrend_oscillator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			channelPeriod = channelPeriod,
 			averagePeriod = averagePeriod,
 			signalPeriod = signalPeriod,
@@ -159,7 +159,7 @@ wavetrend_oscillator.matrix <- function(
 #' @export
 wavetrend_oscillator.xts <- function(
 	x,
-	cols,
+	formula,
 	channelPeriod = 10,
 	averagePeriod = 21,
 	signalPeriod = 4,
@@ -177,7 +177,7 @@ wavetrend_oscillator.xts <- function(
 	as.xts(
 		wavetrend_oscillator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			channelPeriod = channelPeriod,
 			averagePeriod = averagePeriod,
 			signalPeriod = signalPeriod,
@@ -191,7 +191,7 @@ wavetrend_oscillator.xts <- function(
 #' @usage NULL
 WAVETREND_lookback <- wavetrendOscillator_lookback <- wavetrend_oscillator_lookback <- function(
 	x,
-	cols,
+	formula,
 	channelPeriod = 10,
 	averagePeriod = 21,
 	signalPeriod = 4,

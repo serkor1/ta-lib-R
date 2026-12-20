@@ -22,7 +22,7 @@
 #' @template returns
 intraday_movement_index <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -50,22 +50,22 @@ intradayMovementIndex <- intraday_movement_index
 #' @export
 intraday_movement_index.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ open + close,
 		...
 	)
@@ -98,7 +98,7 @@ intraday_movement_index.default <- function(
 #' @export
 intraday_movement_index.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -106,7 +106,7 @@ intraday_movement_index.data.frame <- function(
 	as.data.frame(
 		intraday_movement_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -120,7 +120,7 @@ intraday_movement_index.data.frame <- function(
 #' @export
 intraday_movement_index.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -128,7 +128,7 @@ intraday_movement_index.matrix <- function(
 	as.matrix(
 		intraday_movement_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -142,7 +142,7 @@ intraday_movement_index.matrix <- function(
 #' @export
 intraday_movement_index.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -158,7 +158,7 @@ intraday_movement_index.xts <- function(
 	as.xts(
 		intraday_movement_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -170,7 +170,7 @@ intraday_movement_index.xts <- function(
 #' @usage NULL
 IMI_lookback <- intradayMovementIndex_lookback <- intraday_movement_index_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...

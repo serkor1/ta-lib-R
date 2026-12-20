@@ -24,7 +24,7 @@
 #' @template returns
 fast_stochastic <- function(
 	x,
-	cols,
+	formula,
 	fastKPeriod = 5,
 	fastDPeriod = 3,
 	fastDMa = 0,
@@ -54,24 +54,24 @@ fastStochastic <- fast_stochastic
 #' @export
 fast_stochastic.default <- function(
 	x,
-	cols,
+	formula,
 	fastKPeriod = 5,
 	fastDPeriod = 3,
 	fastDMa = 0,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low + close,
 		...
 	)
@@ -107,7 +107,7 @@ fast_stochastic.default <- function(
 #' @export
 fast_stochastic.data.frame <- function(
 	x,
-	cols,
+	formula,
 	fastKPeriod = 5,
 	fastDPeriod = 3,
 	fastDMa = 0,
@@ -117,7 +117,7 @@ fast_stochastic.data.frame <- function(
 	as.data.frame(
 		fast_stochastic.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastKPeriod = fastKPeriod,
 			fastDPeriod = fastDPeriod,
 			fastDMa = fastDMa,
@@ -133,7 +133,7 @@ fast_stochastic.data.frame <- function(
 #' @export
 fast_stochastic.matrix <- function(
 	x,
-	cols,
+	formula,
 	fastKPeriod = 5,
 	fastDPeriod = 3,
 	fastDMa = 0,
@@ -143,7 +143,7 @@ fast_stochastic.matrix <- function(
 	as.matrix(
 		fast_stochastic.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastKPeriod = fastKPeriod,
 			fastDPeriod = fastDPeriod,
 			fastDMa = fastDMa,
@@ -159,7 +159,7 @@ fast_stochastic.matrix <- function(
 #' @export
 fast_stochastic.xts <- function(
 	x,
-	cols,
+	formula,
 	fastKPeriod = 5,
 	fastDPeriod = 3,
 	fastDMa = 0,
@@ -177,7 +177,7 @@ fast_stochastic.xts <- function(
 	as.xts(
 		fast_stochastic.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastKPeriod = fastKPeriod,
 			fastDPeriod = fastDPeriod,
 			fastDMa = fastDMa,
@@ -191,7 +191,7 @@ fast_stochastic.xts <- function(
 #' @usage NULL
 STOCHF_lookback <- fastStochastic_lookback <- fast_stochastic_lookback <- function(
 	x,
-	cols,
+	formula,
 	fastKPeriod = 5,
 	fastDPeriod = 3,
 	fastDMa = 0,

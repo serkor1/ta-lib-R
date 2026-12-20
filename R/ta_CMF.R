@@ -22,7 +22,7 @@
 #' @template returns
 chaikin_money_flow <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	na.bridge = FALSE,
 	...
@@ -50,22 +50,22 @@ chaikinMoneyFlow <- chaikin_money_flow
 #' @export
 chaikin_money_flow.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low + close + volume,
 		...
 	)
@@ -100,7 +100,7 @@ chaikin_money_flow.default <- function(
 #' @export
 chaikin_money_flow.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	na.bridge = FALSE,
 	...
@@ -108,7 +108,7 @@ chaikin_money_flow.data.frame <- function(
 	as.data.frame(
 		chaikin_money_flow.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -122,7 +122,7 @@ chaikin_money_flow.data.frame <- function(
 #' @export
 chaikin_money_flow.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	na.bridge = FALSE,
 	...
@@ -130,7 +130,7 @@ chaikin_money_flow.matrix <- function(
 	as.matrix(
 		chaikin_money_flow.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -144,7 +144,7 @@ chaikin_money_flow.matrix <- function(
 #' @export
 chaikin_money_flow.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	na.bridge = FALSE,
 	...
@@ -160,7 +160,7 @@ chaikin_money_flow.xts <- function(
 	as.xts(
 		chaikin_money_flow.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -172,7 +172,7 @@ chaikin_money_flow.xts <- function(
 #' @usage NULL
 CMF_lookback <- chaikinMoneyFlow_lookback <- chaikin_money_flow_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	na.bridge = FALSE,
 	...

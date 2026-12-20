@@ -26,7 +26,7 @@
 #' @template returns
 stochastic <- function(
 	x,
-	cols,
+	formula,
 	fastKPeriod = 5,
 	slowKPeriod = 3,
 	slowKMa = 0,
@@ -51,7 +51,7 @@ STOCH <- stochastic
 #' @export
 stochastic.default <- function(
 	x,
-	cols,
+	formula,
 	fastKPeriod = 5,
 	slowKPeriod = 3,
 	slowKMa = 0,
@@ -60,17 +60,17 @@ stochastic.default <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low + close,
 		...
 	)
@@ -108,7 +108,7 @@ stochastic.default <- function(
 #' @export
 stochastic.data.frame <- function(
 	x,
-	cols,
+	formula,
 	fastKPeriod = 5,
 	slowKPeriod = 3,
 	slowKMa = 0,
@@ -120,7 +120,7 @@ stochastic.data.frame <- function(
 	as.data.frame(
 		stochastic.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastKPeriod = fastKPeriod,
 			slowKPeriod = slowKPeriod,
 			slowKMa = slowKMa,
@@ -138,7 +138,7 @@ stochastic.data.frame <- function(
 #' @export
 stochastic.matrix <- function(
 	x,
-	cols,
+	formula,
 	fastKPeriod = 5,
 	slowKPeriod = 3,
 	slowKMa = 0,
@@ -150,7 +150,7 @@ stochastic.matrix <- function(
 	as.matrix(
 		stochastic.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastKPeriod = fastKPeriod,
 			slowKPeriod = slowKPeriod,
 			slowKMa = slowKMa,
@@ -168,7 +168,7 @@ stochastic.matrix <- function(
 #' @export
 stochastic.xts <- function(
 	x,
-	cols,
+	formula,
 	fastKPeriod = 5,
 	slowKPeriod = 3,
 	slowKMa = 0,
@@ -188,7 +188,7 @@ stochastic.xts <- function(
 	as.xts(
 		stochastic.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastKPeriod = fastKPeriod,
 			slowKPeriod = slowKPeriod,
 			slowKMa = slowKMa,
@@ -204,7 +204,7 @@ stochastic.xts <- function(
 #' @usage NULL
 STOCH_lookback <- stochastic_lookback <- function(
 	x,
-	cols,
+	formula,
 	fastKPeriod = 5,
 	slowKPeriod = 3,
 	slowKMa = 0,

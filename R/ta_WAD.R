@@ -22,7 +22,7 @@
 #' @template returns
 williams_accumulation_distribution <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -49,21 +49,21 @@ williamsAccumulationDistribution <- williams_accumulation_distribution
 #' @export
 williams_accumulation_distribution.default <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low + close,
 		...
 	)
@@ -96,14 +96,14 @@ williams_accumulation_distribution.default <- function(
 #' @export
 williams_accumulation_distribution.data.frame <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
 		williams_accumulation_distribution.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -116,14 +116,14 @@ williams_accumulation_distribution.data.frame <- function(
 #' @export
 williams_accumulation_distribution.matrix <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
 		williams_accumulation_distribution.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -136,7 +136,7 @@ williams_accumulation_distribution.matrix <- function(
 #' @export
 williams_accumulation_distribution.xts <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -151,7 +151,7 @@ williams_accumulation_distribution.xts <- function(
 	as.xts(
 		williams_accumulation_distribution.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -162,7 +162,7 @@ williams_accumulation_distribution.xts <- function(
 #' @usage NULL
 WAD_lookback <- williamsAccumulationDistribution_lookback <- williams_accumulation_distribution_lookback <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {

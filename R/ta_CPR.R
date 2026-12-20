@@ -22,7 +22,7 @@
 #' @template returns
 central_pivot_range <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -49,21 +49,21 @@ centralPivotRange <- central_pivot_range
 #' @export
 central_pivot_range.default <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low + close,
 		...
 	)
@@ -96,14 +96,14 @@ central_pivot_range.default <- function(
 #' @export
 central_pivot_range.data.frame <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
 		central_pivot_range.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -116,14 +116,14 @@ central_pivot_range.data.frame <- function(
 #' @export
 central_pivot_range.matrix <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
 		central_pivot_range.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -136,7 +136,7 @@ central_pivot_range.matrix <- function(
 #' @export
 central_pivot_range.xts <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -151,7 +151,7 @@ central_pivot_range.xts <- function(
 	as.xts(
 		central_pivot_range.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -162,7 +162,7 @@ central_pivot_range.xts <- function(
 #' @usage NULL
 CPR_lookback <- centralPivotRange_lookback <- central_pivot_range_lookback <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {

@@ -19,7 +19,7 @@
 #' @template candlestick
 engulfing <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -39,7 +39,7 @@ CDLENGULFING <- engulfing
 #' @export
 engulfing.default <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -55,10 +55,10 @@ engulfing.default <- function(
 		getOption("talib.normalize", TRUE)
 	)
 
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
@@ -66,7 +66,7 @@ engulfing.default <- function(
 	constructed_series <- series(
 		x = x,
 		formula.default = ~ open + high + low + close,
-		formula = cols,
+		formula = formula,
 		...
 	)
 
@@ -103,14 +103,14 @@ engulfing.default <- function(
 #' @export
 engulfing.data.frame <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
 		engulfing.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -123,14 +123,14 @@ engulfing.data.frame <- function(
 #' @export
 engulfing.matrix <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
 		engulfing.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -143,7 +143,7 @@ engulfing.matrix <- function(
 #' @export
 engulfing.xts <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -158,7 +158,7 @@ engulfing.xts <- function(
 	as.xts(
 		engulfing.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -170,7 +170,7 @@ engulfing.xts <- function(
 #' @usage NULL
 CDLENGULFING_lookback <- engulfing_lookback <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {

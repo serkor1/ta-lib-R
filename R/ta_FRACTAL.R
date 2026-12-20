@@ -23,7 +23,7 @@
 #' @template returns
 williams_fractal <- function(
 	x,
-	cols,
+	formula,
 	leftBars = 2,
 	rightBars = 2,
 	na.bridge = FALSE,
@@ -52,23 +52,23 @@ williamsFractal <- williams_fractal
 #' @export
 williams_fractal.default <- function(
 	x,
-	cols,
+	formula,
 	leftBars = 2,
 	rightBars = 2,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low,
 		...
 	)
@@ -102,7 +102,7 @@ williams_fractal.default <- function(
 #' @export
 williams_fractal.data.frame <- function(
 	x,
-	cols,
+	formula,
 	leftBars = 2,
 	rightBars = 2,
 	na.bridge = FALSE,
@@ -111,7 +111,7 @@ williams_fractal.data.frame <- function(
 	as.data.frame(
 		williams_fractal.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			leftBars = leftBars,
 			rightBars = rightBars,
 			na.bridge = na.bridge,
@@ -126,7 +126,7 @@ williams_fractal.data.frame <- function(
 #' @export
 williams_fractal.matrix <- function(
 	x,
-	cols,
+	formula,
 	leftBars = 2,
 	rightBars = 2,
 	na.bridge = FALSE,
@@ -135,7 +135,7 @@ williams_fractal.matrix <- function(
 	as.matrix(
 		williams_fractal.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			leftBars = leftBars,
 			rightBars = rightBars,
 			na.bridge = na.bridge,
@@ -150,7 +150,7 @@ williams_fractal.matrix <- function(
 #' @export
 williams_fractal.xts <- function(
 	x,
-	cols,
+	formula,
 	leftBars = 2,
 	rightBars = 2,
 	na.bridge = FALSE,
@@ -167,7 +167,7 @@ williams_fractal.xts <- function(
 	as.xts(
 		williams_fractal.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			leftBars = leftBars,
 			rightBars = rightBars,
 			na.bridge = na.bridge,
@@ -180,7 +180,7 @@ williams_fractal.xts <- function(
 #' @usage NULL
 FRACTAL_lookback <- williamsFractal_lookback <- williams_fractal_lookback <- function(
 	x,
-	cols,
+	formula,
 	leftBars = 2,
 	rightBars = 2,
 	na.bridge = FALSE,

@@ -22,7 +22,7 @@
 #' @template returns
 average_day_range <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -50,22 +50,22 @@ averageDayRange <- average_day_range
 #' @export
 average_day_range.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low,
 		...
 	)
@@ -98,7 +98,7 @@ average_day_range.default <- function(
 #' @export
 average_day_range.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -106,7 +106,7 @@ average_day_range.data.frame <- function(
 	as.data.frame(
 		average_day_range.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -120,7 +120,7 @@ average_day_range.data.frame <- function(
 #' @export
 average_day_range.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -128,7 +128,7 @@ average_day_range.matrix <- function(
 	as.matrix(
 		average_day_range.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -142,7 +142,7 @@ average_day_range.matrix <- function(
 #' @export
 average_day_range.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -158,7 +158,7 @@ average_day_range.xts <- function(
 	as.xts(
 		average_day_range.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -170,7 +170,7 @@ average_day_range.xts <- function(
 #' @usage NULL
 ADR_lookback <- averageDayRange_lookback <- average_day_range_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...

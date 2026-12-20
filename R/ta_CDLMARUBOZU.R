@@ -19,7 +19,7 @@
 #' @template candlestick
 marubozu <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -39,7 +39,7 @@ CDLMARUBOZU <- marubozu
 #' @export
 marubozu.default <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -55,10 +55,10 @@ marubozu.default <- function(
 		getOption("talib.normalize", TRUE)
 	)
 
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
@@ -66,7 +66,7 @@ marubozu.default <- function(
 	constructed_series <- series(
 		x = x,
 		formula.default = ~ open + high + low + close,
-		formula = cols,
+		formula = formula,
 		...
 	)
 
@@ -103,14 +103,14 @@ marubozu.default <- function(
 #' @export
 marubozu.data.frame <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
 		marubozu.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -123,14 +123,14 @@ marubozu.data.frame <- function(
 #' @export
 marubozu.matrix <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
 		marubozu.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -143,7 +143,7 @@ marubozu.matrix <- function(
 #' @export
 marubozu.xts <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -158,7 +158,7 @@ marubozu.xts <- function(
 	as.xts(
 		marubozu.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -170,7 +170,7 @@ marubozu.xts <- function(
 #' @usage NULL
 CDLMARUBOZU_lookback <- marubozu_lookback <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {

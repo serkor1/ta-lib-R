@@ -22,7 +22,7 @@
 #' @template returns
 balance_of_power <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -49,21 +49,21 @@ balanceOfPower <- balance_of_power
 #' @export
 balance_of_power.default <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ open + high + low + close,
 		...
 	)
@@ -97,14 +97,14 @@ balance_of_power.default <- function(
 #' @export
 balance_of_power.data.frame <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
 		balance_of_power.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -117,14 +117,14 @@ balance_of_power.data.frame <- function(
 #' @export
 balance_of_power.matrix <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
 		balance_of_power.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -137,7 +137,7 @@ balance_of_power.matrix <- function(
 #' @export
 balance_of_power.xts <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -152,7 +152,7 @@ balance_of_power.xts <- function(
 	as.xts(
 		balance_of_power.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -163,7 +163,7 @@ balance_of_power.xts <- function(
 #' @usage NULL
 BOP_lookback <- balanceOfPower_lookback <- balance_of_power_lookback <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {

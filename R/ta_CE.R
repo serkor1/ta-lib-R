@@ -22,7 +22,7 @@
 #' @template returns
 chandelier_exit <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 22,
 	multiplier = 3,
 	na.bridge = FALSE,
@@ -51,23 +51,23 @@ chandelierExit <- chandelier_exit
 #' @export
 chandelier_exit.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 22,
 	multiplier = 3,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low + close,
 		...
 	)
@@ -102,7 +102,7 @@ chandelier_exit.default <- function(
 #' @export
 chandelier_exit.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 22,
 	multiplier = 3,
 	na.bridge = FALSE,
@@ -111,7 +111,7 @@ chandelier_exit.data.frame <- function(
 	as.data.frame(
 		chandelier_exit.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			multiplier = multiplier,
 			na.bridge = na.bridge,
@@ -126,7 +126,7 @@ chandelier_exit.data.frame <- function(
 #' @export
 chandelier_exit.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 22,
 	multiplier = 3,
 	na.bridge = FALSE,
@@ -135,7 +135,7 @@ chandelier_exit.matrix <- function(
 	as.matrix(
 		chandelier_exit.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			multiplier = multiplier,
 			na.bridge = na.bridge,
@@ -150,7 +150,7 @@ chandelier_exit.matrix <- function(
 #' @export
 chandelier_exit.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 22,
 	multiplier = 3,
 	na.bridge = FALSE,
@@ -167,7 +167,7 @@ chandelier_exit.xts <- function(
 	as.xts(
 		chandelier_exit.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			multiplier = multiplier,
 			na.bridge = na.bridge,
@@ -180,7 +180,7 @@ chandelier_exit.xts <- function(
 #' @usage NULL
 CE_lookback <- chandelierExit_lookback <- chandelier_exit_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 22,
 	multiplier = 3,
 	na.bridge = FALSE,

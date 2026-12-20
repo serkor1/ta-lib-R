@@ -22,7 +22,7 @@
 #' @template returns
 relative_volatility_index <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	stddevPeriod = 10,
 	na.bridge = FALSE,
@@ -51,23 +51,23 @@ relativeVolatilityIndex <- relative_volatility_index
 #' @export
 relative_volatility_index.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	stddevPeriod = 10,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~close,
 		...
 	)
@@ -100,7 +100,7 @@ relative_volatility_index.default <- function(
 #' @export
 relative_volatility_index.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	stddevPeriod = 10,
 	na.bridge = FALSE,
@@ -109,7 +109,7 @@ relative_volatility_index.data.frame <- function(
 	as.data.frame(
 		relative_volatility_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			stddevPeriod = stddevPeriod,
 			na.bridge = na.bridge,
@@ -124,7 +124,7 @@ relative_volatility_index.data.frame <- function(
 #' @export
 relative_volatility_index.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	stddevPeriod = 10,
 	na.bridge = FALSE,
@@ -133,7 +133,7 @@ relative_volatility_index.matrix <- function(
 	as.matrix(
 		relative_volatility_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			stddevPeriod = stddevPeriod,
 			na.bridge = na.bridge,
@@ -148,7 +148,7 @@ relative_volatility_index.matrix <- function(
 #' @export
 relative_volatility_index.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	stddevPeriod = 10,
 	na.bridge = FALSE,
@@ -165,7 +165,7 @@ relative_volatility_index.xts <- function(
 	as.xts(
 		relative_volatility_index.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			stddevPeriod = stddevPeriod,
 			na.bridge = na.bridge,
@@ -178,7 +178,7 @@ relative_volatility_index.xts <- function(
 #' @usage NULL
 RVI_lookback <- relativeVolatilityIndex_lookback <- relative_volatility_index_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	stddevPeriod = 10,
 	na.bridge = FALSE,
@@ -197,18 +197,18 @@ RVI_lookback <- relativeVolatilityIndex_lookback <- relative_volatility_index_lo
 #' @export
 relative_volatility_index.numeric <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	stddevPeriod = 10,
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

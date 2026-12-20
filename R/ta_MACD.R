@@ -24,7 +24,7 @@
 #' @template returns
 moving_average_convergence_divergence <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	slowPeriod = 26,
 	signalPeriod = 9,
@@ -54,24 +54,24 @@ movingAverageConvergenceDivergence <- moving_average_convergence_divergence
 #' @export
 moving_average_convergence_divergence.default <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	slowPeriod = 26,
 	signalPeriod = 9,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~close,
 		...
 	)
@@ -105,7 +105,7 @@ moving_average_convergence_divergence.default <- function(
 #' @export
 moving_average_convergence_divergence.data.frame <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	slowPeriod = 26,
 	signalPeriod = 9,
@@ -115,7 +115,7 @@ moving_average_convergence_divergence.data.frame <- function(
 	as.data.frame(
 		moving_average_convergence_divergence.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			slowPeriod = slowPeriod,
 			signalPeriod = signalPeriod,
@@ -131,7 +131,7 @@ moving_average_convergence_divergence.data.frame <- function(
 #' @export
 moving_average_convergence_divergence.matrix <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	slowPeriod = 26,
 	signalPeriod = 9,
@@ -141,7 +141,7 @@ moving_average_convergence_divergence.matrix <- function(
 	as.matrix(
 		moving_average_convergence_divergence.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			slowPeriod = slowPeriod,
 			signalPeriod = signalPeriod,
@@ -157,7 +157,7 @@ moving_average_convergence_divergence.matrix <- function(
 #' @export
 moving_average_convergence_divergence.xts <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	slowPeriod = 26,
 	signalPeriod = 9,
@@ -175,7 +175,7 @@ moving_average_convergence_divergence.xts <- function(
 	as.xts(
 		moving_average_convergence_divergence.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			slowPeriod = slowPeriod,
 			signalPeriod = signalPeriod,
@@ -189,7 +189,7 @@ moving_average_convergence_divergence.xts <- function(
 #' @usage NULL
 MACD_lookback <- movingAverageConvergenceDivergence_lookback <- moving_average_convergence_divergence_lookback <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	slowPeriod = 26,
 	signalPeriod = 9,
@@ -210,19 +210,19 @@ MACD_lookback <- movingAverageConvergenceDivergence_lookback <- moving_average_c
 #' @export
 moving_average_convergence_divergence.numeric <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	slowPeriod = 26,
 	signalPeriod = 9,
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

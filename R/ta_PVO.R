@@ -24,7 +24,7 @@
 #' @template returns
 percentage_volume_oscillator <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	slowPeriod = 26,
 	maType = 1,
@@ -54,24 +54,24 @@ percentageVolumeOscillator <- percentage_volume_oscillator
 #' @export
 percentage_volume_oscillator.default <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	slowPeriod = 26,
 	maType = 1,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~volume,
 		...
 	)
@@ -105,7 +105,7 @@ percentage_volume_oscillator.default <- function(
 #' @export
 percentage_volume_oscillator.data.frame <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	slowPeriod = 26,
 	maType = 1,
@@ -115,7 +115,7 @@ percentage_volume_oscillator.data.frame <- function(
 	as.data.frame(
 		percentage_volume_oscillator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			slowPeriod = slowPeriod,
 			maType = maType,
@@ -131,7 +131,7 @@ percentage_volume_oscillator.data.frame <- function(
 #' @export
 percentage_volume_oscillator.matrix <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	slowPeriod = 26,
 	maType = 1,
@@ -141,7 +141,7 @@ percentage_volume_oscillator.matrix <- function(
 	as.matrix(
 		percentage_volume_oscillator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			slowPeriod = slowPeriod,
 			maType = maType,
@@ -157,7 +157,7 @@ percentage_volume_oscillator.matrix <- function(
 #' @export
 percentage_volume_oscillator.xts <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	slowPeriod = 26,
 	maType = 1,
@@ -175,7 +175,7 @@ percentage_volume_oscillator.xts <- function(
 	as.xts(
 		percentage_volume_oscillator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			slowPeriod = slowPeriod,
 			maType = maType,
@@ -189,7 +189,7 @@ percentage_volume_oscillator.xts <- function(
 #' @usage NULL
 PVO_lookback <- percentageVolumeOscillator_lookback <- percentage_volume_oscillator_lookback <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	slowPeriod = 26,
 	maType = 1,
@@ -210,19 +210,19 @@ PVO_lookback <- percentageVolumeOscillator_lookback <- percentage_volume_oscilla
 #' @export
 percentage_volume_oscillator.numeric <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 12,
 	slowPeriod = 26,
 	maType = 1,
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

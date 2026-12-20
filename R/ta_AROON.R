@@ -22,7 +22,7 @@
 #' @template returns
 aroon <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -43,22 +43,22 @@ AROON <- aroon
 #' @export
 aroon.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low,
 		...
 	)
@@ -91,7 +91,7 @@ aroon.default <- function(
 #' @export
 aroon.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -99,7 +99,7 @@ aroon.data.frame <- function(
 	as.data.frame(
 		aroon.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -113,7 +113,7 @@ aroon.data.frame <- function(
 #' @export
 aroon.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -121,7 +121,7 @@ aroon.matrix <- function(
 	as.matrix(
 		aroon.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -135,7 +135,7 @@ aroon.matrix <- function(
 #' @export
 aroon.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -151,7 +151,7 @@ aroon.xts <- function(
 	as.xts(
 		aroon.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -163,7 +163,7 @@ aroon.xts <- function(
 #' @usage NULL
 AROON_lookback <- aroon_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...

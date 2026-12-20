@@ -22,7 +22,7 @@
 #' @template returns
 choppiness_index_true_range_box <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -50,22 +50,22 @@ choppinessIndexTrueRangeBox <- choppiness_index_true_range_box
 #' @export
 choppiness_index_true_range_box.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low + close,
 		...
 	)
@@ -99,7 +99,7 @@ choppiness_index_true_range_box.default <- function(
 #' @export
 choppiness_index_true_range_box.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -107,7 +107,7 @@ choppiness_index_true_range_box.data.frame <- function(
 	as.data.frame(
 		choppiness_index_true_range_box.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -121,7 +121,7 @@ choppiness_index_true_range_box.data.frame <- function(
 #' @export
 choppiness_index_true_range_box.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -129,7 +129,7 @@ choppiness_index_true_range_box.matrix <- function(
 	as.matrix(
 		choppiness_index_true_range_box.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -143,7 +143,7 @@ choppiness_index_true_range_box.matrix <- function(
 #' @export
 choppiness_index_true_range_box.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -159,7 +159,7 @@ choppiness_index_true_range_box.xts <- function(
 	as.xts(
 		choppiness_index_true_range_box.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -171,7 +171,7 @@ choppiness_index_true_range_box.xts <- function(
 #' @usage NULL
 CHOPTR_lookback <- choppinessIndexTrueRangeBox_lookback <- choppiness_index_true_range_box_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...

@@ -24,7 +24,7 @@
 #' @template returns
 schaff_trend_cycle <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 23,
 	slowPeriod = 50,
 	cyclePeriod = 10,
@@ -54,24 +54,24 @@ schaffTrendCycle <- schaff_trend_cycle
 #' @export
 schaff_trend_cycle.default <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 23,
 	slowPeriod = 50,
 	cyclePeriod = 10,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~close,
 		...
 	)
@@ -105,7 +105,7 @@ schaff_trend_cycle.default <- function(
 #' @export
 schaff_trend_cycle.data.frame <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 23,
 	slowPeriod = 50,
 	cyclePeriod = 10,
@@ -115,7 +115,7 @@ schaff_trend_cycle.data.frame <- function(
 	as.data.frame(
 		schaff_trend_cycle.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			slowPeriod = slowPeriod,
 			cyclePeriod = cyclePeriod,
@@ -131,7 +131,7 @@ schaff_trend_cycle.data.frame <- function(
 #' @export
 schaff_trend_cycle.matrix <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 23,
 	slowPeriod = 50,
 	cyclePeriod = 10,
@@ -141,7 +141,7 @@ schaff_trend_cycle.matrix <- function(
 	as.matrix(
 		schaff_trend_cycle.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			slowPeriod = slowPeriod,
 			cyclePeriod = cyclePeriod,
@@ -157,7 +157,7 @@ schaff_trend_cycle.matrix <- function(
 #' @export
 schaff_trend_cycle.xts <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 23,
 	slowPeriod = 50,
 	cyclePeriod = 10,
@@ -175,7 +175,7 @@ schaff_trend_cycle.xts <- function(
 	as.xts(
 		schaff_trend_cycle.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			fastPeriod = fastPeriod,
 			slowPeriod = slowPeriod,
 			cyclePeriod = cyclePeriod,
@@ -189,7 +189,7 @@ schaff_trend_cycle.xts <- function(
 #' @usage NULL
 STC_lookback <- schaffTrendCycle_lookback <- schaff_trend_cycle_lookback <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 23,
 	slowPeriod = 50,
 	cyclePeriod = 10,
@@ -210,19 +210,19 @@ STC_lookback <- schaffTrendCycle_lookback <- schaff_trend_cycle_lookback <- func
 #' @export
 schaff_trend_cycle.numeric <- function(
 	x,
-	cols,
+	formula,
 	fastPeriod = 23,
 	slowPeriod = 50,
 	cyclePeriod = 10,
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

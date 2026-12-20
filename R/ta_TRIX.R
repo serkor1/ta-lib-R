@@ -22,7 +22,7 @@
 #' @template returns
 triple_exponential_average <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 30,
 	na.bridge = FALSE,
 	...
@@ -50,22 +50,22 @@ tripleExponentialAverage <- triple_exponential_average
 #' @export
 triple_exponential_average.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 30,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~close,
 		...
 	)
@@ -97,7 +97,7 @@ triple_exponential_average.default <- function(
 #' @export
 triple_exponential_average.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 30,
 	na.bridge = FALSE,
 	...
@@ -105,7 +105,7 @@ triple_exponential_average.data.frame <- function(
 	as.data.frame(
 		triple_exponential_average.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -119,7 +119,7 @@ triple_exponential_average.data.frame <- function(
 #' @export
 triple_exponential_average.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 30,
 	na.bridge = FALSE,
 	...
@@ -127,7 +127,7 @@ triple_exponential_average.matrix <- function(
 	as.matrix(
 		triple_exponential_average.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -141,7 +141,7 @@ triple_exponential_average.matrix <- function(
 #' @export
 triple_exponential_average.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 30,
 	na.bridge = FALSE,
 	...
@@ -157,7 +157,7 @@ triple_exponential_average.xts <- function(
 	as.xts(
 		triple_exponential_average.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -169,7 +169,7 @@ triple_exponential_average.xts <- function(
 #' @usage NULL
 TRIX_lookback <- tripleExponentialAverage_lookback <- triple_exponential_average_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 30,
 	na.bridge = FALSE,
 	...
@@ -186,17 +186,17 @@ TRIX_lookback <- tripleExponentialAverage_lookback <- triple_exponential_average
 #' @export
 triple_exponential_average.numeric <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 30,
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

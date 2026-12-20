@@ -22,7 +22,7 @@
 #' @template returns
 volume_weighted_average_price <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -49,21 +49,21 @@ volumeWeightedAveragePrice <- volume_weighted_average_price
 #' @export
 volume_weighted_average_price.default <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low + close + volume,
 		...
 	)
@@ -97,14 +97,14 @@ volume_weighted_average_price.default <- function(
 #' @export
 volume_weighted_average_price.data.frame <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
 		volume_weighted_average_price.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -117,14 +117,14 @@ volume_weighted_average_price.data.frame <- function(
 #' @export
 volume_weighted_average_price.matrix <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
 		volume_weighted_average_price.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -137,7 +137,7 @@ volume_weighted_average_price.matrix <- function(
 #' @export
 volume_weighted_average_price.xts <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -152,7 +152,7 @@ volume_weighted_average_price.xts <- function(
 	as.xts(
 		volume_weighted_average_price.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -163,7 +163,7 @@ volume_weighted_average_price.xts <- function(
 #' @usage NULL
 VWAP_lookback <- volumeWeightedAveragePrice_lookback <- volume_weighted_average_price_lookback <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {

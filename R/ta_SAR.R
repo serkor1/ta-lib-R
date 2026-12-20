@@ -23,7 +23,7 @@
 #' @template returns
 parabolic_stop_and_reverse <- function(
 	x,
-	cols,
+	formula,
 	accelerationFactor = 0.02,
 	afMaximum = 0.2,
 	na.bridge = FALSE,
@@ -52,23 +52,23 @@ parabolicStopAndReverse <- parabolic_stop_and_reverse
 #' @export
 parabolic_stop_and_reverse.default <- function(
 	x,
-	cols,
+	formula,
 	accelerationFactor = 0.02,
 	afMaximum = 0.2,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low,
 		...
 	)
@@ -102,7 +102,7 @@ parabolic_stop_and_reverse.default <- function(
 #' @export
 parabolic_stop_and_reverse.data.frame <- function(
 	x,
-	cols,
+	formula,
 	accelerationFactor = 0.02,
 	afMaximum = 0.2,
 	na.bridge = FALSE,
@@ -111,7 +111,7 @@ parabolic_stop_and_reverse.data.frame <- function(
 	as.data.frame(
 		parabolic_stop_and_reverse.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			accelerationFactor = accelerationFactor,
 			afMaximum = afMaximum,
 			na.bridge = na.bridge,
@@ -126,7 +126,7 @@ parabolic_stop_and_reverse.data.frame <- function(
 #' @export
 parabolic_stop_and_reverse.matrix <- function(
 	x,
-	cols,
+	formula,
 	accelerationFactor = 0.02,
 	afMaximum = 0.2,
 	na.bridge = FALSE,
@@ -135,7 +135,7 @@ parabolic_stop_and_reverse.matrix <- function(
 	as.matrix(
 		parabolic_stop_and_reverse.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			accelerationFactor = accelerationFactor,
 			afMaximum = afMaximum,
 			na.bridge = na.bridge,
@@ -150,7 +150,7 @@ parabolic_stop_and_reverse.matrix <- function(
 #' @export
 parabolic_stop_and_reverse.xts <- function(
 	x,
-	cols,
+	formula,
 	accelerationFactor = 0.02,
 	afMaximum = 0.2,
 	na.bridge = FALSE,
@@ -167,7 +167,7 @@ parabolic_stop_and_reverse.xts <- function(
 	as.xts(
 		parabolic_stop_and_reverse.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			accelerationFactor = accelerationFactor,
 			afMaximum = afMaximum,
 			na.bridge = na.bridge,
@@ -180,7 +180,7 @@ parabolic_stop_and_reverse.xts <- function(
 #' @usage NULL
 SAR_lookback <- parabolicStopAndReverse_lookback <- parabolic_stop_and_reverse_lookback <- function(
 	x,
-	cols,
+	formula,
 	accelerationFactor = 0.02,
 	afMaximum = 0.2,
 	na.bridge = FALSE,

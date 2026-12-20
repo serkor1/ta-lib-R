@@ -22,7 +22,7 @@
 #' @template returns
 minus_directional_movement <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -50,22 +50,22 @@ minusDirectionalMovement <- minus_directional_movement
 #' @export
 minus_directional_movement.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~ high + low,
 		...
 	)
@@ -98,7 +98,7 @@ minus_directional_movement.default <- function(
 #' @export
 minus_directional_movement.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -106,7 +106,7 @@ minus_directional_movement.data.frame <- function(
 	as.data.frame(
 		minus_directional_movement.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -120,7 +120,7 @@ minus_directional_movement.data.frame <- function(
 #' @export
 minus_directional_movement.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -128,7 +128,7 @@ minus_directional_movement.matrix <- function(
 	as.matrix(
 		minus_directional_movement.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -142,7 +142,7 @@ minus_directional_movement.matrix <- function(
 #' @export
 minus_directional_movement.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...
@@ -158,7 +158,7 @@ minus_directional_movement.xts <- function(
 	as.xts(
 		minus_directional_movement.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -170,7 +170,7 @@ minus_directional_movement.xts <- function(
 #' @usage NULL
 MINUS_DM_lookback <- minusDirectionalMovement_lookback <- minus_directional_movement_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 14,
 	na.bridge = FALSE,
 	...

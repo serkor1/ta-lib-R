@@ -22,7 +22,7 @@
 #' @template returns
 center_of_gravity_oscillator <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -50,22 +50,22 @@ centerOfGravityOscillator <- center_of_gravity_oscillator
 #' @export
 center_of_gravity_oscillator.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~close,
 		...
 	)
@@ -97,7 +97,7 @@ center_of_gravity_oscillator.default <- function(
 #' @export
 center_of_gravity_oscillator.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -105,7 +105,7 @@ center_of_gravity_oscillator.data.frame <- function(
 	as.data.frame(
 		center_of_gravity_oscillator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -119,7 +119,7 @@ center_of_gravity_oscillator.data.frame <- function(
 #' @export
 center_of_gravity_oscillator.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -127,7 +127,7 @@ center_of_gravity_oscillator.matrix <- function(
 	as.matrix(
 		center_of_gravity_oscillator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -141,7 +141,7 @@ center_of_gravity_oscillator.matrix <- function(
 #' @export
 center_of_gravity_oscillator.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -157,7 +157,7 @@ center_of_gravity_oscillator.xts <- function(
 	as.xts(
 		center_of_gravity_oscillator.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			na.bridge = na.bridge,
 			...
@@ -169,7 +169,7 @@ center_of_gravity_oscillator.xts <- function(
 #' @usage NULL
 CG_lookback <- centerOfGravityOscillator_lookback <- center_of_gravity_oscillator_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
@@ -186,17 +186,17 @@ CG_lookback <- centerOfGravityOscillator_lookback <- center_of_gravity_oscillato
 #' @export
 center_of_gravity_oscillator.numeric <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 10,
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

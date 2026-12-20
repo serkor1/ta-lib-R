@@ -20,7 +20,7 @@
 #' @template candlestick
 hikkake <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -40,7 +40,7 @@ CDLHIKKAKE <- hikkake
 #' @export
 hikkake.default <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -56,10 +56,10 @@ hikkake.default <- function(
 		getOption("talib.normalize", TRUE)
 	)
 
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
@@ -67,7 +67,7 @@ hikkake.default <- function(
 	constructed_series <- series(
 		x = x,
 		formula.default = ~ open + high + low + close,
-		formula = cols,
+		formula = formula,
 		...
 	)
 
@@ -104,14 +104,14 @@ hikkake.default <- function(
 #' @export
 hikkake.data.frame <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
 		hikkake.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -124,14 +124,14 @@ hikkake.data.frame <- function(
 #' @export
 hikkake.matrix <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
 		hikkake.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		)
@@ -144,7 +144,7 @@ hikkake.matrix <- function(
 #' @export
 hikkake.xts <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {
@@ -159,7 +159,7 @@ hikkake.xts <- function(
 	as.xts(
 		hikkake.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			na.bridge = na.bridge,
 			...
 		),
@@ -171,7 +171,7 @@ hikkake.xts <- function(
 #' @usage NULL
 CDLHIKKAKE_lookback <- hikkake_lookback <- function(
 	x,
-	cols,
+	formula,
 	na.bridge = FALSE,
 	...
 ) {

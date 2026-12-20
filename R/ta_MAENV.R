@@ -24,7 +24,7 @@
 #' @template returns
 moving_average_envelope <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	percentUp = 10,
 	percentDown = 10,
@@ -55,7 +55,7 @@ movingAverageEnvelope <- moving_average_envelope
 #' @export
 moving_average_envelope.default <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	percentUp = 10,
 	percentDown = 10,
@@ -63,17 +63,17 @@ moving_average_envelope.default <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~close,
 		...
 	)
@@ -108,7 +108,7 @@ moving_average_envelope.default <- function(
 #' @export
 moving_average_envelope.data.frame <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	percentUp = 10,
 	percentDown = 10,
@@ -119,7 +119,7 @@ moving_average_envelope.data.frame <- function(
 	as.data.frame(
 		moving_average_envelope.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			percentUp = percentUp,
 			percentDown = percentDown,
@@ -136,7 +136,7 @@ moving_average_envelope.data.frame <- function(
 #' @export
 moving_average_envelope.matrix <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	percentUp = 10,
 	percentDown = 10,
@@ -147,7 +147,7 @@ moving_average_envelope.matrix <- function(
 	as.matrix(
 		moving_average_envelope.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			percentUp = percentUp,
 			percentDown = percentDown,
@@ -164,7 +164,7 @@ moving_average_envelope.matrix <- function(
 #' @export
 moving_average_envelope.xts <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	percentUp = 10,
 	percentDown = 10,
@@ -183,7 +183,7 @@ moving_average_envelope.xts <- function(
 	as.xts(
 		moving_average_envelope.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			timePeriod = timePeriod,
 			percentUp = percentUp,
 			percentDown = percentDown,
@@ -198,7 +198,7 @@ moving_average_envelope.xts <- function(
 #' @usage NULL
 MAENV_lookback <- movingAverageEnvelope_lookback <- moving_average_envelope_lookback <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	percentUp = 10,
 	percentDown = 10,
@@ -221,7 +221,7 @@ MAENV_lookback <- movingAverageEnvelope_lookback <- moving_average_envelope_look
 #' @export
 moving_average_envelope.numeric <- function(
 	x,
-	cols,
+	formula,
 	timePeriod = 20,
 	percentUp = 10,
 	percentDown = 10,
@@ -229,12 +229,12 @@ moving_average_envelope.numeric <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {

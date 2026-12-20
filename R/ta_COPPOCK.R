@@ -24,7 +24,7 @@
 #' @template returns
 coppock_curve <- function(
 	x,
-	cols,
+	formula,
 	wmaPeriod = 10,
 	roc1Period = 11,
 	roc2Period = 14,
@@ -54,24 +54,24 @@ coppockCurve <- coppock_curve
 #' @export
 coppock_curve.default <- function(
 	x,
-	cols,
+	formula,
 	wmaPeriod = 10,
 	roc1Period = 11,
 	roc2Period = 14,
 	na.bridge = FALSE,
 	...
 ) {
-	## validate 'cols'-argument
+	## validate 'formula'-argument
 	## if explicitly passed
-	if (!missing(cols)) {
-		assert_formula(cols)
+	if (!missing(formula)) {
+		assert_formula(formula)
 	}
 
 	## construct series
 	## from input
 	constructed_series <- series(
 		x = x,
-		formula = cols,
+		formula = formula,
 		formula.default = ~close,
 		...
 	)
@@ -105,7 +105,7 @@ coppock_curve.default <- function(
 #' @export
 coppock_curve.data.frame <- function(
 	x,
-	cols,
+	formula,
 	wmaPeriod = 10,
 	roc1Period = 11,
 	roc2Period = 14,
@@ -115,7 +115,7 @@ coppock_curve.data.frame <- function(
 	as.data.frame(
 		coppock_curve.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			wmaPeriod = wmaPeriod,
 			roc1Period = roc1Period,
 			roc2Period = roc2Period,
@@ -131,7 +131,7 @@ coppock_curve.data.frame <- function(
 #' @export
 coppock_curve.matrix <- function(
 	x,
-	cols,
+	formula,
 	wmaPeriod = 10,
 	roc1Period = 11,
 	roc2Period = 14,
@@ -141,7 +141,7 @@ coppock_curve.matrix <- function(
 	as.matrix(
 		coppock_curve.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			wmaPeriod = wmaPeriod,
 			roc1Period = roc1Period,
 			roc2Period = roc2Period,
@@ -157,7 +157,7 @@ coppock_curve.matrix <- function(
 #' @export
 coppock_curve.xts <- function(
 	x,
-	cols,
+	formula,
 	wmaPeriod = 10,
 	roc1Period = 11,
 	roc2Period = 14,
@@ -175,7 +175,7 @@ coppock_curve.xts <- function(
 	as.xts(
 		coppock_curve.default(
 			x = x,
-			cols = cols,
+			formula = formula,
 			wmaPeriod = wmaPeriod,
 			roc1Period = roc1Period,
 			roc2Period = roc2Period,
@@ -189,7 +189,7 @@ coppock_curve.xts <- function(
 #' @usage NULL
 COPPOCK_lookback <- coppockCurve_lookback <- coppock_curve_lookback <- function(
 	x,
-	cols,
+	formula,
 	wmaPeriod = 10,
 	roc1Period = 11,
 	roc2Period = 14,
@@ -210,19 +210,19 @@ COPPOCK_lookback <- coppockCurve_lookback <- coppock_curve_lookback <- function(
 #' @export
 coppock_curve.numeric <- function(
 	x,
-	cols,
+	formula,
 	wmaPeriod = 10,
 	roc1Period = 11,
 	roc2Period = 14,
 	na.bridge = FALSE,
 	...
 ) {
-	## warn if 'cols' have been
+	## warn if 'formula' have been
 	## passed just to make sure
 	## the user knows its not possible
 	## or relevant
-	if (!missing(cols)) {
-		warning("'cols' is passed but is unused for vectors.")
+	if (!missing(formula)) {
+		warning("'formula' is passed but is unused for vectors.")
 	}
 
 	if (...length()) {
