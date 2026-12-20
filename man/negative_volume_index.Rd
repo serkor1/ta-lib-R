@@ -6,12 +6,12 @@
 \alias{negativeVolumeIndex}
 \title{Negative Volume Index}
 \usage{
-negative_volume_index(x, cols, na.bridge = FALSE, ...)
+negative_volume_index(x, formula, na.bridge = FALSE, ...)
 }
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~close + volume}.}
+\item{formula}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~close + volume}.}
 
 \item{na.bridge}{(\link{logical}). A \link{logical} of \link{length} 1. \link{FALSE} by
 default. If \link{TRUE} \code{NA}-values are ignored.

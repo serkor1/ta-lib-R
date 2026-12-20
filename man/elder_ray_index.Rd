@@ -6,12 +6,12 @@
 \alias{elderRayIndex}
 \title{Elder Ray Index (Bull Power / Bear Power)}
 \usage{
-elder_ray_index(x, cols, timePeriod = 13, na.bridge = FALSE, ...)
+elder_ray_index(x, formula, timePeriod = 13, na.bridge = FALSE, ...)
 }
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{3}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low + close}.}
+\item{formula}{(\link{formula}). An optional \code{3}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low + close}.}
 
 \item{timePeriod}{(\link{integer}). Lookback period. A positive \link{integer} of \link{length} 1.}
 

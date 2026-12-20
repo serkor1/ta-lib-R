@@ -6,12 +6,12 @@
 \alias{relativeVolume}
 \title{Relative Volume}
 \usage{
-relative_volume(x, cols, timePeriod = 20, na.bridge = FALSE, ...)
+relative_volume(x, formula, timePeriod = 20, na.bridge = FALSE, ...)
 }
 \arguments{
 \item{x}{A univariate OHLC-V series coercible to \link{data.frame} or a \link{double}-\link{vector}.}
 
-\item{cols}{(\link{formula}). An optional \code{1}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~volume}.}
+\item{formula}{(\link{formula}). An optional \code{1}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~volume}.}
 
 \item{timePeriod}{(\link{integer}). Lookback period. A positive \link{integer} of \link{length} 1.}
 

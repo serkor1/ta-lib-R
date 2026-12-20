@@ -6,12 +6,12 @@
 \alias{separatingLines}
 \title{Separating Lines}
 \usage{
-separating_lines(x, cols, na.bridge = FALSE, ...)
+separating_lines(x, formula, na.bridge = FALSE, ...)
 }
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{4}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~open + high + low + close}.}
+\item{formula}{(\link{formula}). An optional \code{4}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~open + high + low + close}.}
 
 \item{na.bridge}{(\link{logical}). A \link{logical} of \link{length} 1. \link{FALSE} by
 default. If \link{TRUE} \code{NA}-values are ignored.

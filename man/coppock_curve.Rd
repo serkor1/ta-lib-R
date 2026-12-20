@@ -8,7 +8,7 @@
 \usage{
 coppock_curve(
   x,
-  cols,
+  formula,
   wmaPeriod = 10,
   roc1Period = 11,
   roc2Period = 14,
@@ -19,7 +19,7 @@ coppock_curve(
 \arguments{
 \item{x}{A univariate OHLC-V series coercible to \link{data.frame} or a \link{double}-\link{vector}.}
 
-\item{cols}{(\link{formula}). An optional \code{1}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~close}.}
+\item{formula}{(\link{formula}). An optional \code{1}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~close}.}
 
 \item{wmaPeriod}{(\link{integer}). Smoothing period for the ROC sum. Defaults to \code{10}.}
 

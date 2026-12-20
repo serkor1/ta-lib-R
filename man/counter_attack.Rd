@@ -6,12 +6,12 @@
 \alias{counterAttack}
 \title{Counterattack}
 \usage{
-counter_attack(x, cols, na.bridge = FALSE, ...)
+counter_attack(x, formula, na.bridge = FALSE, ...)
 }
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{4}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~open + high + low + close}.}
+\item{formula}{(\link{formula}). An optional \code{4}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~open + high + low + close}.}
 
 \item{na.bridge}{(\link{logical}). A \link{logical} of \link{length} 1. \link{FALSE} by
 default. If \link{TRUE} \code{NA}-values are ignored.

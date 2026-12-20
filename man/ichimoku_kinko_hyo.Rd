@@ -8,7 +8,7 @@
 \usage{
 ichimoku_kinko_hyo(
   x,
-  cols,
+  formula,
   tenkanPeriod = 9,
   kijunPeriod = 26,
   senkouBPeriod = 52,
@@ -19,7 +19,7 @@ ichimoku_kinko_hyo(
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low}.}
+\item{formula}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low}.}
 
 \item{tenkanPeriod}{(\link{integer}). Period of the conversion line. Defaults to \code{9}.}
 

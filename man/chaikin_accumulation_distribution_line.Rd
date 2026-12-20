@@ -6,12 +6,12 @@
 \alias{chaikinAccumulationDistributionLine}
 \title{Chaikin A/D Line}
 \usage{
-chaikin_accumulation_distribution_line(x, cols, na.bridge = FALSE, ...)
+chaikin_accumulation_distribution_line(x, formula, na.bridge = FALSE, ...)
 }
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{4}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low + close + volume}.}
+\item{formula}{(\link{formula}). An optional \code{4}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low + close + volume}.}
 
 \item{na.bridge}{(\link{logical}). A \link{logical} of \link{length} 1. \link{FALSE} by
 default. If \link{TRUE} \code{NA}-values are ignored.

@@ -8,7 +8,7 @@
 \usage{
 arms_ease_of_movement(
   x,
-  cols,
+  formula,
   timePeriod = 14,
   volumeDivisor = 10000,
   na.bridge = FALSE,
@@ -18,7 +18,7 @@ arms_ease_of_movement(
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{3}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low + volume}.}
+\item{formula}{(\link{formula}). An optional \code{3}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low + volume}.}
 
 \item{timePeriod}{(\link{integer}). Lookback period. A positive \link{integer} of \link{length} 1.}
 

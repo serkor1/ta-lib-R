@@ -8,7 +8,7 @@
 \usage{
 moving_average_convergence_divergence_volatility_normalised_momentum(
   x,
-  cols,
+  formula,
   fastPeriod = 12,
   slowPeriod = 26,
   signalPeriod = 9,
@@ -19,7 +19,7 @@ moving_average_convergence_divergence_volatility_normalised_momentum(
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{3}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low + close}.}
+\item{formula}{(\link{formula}). An optional \code{3}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low + close}.}
 
 \item{fastPeriod}{(\link{integer}). Period of the fast MA. Defaults to \code{12}.}
 

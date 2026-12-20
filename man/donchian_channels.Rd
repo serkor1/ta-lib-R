@@ -6,12 +6,12 @@
 \alias{donchianChannels}
 \title{Donchian Channels}
 \usage{
-donchian_channels(x, cols, timePeriod = 20, na.bridge = FALSE, ...)
+donchian_channels(x, formula, timePeriod = 20, na.bridge = FALSE, ...)
 }
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low}.}
+\item{formula}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low}.}
 
 \item{timePeriod}{(\link{integer}). Lookback period. A positive \link{integer} of \link{length} 1.}
 

@@ -6,12 +6,12 @@
 \alias{eldersForceIndex}
 \title{Elder's Force Index}
 \usage{
-elders_force_index(x, cols, timePeriod = 13, na.bridge = FALSE, ...)
+elders_force_index(x, formula, timePeriod = 13, na.bridge = FALSE, ...)
 }
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~close + volume}.}
+\item{formula}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~close + volume}.}
 
 \item{timePeriod}{(\link{integer}). Lookback period. A positive \link{integer} of \link{length} 1.}
 

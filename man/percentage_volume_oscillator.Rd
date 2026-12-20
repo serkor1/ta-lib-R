@@ -8,7 +8,7 @@
 \usage{
 percentage_volume_oscillator(
   x,
-  cols,
+  formula,
   fastPeriod = 12,
   slowPeriod = 26,
   maType = 1,
@@ -19,7 +19,7 @@ percentage_volume_oscillator(
 \arguments{
 \item{x}{A univariate OHLC-V series coercible to \link{data.frame} or a \link{double}-\link{vector}.}
 
-\item{cols}{(\link{formula}). An optional \code{1}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~volume}.}
+\item{formula}{(\link{formula}). An optional \code{1}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~volume}.}
 
 \item{fastPeriod}{(\link{integer}). Period of the fast MA. Defaults to \code{12}.}
 

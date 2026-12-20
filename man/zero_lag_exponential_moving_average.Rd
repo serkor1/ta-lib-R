@@ -8,7 +8,7 @@
 \usage{
 zero_lag_exponential_moving_average(
   x,
-  cols,
+  formula,
   timePeriod = 30,
   na.bridge = FALSE,
   ...
@@ -17,7 +17,7 @@ zero_lag_exponential_moving_average(
 \arguments{
 \item{x}{A univariate OHLC-V series coercible to \link{data.frame} or a \link{double}-\link{vector}.}
 
-\item{cols}{(\link{formula}). An optional \code{1}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~close}.}
+\item{formula}{(\link{formula}). An optional \code{1}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~close}.}
 
 \item{timePeriod}{(\link{integer}). Lookback period. A positive \link{integer} of \link{length} 1.}
 

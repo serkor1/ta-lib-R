@@ -8,7 +8,7 @@
 \usage{
 fixed_moving_average_convergence_divergence(
   x,
-  cols,
+  formula,
   signalPeriod = 9,
   na.bridge = FALSE,
   ...
@@ -17,7 +17,7 @@ fixed_moving_average_convergence_divergence(
 \arguments{
 \item{x}{A univariate OHLC-V series coercible to \link{data.frame} or a \link{double}-\link{vector}.}
 
-\item{cols}{(\link{formula}). An optional \code{1}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~close}.}
+\item{formula}{(\link{formula}). An optional \code{1}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~close}.}
 
 \item{signalPeriod}{(\link{integer}). Smoothing for the signal line (period length). Defaults to \code{9}.}
 

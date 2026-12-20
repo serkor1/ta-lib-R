@@ -8,7 +8,7 @@
 \usage{
 rogers_satchell_volatility(
   x,
-  cols,
+  formula,
   timePeriod = 10,
   annualization = 252,
   na.bridge = FALSE,
@@ -18,7 +18,7 @@ rogers_satchell_volatility(
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{4}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~open + high + low + close}.}
+\item{formula}{(\link{formula}). An optional \code{4}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~open + high + low + close}.}
 
 \item{timePeriod}{(\link{integer}). Lookback period. A positive \link{integer} of \link{length} 1.}
 

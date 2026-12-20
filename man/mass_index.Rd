@@ -6,12 +6,12 @@
 \alias{massIndex}
 \title{Mass Index}
 \usage{
-mass_index(x, cols, fastPeriod = 9, slowPeriod = 25, na.bridge = FALSE, ...)
+mass_index(x, formula, fastPeriod = 9, slowPeriod = 25, na.bridge = FALSE, ...)
 }
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low}.}
+\item{formula}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low}.}
 
 \item{fastPeriod}{(\link{integer}). Period of both exponential averages of the high-low range. Defaults to \code{9}.}
 

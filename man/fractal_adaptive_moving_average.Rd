@@ -8,7 +8,7 @@
 \usage{
 fractal_adaptive_moving_average(
   x,
-  cols,
+  formula,
   timePeriod = 16,
   na.bridge = FALSE,
   ...
@@ -17,7 +17,7 @@ fractal_adaptive_moving_average(
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low}.}
+\item{formula}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low}.}
 
 \item{timePeriod}{(\link{integer}). Lookback period. A positive \link{integer} of \link{length} 1.}
 

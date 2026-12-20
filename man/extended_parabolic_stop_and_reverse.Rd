@@ -8,7 +8,7 @@
 \usage{
 extended_parabolic_stop_and_reverse(
   x,
-  cols,
+  formula,
   startValue = 0,
   offsetOnReverse = 0,
   afInitLong = 0.02,
@@ -24,7 +24,7 @@ extended_parabolic_stop_and_reverse(
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low}.}
+\item{formula}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low}.}
 
 \item{startValue}{(\link{double}). Start value and direction. 0 for Auto, >0 for Long, <0 for Short. Defaults to \code{0}.}
 

@@ -8,7 +8,7 @@
 \usage{
 chandelier_exit(
   x,
-  cols,
+  formula,
   timePeriod = 22,
   multiplier = 3,
   na.bridge = FALSE,
@@ -18,7 +18,7 @@ chandelier_exit(
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{3}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low + close}.}
+\item{formula}{(\link{formula}). An optional \code{3}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low + close}.}
 
 \item{timePeriod}{(\link{integer}). Lookback period. A positive \link{integer} of \link{length} 1.}
 

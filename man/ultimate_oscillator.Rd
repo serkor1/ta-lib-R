@@ -8,7 +8,7 @@
 \usage{
 ultimate_oscillator(
   x,
-  cols,
+  formula,
   firstPeriod = 7,
   secondPeriod = 14,
   thirdPeriod = 28,
@@ -19,7 +19,7 @@ ultimate_oscillator(
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{3}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low + close}.}
+\item{formula}{(\link{formula}). An optional \code{3}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low + close}.}
 
 \item{firstPeriod}{(\link{integer}). Number of bars for 1st period. Defaults to \code{7}.}
 

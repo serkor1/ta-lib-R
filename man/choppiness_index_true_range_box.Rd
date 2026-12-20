@@ -8,7 +8,7 @@
 \usage{
 choppiness_index_true_range_box(
   x,
-  cols,
+  formula,
   timePeriod = 14,
   na.bridge = FALSE,
   ...
@@ -17,7 +17,7 @@ choppiness_index_true_range_box(
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{3}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low + close}.}
+\item{formula}{(\link{formula}). An optional \code{3}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low + close}.}
 
 \item{timePeriod}{(\link{integer}). Lookback period. A positive \link{integer} of \link{length} 1.}
 

@@ -8,7 +8,7 @@
 \usage{
 schaff_trend_cycle(
   x,
-  cols,
+  formula,
   fastPeriod = 23,
   slowPeriod = 50,
   cyclePeriod = 10,
@@ -19,7 +19,7 @@ schaff_trend_cycle(
 \arguments{
 \item{x}{A univariate OHLC-V series coercible to \link{data.frame} or a \link{double}-\link{vector}.}
 
-\item{cols}{(\link{formula}). An optional \code{1}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~close}.}
+\item{formula}{(\link{formula}). An optional \code{1}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~close}.}
 
 \item{fastPeriod}{(\link{integer}). Period of the fast EMA. Defaults to \code{23}.}
 

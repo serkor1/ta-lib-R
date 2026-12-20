@@ -6,12 +6,12 @@
 \alias{fisherTransform}
 \title{Fisher Transform}
 \usage{
-fisher_transform(x, cols, timePeriod = 10, na.bridge = FALSE, ...)
+fisher_transform(x, formula, timePeriod = 10, na.bridge = FALSE, ...)
 }
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low}.}
+\item{formula}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low}.}
 
 \item{timePeriod}{(\link{integer}). Lookback period. A positive \link{integer} of \link{length} 1.}
 

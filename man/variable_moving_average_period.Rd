@@ -8,7 +8,7 @@
 \usage{
 variable_moving_average_period(
   x,
-  cols,
+  formula,
   periods,
   minimumPeriod = 2,
   maximumPeriod = 30,
@@ -20,7 +20,7 @@ variable_moving_average_period(
 \arguments{
 \item{x}{A univariate OHLC-V series coercible to \link{data.frame} or a \link{double}-\link{vector}.}
 
-\item{cols}{(\link{formula}). An optional \code{1}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~close}.}
+\item{formula}{(\link{formula}). An optional \code{1}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~close}.}
 
 \item{periods}{(\link{numeric}). Vector of periods, one per observation of the input series.}
 

@@ -8,7 +8,7 @@
 \usage{
 wavetrend_oscillator(
   x,
-  cols,
+  formula,
   channelPeriod = 10,
   averagePeriod = 21,
   signalPeriod = 4,
@@ -19,7 +19,7 @@ wavetrend_oscillator(
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{3}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low + close}.}
+\item{formula}{(\link{formula}). An optional \code{3}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low + close}.}
 
 \item{channelPeriod}{(\link{integer}). Period of the price channel, used by both the average and the deviation. Defaults to \code{10}.}
 

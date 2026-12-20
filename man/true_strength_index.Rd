@@ -8,7 +8,7 @@
 \usage{
 true_strength_index(
   x,
-  cols,
+  formula,
   firstSmoothingPeriod = 25,
   secondSmoothingPeriod = 13,
   na.bridge = FALSE,
@@ -18,7 +18,7 @@ true_strength_index(
 \arguments{
 \item{x}{A univariate OHLC-V series coercible to \link{data.frame} or a \link{double}-\link{vector}.}
 
-\item{cols}{(\link{formula}). An optional \code{1}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~close}.}
+\item{formula}{(\link{formula}). An optional \code{1}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~close}.}
 
 \item{firstSmoothingPeriod}{(\link{integer}). Period of the first smoothing, applied to the raw momentum. Defaults to \code{25}.}
 

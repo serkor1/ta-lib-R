@@ -8,7 +8,7 @@
 \usage{
 accelerator_decelerator_oscillator(
   x,
-  cols,
+  formula,
   fastPeriod = 5,
   slowPeriod = 34,
   signalPeriod = 5,
@@ -19,7 +19,7 @@ accelerator_decelerator_oscillator(
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low}.}
+\item{formula}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low}.}
 
 \item{fastPeriod}{(\link{integer}). Period of the fast MA. Defaults to \code{5}.}
 

@@ -8,7 +8,7 @@
 \usage{
 trading_volume(
   x,
-  cols,
+  formula,
   maType = list(SMA(timePeriod = 20)),
   na.bridge = FALSE,
   ...
@@ -17,7 +17,7 @@ trading_volume(
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{3}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~volume + open + close}.}
+\item{formula}{(\link{formula}). An optional \code{3}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~volume + open + close}.}
 
 \item{maType}{A \link{list} of maType specifications on the form SMA(timePeriod = 20). Defaults to a single 20-period \link{SMA}, one line per specification.}
 

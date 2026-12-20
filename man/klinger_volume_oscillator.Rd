@@ -8,7 +8,7 @@
 \usage{
 klinger_volume_oscillator(
   x,
-  cols,
+  formula,
   fastPeriod = 34,
   slowPeriod = 55,
   signalPeriod = 13,
@@ -19,7 +19,7 @@ klinger_volume_oscillator(
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{4}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low + close + volume}.}
+\item{formula}{(\link{formula}). An optional \code{4}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low + close + volume}.}
 
 \item{fastPeriod}{(\link{integer}). Period of the faster smoothing of the volume force. Defaults to \code{34}.}
 

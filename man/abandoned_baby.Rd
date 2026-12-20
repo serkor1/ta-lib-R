@@ -6,12 +6,12 @@
 \alias{abandonedBaby}
 \title{Abandoned Baby}
 \usage{
-abandoned_baby(x, cols, penetration = 0.3, na.bridge = FALSE, ...)
+abandoned_baby(x, formula, penetration = 0.3, na.bridge = FALSE, ...)
 }
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{4}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~open + high + low + close}.}
+\item{formula}{(\link{formula}). An optional \code{4}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~open + high + low + close}.}
 
 \item{penetration}{(\link{double}). Penetration threshold for candlestick pattern
 recognition, expressed as a fraction of the candle body. A \link{double} of

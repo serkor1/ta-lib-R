@@ -8,7 +8,7 @@
 \usage{
 keltner_channels(
   x,
-  cols,
+  formula,
   timePeriod = 20,
   atrPeriod = 10,
   deviations = 2,
@@ -19,7 +19,7 @@ keltner_channels(
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{3}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low + close}.}
+\item{formula}{(\link{formula}). An optional \code{3}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low + close}.}
 
 \item{timePeriod}{(\link{integer}). Lookback period. A positive \link{integer} of \link{length} 1.}
 

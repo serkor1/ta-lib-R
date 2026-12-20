@@ -8,7 +8,7 @@
 \usage{
 fast_stochastic(
   x,
-  cols,
+  formula,
   fastKPeriod = 5,
   fastDPeriod = 3,
   fastDMa = 0,
@@ -19,7 +19,7 @@ fast_stochastic(
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{3}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low + close}.}
+\item{formula}{(\link{formula}). An optional \code{3}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low + close}.}
 
 \item{fastKPeriod}{(\link{integer}). Time period for building the Fast-K line. Defaults to \code{5}.}
 

@@ -6,12 +6,19 @@
 \alias{williamsFractal}
 \title{Williams Fractal}
 \usage{
-williams_fractal(x, cols, leftBars = 2, rightBars = 2, na.bridge = FALSE, ...)
+williams_fractal(
+  x,
+  formula,
+  leftBars = 2,
+  rightBars = 2,
+  na.bridge = FALSE,
+  ...
+)
 }
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low}.}
+\item{formula}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low}.}
 
 \item{leftBars}{(\link{integer}). Number of bars required to be lower/higher before the pivot. Defaults to \code{2}.}
 

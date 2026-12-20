@@ -8,7 +8,7 @@
 \usage{
 relative_volatility_index_refined_high_low_form(
   x,
-  cols,
+  formula,
   timePeriod = 14,
   stddevPeriod = 10,
   na.bridge = FALSE,
@@ -18,7 +18,7 @@ relative_volatility_index_refined_high_low_form(
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low}.}
+\item{formula}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low}.}
 
 \item{timePeriod}{(\link{integer}). Lookback period. A positive \link{integer} of \link{length} 1.}
 

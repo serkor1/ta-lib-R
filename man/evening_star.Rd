@@ -6,12 +6,12 @@
 \alias{eveningStar}
 \title{Evening Star}
 \usage{
-evening_star(x, cols, penetration = 0.3, na.bridge = FALSE, ...)
+evening_star(x, formula, penetration = 0.3, na.bridge = FALSE, ...)
 }
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{4}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~open + high + low + close}.}
+\item{formula}{(\link{formula}). An optional \code{4}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~open + high + low + close}.}
 
 \item{penetration}{(\link{double}). Penetration threshold for candlestick pattern
 recognition, expressed as a fraction of the candle body. A \link{double} of

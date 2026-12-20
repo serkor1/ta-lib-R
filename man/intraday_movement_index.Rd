@@ -6,12 +6,12 @@
 \alias{intradayMovementIndex}
 \title{Intraday Momentum Index}
 \usage{
-intraday_movement_index(x, cols, timePeriod = 14, na.bridge = FALSE, ...)
+intraday_movement_index(x, formula, timePeriod = 14, na.bridge = FALSE, ...)
 }
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~open + close}.}
+\item{formula}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~open + close}.}
 
 \item{timePeriod}{(\link{integer}). Lookback period. A positive \link{integer} of \link{length} 1.}
 

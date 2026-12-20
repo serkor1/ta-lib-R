@@ -8,7 +8,7 @@
 \usage{
 mesa_adaptive_moving_average(
   x,
-  cols,
+  formula,
   fastLimit = 0.5,
   slowLimit = 0.05,
   na.bridge = FALSE,
@@ -18,7 +18,7 @@ mesa_adaptive_moving_average(
 \arguments{
 \item{x}{A univariate OHLC-V series coercible to \link{data.frame} or a \link{double}-\link{vector}.}
 
-\item{cols}{(\link{formula}). An optional \code{1}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~close}.}
+\item{formula}{(\link{formula}). An optional \code{1}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~close}.}
 
 \item{fastLimit}{(\link{double}). Upper limit use in the adaptive algorithm. Defaults to \code{0.5}.}
 

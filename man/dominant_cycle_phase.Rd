@@ -6,12 +6,12 @@
 \alias{dominantCyclePhase}
 \title{Hilbert Transform - Dominant Cycle Phase}
 \usage{
-dominant_cycle_phase(x, cols, na.bridge = FALSE, ...)
+dominant_cycle_phase(x, formula, na.bridge = FALSE, ...)
 }
 \arguments{
 \item{x}{A univariate OHLC-V series coercible to \link{data.frame} or a \link{double}-\link{vector}.}
 
-\item{cols}{(\link{formula}). An optional \code{1}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~close}.}
+\item{formula}{(\link{formula}). An optional \code{1}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~close}.}
 
 \item{na.bridge}{(\link{logical}). A \link{logical} of \link{length} 1. \link{FALSE} by
 default. If \link{TRUE} \code{NA}-values are ignored.

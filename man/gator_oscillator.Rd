@@ -8,7 +8,7 @@
 \usage{
 gator_oscillator(
   x,
-  cols,
+  formula,
   jawPeriod = 13,
   jawShift = 8,
   teethPeriod = 8,
@@ -22,7 +22,7 @@ gator_oscillator(
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low}.}
+\item{formula}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low}.}
 
 \item{jawPeriod}{(\link{integer}). Time period for the jaw line. Defaults to \code{13}.}
 

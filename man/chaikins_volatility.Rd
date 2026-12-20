@@ -8,7 +8,7 @@
 \usage{
 chaikins_volatility(
   x,
-  cols,
+  formula,
   timePeriod = 10,
   rocPeriod = 10,
   na.bridge = FALSE,
@@ -18,7 +18,7 @@ chaikins_volatility(
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low}.}
+\item{formula}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low}.}
 
 \item{timePeriod}{(\link{integer}). Lookback period. A positive \link{integer} of \link{length} 1.}
 

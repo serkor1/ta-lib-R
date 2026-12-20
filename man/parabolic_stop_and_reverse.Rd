@@ -8,7 +8,7 @@
 \usage{
 parabolic_stop_and_reverse(
   x,
-  cols,
+  formula,
   accelerationFactor = 0.02,
   afMaximum = 0.2,
   na.bridge = FALSE,
@@ -18,7 +18,7 @@ parabolic_stop_and_reverse(
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low}.}
+\item{formula}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~high + low}.}
 
 \item{accelerationFactor}{(\link{double}). Acceleration Factor used up to the Maximum value. Defaults to \code{0.02}.}
 

@@ -8,7 +8,7 @@
 \usage{
 volume_weighted_moving_average(
   x,
-  cols,
+  formula,
   volume,
   timePeriod = 30,
   na.bridge = FALSE,
@@ -18,9 +18,9 @@ volume_weighted_moving_average(
 \arguments{
 \item{x}{A OHLC-V series coercible to \link{data.frame}.}
 
-\item{cols}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~close + volume}.}
+\item{formula}{(\link{formula}). An optional \code{2}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~close + volume}.}
 
-\item{volume}{(\link{numeric}). The volume series. Defaults to the 'volume' column of the 'cols' selection.}
+\item{volume}{(\link{numeric}). The volume series. Defaults to the 'volume' column of the 'formula' selection.}
 
 \item{timePeriod}{(\link{integer}). Lookback period. A positive \link{integer} of \link{length} 1.}
 

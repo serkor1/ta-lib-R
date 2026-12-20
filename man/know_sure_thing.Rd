@@ -8,7 +8,7 @@
 \usage{
 know_sure_thing(
   x,
-  cols,
+  formula,
   roc1Period = 10,
   roc2Period = 15,
   roc3Period = 20,
@@ -25,7 +25,7 @@ know_sure_thing(
 \arguments{
 \item{x}{A univariate OHLC-V series coercible to \link{data.frame} or a \link{double}-\link{vector}.}
 
-\item{cols}{(\link{formula}). An optional \code{1}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~close}.}
+\item{formula}{(\link{formula}). An optional \code{1}-variable \link{formula} selecting columns from \code{x} via \link{model.frame}. Defaults to \code{~close}.}
 
 \item{roc1Period}{(\link{integer}). Rate-of-change period of leg 1. Defaults to \code{10}.}
 
