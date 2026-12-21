@@ -1,9 +1,48 @@
 // wrapper.h
 //
 // Description:
-//  This header file extracts and parses
-//  all arguments from each TA_INDICATOR located
-//  in TA-Lib.h using X-Macros
+//  Every line in the generated TA-Lib.h describes one TA-Lib function, and
+//  the X-macros in this file turn each description into an R-callable C
+//  function. A line looks like this:
+//
+//    TA_INDICATOR(
+//      BBANDS,                                         NAME
+//      TA_INPUT(inReal),                               INPUTS
+//      TA_OPTIONS(OPTIONAL_INTEGER(optInTimePeriod),   OPTIONS
+//                 OPTIONAL_DOUBLE(optInNbDevUp), ...),
+//      TA_OUTPUT(                                      OUTPUTS
+//        OUTPUT_DOUBLE(outRealUpperBand, UpperBand),
+//        OUTPUT_DOUBLE(outRealMiddleBand, MiddleBand), ...),
+//      NOT_CANDLESTICK)                                KIND
+//
+//  init.c defines TA_INDICATOR as TA_WRAPPER (near the end of this file),
+//  which expands the line to
+//
+//    SEXP impl_ta_BBANDS(SEXP s_inReal, SEXP s_optInTimePeriod, ...,
+//                        SEXP s_lead, SEXP s_na_bridge) { ... }
+//
+//  The macro parameters are named the same everywhere:
+//
+//    NAME      TA-Lib function name without the TA_ prefix (BBANDS)
+//    INPUTS    (inHigh, inLow, ...)  the input series
+//    OPTIONS   ((C type, reader, name), ...)  the optional parameters,
+//              possibly empty: ()
+//    OUTPUTS   ((C type, R type, accessor, C name, R name), ...)  the
+//              outputs; each has its own type
+//    KIND      CANDLESTICK or NOT_CANDLESTICK
+//
+//  INPUTS, OPTIONS and OUTPUTS are parenthesised groups, which is what
+//  TA_APPLY and the TA_JOIN family (preprocessor.h) take. TA_COUNT_ARGUMENTS
+//  and TA_HEAD are written in front of a group instead (TA_HEAD INPUTS), so
+//  that the parentheses of the group become those of the call.
+//
+//  Naming convention for the per-element workers:
+//
+//    *_PARAMETER   one parameter in a function signature
+//    *_ARGUMENT    one argument in a function call
+//
+//  No worker carries a comma: the commas of a list come from TA_JOIN,
+//  TA_JOIN_COMMA or TA_JOIN_OR_VOID.
 #ifndef WRAPPER_H
 #define WRAPPER_H
 
@@ -11,163 +50,204 @@
 #include "NA-handling.h"
 #include "Rinternals.h"
 #include "attributes.h"
-#include "names.h"
 #include "normalize.h"
 #include "preprocessor.h"
 #include "shift.h"
 #include "utils.h"
+#include <limits.h>
 
-// Extract nested expressions from each
-// TA_INDICATOR(...)
-#define TA_INPUT(...) (__VA_ARGS__)
-#define TA_OPTIONS(...) (__VA_ARGS__)
-#define TA_OUTPUT(...) (__VA_ARGS__)
-#define TA_OUTPUT_NAME(...) (__VA_ARGS__)
-
-// Optional parameter(s) mapped to
-// their R counterpart
-#define OPTIONAL_INTEGER(n) (int, Rf_asInteger, n, )
-#define OPTIONAL_DOUBLE(n) (double, Rf_asReal, n, )
-// NOTE: MATypes are passed from R as normalized codes and are
-//       mapped to their TA_MAType in MAType.h
-#define OPTIONAL_MATYPE(n) (TA_MAType, as_TA_MAType, n, )
-
-// output element type tag (TA_DOUBLE|TA_INTEGER) -> R type/accessor
-#define TA_SXP(RT) TA_CAT(TA_SXP_, RT)
-#define TA_SXP_TA_DOUBLE REALSXP
-#define TA_SXP_TA_INTEGER INTSXP
-#define TA_ACC(RT) TA_CAT(TA_ACC_, RT)
-#define TA_ACC_TA_DOUBLE REAL
-#define TA_ACC_TA_INTEGER INTEGER
-
-// per-input workers
-//   TA_IN_ARG / TA_OPT_ARG emit trailing-comma parameters; the fixed s_lead
-//   parameter absorbs the last comma, so no first-argument special case is
-//   needed (same trick as the TA_IN_PASS call list below).
-#define TA_IN_ARG(name) SEXP s_##name,
-#define TA_IN_COERCE(name)                                                     \
-  const double *name = ta_real(s_##name, ta_n, &protection_counter, #name);
-#define TA_IN_PASS(name) name,
-// na.bridge workers: TA_IN_PTR builds the input-pointer array for mask
-// construction; TA_IN_COMPACT gathers each input into its dense column and
-// repoints the local pointer at it so the TA-Lib call below sees the dense
-// series unchanged.
-#define TA_IN_PTR(name) name,
-#define TA_IN_COMPACT(name)                                                    \
-  name = compact_array(ta_dense + ta_dcol * ta_calc, name, ta_mask, ta_n);     \
-  ta_dcol++;
-// leading-strip worker: advance each input pointer past the caller-declared
-// leading-NA rows (non-bridge path only).
-#define TA_IN_ADVANCE(name) name += ta_lead;
-
-// per-opt workers (consume the tuple)
-#define TA_OPT_ARG(t) TA_OPT_ARG_ t
-#define TA_OPT_ARG_(c, r, n, k) SEXP s_##n,
-#define TA_OPT_READ(t) TA_OPT_READ_ t
-#define TA_OPT_READ_(c, r, n, k) c n = r(s_##n);
-#define TA_OPT_PASS(t) TA_OPT_PASS_ t
-#define TA_OPT_PASS_(c, r, n, k) k n,
-// lookback-arg variant of TA_OPT_PASS: same casted value but WITHOUT a trailing
-// comma, so TA_JOIN can build the TA_<NAME>_Lookback(...) call list.
-#define TA_LB_PASS(t) TA_LB_PASS_ t
-#define TA_LB_PASS_(c, r, n, k) k n
-
-// no-comma sibling of TA_OPT_ARG: one SEXP parameter per opt, comma-joined via
-// TA_JOIN to form the impl_ta_<NAME>_lookback(...) signature.
-#define TA_LB_ARG(t) TA_LB_ARG_ t
-#define TA_LB_ARG_(c, r, n, k) SEXP s_##n
-
-// parameter list for impl_ta_<NAME>_lookback: (void) when the indicator takes
-// no options (keeps -Wstrict-prototypes happy), otherwise the joined opts.
-#define TA_LB_PARAMS(OPTS_)                                                    \
-  TA_CAT(TA_LB_PARAMS_, TA_COUNT_ARGUMENTS OPTS_)(OPTS_)
-#define TA_LB_PARAMS_0(OPTS_) void
-#define TA_LB_PARAMS_1(OPTS_) TA_JOIN(TA_LB_ARG, OPTS_)
-#define TA_LB_PARAMS_2(OPTS_) TA_JOIN(TA_LB_ARG, OPTS_)
-#define TA_LB_PARAMS_3(OPTS_) TA_JOIN(TA_LB_ARG, OPTS_)
-#define TA_LB_PARAMS_4(OPTS_) TA_JOIN(TA_LB_ARG, OPTS_)
-#define TA_LB_PARAMS_5(OPTS_) TA_JOIN(TA_LB_ARG, OPTS_)
-#define TA_LB_PARAMS_6(OPTS_) TA_JOIN(TA_LB_ARG, OPTS_)
-#define TA_LB_PARAMS_7(OPTS_) TA_JOIN(TA_LB_ARG, OPTS_)
-#define TA_LB_PARAMS_8(OPTS_) TA_JOIN(TA_LB_ARG, OPTS_)
-#define TA_LB_PARAMS_9(OPTS_) TA_JOIN(TA_LB_ARG, OPTS_)
-#define TA_LB_PARAMS_10(OPTS_) TA_JOIN(TA_LB_ARG, OPTS_)
-#define TA_LB_PARAMS_11(OPTS_) TA_JOIN(TA_LB_ARG, OPTS_)
-
+// Vocabulary of TA-Lib.h
 //
-#define TA_ALLOC(RT, OUTS_)                                                    \
-  Rf_allocMatrix(TA_SXP(RT), (int)ta_n, (TA_COUNT_ARGUMENTS OUTS_))
+//    The grouping macros only wrap their content in parentheses.
+// clang-format off
+#define TA_INPUT(...)       (__VA_ARGS__)
+#define TA_OPTIONS(...)     (__VA_ARGS__)
+#define TA_OUTPUT(...)      (__VA_ARGS__)
+// clang-format on
 
-#define TA_OUT_PTRS(RT, OUTS_)                                                 \
-  TA_CAT(TA_OUT_PTRS_, TA_COUNT_ARGUMENTS OUTS_)(RT)
-#define TA_OUT_PTRS_1(RT) TA_ACC(RT)(out)
-#define TA_OUT_PTRS_2(RT) TA_ACC(RT)(out) + 0 * ta_n, TA_ACC(RT)(out) + 1 * ta_n
-#define TA_OUT_PTRS_3(RT)                                                      \
-  TA_ACC(RT)(out) + 0 * ta_n, TA_ACC(RT)(out) + 1 * ta_n,                      \
-    TA_ACC(RT)(out) + 2 * ta_n
-#define TA_OUT_PTRS_4(RT)                                                      \
-  TA_ACC(RT)(out) + 0 * ta_n, TA_ACC(RT)(out) + 1 * ta_n,                      \
-    TA_ACC(RT)(out) + 2 * ta_n, TA_ACC(RT)(out) + 3 * ta_n
+//    Each option becomes a (C type, SEXP reader, name) tuple.
+//    NOTE: MATypes are passed from R as normalized codes and are
+//          mapped to their TA_MAType in MAType.h
+// clang-format off
+#define OPTIONAL_INTEGER(name)  (int, Rf_asInteger, name)
+#define OPTIONAL_DOUBLE(name)   (double, Rf_asReal, name)
+#define OPTIONAL_MATYPE(name)   (TA_MAType, as_TA_MAType, name)
+// clang-format on
 
-// One shift per output column; column count is a compile-time literal. The
-// offset restores the stripped lead rows on top of TA-Lib's begIdx; with
-// nbElement == 0 the shift is a pure NA fill of the column.
-#define TA_OUT_PAD(RT, OUTS_)                                                  \
-  for (int ta_col = 0; ta_col < (TA_COUNT_ARGUMENTS OUTS_); ta_col++)          \
-    shift_array(                                                               \
-      TA_ACC(RT)(out) + ta_col * ta_n,                                         \
-      ta_n,                                                                    \
-      begIdx + ta_lead,                                                        \
-      nbElement);
+//    Each output becomes a (C type, R type, accessor, C name, R name) tuple:
+//    the element type of its vector in C and in R, the accessor to the data
+//    of the vector, TA-Lib's name of the output and its name in the list
+//    returned to R.
+// clang-format off
+#define OUTPUT_DOUBLE(c_name, r_name)   (double, REALSXP, REAL, c_name, r_name)
+#define OUTPUT_INTEGER(c_name, r_name)  (int, INTSXP, INTEGER, c_name, r_name)
+// clang-format on
 
-// na.bridge counterpart of TA_OUT_PAD: expand each dense output column back
-// to full length, scattering NA into dropped rows and lookback slots.
-#define TA_OUT_SCATTER(RT, OUTS_)                                              \
-  for (int ta_col = 0; ta_col < (TA_COUNT_ARGUMENTS OUTS_); ta_col++)          \
-    scatter_array(                                                             \
-      TA_ACC(RT)(out) + ta_col * ta_n,                                         \
-      ta_n,                                                                    \
-      ta_mask,                                                                 \
-      ta_calc,                                                                 \
-      begIdx,                                                                  \
-      nbElement);
+// Inputs
+//
+//    Workers applied to each input name: the list workers (*_PARAMETER,
+//    *_ARGUMENT) via the TA_JOIN family, the statement workers via TA_APPLY.
+//    The input arrives as SEXP s_<name> and is coerced to the local
+//    const double *<name>.
+#define TA_INPUT_COUNT(INPUTS) (TA_COUNT_ARGUMENTS INPUTS)
 
-// colnames for the output matrix. Every indicator returns a matrix (single
-// output included), so stringize every name into the array and label the
-// matrix regardless of column count.
-#define TA_OUT_COLNAME(a) #a,
-#define TA_OUT_COLNAMES(NAMES_)                                                \
-  TA_CAT(TA_OUT_COLNAMES_, TA_COUNT_ARGUMENTS NAMES_)(NAMES_)
-#define TA_OUT_COLNAMES_1(NAMES_) TA_OUT_COLNAMES_MANY(NAMES_)
-#define TA_OUT_COLNAMES_2(NAMES_) TA_OUT_COLNAMES_MANY(NAMES_)
-#define TA_OUT_COLNAMES_3(NAMES_) TA_OUT_COLNAMES_MANY(NAMES_)
-#define TA_OUT_COLNAMES_4(NAMES_) TA_OUT_COLNAMES_MANY(NAMES_)
-#define TA_OUT_COLNAMES_MANY(NAMES_)                                           \
+#define TA_INPUT_PARAMETER(name) SEXP s_##name
+#define TA_INPUT_ARGUMENT(name) name
+
+//    length of the series, taken from the first input
+#define TA_SERIES_LENGTH(INPUTS) XLENGTH(TA_CAT(s_, TA_HEAD INPUTS))
+
+#define TA_INPUT_COERCE(name)                                                  \
+  const double *name = ta_real(s_##name, ta_length, &protection_counter, #name);
+
+//    na.bridge path: gather the input into its dense column and repoint the
+//    local pointer at it, so the TA-Lib call sees the dense series.
+#define TA_INPUT_COMPACT(name)                                                 \
+  name = compact_array(                                                        \
+    ta_dense + ta_dense_column * ta_calc_length,                               \
+    name,                                                                      \
+    ta_mask,                                                                   \
+    ta_length);                                                                \
+  ta_dense_column++;
+
+//    regular path: advance the pointer past the caller-declared leading-NA
+//    rows.
+#define TA_INPUT_SKIP_LEAD(name) name += ta_lead;
+
+// Options
+//
+//    Workers applied to each (type, reader, name) tuple. Each worker unpacks
+//    the tuple by handing it to its trailing-underscore twin.
+//    The option arrives as SEXP s_<name> and is read into the local <name>.
+//    The indicator and its lookback function share these workers.
+#define TA_OPTION_COUNT(OPTIONS) (TA_COUNT_ARGUMENTS OPTIONS)
+
+#define TA_OPTION_PARAMETER(option) TA_OPTION_PARAMETER_ option
+#define TA_OPTION_PARAMETER_(type, reader, name) SEXP s_##name
+#define TA_OPTION_ARGUMENT(option) TA_OPTION_ARGUMENT_ option
+#define TA_OPTION_ARGUMENT_(type, reader, name) name
+#define TA_OPTION_READ(option) TA_OPTION_READ_ option
+#define TA_OPTION_READ_(type, reader, name) type name = reader(s_##name);
+
+// Outputs
+//
+//    Workers applied to each (C type, R type, accessor, C name, R name)
+//    tuple.
+//    The output is a named <list> with one vector per TA-Lib output; the
+//    enclosing function holds the list in `out`. The outputs of an indicator
+//    do not have to share a type (TA_SUPERTREND returns a double and an
+//    integer vector), so each output is allocated with its own type and gets
+//    a local, typed pointer <C name> to the data of its vector.
+//    NOTE: VECSXP is a vector on steroids which accepts all types
+#define TA_OUTPUT_COUNT(OUTPUTS) (TA_COUNT_ARGUMENTS OUTPUTS)
+
+//    allocate the vector as the next element of the list and point
+//    <C name> at its data
+#define TA_OUTPUT_ALLOCATE(output) TA_OUTPUT_ALLOCATE_ output
+#define TA_OUTPUT_ALLOCATE_(c_type, r_type, accessor, c_name, r_name)          \
+  SET_VECTOR_ELT(out, ta_output_column, Rf_allocVector(r_type, ta_length));    \
+  c_type *c_name = accessor(VECTOR_ELT(out, ta_output_column));                \
+  ta_output_column++;
+
+//    <C name> as an argument of the TA-Lib call
+#define TA_OUTPUT_ARGUMENT(output) TA_OUTPUT_ARGUMENT_ output
+#define TA_OUTPUT_ARGUMENT_(c_type, r_type, accessor, c_name, r_name) c_name
+
+//    regular path: TA-Lib writes its nbElement values at the START of each
+//    vector. Shift them to where they belong (begIdx plus the stripped lead
+//    rows) and fill the rest with NA. With nbElement == 0 the shift is a pure
+//    NA fill of the vector.
+#define TA_OUTPUT_SHIFT(output) TA_OUTPUT_SHIFT_ output
+#define TA_OUTPUT_SHIFT_(c_type, r_type, accessor, c_name, r_name)             \
+  shift_array(c_name, ta_length, begIdx + ta_lead, nbElement);
+
+//    na.bridge path: expand each dense vector back to full length, with NA
+//    in the dropped rows and the lookback slots.
+#define TA_OUTPUT_SCATTER(output) TA_OUTPUT_SCATTER_ output
+#define TA_OUTPUT_SCATTER_(c_type, r_type, accessor, c_name, r_name)           \
+  scatter_array(c_name, ta_length, ta_mask, ta_calc_length, begIdx, nbElement);
+
+//    names of the list. Every indicator returns a named list (single output
+//    included)
+#define TA_OUTPUT_QUOTE(output) TA_OUTPUT_QUOTE_ output
+#define TA_OUTPUT_QUOTE_(c_type, r_type, accessor, c_name, r_name) #r_name
+#define TA_OUTPUT_SET_NAMES(OUTPUTS)                                           \
   {                                                                            \
-    static const char *ta_cn[] = {TA_APPLY(TA_OUT_COLNAME, NAMES_)};           \
-    set_colnames(out, ta_cn, TA_COUNT_ARGUMENTS NAMES_);                       \
+    static const char *ta_column_names[] = {                                   \
+      TA_JOIN(TA_OUTPUT_QUOTE, OUTPUTS)};                                      \
+    SEXP ta_names = PROTECT(Rf_allocVector(STRSXP, TA_OUTPUT_COUNT(OUTPUTS))); \
+    for (int ta_column = 0; ta_column < TA_OUTPUT_COUNT(OUTPUTS);              \
+         ta_column++) {                                                        \
+      SET_STRING_ELT(                                                          \
+        ta_names,                                                              \
+        ta_column,                                                             \
+        Rf_mkChar(ta_column_names[ta_column]));                                \
+    }                                                                          \
+    Rf_setAttrib(out, R_NamesSymbol, ta_names);                                \
+    UNPROTECT(1);                                                              \
   }
 
-// candlestick normalization seam
-//   Only CANDLESTICK indicators carry the extra SEXP s_normalize control arg.
-//   TA_NORM_ARG appends it to the signature; TA_NORM_APPLY coerces the
-//   finished integer matrix to double and divides it by 100 (attributes are
-//   kept, NA stays NA), so the +/-80 weak signals survive as +/-0.8. Without
-//   normalization the output stays integer;
-//   TA_NORM_ARITY bumps the registered .Call arity. NOT_CANDLESTICK -> nothing.
-#define TA_NORM_ARG_CANDLESTICK , SEXP s_normalize
-#define TA_NORM_ARG_NOT_CANDLESTICK
+// Candlestick normalization
+//
+//    Only CANDLESTICK indicators carry the extra SEXP s_normalize argument.
+//    Each macro below exists once per KIND and is selected with
+//    TA_CAT(<macro>_, KIND); the NOT_CANDLESTICK variants expand to nothing
+//    (the arity to 0).
+//
+//    TA_NORMALIZE_PARAMETER appends s_normalize to the signature,
+//    TA_NORMALIZE_ARITY adds it to the registered .Call() arity and
+//    TA_NORMALIZE_OUTPUT coerces each finished integer column to double and
+//    divides it by 100 (the list keeps its attributes, NA stays NA), so the
+//    +/-80 weak signals survive as +/-0.8. Without normalization the output
+//    stays integer.
+#define TA_NORMALIZE_PARAMETER_CANDLESTICK , SEXP s_normalize
+#define TA_NORMALIZE_PARAMETER_NOT_CANDLESTICK
 
-#define TA_NORM_APPLY_CANDLESTICK(RT)                                          \
+#define TA_NORMALIZE_ARITY_CANDLESTICK 1
+#define TA_NORMALIZE_ARITY_NOT_CANDLESTICK 0
+
+#define TA_NORMALIZE_OUTPUT_CANDLESTICK                                        \
   if (Rf_asLogical(s_normalize) == TRUE) {                                     \
-    out = PROTECT(Rf_coerceVector(out, REALSXP));                              \
-    protection_counter++;                                                      \
-    normalize(REAL(out), (int)ta_n, 100, 0);                                   \
+    for (R_xlen_t ta_column = 0; ta_column < XLENGTH(out); ta_column++) {      \
+      SEXP ta_normalized =                                                     \
+        PROTECT(Rf_coerceVector(VECTOR_ELT(out, ta_column), REALSXP));         \
+      normalize(REAL(ta_normalized), (int)ta_length, 100, 0);                  \
+      SET_VECTOR_ELT(out, ta_column, ta_normalized);                           \
+      UNPROTECT(1);                                                            \
+    }                                                                          \
   }
-#define TA_NORM_APPLY_NOT_CANDLESTICK(RT)
+#define TA_NORMALIZE_OUTPUT_NOT_CANDLESTICK
 
-#define TA_NORM_ARITY_CANDLESTICK 1
-#define TA_NORM_ARITY_NOT_CANDLESTICK 0
+// Signatures and .Call() arity
+//
+//    Shared by the definitions below and by the forward declarations and
+//    the registration table in init.c, so a declaration always matches its
+//    definition.
+//    NOTE: the arity is not derived from the signature. The 2 in TA_ARITY
+//          stands for s_lead and s_na_bridge and has to be kept in step by
+//          hand - with a wrong number the package still compiles.
+//
+//    indicator: one SEXP per input, one SEXP per option, s_lead,
+//               s_na_bridge and, for candlesticks, s_normalize
+// clang-format off
+#define TA_SIGNATURE(NAME, INPUTS, OPTIONS, KIND)                              \
+  SEXP impl_ta_##NAME(                                                         \
+    TA_JOIN_COMMA(TA_INPUT_PARAMETER, INPUTS)                                  \
+    TA_JOIN_COMMA(TA_OPTION_PARAMETER, OPTIONS)                                \
+    SEXP s_lead,                                                               \
+    SEXP s_na_bridge                                                           \
+    TA_CAT(TA_NORMALIZE_PARAMETER_, KIND)                                      \
+  )
+// clang-format on
+#define TA_ARITY(INPUTS, OPTIONS, KIND)                                        \
+  TA_INPUT_COUNT(INPUTS) + TA_OPTION_COUNT(OPTIONS) + 2 +                      \
+    TA_CAT(TA_NORMALIZE_ARITY_, KIND)
+
+//    lookback: one SEXP per option, or (void) when the indicator takes no
+//              options (keeps -Wstrict-prototypes happy)
+#define TA_LOOKBACK_SIGNATURE(NAME, OPTIONS)                                   \
+  SEXP impl_ta_##NAME##_lookback(TA_JOIN_OR_VOID(TA_OPTION_PARAMETER, OPTIONS))
+#define TA_LOOKBACK_ARITY(OPTIONS) TA_OPTION_COUNT(OPTIONS)
 
 // TA-Lib <indicator> wrapper
 //
@@ -176,125 +256,174 @@
 //    underlying C-code that ports TA-Lib to R.
 //    Before the migrating to X-Macros the code below
 //    were autogenerated via BASH which produced the ta_<indicator>.c files
+//
+//    Local variables of the generated function. The workers above are
+//    expanded inside this function and use these names directly, so a
+//    rename here has to be repeated there:
+//
+//      protection_counter   number of PROTECT()s to undo at the end
+//      ta_length            number of rows in the input (and the output)
+//      ta_calc_length       number of rows handed to TA-Lib
+//      ta_lead              caller-declared number of leading-NA rows
+//      ta_na_bridge         1 if NA rows are dropped before the calculation
+//      ta_mask              na.bridge only: which rows are present (non-NA)
+//      begIdx               TA-Lib: index of the first value, counted in
+//                           the rows handed to TA-Lib
+//      nbElement            TA-Lib: number of values written
+//      out                  the returned list
+//
+//    There are two paths through the function:
+//
+//      regular     skip ta_lead rows, calculate, shift the values back
+//                  (TA_INPUT_SKIP_LEAD -> TA_OUTPUT_SHIFT)
+//      na.bridge   drop NA rows, calculate on the dense series, scatter the
+//                  values back (TA_INPUT_COMPACT -> TA_OUTPUT_SCATTER)
+//
+//    Editing and debugging:
+//
+//      Comments inside the macro have to be /* ... */. A // comment swallows
+//      the line continuation and with it the rest of the macro.
+//
+//      A mistake in the macro is reported once per line of TA-Lib.h, always
+//      at the same line of this file (GCC: -fmax-errors=1 shows it once).
+//
+//      The generated functions have no source lines of their own: debuggers
+//      and sanitizers attribute all of impl_ta_<NAME> to its one line in
+//      TA-Lib.h. To read the generated code, expand it from src/ into a file
+//      outside of src/:
+//
+//        cc -E -P $(R CMD config --cppflags) -I<TA-Lib headers> init.c |
+//          clang-format > /tmp/init.expanded.c
 // clang-format off
-#define TA_WRAPPER(NAME, RT, INS_, OPTS_, OUTS_, TA_OUTPUT_NAME_, KIND)         \
-  /* signature start */                                                         \
-  SEXP impl_ta_##NAME(                                                          \
-    TA_APPLY(TA_IN_ARG, INS_)                                                   \
-    TA_APPLY(TA_OPT_ARG, OPTS_)                                                 \
-    SEXP s_lead, SEXP s_na_bridge                                               \
-    TA_CAT(TA_NORM_ARG_, KIND)                                                  \
-  )                                                                             \
-  /* signature end*/                                                            \
-  /* logic start*/                                                              \
-  {                                                                             \
-    /* protection counter */                                                    \
+#define TA_WRAPPER(NAME, INPUTS, OPTIONS, OUTPUTS, KIND)                        \
+  TA_SIGNATURE(NAME, INPUTS, OPTIONS, KIND) {                                   \
     int protection_counter = 0;                                                 \
-    R_xlen_t ta_n = XLENGTH(TA_CAT(s_, TA_HEAD INS_));                          \
                                                                                 \
-    if (ta_n > INT_MAX) {                                                       \
+    /* read the arguments */                                                    \
+    R_xlen_t ta_length = TA_SERIES_LENGTH(INPUTS);                              \
+    if (ta_length > INT_MAX) {                                                  \
       Rf_error("TA_" #NAME ": series length exceeds INT_MAX");                  \
     }                                                                           \
                                                                                 \
-    /* convert input to type aware pointers */                                  \
-    TA_APPLY(TA_IN_COERCE, INS_)                                                \
-    TA_APPLY(TA_OPT_READ, OPTS_)                                                \
+    TA_APPLY(TA_INPUT_COERCE, INPUTS)                                           \
+    TA_APPLY(TA_OPTION_READ, OPTIONS)                                           \
                                                                                 \
-    /* na.bridge: drop NA rows, compute on the dense series, scatter back. */   \
-    int ta_bridge = (Rf_asLogical(s_na_bridge) == TRUE);                        \
-    /* leading strip: caller-declared leading-NA rows, clamped to [0, ta_n] */  \
+    int ta_na_bridge = (Rf_asLogical(s_na_bridge) == TRUE);                     \
+                                                                                \
+    /* leading-NA rows, clamped to [0, ta_length] */                            \
     int ta_lead = Rf_asInteger(s_lead);                                         \
     if (ta_lead < 0) {                                                          \
       ta_lead = 0;                                                              \
-    } else if ((R_xlen_t) ta_lead > ta_n) {                                     \
-      ta_lead = (int) ta_n;                                                     \
+    } else if ((R_xlen_t) ta_lead > ta_length) {                                \
+      ta_lead = (int) ta_length;                                                \
     }                                                                           \
-    R_xlen_t ta_calc = ta_n;                                                    \
+                                                                                \
+    /* decide which rows TA-Lib gets to see */                                  \
+    R_xlen_t ta_calc_length = ta_length;                                        \
     unsigned char *ta_mask = NULL;                                              \
-    if (ta_bridge && ta_n > 0) {                                                \
+    if (ta_na_bridge && ta_length > 0) {                                        \
+      /* na.bridge: drop the NA rows */                                         \
+      const double *ta_inputs[] = {TA_JOIN(TA_INPUT_ARGUMENT, INPUTS)};         \
                                                                                 \
-      const double *ta_ins[] = {TA_APPLY(TA_IN_PTR, INS_)};                     \
-                                                                                \
-      ta_calc = build_presence_mask(                                            \
-        ta_ins,                                                                 \
-        (int)(TA_COUNT_ARGUMENTS INS_),                                         \
-        ta_n,                                                                   \
+      ta_calc_length = build_presence_mask(                                     \
+        ta_inputs,                                                              \
+        TA_INPUT_COUNT(INPUTS),                                                 \
+        ta_length,                                                              \
         &ta_mask                                                                \
       );                                                                        \
                                                                                 \
-      if (ta_calc > 0) {                                                        \
+      if (ta_calc_length > 0) {                                                 \
         double *ta_dense = dense_array(                                         \
-          ta_calc,                                                              \
-          (int)(TA_COUNT_ARGUMENTS INS_)                                        \
+          ta_calc_length,                                                       \
+          TA_INPUT_COUNT(INPUTS)                                                \
         );                                                                      \
                                                                                 \
-        int ta_dcol = 0;                                                        \
+        int ta_dense_column = 0;                                                \
                                                                                 \
-        TA_APPLY(TA_IN_COMPACT, INS_)                                           \
+        TA_APPLY(TA_INPUT_COMPACT, INPUTS)                                      \
       }                                                                         \
-    } else if (ta_n > 0) {                                                      \
-      TA_APPLY(TA_IN_ADVANCE, INS_)                                             \
-      ta_calc = ta_n - ta_lead;                                                 \
+    } else if (ta_length > 0) {                                                 \
+      /* regular: skip the leading-NA rows */                                   \
+      TA_APPLY(TA_INPUT_SKIP_LEAD, INPUTS)                                      \
+      ta_calc_length = ta_length - ta_lead;                                     \
     }                                                                           \
-    SEXP out = PROTECT(TA_ALLOC(RT, OUTS_));                                    \
+                                                                                \
+    /* allocate the output */                                                   \
+    SEXP out = PROTECT(Rf_allocVector(VECSXP, TA_OUTPUT_COUNT(OUTPUTS)));       \
     protection_counter++;                                                       \
+    int ta_output_column = 0;                                                   \
+    TA_APPLY(TA_OUTPUT_ALLOCATE, OUTPUTS)                                       \
+                                                                                \
+    /* calculate */                                                             \
     int begIdx = 0, nbElement = 0;                                              \
-    if (ta_calc > 0) {                                                          \
-      TA_RetCode return_value = TA_##NAME(                                      \
+    if (ta_calc_length > 0) {                                                   \
+      TA_RetCode return_code = TA_##NAME(                                       \
         0,                                                                      \
-        (int) ta_calc - 1,                                                      \
-        TA_APPLY(TA_IN_PASS, INS_) TA_APPLY(TA_OPT_PASS, OPTS_) & begIdx,       \
+        (int) ta_calc_length - 1,                                               \
+        TA_JOIN_COMMA(TA_INPUT_ARGUMENT, INPUTS)                                \
+        TA_JOIN_COMMA(TA_OPTION_ARGUMENT, OPTIONS)                              \
+        &begIdx,                                                                \
         &nbElement,                                                             \
-        TA_OUT_PTRS(RT, OUTS_)                                                  \
+        TA_JOIN(TA_OUTPUT_ARGUMENT, OUTPUTS)                                    \
       );                                                                        \
                                                                                 \
-      ta_check(return_value, "TA_" #NAME);                                      \
+      ta_check(return_code, "TA_" #NAME);                                       \
     }                                                                           \
-    if (ta_bridge) {                                                            \
-      TA_OUT_SCATTER(RT, OUTS_)                                                 \
+                                                                                \
+    /* move the values to their rows, NA everywhere else */                     \
+    if (ta_na_bridge) {                                                         \
+      TA_APPLY(TA_OUTPUT_SCATTER, OUTPUTS)                                      \
     } else {                                                                    \
-      TA_OUT_PAD(RT, OUTS_)                                                     \
+      TA_APPLY(TA_OUTPUT_SHIFT, OUTPUTS)                                        \
     }                                                                           \
-    TA_OUT_COLNAMES(TA_OUTPUT_NAME_)                                            \
+                                                                                \
+    /* names, attributes and class */                                           \
+    TA_OUTPUT_SET_NAMES(OUTPUTS)                                                \
                                                                                 \
     /* lookback: cumulative count of leading rows TA-Lib did not compute; */    \
     /* on the bridge path only when masked-out rows are purely leading */       \
     /* (values stay trailing-contiguous) */                                     \
-    if (!ta_bridge || mask_leading_only(ta_mask, ta_n)) {                       \
+    if (!ta_na_bridge || mask_leading_only(ta_mask, ta_length)) {               \
       set_attribute(                                                            \
         out,                                                                    \
         LOOKBACK,                                                               \
-        Rf_ScalarInteger((int)ta_n - nbElement),                                \
+        Rf_ScalarInteger((int) ta_length - nbElement),                          \
         &protection_counter                                                     \
       );                                                                        \
     }                                                                           \
                                                                                 \
     /* Attach classes to output so its easier to work with downstream */        \
-    SEXP TA_CLASS = PROTECT(Rf_allocVector(STRSXP, 3));                         \
+    SEXP ta_class = PROTECT(Rf_allocVector(STRSXP, 2));                         \
     protection_counter++;                                                       \
-    SET_STRING_ELT(TA_CLASS, 0, Rf_mkChar("ta_object"));                        \
-    SET_STRING_ELT(TA_CLASS, 1, Rf_mkChar("matrix"));                           \
-    SET_STRING_ELT(TA_CLASS, 2, Rf_mkChar("array"));                            \
-    Rf_setAttrib(out, R_ClassSymbol, TA_CLASS);                                 \
+    SET_STRING_ELT(ta_class, 0, Rf_mkChar("TA_object"));                        \
+    SET_STRING_ELT(ta_class, 1, Rf_mkChar("list"));                             \
+    Rf_setAttrib(out, R_ClassSymbol, ta_class);                                 \
                                                                                 \
-    TA_CAT(TA_NORM_APPLY_, KIND)(RT)                                            \
+    /* candlesticks only: optional normalization */                             \
+    TA_CAT(TA_NORMALIZE_OUTPUT_, KIND)                                          \
                                                                                 \
     UNPROTECT(protection_counter);                                              \
     return out;                                                                 \
-  }                                                                             \
-  /* logic end*/
+  }
 // clang-format on
 
 // TA_<NAME>_Lookback wrapper
-//   Driven by the TA_LOOKBACK(NAME, TA_OPTIONS(...)) lines in TA-Lib.h. The
-//   R-callable impl_ta_<NAME>_lookback(<opts>) reads the optional inputs from
-//   their SEXPs, calls the pure TA_<NAME>_Lookback(), and returns the raw
-//   lookback - the value the indicator output's lookback attribute carries
-//   on a chain-free, NA-free input.
-#define TA_LB_WRAPPER(NAME, OPTS_)                                             \
-  SEXP impl_ta_##NAME##_lookback(TA_LB_PARAMS(OPTS_)) {                        \
-    TA_APPLY(TA_OPT_READ, OPTS_)                                               \
-    return Rf_ScalarInteger(TA_##NAME##_Lookback(TA_JOIN(TA_LB_PASS, OPTS_))); \
+//
+//    Driven by the TA_LOOKBACK(NAME, TA_OPTIONS(...)) lines in TA-Lib.h. The
+//    R-callable impl_ta_<NAME>_lookback(<options>) reads the options from
+//    their SEXPs, calls TA_<NAME>_Lookback(), and returns the raw lookback -
+//    the value the indicator output's lookback attribute carries on a
+//    chain-free, NA-free input. No data is involved, but the result depends
+//    on TA-Lib's global settings (the unstable period) as well as on the
+//    options.
+// clang-format off
+#define TA_LOOKBACK_WRAPPER(NAME, OPTIONS)                                     \
+  TA_LOOKBACK_SIGNATURE(NAME, OPTIONS) {                                       \
+    TA_APPLY(TA_OPTION_READ, OPTIONS)                                          \
+    return Rf_ScalarInteger(                                                   \
+      TA_##NAME##_Lookback(TA_JOIN(TA_OPTION_ARGUMENT, OPTIONS))               \
+    );                                                                         \
   }
+// clang-format on
 
 #endif /* WRAPPER_H */

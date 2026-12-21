@@ -7,6 +7,7 @@
 // Author: Serkan Korkmaz
 #include "crossover.h"
 #include "leading-NA.h"
+#include "names.h"
 #include "routines.h"
 #include "ta_libc.h"
 #include "utils.h"
@@ -15,56 +16,50 @@
 #include <Rinternals.h>
 #include <limits.h>
 
-// TA_DECL / TA_LB_DECL emit the forward declarations (prototypes) for the
-// mined TA-Lib entry points. They reuse the argument-shape helpers from
-// wrapper.h, so each prototype tracks its TA_WRAPPER-generated definition.
-// clang-format off
-#define TA_DECL(NAME, RT, INS_, OPTS_, OUTS_, TA_OUTPUT_NAME_, KIND)  \
-      extern SEXP impl_ta_##NAME(                                     \
-        TA_APPLY(TA_IN_ARG, INS_)                                     \
-        TA_APPLY(TA_OPT_ARG, OPTS_)                                   \
-        SEXP s_lead, SEXP s_na_bridge                                 \
-        TA_CAT(TA_NORM_ARG_, KIND)                                    \
-      );
-// clang-format on
-#define TA_LB_DECL(NAME, OPTS_)                                                \
-  extern SEXP impl_ta_##NAME##_lookback(TA_LB_PARAMS(OPTS_));
+// TA_DECLARATION / TA_LOOKBACK_DECLARATION emit the forward declarations
+// (prototypes) for the mined TA-Lib entry points. They reuse the signatures
+// from wrapper.h, so each prototype tracks its TA_WRAPPER-generated
+// definition.
+#define TA_DECLARATION(NAME, INPUTS, OPTIONS, OUTPUTS, KIND)                   \
+  extern TA_SIGNATURE(NAME, INPUTS, OPTIONS, KIND);
+#define TA_LOOKBACK_DECLARATION(NAME, OPTIONS)                                 \
+  extern TA_LOOKBACK_SIGNATURE(NAME, OPTIONS);
 
 // forward declaration of all
 // mined TA-Lib functions (indicator + lookback)
-#define TA_INDICATOR(...) TA_DECL(__VA_ARGS__)
-#define TA_LOOKBACK(...) TA_LB_DECL(__VA_ARGS__)
+#define TA_INDICATOR(...) TA_DECLARATION(__VA_ARGS__)
+#define TA_LOOKBACK(...) TA_LOOKBACK_DECLARATION(__VA_ARGS__)
 #include "TA-Lib.h"
 #undef TA_INDICATOR
 #undef TA_LOOKBACK
 
 // construct TA-Lib wrappers (indicator + lookback)
 #define TA_INDICATOR(...) TA_WRAPPER(__VA_ARGS__)
-#define TA_LOOKBACK(...) TA_LB_WRAPPER(__VA_ARGS__)
+#define TA_LOOKBACK(...) TA_LOOKBACK_WRAPPER(__VA_ARGS__)
 #include "TA-Lib.h"
 #undef TA_INDICATOR
 #undef TA_LOOKBACK
 
-// TA_REG / TA_LB_REG emit the R_CallMethodDef rows. Arity is derived from the
-// same TA_COUNT_ARGUMENTS / TA_NORM_ARITY helpers the wrapper signature uses:
-//   indicator = #inputs + #opts + 2 (lead, na_bridge) + candlestick normalize
-//   lookback  = #opts
+// TA_REGISTRATION / TA_LOOKBACK_REGISTRATION emit the R_CallMethodDef rows.
+// The arity comes from wrapper.h, next to the signature it has to match:
+//   indicator = #inputs + #options + 2 (lead, na_bridge) + candlestick
+//               normalize
+//   lookback  = #options
 // The registration STRING (not the C symbol) is what R names the routine:
 // with useDynLib(.fixes = "C_"), R exposes C_ + this string, matching the
 // generated .Call(C_impl_ta_<NAME>, ...).
-#define TA_REG(NAME, RT, INS_, OPTS_, OUTS_, TA_OUTPUT_NAME_, KIND)            \
+#define TA_REGISTRATION(NAME, INPUTS, OPTIONS, OUTPUTS, KIND)                  \
   {"impl_ta_" #NAME,                                                           \
    (DL_FUNC) & impl_ta_##NAME,                                                 \
-   (TA_COUNT_ARGUMENTS INS_) + (TA_COUNT_ARGUMENTS OPTS_) + 2 +                \
-     TA_CAT(TA_NORM_ARITY_, KIND)},
-#define TA_LB_REG(NAME, OPTS_)                                                 \
+   TA_ARITY(INPUTS, OPTIONS, KIND)},
+#define TA_LOOKBACK_REGISTRATION(NAME, OPTIONS)                                \
   {"impl_ta_" #NAME "_lookback",                                               \
    (DL_FUNC) & impl_ta_##NAME##_lookback,                                      \
-   TA_COUNT_ARGUMENTS OPTS_},
+   TA_LOOKBACK_ARITY(OPTIONS)},
 
 static const R_CallMethodDef CallEntries[] = {
-#define TA_INDICATOR(...) TA_REG(__VA_ARGS__)
-#define TA_LOOKBACK(...) TA_LB_REG(__VA_ARGS__)
+#define TA_INDICATOR(...) TA_REGISTRATION(__VA_ARGS__)
+#define TA_LOOKBACK(...) TA_LOOKBACK_REGISTRATION(__VA_ARGS__)
 #include "TA-Lib.h"
 #undef TA_INDICATOR
 #undef TA_LOOKBACK
