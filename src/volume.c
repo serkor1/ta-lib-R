@@ -146,7 +146,11 @@ SEXP impl_ta_VOLUME(
   }
   double *out_ptr = REAL(VECTOR_ELT(out, 0));
 
-  memcpy(out_ptr, volume, (size_t)ta_calc * sizeof(double));
+  // zero-length vectors carry a dummy, misaligned data pointer, which must
+  // not reach memcpy() - not even with a size of 0
+  if (ta_calc > 0) {
+    memcpy(out_ptr, volume, (size_t)ta_calc * sizeof(double));
+  }
 
   const char **colname =
     (const char **)R_alloc((size_t)n_cols, sizeof(*colname));

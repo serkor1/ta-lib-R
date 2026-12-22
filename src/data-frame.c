@@ -57,34 +57,27 @@ static SEXP impl_map_dfr(
   ++protection_counter;
 
   // construct columns
-  //
-  // Each column is stored straight into data_frame with SET_VECTOR_ELT and
-  // then filled. allocVector() returns the vector before SET_VECTOR_ELT runs,
-  // and SET_VECTOR_ELT itself does not allocate, so the fresh column is rooted
-  // in the already-protected data_frame with no intervening GC - no per-column
-  // PROTECT is needed, and the protection stack stays at constant depth.
-  if (type == REALSXP) {
+  for (int j = 0; j < ncols; ++j) {
+    SET_VECTOR_ELT(data_frame, j, Rf_allocVector(type, nrows));
+  }
+
+  // fill columns
+  if (nrows > 0 && type == REALSXP) {
     const double *restrict x_ptr = REAL(x);
     const size_t col_bytes = nrow_len * sizeof(double);
 
     for (int j = 0; j < ncols; ++j) {
-      SEXP column = Rf_allocVector(REALSXP, nrows);
-      SET_VECTOR_ELT(data_frame, j, column);
-
-      double *restrict column_ptr = REAL(column);
+      double *restrict column_ptr = REAL(VECTOR_ELT(data_frame, j));
       const double *restrict src = x_ptr + (size_t)j * nrows;
       memcpy(column_ptr, src, col_bytes);
     }
 
-  } else {
+  } else if (nrows > 0) {
     const int *restrict x_ptr = INTEGER(x);
     const size_t col_bytes = nrow_len * sizeof(int);
 
     for (int j = 0; j < ncols; ++j) {
-      SEXP column = Rf_allocVector(INTSXP, nrows);
-      SET_VECTOR_ELT(data_frame, j, column);
-
-      int *restrict column_ptr = INTEGER(column);
+      int *restrict column_ptr = INTEGER(VECTOR_ELT(data_frame, j));
       const int *restrict src = x_ptr + (size_t)j * nrows;
       memcpy(column_ptr, src, col_bytes);
     }
