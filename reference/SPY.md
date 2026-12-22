@@ -552,4 +552,6 @@ talib::bollinger_bands(SPY)
 #> 501  614.7724   600.4160  586.0596
 #> attr(,"lookback")
 #> [1] 19
+#> attr(,"class")
+#> [1] "TA"     "matrix" "array" 
 ```

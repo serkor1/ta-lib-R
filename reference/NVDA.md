@@ -552,4 +552,6 @@ talib::moving_average_convergence_divergence(NVDA)
 #> 501  0.69704894  0.6345398629  0.0625090779
 #> attr(,"lookback")
 #> [1] 33
+#> attr(,"class")
+#> [1] "TA"     "matrix" "array" 
 ```
