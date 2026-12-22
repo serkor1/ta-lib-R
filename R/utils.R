@@ -310,9 +310,30 @@ set_rownames.matrix <- function(x, x_names) {
 }
 
 #' @export
-as.data.frame.ta_object <- function(x, row.names, optional, ...) {
+as.data.frame.TA_object <- function(
+	x,
+	row.names,
+	optional,
+	...
+) {
 	## extract 'lookback' attribute
-	lookback_attribute <- attr(x, "lookback", TRUE)
+	lookback_attribute <- attr(
+		x,
+		"lookback",
+		TRUE
+	)
+
+	## the indicator is a <list> of columns
+	## with the index of the input as its last
+	## element
+	if (!is.matrix(x) && is.list(x)) {
+		index <- x$index
+
+		x <- as.data.frame(
+			x = x[-length(x)],
+			row.names = index
+		)
+	}
 
 	if (is.matrix(x)) {
 		if (is.double(x)) {
@@ -335,10 +356,32 @@ as.data.frame.ta_object <- function(x, row.names, optional, ...) {
 }
 
 #' @export
-as.matrix.ta_object <- function(x, ...) {
-	class(x) <- c("matrix", "array")
+as.matrix.TA_object <- function(x, ...) {
+	## extract 'lookback' attribute
+	lookback_attribute <- attr(x, "lookback", TRUE)
 
-	return(x)
+	## the index is the last element, but
+	## vectors have no index
+	index <- x$index
+	columns <- if (is.null(index)) unclass(x) else x[-length(x)]
+
+	xx <- do.call(
+		what = cbind,
+		args = columns
+	)
+
+	if (!is.null(index)) {
+		set_rownames(
+			x = xx,
+			x_names = index
+		)
+	}
+
+	class(xx) <- c("matrix", "array")
+
+	attr(xx, "lookback") <- lookback_attribute
+
+	return(xx)
 }
 
 
@@ -348,7 +391,7 @@ map_dfr <- function(x) {
 }
 
 #' @export
-map_dfr.ta_object <- function(x) {
+map_dfr.TA_object <- function(x) {
 	as.data.frame(x)
 }
 
@@ -452,16 +495,31 @@ as.xts <- function(
 }
 
 #' @export
-as.xts.ta_object <- function(
+as.xts.TA_object <- function(
 	x,
 	attributes = NULL
 ) {
-	## preseve the class of 'x'
+	## the indicator is a <list> of columns
+	## with the index of the input as its last
+	## element: extract the index and 'lookback'
+	## before the <list> is collapsed
+	index <- x$index
+	lookback <- attr(
+		x,
+		"lookback",
+		TRUE
+	)
+
+	x <- do.call(
+		what = cbind,
+		args = x[-length(x)]
+	)
+
+	attr(x, "index") <- index
+	attr(x, "lookback") <- lookback
 	class(x) <- c("xts", "zoo")
 
 	## carry the user attributes of the input
-	## <xts> (src, updated, ...) over to the output
-	## without overwriting the lookbac if it exists
 	attributes <- attributes[
 		setdiff(names(attributes), "lookback")
 	]
