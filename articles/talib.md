@@ -137,8 +137,8 @@ tail(
 ```
 
 In this case it produces a \<matrix\>-object of which the vector is a
-special case, and the default output-class of *all* indicators. If the
-rownames carries importance, it is best passed as a \<data.frame\>:
+special case. If the rownames carries importance, it is best passed as a
+\<data.frame\>:
 
 ``` r
 

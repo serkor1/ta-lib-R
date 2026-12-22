@@ -7,6 +7,19 @@
 
 ### improvements
 
+- All indicators are now returned with {talib} specific \<class\>;
+  `c("TA", <class>)` and `c("TA_CDL", "TA", <class>)` where the latter
+  are specific to candlestick patterns. The class naming follows
+  upstream; all indicators have the TA\_-prefix, while the candlestick
+  patterns have the TA_CDL-prefix; the ordering follows that of
+  [tibble](https://tibble.tidyverse.org/) with
+  `c("tbl_df", "tbl", "data.frame")`. So the last class of the vector is
+  *always* the underlying class of the object. For at \<matrix\> this
+  would be `c("TA", "matrix")` or `c("TA", "TA_CDL", "matrix")`. Before
+  `v1.0.0` *all* derived methods, for example, `print.TA` and
+  `summary.TA_CDL` should be considered experimental and subject change
+  in what it outputs; but not on how it behaves.
+
 - All indicator methods now supports `...` being passed downstream to
   the internal `series`-function which uses
   [`model.frame()`](https://rdrr.io/r/stats/model.frame.html) to subset

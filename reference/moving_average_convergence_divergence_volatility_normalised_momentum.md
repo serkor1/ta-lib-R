@@ -86,7 +86,7 @@ is a generic S3 function that preserves the
 [class](https://rdrr.io/r/base/class.html) of `x` for exported methods.
 Otherwise it defaults to objects that are coercible to
 [data.frame](https://rdrr.io/r/base/data.frame.html), and will return a
-[matrix](https://rdrr.io/r/base/matrix.html).
+[list](https://rdrr.io/r/base/list.html).
 
 ## Formula
 

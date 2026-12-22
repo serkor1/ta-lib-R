@@ -5,7 +5,7 @@ articles:
   candlestickPatterns: candlestickPatterns.html
   missingValues: missingValues.html
   talib: talib.html
-last_built: 2026-12-22T02:59Z
+last_built: 2026-12-22T18:43Z
 urls:
   reference: https://serkor1.github.io/ta-lib-R/reference
   article: https://serkor1.github.io/ta-lib-R/articles

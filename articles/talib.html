@@ -294,9 +294,8 @@ produces multivariate output:</p>
 <span><span class="co">#&gt; [365,] -561.79956   526.1189 -1087.9184</span></span>
 <span><span class="co">#&gt; [366,] -729.69370   274.9564 -1004.6501</span></span></code></pre></div>
 <p>In this case it produces a &lt;matrix&gt;-object of which the vector
-is a special case, and the default output-class of <em>all</em>
-indicators. If the rownames carries importance, it is best passed as a
-&lt;data.frame&gt;:</p>
+is a special case. If the rownames carries importance, it is best passed
+as a &lt;data.frame&gt;:</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span></span>
 <span>   <span class="fu">talib</span><span class="fu">::</span><span class="fu"><a href="../reference/moving_average_convergence_divergence.html">MACD</a></span><span class="op">(</span></span>
