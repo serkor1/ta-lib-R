@@ -2,7 +2,7 @@
 <% n_vars <- length(all.vars(as.formula(.formula))) %>
 #' @details
 #' `<%= tolower(.fun) %>` is a generic S3 function that preserves the [class] of `x` for exported methods.
-#' Otherwise it defaults to objects that are coercible to [data.frame], and will return a [matrix].
+#' Otherwise it defaults to objects that are coercible to [data.frame], and will return a [list].
 #' 
 <% if (n_vars == 1) { %>
 #' @param x A univariate OHLC-V series coercible to [data.frame] or a [double]-[vector].
