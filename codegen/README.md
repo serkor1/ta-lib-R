@@ -185,12 +185,13 @@ There are no per-indicator `.c` files. `c_header.rs` mines each
 `TA_<NAME>(...)` prototype (and its `TA_<NAME>_Lookback(...)` companion)
 from `ta_func.h` — the output names are stripped of their
 `out`/`Real`/`Integer` prefixes (`outRealUpperBand` -> `UpperBand`, a bare
-`outReal` takes the indicator name) and an integer output array flags the
-indicator as `TA_INTEGER` — and renders one X-macro line per indicator
-into `src/TA-Lib.h`:
+`outReal` takes the indicator name) and every output array keeps its own
+type (`OUTPUT_DOUBLE` or `OUTPUT_INTEGER`), so an indicator can mix the two
+(`SUPERTREND`, `SQZMOM`, `ZIGZAG`) — and renders one X-macro line per
+indicator into `src/TA-Lib.h`:
 
 ```c
-TA_INDICATOR(BBANDS, TA_DOUBLE, TA_INPUT(inReal), TA_OPTIONS(...), TA_OUTPUT(...), TA_OUTPUT_NAME(...), NOT_CANDLESTICK)
+TA_INDICATOR(BBANDS, TA_INPUT(inReal), TA_OPTIONS(...), TA_OUTPUT(OUTPUT_DOUBLE(outRealUpperBand, UpperBand), ...), NOT_CANDLESTICK)
 ...
 TA_LOOKBACK(BBANDS, TA_OPTIONS(...))
 ```

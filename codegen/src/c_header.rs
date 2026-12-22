@@ -33,9 +33,9 @@
 #[derive(Debug, Default, PartialEq)]
 pub struct TA_Lib {
     pub indicator: String,
-    pub argument_type: &'static str,
     pub input: Vec<String>,
     pub optional_input: Vec<String>,
+    pub output_types: Vec<&'static str>,
     pub output_indicators: Vec<String>,
     pub output_names: Vec<String>,
 }
@@ -55,9 +55,8 @@ pub fn render_header(names: &[String], header: &str) -> String {
         "//\n",
         "// \t\tTA_INDICATOR: TA-Lib indicator.\n",
         "// \t\tTA_INPUT: Indicator input.\n",
-        "// \t\tTA_OPTIONS: Indicator input.\n",
-        "// \t\tTA_OUTPUT: Indicator input.\n",
-        "// \t\tTA_OUTPUT_NAMES: Indicator input.\n",
+        "// \t\tTA_OPTIONS: Indicator optional input (type and name).\n",
+        "// \t\tTA_OUTPUT: Indicator output (type, TA-Lib name and R name).\n",
         "// \t\tTA_LOOKBACK: Indicator lookback (name + optional inputs).\n",
         "//\n",
         "// clang-format off\n",
@@ -79,20 +78,27 @@ pub fn render_header(names: &[String], header: &str) -> String {
     out
 }
 
-/// TA_INDICATOR: The indicator function of TA-Lib, e.g. TA_SMA() and its type
+/// TA_INDICATOR: The indicator function of TA-Lib, e.g. TA_SMA()
 /// TA_INPUT: The input to the TA-Lib indicator, e.g. inReal
 /// TA_OPTIONS: The optional input in the TA-Lib indicator, e.g. optInWindow
-/// TA_OUTPUT: The output from the TA-Lib indicator, e.g. outReal
-/// TA_OUTPUT_NAME: The output names from the TA-Lib indicator, e.g. outReal, outRealMiddleBand etc.
+/// TA_OUTPUT: The output from the TA-Lib indicator; one
+///            OUTPUT_<type>(<name in TA-Lib>, <name in R>) per output array,
+///            e.g. OUTPUT_DOUBLE(outRealMiddleBand, MiddleBand)
 fn indicator_macro(function: &TA_Lib) -> String {
+    let output: Vec<String> = function
+        .output_types
+        .iter()
+        .zip(&function.output_indicators)
+        .zip(&function.output_names)
+        .map(|((output_type, indicator), name)| format!("{output_type}({indicator}, {name})"))
+        .collect();
+
     format!(
-        "TA_INDICATOR({}, {}, TA_INPUT({}), TA_OPTIONS({}), TA_OUTPUT({}), TA_OUTPUT_NAME({}), {})",
+        "TA_INDICATOR({}, TA_INPUT({}), TA_OPTIONS({}), TA_OUTPUT({}), {})",
         function.indicator,
-        function.argument_type,
         function.input.join(", "),
         function.optional_input.join(", "),
-        function.output_indicators.join(", "),
-        function.output_names.join(", "),
+        output.join(", "),
         if function.indicator.starts_with("CDL") {
             "CANDLESTICK"
         } else {
@@ -166,7 +172,6 @@ fn extract_signature(indicator: &str, header: &str) -> TA_Lib {
 
     let mut f = TA_Lib {
         indicator: indicator.to_string(),
-        argument_type: "TA_DOUBLE",
         ..Default::default()
     };
 
@@ -183,18 +188,21 @@ fn extract_signature(indicator: &str, header: &str) -> TA_Lib {
         // The TA_INDICATOR contains two types
         // of arrays - immutable input arrays, and mutable
         // output arrays. Input arrays are *always* doubles
-        // while output can be integer arrays (candlestick patterns)
+        // while output can be integer arrays (candlestick patterns).
+        // Each output array has its own type; a few indicators
+        // mix the two (e.g. TA_SUPERTREND returns a double and an
+        // integer array)
         if p.contains("[]") {
             let nm = parameter_identifier(p);
 
             if p.contains("const") {
                 f.input.push(nm);
             } else {
-                f.argument_type = if p.contains("double") {
-                    "TA_DOUBLE"
+                f.output_types.push(if p.contains("double") {
+                    "OUTPUT_DOUBLE"
                 } else {
-                    "TA_INTEGER"
-                };
+                    "OUTPUT_INTEGER"
+                });
                 f.output_indicators.push(nm);
             }
         } else {
@@ -271,12 +279,26 @@ mod tests {
             int *outNBElement,
             int outInteger[]
         );
+
+        TA_LIB_API TA_RetCode TA_SUPERTREND(
+            int startIdx,
+            int endIdx,
+            const double inHigh[],
+            const double inLow[],
+            const double inClose[],
+            int optInTimePeriod,
+            double optInMultiplier,
+            int *outBegIdx,
+            int *outNBElement,
+            double outSupertrend[],
+            int outTrend[]
+        );
     ";
 
     #[test]
     fn parses_single_real() {
         let f = extract_signature("RSI", SAMPLE);
-        assert_eq!(f.argument_type, "TA_DOUBLE");
+        assert_eq!(f.output_types, ["OUTPUT_DOUBLE"]);
         assert_eq!(f.input, ["inReal"]);
         assert_eq!(f.optional_input, ["OPTIONAL_INTEGER(optInTimePeriod)"]);
         assert_eq!(f.output_indicators, ["outReal"]);
@@ -297,6 +319,10 @@ mod tests {
             ]
         );
         assert_eq!(
+            f.output_types,
+            ["OUTPUT_DOUBLE", "OUTPUT_DOUBLE", "OUTPUT_DOUBLE"]
+        );
+        assert_eq!(
             f.output_indicators,
             ["outRealUpperBand", "outRealMiddleBand", "outRealLowerBand"]
         );
@@ -306,11 +332,20 @@ mod tests {
     #[test]
     fn parses_int_output_and_ohlc() {
         let f = extract_signature("CDLDOJI", SAMPLE);
-        assert_eq!(f.argument_type, "TA_INTEGER");
+        assert_eq!(f.output_types, ["OUTPUT_INTEGER"]);
         assert_eq!(f.input, ["inOpen", "inHigh", "inLow", "inClose"]);
         assert!(f.optional_input.is_empty());
         assert_eq!(f.output_indicators, ["outInteger"]);
         assert_eq!(f.output_names, ["CDLDOJI"]);
+    }
+
+    #[test]
+    fn parses_mixed_output_types() {
+        // every output array keeps its own type
+        let f = extract_signature("SUPERTREND", SAMPLE);
+        assert_eq!(f.output_types, ["OUTPUT_DOUBLE", "OUTPUT_INTEGER"]);
+        assert_eq!(f.output_indicators, ["outSupertrend", "outTrend"]);
+        assert_eq!(f.output_names, ["Supertrend", "Trend"]);
     }
 
     #[test]
@@ -319,9 +354,9 @@ mod tests {
 
         assert_eq!(
             indicator_macro(&extract_signature("RSI", &purged)),
-            "TA_INDICATOR(RSI, TA_DOUBLE, TA_INPUT(inReal), \
-             TA_OPTIONS(OPTIONAL_INTEGER(optInTimePeriod)), TA_OUTPUT(outReal), \
-             TA_OUTPUT_NAME(RSI), NOT_CANDLESTICK)"
+            "TA_INDICATOR(RSI, TA_INPUT(inReal), \
+             TA_OPTIONS(OPTIONAL_INTEGER(optInTimePeriod)), \
+             TA_OUTPUT(OUTPUT_DOUBLE(outReal, RSI)), NOT_CANDLESTICK)"
         );
         assert_eq!(
             lookback_macro(&extract_signature("RSI", &purged)),
@@ -332,8 +367,17 @@ mod tests {
         // and an empty TA_OPTIONS()
         assert_eq!(
             indicator_macro(&extract_signature("CDLDOJI", &purged)),
-            "TA_INDICATOR(CDLDOJI, TA_INTEGER, TA_INPUT(inOpen, inHigh, inLow, inClose), \
-             TA_OPTIONS(), TA_OUTPUT(outInteger), TA_OUTPUT_NAME(CDLDOJI), CANDLESTICK)"
+            "TA_INDICATOR(CDLDOJI, TA_INPUT(inOpen, inHigh, inLow, inClose), \
+             TA_OPTIONS(), TA_OUTPUT(OUTPUT_INTEGER(outInteger, CDLDOJI)), CANDLESTICK)"
+        );
+
+        // mixed output types are rendered per output
+        assert_eq!(
+            indicator_macro(&extract_signature("SUPERTREND", &purged)),
+            "TA_INDICATOR(SUPERTREND, TA_INPUT(inHigh, inLow, inClose), \
+             TA_OPTIONS(OPTIONAL_INTEGER(optInTimePeriod), OPTIONAL_DOUBLE(optInMultiplier)), \
+             TA_OUTPUT(OUTPUT_DOUBLE(outSupertrend, Supertrend), OUTPUT_INTEGER(outTrend, Trend)), \
+             NOT_CANDLESTICK)"
         );
     }
 

@@ -403,10 +403,6 @@ pub const EXCLUDED_INDICATORS: &[&str] = &[
     "MINMAXINDEX",
     "MULT",
     "SUB",
-    // Multiple output type
-    "SUPERTREND",
-    "SQZMOM",
-    "ZIGZAG",
 ];
 
 /// GroupIds excluded from generation altogether;

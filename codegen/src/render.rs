@@ -366,7 +366,7 @@ pub fn render_indicator(f: &MetaData, t: &Templates) -> String {
         .join(",\n\t\t");
 
     // the .Call() arguments of the lookback wrapper: only the
-    // coerced optional inputs (see TA_LB_WRAPPER in src/wrapper.h).
+    // coerced optional inputs (see TA_LOOKBACK_WRAPPER in src/wrapper.h).
     // Each entry carries a *leading* comma so that indicators
     // without optional inputs render .Call(C_impl_ta_X_lookback)
     // without a dangling empty argument
