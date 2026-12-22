@@ -218,6 +218,29 @@
   }
 #define TA_NORMALIZE_OUTPUT_NOT_CANDLESTICK
 
+// Classes
+//
+//    The S3 class of the returned list is a parenthesised group of names. It
+//    exists once per KIND and is selected with TA_CAT(TA_CLASS_, KIND).
+//    Candlesticks carry TA_CDL in front of the classes every indicator has.
+#define TA_CLASS_CANDLESTICK ("TA_CDL", "TA", "list")
+#define TA_CLASS_NOT_CANDLESTICK ("TA", "list")
+
+//    TA_CLASS_SET_NAME is the worker applied to each name and writes it to
+//    the next element of ta_class, so TA_CLASS_SET expands to one statement
+//    per name.
+#define TA_CLASS_SET_NAME(name)                                                \
+  SET_STRING_ELT(ta_class, ta_class_position++, Rf_mkChar(name));
+#define TA_CLASS_SET(CLASSES)                                                  \
+  {                                                                            \
+    SEXP ta_class =                                                            \
+      PROTECT(Rf_allocVector(STRSXP, TA_COUNT_ARGUMENTS CLASSES));             \
+    int ta_class_position = 0;                                                 \
+    TA_APPLY(TA_CLASS_SET_NAME, CLASSES)                                       \
+    Rf_setAttrib(out, R_ClassSymbol, ta_class);                                \
+    UNPROTECT(1);                                                              \
+  }
+
 // Signatures and .Call() arity
 //
 //    Shared by the definitions below and by the forward declarations and
@@ -393,11 +416,7 @@
     }                                                                           \
                                                                                 \
     /* Attach classes to output so its easier to work with downstream */        \
-    SEXP ta_class = PROTECT(Rf_allocVector(STRSXP, 2));                         \
-    protection_counter++;                                                       \
-    SET_STRING_ELT(ta_class, 0, Rf_mkChar("TA_object"));                        \
-    SET_STRING_ELT(ta_class, 1, Rf_mkChar("list"));                             \
-    Rf_setAttrib(out, R_ClassSymbol, ta_class);                                 \
+    TA_CLASS_SET(TA_CAT(TA_CLASS_, KIND))                                       \
                                                                                 \
     /* candlesticks only: optional normalization */                             \
     TA_CAT(TA_NORMALIZE_OUTPUT_, KIND)                                          \

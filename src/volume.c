@@ -235,7 +235,7 @@ SEXP impl_ta_VOLUME(
   /* Attach classes to output so its easier to work with downstream */
   SEXP TA_CLASS = PROTECT(Rf_allocVector(STRSXP, 2));
   protection_counter++;
-  SET_STRING_ELT(TA_CLASS, 0, Rf_mkChar("TA_object"));
+  SET_STRING_ELT(TA_CLASS, 0, Rf_mkChar("TA"));
   SET_STRING_ELT(TA_CLASS, 1, Rf_mkChar("list"));
   Rf_setAttrib(out, R_ClassSymbol, TA_CLASS);
 

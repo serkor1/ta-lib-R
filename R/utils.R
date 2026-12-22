@@ -310,7 +310,7 @@ set_rownames.matrix <- function(x, x_names) {
 }
 
 #' @export
-as.data.frame.TA_object <- function(
+as.data.frame.TA <- function(
 	x,
 	row.names,
 	optional,
@@ -356,7 +356,7 @@ as.data.frame.TA_object <- function(
 }
 
 #' @export
-as.matrix.TA_object <- function(x, ...) {
+as.matrix.TA <- function(x, ...) {
 	## extract 'lookback' attribute
 	lookback_attribute <- attr(x, "lookback", TRUE)
 
@@ -391,7 +391,7 @@ map_dfr <- function(x) {
 }
 
 #' @export
-map_dfr.TA_object <- function(x) {
+map_dfr.TA <- function(x) {
 	as.data.frame(x)
 }
 
@@ -495,7 +495,7 @@ as.xts <- function(
 }
 
 #' @export
-as.xts.TA_object <- function(
+as.xts.TA <- function(
 	x,
 	attributes = NULL
 ) {
