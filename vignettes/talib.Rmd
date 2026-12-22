@@ -219,7 +219,7 @@ To illustrate this, consider the case of the Moving Average Convergence Divergen
  )
  ```
 
- In this case it produces a \<matrix\>-object of which the vector is a special case, and the default output-class of *all* indicators.
+ In this case it produces a \<matrix\>-object of which the vector is a special case.
  If the rownames carries importance, it is best passed as a \<data.frame\>:
 
  ```{r}
