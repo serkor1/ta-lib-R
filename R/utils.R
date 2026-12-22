@@ -232,83 +232,6 @@ index.xts <- function(x) {
 	)
 }
 
-## Index
-set_index <- function(x, value) {
-	UseMethod("set_index", object = value)
-}
-
-#' @export
-set_index.default <- function(x, value) {
-	stop(
-		"Cannot set the index from <",
-		class(value)[1L],
-		">. Expected <character> rownames or a <numeric> <xts>-index.",
-		call. = FALSE
-	)
-}
-
-#' @export
-set_index.character <- function(x, value) {
-	if (is.matrix(x)) {
-		.Call(
-			C_index_matrix,
-			x,
-			value,
-			colnames(x)
-		)
-	} else {
-		## set the rownames
-		.Call(
-			C_index_data_frame,
-			x,
-			value
-		)
-	}
-
-	return(invisible(NULL))
-}
-
-#' @export
-set_index.numeric <- function(x, value) {
-	.Call(
-		C_index_xts,
-		x,
-		value
-	)
-
-	return(invisible(NULL))
-}
-
-## rownaming
-set_rownames <- function(x, x_names) {
-	UseMethod("set_rownames")
-}
-
-#' @export
-set_rownames.data.frame <- function(x, x_names) {
-	## set the rownames
-	.Call(
-		C_index_data_frame,
-		x,
-		x_names
-	)
-
-	return(invisible(NULL))
-}
-
-#' @export
-set_rownames.matrix <- function(x, x_names) {
-	## set the rownames
-	.Call(
-		C_index_matrix,
-		x,
-		x_names,
-		colnames(x)
-	)
-
-	return(invisible(NULL))
-}
-
 #' @export
 as.data.frame.TA <- function(
 	x,
@@ -316,112 +239,59 @@ as.data.frame.TA <- function(
 	optional,
 	...
 ) {
-	## extract 'lookback' attribute
-	lookback_attribute <- attr(
+	## only the <list> the indicators return is
+	## converted here: a <TA> that already is a
+	## <data.frame>, <matrix> or <xts> goes to the
+	## method of that class
+	if (!inherits(x, "list")) {
+		return(NextMethod())
+	}
+
+	## the indicator is a <list> of columns with
+	## the index of the input as an attribute: the
+	## index becomes the row names and the columns
+	## are reused, not copied. Without an index the
+	## rows are numbered
+	##	NOTE: This is as fast as the old set_names()
+	##        pre (b81a7928c2ea9fab2f267a9498d16d407d402dff)
+	attribute <- attr(
 		x,
-		"lookback",
+		"index",
 		TRUE
 	)
 
-	## the indicator is a <list> of columns
-	## with the index of the input as its last
-	## element
-	if (!is.matrix(x) && is.list(x)) {
-		index <- x$index
-
-		x <- as.data.frame(
-			x = x[-length(x)],
-			row.names = index
+	if (is.null(attribute)) {
+		attr(x, "row.names") <- .set_row_names(
+			length(x[[1L]])
 		)
+	} else {
+		attr(x, "row.names") <- attribute
 	}
 
-	if (is.matrix(x)) {
-		if (is.double(x)) {
-			x <- .Call(
-				C_map_dfr_double,
-				x
-			)
-		}
-		if (is.integer(x)) {
-			x <- .Call(
-				C_map_dfr_integer,
-				x
-			)
-		}
-	}
+	attr(x, "index") <- NULL
 
-	attr(x, "lookback") <- lookback_attribute
+	## the <TA> classes stay in front of
+	## the <data.frame> class
+	ta_class <- oldClass(x)
+	class(x) <- c(ta_class[-length(ta_class)], "data.frame")
 
 	return(x)
 }
 
 #' @export
 as.matrix.TA <- function(x, ...) {
-	## extract 'lookback' attribute
-	lookback_attribute <- attr(x, "lookback", TRUE)
+	## only the <list> the indicators return is
+	## converted here (see as.data.frame.TA)
+	if (!inherits(x, "list")) {
+		return(NextMethod())
+	}
 
-	## the index is the last element, but
-	## vectors have no index
-	index <- x$index
-	columns <- if (is.null(index)) unclass(x) else x[-length(x)]
-
-	xx <- do.call(
-		what = cbind,
-		args = columns
+	## NOTE: classes are handled in the
+	##       C-routine; check there.
+	.Call(
+		C_impl_as_matrix,
+		x
 	)
-
-	if (!is.null(index)) {
-		set_rownames(
-			x = xx,
-			x_names = index
-		)
-	}
-
-	class(xx) <- c("matrix", "array")
-
-	attr(xx, "lookback") <- lookback_attribute
-
-	return(xx)
-}
-
-
-## map <matrix> to <data.frames>
-map_dfr <- function(x) {
-	UseMethod("map_dfr")
-}
-
-#' @export
-map_dfr.TA <- function(x) {
-	as.data.frame(x)
-}
-
-#' @export
-map_dfr.double <- function(x) {
-	if (!is.matrix(x)) {
-		stop("'x' has to be a <matrix>")
-	}
-
-	lookback_attribute <- attr(x, "lookback", TRUE)
-
-	x <- .Call(C_map_dfr_double, x)
-
-	attr(x, "lookback") <- lookback_attribute
-
-	x
-}
-
-#' @export
-map_dfr.integer <- function(x) {
-	if (!is.matrix(x)) {
-		stop("'x' has to be a <matrix>")
-	}
-
-	lookback_attribute <- attr(x, "lookback", TRUE)
-
-	x <- .Call(C_map_dfr_integer, x)
-	attr(x, "lookback") <- lookback_attribute
-
-	x
 }
 
 mapMaType <- function(x) {
@@ -500,24 +370,29 @@ as.xts.TA <- function(
 	attributes = NULL
 ) {
 	## the indicator is a <list> of columns
-	## with the index of the input as its last
-	## element: extract the index and 'lookback'
+	## with the index of the input as an
+	## attribute: extract the index and 'lookback'
 	## before the <list> is collapsed
-	index <- x$index
+	index <- attr(
+		x,
+		"index",
+		TRUE
+	)
 	lookback <- attr(
 		x,
 		"lookback",
 		TRUE
 	)
+	ta_class <- oldClass(x)
 
 	x <- do.call(
 		what = cbind,
-		args = x[-length(x)]
+		args = unclass(x)
 	)
 
 	attr(x, "index") <- index
 	attr(x, "lookback") <- lookback
-	class(x) <- c("xts", "zoo")
+	class(x) <- c(ta_class[-length(ta_class)], "xts", "zoo")
 
 	## carry the user attributes of the input
 	attributes <- attributes[
