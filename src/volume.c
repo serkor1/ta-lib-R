@@ -24,7 +24,6 @@
 #include "MAType.h"
 #include "NA-handling.h"
 #include "attributes.h"
-#include "names.h"
 #include "routines.h"
 #include "shift.h"
 #include "utils.h"
@@ -217,7 +216,7 @@ SEXP impl_ta_VOLUME(
   // set the column names and the lookback attribute: the number of
   // leading rows not computed in every column; the maximum-lookback
   // moving average determines the leading-NA head
-  // see names.h and attributes.h for more details
+  // see attributes.h for more details
   SEXP out_names = PROTECT(Rf_allocVector(STRSXP, n_cols));
   protection_counter++;
   for (int j = 0; j < n_cols; ++j) {

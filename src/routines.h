@@ -23,8 +23,7 @@ SEXP ta_set_compatibility(SEXP s_value);
 SEXP initialize_ta_lib(void);
 SEXP shutdown_ta_lib(void);
 
-// data-frame.c
-SEXP map_dfr_double(SEXP x);
-SEXP map_dfr_integer(SEXP x);
+// matrix.c
+SEXP impl_as_matrix(SEXP x);
 
 #endif /* ROUTINES_H */
