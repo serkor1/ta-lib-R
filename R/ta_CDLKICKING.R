@@ -88,10 +88,10 @@ kicking.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "Kicking"
+	names(x) <- "Kicking"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -165,7 +165,6 @@ kicking.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLKICKING_lookback <- kicking_lookback <- function(

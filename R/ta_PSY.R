@@ -69,7 +69,6 @@ psychological_line.default <- function(
 		formula.default = ~close,
 		...
 	)
-
 	## extract rownames
 	## for later attachment
 	x_names <- index(constructed_series)
@@ -85,7 +84,7 @@ psychological_line.default <- function(
 	)
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -205,12 +204,14 @@ psychological_line.numeric <- function(
 
 	## pass the argument directly
 	## to 'C'
-	x <- .Call(
-		C_impl_ta_PSY,
-		as.double(x),
-		as.integer(timePeriod),
-		as.integer(get_lead(x)),
-		as.logical(na.bridge)
+	x <- as.matrix(
+		.Call(
+			C_impl_ta_PSY,
+			as.double(x),
+			as.integer(timePeriod),
+			as.integer(get_lead(x)),
+			as.logical(na.bridge)
+		)
 	)
 
 	if (dim(x)[2] == 1L) {

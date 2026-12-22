@@ -95,10 +95,10 @@ two_crows.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "TwoCrows"
+	names(x) <- "TwoCrows"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ two_crows.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDL2CROWS_lookback <- twoCrows_lookback <- two_crows_lookback <- function(

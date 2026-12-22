@@ -95,10 +95,10 @@ advance_block.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "AdvanceBlock"
+	names(x) <- "AdvanceBlock"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ advance_block.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLADVANCEBLOCK_lookback <- advanceBlock_lookback <- advance_block_lookback <- function(

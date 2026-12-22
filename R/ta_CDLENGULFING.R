@@ -88,10 +88,10 @@ engulfing.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "Engulfing"
+	names(x) <- "Engulfing"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -165,7 +165,6 @@ engulfing.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLENGULFING_lookback <- engulfing_lookback <- function(

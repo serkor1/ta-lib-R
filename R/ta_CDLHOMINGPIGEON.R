@@ -95,10 +95,10 @@ homing_pigeon.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "HomingPigeon"
+	names(x) <- "HomingPigeon"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ homing_pigeon.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLHOMINGPIGEON_lookback <- homingPigeon_lookback <- homing_pigeon_lookback <- function(

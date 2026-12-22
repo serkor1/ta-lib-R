@@ -67,7 +67,6 @@ volume_weighted_average_price.default <- function(
 		formula.default = ~ high + low + close + volume,
 		...
 	)
-
 	## extract rownames
 	## for later attachment
 	x_names <- index(constructed_series)
@@ -85,7 +84,7 @@ volume_weighted_average_price.default <- function(
 	)
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x

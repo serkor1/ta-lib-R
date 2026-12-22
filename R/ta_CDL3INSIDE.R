@@ -95,10 +95,10 @@ three_inside.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "ThreeInside"
+	names(x) <- "ThreeInside"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ three_inside.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDL3INSIDE_lookback <- threeInside_lookback <- three_inside_lookback <- function(

@@ -88,10 +88,10 @@ hammer.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "Hammer"
+	names(x) <- "Hammer"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -165,7 +165,6 @@ hammer.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLHAMMER_lookback <- hammer_lookback <- function(

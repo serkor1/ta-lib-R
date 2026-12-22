@@ -89,10 +89,10 @@ hikkake.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "Hikkake"
+	names(x) <- "Hikkake"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -166,7 +166,6 @@ hikkake.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLHIKKAKE_lookback <- hikkake_lookback <- function(

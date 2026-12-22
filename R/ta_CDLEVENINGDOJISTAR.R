@@ -98,10 +98,10 @@ evening_doji_star.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "EveningDojiStar"
+	names(x) <- "EveningDojiStar"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -181,7 +181,6 @@ evening_doji_star.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLEVENINGDOJISTAR_lookback <- eveningDojiStar_lookback <- evening_doji_star_lookback <- function(

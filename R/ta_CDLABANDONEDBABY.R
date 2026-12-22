@@ -98,10 +98,10 @@ abandoned_baby.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "AbandonedBaby"
+	names(x) <- "AbandonedBaby"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -181,7 +181,6 @@ abandoned_baby.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLABANDONEDBABY_lookback <- abandonedBaby_lookback <- abandoned_baby_lookback <- function(

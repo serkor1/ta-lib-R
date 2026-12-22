@@ -95,10 +95,10 @@ in_neck.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "InNeck"
+	names(x) <- "InNeck"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ in_neck.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLINNECK_lookback <- inNeck_lookback <- in_neck_lookback <- function(

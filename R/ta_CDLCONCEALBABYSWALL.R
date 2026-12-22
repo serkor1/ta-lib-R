@@ -95,10 +95,10 @@ concealing_baby_swallow.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "ConcealingBabySwallow"
+	names(x) <- "ConcealingBabySwallow"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ concealing_baby_swallow.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLCONCEALBABYSWALL_lookback <- concealingBabySwallow_lookback <- concealing_baby_swallow_lookback <- function(

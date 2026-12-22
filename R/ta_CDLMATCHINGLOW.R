@@ -95,10 +95,10 @@ matching_low.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "MatchingLow"
+	names(x) <- "MatchingLow"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ matching_low.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLMATCHINGLOW_lookback <- matchingLow_lookback <- matching_low_lookback <- function(

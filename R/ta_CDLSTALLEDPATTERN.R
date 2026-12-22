@@ -95,10 +95,10 @@ stalled_pattern.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "StalledPattern"
+	names(x) <- "StalledPattern"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ stalled_pattern.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLSTALLEDPATTERN_lookback <- stalledPattern_lookback <- stalled_pattern_lookback <- function(

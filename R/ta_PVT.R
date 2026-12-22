@@ -67,7 +67,6 @@ price_volume_trend.default <- function(
 		formula.default = ~ close + volume,
 		...
 	)
-
 	## extract rownames
 	## for later attachment
 	x_names <- index(constructed_series)
@@ -83,7 +82,7 @@ price_volume_trend.default <- function(
 	)
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x

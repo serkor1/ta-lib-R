@@ -99,7 +99,6 @@ know_sure_thing_with_controllable_ma_type.default <- function(
 		formula.default = ~close,
 		...
 	)
-
 	## extract rownames
 	## for later attachment
 	x_names <- index(constructed_series)
@@ -125,7 +124,7 @@ know_sure_thing_with_controllable_ma_type.default <- function(
 	)
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -335,22 +334,24 @@ know_sure_thing_with_controllable_ma_type.numeric <- function(
 
 	## pass the argument directly
 	## to 'C'
-	x <- .Call(
-		C_impl_ta_KSTEXT,
-		as.double(x),
-		as.integer(roc1Period),
-		as.integer(roc2Period),
-		as.integer(roc3Period),
-		as.integer(roc4Period),
-		as.integer(ma1Period),
-		as.integer(ma2Period),
-		as.integer(ma3Period),
-		as.integer(ma4Period),
-		as.integer(signalPeriod),
-		as.maType(rocMa),
-		as.maType(signalMa),
-		as.integer(get_lead(x)),
-		as.logical(na.bridge)
+	x <- as.matrix(
+		.Call(
+			C_impl_ta_KSTEXT,
+			as.double(x),
+			as.integer(roc1Period),
+			as.integer(roc2Period),
+			as.integer(roc3Period),
+			as.integer(roc4Period),
+			as.integer(ma1Period),
+			as.integer(ma2Period),
+			as.integer(ma3Period),
+			as.integer(ma4Period),
+			as.integer(signalPeriod),
+			as.maType(rocMa),
+			as.maType(signalMa),
+			as.integer(get_lead(x)),
+			as.logical(na.bridge)
+		)
 	)
 
 	if (dim(x)[2] == 1L) {

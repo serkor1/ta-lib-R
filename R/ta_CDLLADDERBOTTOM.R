@@ -95,10 +95,10 @@ ladder_bottom.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "LadderBottom"
+	names(x) <- "LadderBottom"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ ladder_bottom.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLLADDERBOTTOM_lookback <- ladderBottom_lookback <- ladder_bottom_lookback <- function(

@@ -95,10 +95,10 @@ upside_gap_2_crows.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "UpsideGap2Crows"
+	names(x) <- "UpsideGap2Crows"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ upside_gap_2_crows.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLUPSIDEGAP2CROWS_lookback <- upsideGap2Crows_lookback <- upside_gap_2_crows_lookback <- function(

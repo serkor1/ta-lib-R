@@ -95,10 +95,10 @@ shooting_star.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "ShootingStar"
+	names(x) <- "ShootingStar"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ shooting_star.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLSHOOTINGSTAR_lookback <- shootingStar_lookback <- shooting_star_lookback <- function(

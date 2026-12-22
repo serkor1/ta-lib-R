@@ -75,7 +75,6 @@ percentage_volume_oscillator.default <- function(
 		formula.default = ~volume,
 		...
 	)
-
 	## extract rownames
 	## for later attachment
 	x_names <- index(constructed_series)
@@ -93,7 +92,7 @@ percentage_volume_oscillator.default <- function(
 	)
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -231,14 +230,16 @@ percentage_volume_oscillator.numeric <- function(
 
 	## pass the argument directly
 	## to 'C'
-	x <- .Call(
-		C_impl_ta_PVO,
-		as.double(x),
-		as.integer(fastPeriod),
-		as.integer(slowPeriod),
-		as.maType(maType),
-		as.integer(get_lead(x)),
-		as.logical(na.bridge)
+	x <- as.matrix(
+		.Call(
+			C_impl_ta_PVO,
+			as.double(x),
+			as.integer(fastPeriod),
+			as.integer(slowPeriod),
+			as.maType(maType),
+			as.integer(get_lead(x)),
+			as.logical(na.bridge)
+		)
 	)
 
 	if (dim(x)[2] == 1L) {

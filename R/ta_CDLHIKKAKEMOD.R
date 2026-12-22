@@ -96,10 +96,10 @@ hikkake_mod.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "HikkakeMod"
+	names(x) <- "HikkakeMod"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -173,7 +173,6 @@ hikkake_mod.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLHIKKAKEMOD_lookback <- hikkakeMod_lookback <- hikkake_mod_lookback <- function(

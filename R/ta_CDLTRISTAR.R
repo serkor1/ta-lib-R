@@ -88,10 +88,10 @@ tristar.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "Tristar"
+	names(x) <- "Tristar"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -165,7 +165,6 @@ tristar.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLTRISTAR_lookback <- tristar_lookback <- function(

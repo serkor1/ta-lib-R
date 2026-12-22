@@ -120,7 +120,7 @@ arnaud_legoux_moving_average.default <- function(
 	)
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -213,7 +213,6 @@ arnaud_legoux_moving_average.xts <- function(
 	)
 }
 
-
 #' @usage NULL
 #' @aliases arnaud_legoux_moving_average
 #'
@@ -241,19 +240,22 @@ arnaud_legoux_moving_average.numeric <- function(
 
 	## pass to 'C' directly
 	## with the input vector
-	x <- .Call(
-		C_impl_ta_ALMA,
-		as.double(x),
-		as.integer(timePeriod),
-		as.double(sigma),
-		as.double(offset),
-		as.integer(get_lead(x)),
-		as.logical(na.bridge)
+	x <- as.matrix(
+		.Call(
+			C_impl_ta_ALMA,
+			as.double(x),
+			as.integer(timePeriod),
+			as.double(sigma),
+			as.double(offset),
+			as.integer(get_lead(x)),
+			as.logical(na.bridge)
+		)
 	)
 
 	if (dim(x)[2] == 1L) {
 		dim(x) <- NULL
 	}
+
 	class(x) <- NULL
 
 	x

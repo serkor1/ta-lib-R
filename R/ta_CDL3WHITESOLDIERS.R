@@ -95,10 +95,10 @@ three_white_soldiers.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "ThreeWhiteSoldiers"
+	names(x) <- "ThreeWhiteSoldiers"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ three_white_soldiers.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDL3WHITESOLDIERS_lookback <- threeWhiteSoldiers_lookback <- three_white_soldiers_lookback <- function(

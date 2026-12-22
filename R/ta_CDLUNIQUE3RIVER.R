@@ -95,10 +95,10 @@ unique_3_river.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "Unique3River"
+	names(x) <- "Unique3River"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ unique_3_river.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLUNIQUE3RIVER_lookback <- unique3River_lookback <- unique_3_river_lookback <- function(

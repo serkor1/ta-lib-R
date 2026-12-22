@@ -95,10 +95,10 @@ on_neck.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "OnNeck"
+	names(x) <- "OnNeck"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ on_neck.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLONNECK_lookback <- onNeck_lookback <- on_neck_lookback <- function(

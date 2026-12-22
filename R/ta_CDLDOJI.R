@@ -88,10 +88,10 @@ doji.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "Doji"
+	names(x) <- "Doji"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -165,7 +165,6 @@ doji.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLDOJI_lookback <- doji_lookback <- function(

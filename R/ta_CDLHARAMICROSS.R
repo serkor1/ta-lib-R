@@ -95,10 +95,10 @@ harami_cross.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "HaramiCross"
+	names(x) <- "HaramiCross"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ harami_cross.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLHARAMICROSS_lookback <- haramiCross_lookback <- harami_cross_lookback <- function(

@@ -95,10 +95,10 @@ xside_gap_3_methods.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "XsideGap3Methods"
+	names(x) <- "XsideGap3Methods"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ xside_gap_3_methods.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLXSIDEGAP3METHODS_lookback <- xsideGap3Methods_lookback <- xside_gap_3_methods_lookback <- function(

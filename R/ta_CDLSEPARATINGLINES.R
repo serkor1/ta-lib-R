@@ -95,10 +95,10 @@ separating_lines.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "SeparatingLines"
+	names(x) <- "SeparatingLines"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ separating_lines.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLSEPARATINGLINES_lookback <- separatingLines_lookback <- separating_lines_lookback <- function(

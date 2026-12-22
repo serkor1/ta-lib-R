@@ -95,10 +95,10 @@ dragonfly_doji.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "DragonflyDoji"
+	names(x) <- "DragonflyDoji"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ dragonfly_doji.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLDRAGONFLYDOJI_lookback <- dragonflyDoji_lookback <- dragonfly_doji_lookback <- function(

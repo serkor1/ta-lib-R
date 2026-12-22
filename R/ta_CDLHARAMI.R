@@ -88,10 +88,10 @@ harami.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "Harami"
+	names(x) <- "Harami"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -165,7 +165,6 @@ harami.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLHARAMI_lookback <- harami_lookback <- function(

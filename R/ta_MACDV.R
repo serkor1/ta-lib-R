@@ -77,7 +77,6 @@ moving_average_convergence_divergence_volatility_normalised_momentum.default <- 
 		formula.default = ~ high + low + close,
 		...
 	)
-
 	## extract rownames
 	## for later attachment
 	x_names <- index(constructed_series)
@@ -97,7 +96,7 @@ moving_average_convergence_divergence_volatility_normalised_momentum.default <- 
 	)
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x

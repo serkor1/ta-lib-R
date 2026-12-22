@@ -95,10 +95,10 @@ three_outside.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "ThreeOutside"
+	names(x) <- "ThreeOutside"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ three_outside.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDL3OUTSIDE_lookback <- threeOutside_lookback <- three_outside_lookback <- function(

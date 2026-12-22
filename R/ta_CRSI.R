@@ -74,7 +74,6 @@ connors_relative_strength_index.default <- function(
 		formula.default = ~close,
 		...
 	)
-
 	## extract rownames
 	## for later attachment
 	x_names <- index(constructed_series)
@@ -92,7 +91,7 @@ connors_relative_strength_index.default <- function(
 	)
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -230,14 +229,16 @@ connors_relative_strength_index.numeric <- function(
 
 	## pass the argument directly
 	## to 'C'
-	x <- .Call(
-		C_impl_ta_CRSI,
-		as.double(x),
-		as.integer(timePeriod),
-		as.integer(streakPeriod),
-		as.integer(rankPeriod),
-		as.integer(get_lead(x)),
-		as.logical(na.bridge)
+	x <- as.matrix(
+		.Call(
+			C_impl_ta_CRSI,
+			as.double(x),
+			as.integer(timePeriod),
+			as.integer(streakPeriod),
+			as.integer(rankPeriod),
+			as.integer(get_lead(x)),
+			as.logical(na.bridge)
+		)
 	)
 
 	if (dim(x)[2] == 1L) {

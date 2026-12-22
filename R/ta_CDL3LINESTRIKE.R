@@ -95,10 +95,10 @@ three_line_strike.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "ThreeLineStrike"
+	names(x) <- "ThreeLineStrike"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ three_line_strike.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDL3LINESTRIKE_lookback <- threeLineStrike_lookback <- three_line_strike_lookback <- function(

@@ -71,7 +71,6 @@ relative_volatility_index.default <- function(
 		formula.default = ~close,
 		...
 	)
-
 	## extract rownames
 	## for later attachment
 	x_names <- index(constructed_series)
@@ -88,7 +87,7 @@ relative_volatility_index.default <- function(
 	)
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -217,13 +216,15 @@ relative_volatility_index.numeric <- function(
 
 	## pass the argument directly
 	## to 'C'
-	x <- .Call(
-		C_impl_ta_RVI,
-		as.double(x),
-		as.integer(timePeriod),
-		as.integer(stddevPeriod),
-		as.integer(get_lead(x)),
-		as.logical(na.bridge)
+	x <- as.matrix(
+		.Call(
+			C_impl_ta_RVI,
+			as.double(x),
+			as.integer(timePeriod),
+			as.integer(stddevPeriod),
+			as.integer(get_lead(x)),
+			as.logical(na.bridge)
+		)
 	)
 
 	if (dim(x)[2] == 1L) {

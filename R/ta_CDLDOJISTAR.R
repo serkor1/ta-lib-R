@@ -95,10 +95,10 @@ doji_star.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "DojiStar"
+	names(x) <- "DojiStar"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ doji_star.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLDOJISTAR_lookback <- dojiStar_lookback <- doji_star_lookback <- function(

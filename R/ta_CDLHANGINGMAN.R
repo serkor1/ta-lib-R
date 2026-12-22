@@ -95,10 +95,10 @@ hanging_man.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "HangingMan"
+	names(x) <- "HangingMan"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ hanging_man.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLHANGINGMAN_lookback <- hangingMan_lookback <- hanging_man_lookback <- function(

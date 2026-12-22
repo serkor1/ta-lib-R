@@ -83,7 +83,7 @@ trading_volume.default <- function(
 	)
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -218,10 +218,21 @@ trading_volume.numeric <- function(
 		as.logical(na.bridge)
 	)
 
+	## extract 'lookback' attribute
+	lookback_attribute <- attr(x, "lookback", TRUE)
+
+	## bind the columns to a <matrix>; there
+	## is no index for vectors
+	x <- do.call(
+		what = cbind,
+		args = unclass(x)
+	)
+
 	if (dim(x)[2] == 1L) {
 		dim(x) <- NULL
 	}
-	class(x) <- NULL
+
+	attr(x, "lookback") <- lookback_attribute
 
 	x
 }

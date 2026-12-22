@@ -95,10 +95,10 @@ inverted_hammer.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "InvertedHammer"
+	names(x) <- "InvertedHammer"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ inverted_hammer.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLINVERTEDHAMMER_lookback <- invertedHammer_lookback <- inverted_hammer_lookback <- function(

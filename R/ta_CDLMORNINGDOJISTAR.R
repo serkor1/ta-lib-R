@@ -98,10 +98,10 @@ morning_doji_star.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "MorningDojiStar"
+	names(x) <- "MorningDojiStar"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -181,7 +181,6 @@ morning_doji_star.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLMORNINGDOJISTAR_lookback <- morningDojiStar_lookback <- morning_doji_star_lookback <- function(

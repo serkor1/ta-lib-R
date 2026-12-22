@@ -95,10 +95,10 @@ kicking_by_length.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "KickingByLength"
+	names(x) <- "KickingByLength"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ kicking_by_length.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLKICKINGBYLENGTH_lookback <- kickingByLength_lookback <- kicking_by_length_lookback <- function(

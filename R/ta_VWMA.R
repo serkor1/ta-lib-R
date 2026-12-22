@@ -95,7 +95,7 @@ volume_weighted_moving_average.default <- function(
 	)
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -182,7 +182,6 @@ volume_weighted_moving_average.xts <- function(
 	)
 }
 
-
 #' @usage NULL
 #' @aliases volume_weighted_moving_average
 #'
@@ -209,18 +208,21 @@ volume_weighted_moving_average.numeric <- function(
 
 	## pass to 'C' directly
 	## with the input vector
-	x <- .Call(
-		C_impl_ta_VWMA,
-		as.double(x),
-		as.double(volume),
-		as.integer(timePeriod),
-		as.integer(get_lead(x)),
-		as.logical(na.bridge)
+	x <- as.matrix(
+		.Call(
+			C_impl_ta_VWMA,
+			as.double(x),
+			as.double(volume),
+			as.integer(timePeriod),
+			as.integer(get_lead(x)),
+			as.logical(na.bridge)
+		)
 	)
 
 	if (dim(x)[2] == 1L) {
 		dim(x) <- NULL
 	}
+
 	class(x) <- NULL
 
 	x

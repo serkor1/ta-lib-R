@@ -95,10 +95,10 @@ stick_sandwich.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "StickSandwich"
+	names(x) <- "StickSandwich"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ stick_sandwich.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLSTICKSANDWICH_lookback <- stickSandwich_lookback <- stick_sandwich_lookback <- function(

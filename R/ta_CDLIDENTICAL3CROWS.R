@@ -95,10 +95,10 @@ three_identical_crows.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "ThreeIdenticalCrows"
+	names(x) <- "ThreeIdenticalCrows"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ three_identical_crows.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLIDENTICAL3CROWS_lookback <- threeIdenticalCrows_lookback <- three_identical_crows_lookback <- function(

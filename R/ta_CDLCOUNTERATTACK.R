@@ -95,10 +95,10 @@ counter_attack.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "CounterAttack"
+	names(x) <- "CounterAttack"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ counter_attack.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLCOUNTERATTACK_lookback <- counterAttack_lookback <- counter_attack_lookback <- function(

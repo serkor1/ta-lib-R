@@ -95,10 +95,10 @@ high_wave.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "HighWave"
+	names(x) <- "HighWave"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ high_wave.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLHIGHWAVE_lookback <- highWave_lookback <- high_wave_lookback <- function(

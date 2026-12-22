@@ -111,7 +111,7 @@ ehlers_supersmoother_filter.default <- function(
 	)
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -192,7 +192,6 @@ ehlers_supersmoother_filter.xts <- function(
 	)
 }
 
-
 #' @usage NULL
 #' @aliases ehlers_supersmoother_filter
 #'
@@ -218,17 +217,20 @@ ehlers_supersmoother_filter.numeric <- function(
 
 	## pass to 'C' directly
 	## with the input vector
-	x <- .Call(
-		C_impl_ta_SSF,
-		as.double(x),
-		as.integer(timePeriod),
-		as.integer(get_lead(x)),
-		as.logical(na.bridge)
+	x <- as.matrix(
+		.Call(
+			C_impl_ta_SSF,
+			as.double(x),
+			as.integer(timePeriod),
+			as.integer(get_lead(x)),
+			as.logical(na.bridge)
+		)
 	)
 
 	if (dim(x)[2] == 1L) {
 		dim(x) <- NULL
 	}
+
 	class(x) <- NULL
 
 	x

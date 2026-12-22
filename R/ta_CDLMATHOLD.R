@@ -98,10 +98,10 @@ mat_hold.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "MatHold"
+	names(x) <- "MatHold"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -181,7 +181,6 @@ mat_hold.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLMATHOLD_lookback <- matHold_lookback <- mat_hold_lookback <- function(

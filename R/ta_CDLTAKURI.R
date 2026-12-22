@@ -88,10 +88,10 @@ takuri.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "Takuri"
+	names(x) <- "Takuri"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -165,7 +165,6 @@ takuri.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLTAKURI_lookback <- takuri_lookback <- function(

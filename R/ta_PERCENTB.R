@@ -77,7 +77,6 @@ bollinger_bands_percent_b.default <- function(
 		formula.default = ~close,
 		...
 	)
-
 	## extract rownames
 	## for later attachment
 	x_names <- index(constructed_series)
@@ -96,7 +95,7 @@ bollinger_bands_percent_b.default <- function(
 	)
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -243,15 +242,17 @@ bollinger_bands_percent_b.numeric <- function(
 
 	## pass the argument directly
 	## to 'C'
-	x <- .Call(
-		C_impl_ta_PERCENTB,
-		as.double(x),
-		as.integer(timePeriod),
-		as.double(deviationsUp),
-		as.double(deviationsDown),
-		as.maType(maType),
-		as.integer(get_lead(x)),
-		as.logical(na.bridge)
+	x <- as.matrix(
+		.Call(
+			C_impl_ta_PERCENTB,
+			as.double(x),
+			as.integer(timePeriod),
+			as.double(deviationsUp),
+			as.double(deviationsDown),
+			as.maType(maType),
+			as.integer(get_lead(x)),
+			as.logical(na.bridge)
+		)
 	)
 
 	if (dim(x)[2] == 1L) {

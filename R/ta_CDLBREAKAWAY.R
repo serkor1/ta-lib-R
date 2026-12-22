@@ -95,10 +95,10 @@ break_away.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "BreakAway"
+	names(x) <- "BreakAway"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ break_away.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLBREAKAWAY_lookback <- breakAway_lookback <- break_away_lookback <- function(

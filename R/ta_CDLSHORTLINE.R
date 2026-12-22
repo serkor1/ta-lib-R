@@ -95,10 +95,10 @@ short_line.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "ShortLine"
+	names(x) <- "ShortLine"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ short_line.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLSHORTLINE_lookback <- shortLine_lookback <- short_line_lookback <- function(

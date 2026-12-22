@@ -95,10 +95,10 @@ three_stars_in_the_south.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "ThreeStarsInTheSouth"
+	names(x) <- "ThreeStarsInTheSouth"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ three_stars_in_the_south.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDL3STARSINSOUTH_lookback <- threeStarsInTheSouth_lookback <- three_stars_in_the_south_lookback <- function(

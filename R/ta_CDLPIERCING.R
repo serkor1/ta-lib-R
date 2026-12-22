@@ -88,10 +88,10 @@ piercing.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "Piercing"
+	names(x) <- "Piercing"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -165,7 +165,6 @@ piercing.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLPIERCING_lookback <- piercing_lookback <- function(

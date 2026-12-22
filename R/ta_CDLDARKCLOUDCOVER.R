@@ -98,10 +98,10 @@ dark_cloud_cover.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "DarkCloudCover"
+	names(x) <- "DarkCloudCover"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -181,7 +181,6 @@ dark_cloud_cover.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLDARKCLOUDCOVER_lookback <- darkCloudCover_lookback <- dark_cloud_cover_lookback <- function(

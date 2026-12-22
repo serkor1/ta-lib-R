@@ -95,10 +95,10 @@ gaps_side_white.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "GapsSideWhite"
+	names(x) <- "GapsSideWhite"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ gaps_side_white.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLGAPSIDESIDEWHITE_lookback <- gapsSideWhite_lookback <- gaps_side_white_lookback <- function(

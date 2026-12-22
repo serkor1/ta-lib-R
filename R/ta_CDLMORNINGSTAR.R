@@ -98,10 +98,10 @@ morning_star.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "MorningStar"
+	names(x) <- "MorningStar"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -181,7 +181,6 @@ morning_star.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLMORNINGSTAR_lookback <- morningStar_lookback <- morning_star_lookback <- function(

@@ -95,10 +95,10 @@ long_line.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "LongLine"
+	names(x) <- "LongLine"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ long_line.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLLONGLINE_lookback <- longLine_lookback <- long_line_lookback <- function(

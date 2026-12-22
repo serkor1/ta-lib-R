@@ -95,10 +95,10 @@ belt_hold.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "BeltHold"
+	names(x) <- "BeltHold"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ belt_hold.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLBELTHOLD_lookback <- beltHold_lookback <- belt_hold_lookback <- function(

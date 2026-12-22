@@ -88,10 +88,10 @@ marubozu.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "Marubozu"
+	names(x) <- "Marubozu"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -165,7 +165,6 @@ marubozu.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLMARUBOZU_lookback <- marubozu_lookback <- function(

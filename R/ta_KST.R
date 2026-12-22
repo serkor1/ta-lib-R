@@ -93,7 +93,6 @@ know_sure_thing.default <- function(
 		formula.default = ~close,
 		...
 	)
-
 	## extract rownames
 	## for later attachment
 	x_names <- index(constructed_series)
@@ -117,7 +116,7 @@ know_sure_thing.default <- function(
 	)
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -309,20 +308,22 @@ know_sure_thing.numeric <- function(
 
 	## pass the argument directly
 	## to 'C'
-	x <- .Call(
-		C_impl_ta_KST,
-		as.double(x),
-		as.integer(roc1Period),
-		as.integer(roc2Period),
-		as.integer(roc3Period),
-		as.integer(roc4Period),
-		as.integer(sma1Period),
-		as.integer(sma2Period),
-		as.integer(sma3Period),
-		as.integer(sma4Period),
-		as.integer(signalPeriod),
-		as.integer(get_lead(x)),
-		as.logical(na.bridge)
+	x <- as.matrix(
+		.Call(
+			C_impl_ta_KST,
+			as.double(x),
+			as.integer(roc1Period),
+			as.integer(roc2Period),
+			as.integer(roc3Period),
+			as.integer(roc4Period),
+			as.integer(sma1Period),
+			as.integer(sma2Period),
+			as.integer(sma3Period),
+			as.integer(sma4Period),
+			as.integer(signalPeriod),
+			as.integer(get_lead(x)),
+			as.logical(na.bridge)
+		)
 	)
 
 	if (dim(x)[2] == 1L) {

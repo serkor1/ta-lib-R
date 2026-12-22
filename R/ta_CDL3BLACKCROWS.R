@@ -95,10 +95,10 @@ three_black_crows.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "ThreeBlackCrows"
+	names(x) <- "ThreeBlackCrows"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ three_black_crows.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDL3BLACKCROWS_lookback <- threeBlackCrows_lookback <- three_black_crows_lookback <- function(

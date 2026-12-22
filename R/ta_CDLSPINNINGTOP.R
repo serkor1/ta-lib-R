@@ -95,10 +95,10 @@ spinning_top.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "SpinningTop"
+	names(x) <- "SpinningTop"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ spinning_top.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLSPINNINGTOP_lookback <- spinningTop_lookback <- spinning_top_lookback <- function(

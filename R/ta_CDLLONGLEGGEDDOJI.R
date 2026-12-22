@@ -95,10 +95,10 @@ long_legged_doji.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "LongLeggedDoji"
+	names(x) <- "LongLeggedDoji"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ long_legged_doji.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLLONGLEGGEDDOJI_lookback <- longLeggedDoji_lookback <- long_legged_doji_lookback <- function(

@@ -14,7 +14,7 @@
 //   back
 //
 // Returns
-//   REALSXP matrix (n x (1 + length(maSpec))) with columns:
+//   VECSXP list of (1 + length(maSpec)) REALSXP columns of length n, named:
 //     "VOLUME", "<MAType><period>" e.g. "SMA7"
 //
 //   The "lookback" attribute is the number of leading rows not computed in
@@ -137,11 +137,14 @@ SEXP impl_ta_VOLUME(
     }
   }
 
-  // construct output matrix
-  // and copy data
-  SEXP out = PROTECT(Rf_allocMatrix(REALSXP, (int)ta_n, n_cols));
+  // construct output list, one
+  // column per element, and copy data
+  SEXP out = PROTECT(Rf_allocVector(VECSXP, n_cols));
   protection_counter++;
-  double *out_ptr = REAL(out);
+  for (int j = 0; j < n_cols; ++j) {
+    SET_VECTOR_ELT(out, j, Rf_allocVector(REALSXP, ta_n));
+  }
+  double *out_ptr = REAL(VECTOR_ELT(out, 0));
 
   memcpy(out_ptr, volume, (size_t)ta_calc * sizeof(double));
 
@@ -172,7 +175,7 @@ SEXP impl_ta_VOLUME(
     }
 
     // moving average is written into column (j + 1)
-    double *ma = out_ptr + (size_t)(j + 1) * (size_t)ta_n;
+    double *ma = REAL(VECTOR_ELT(out, j + 1));
 
     int begIdx = 0;
     int nbElement = 0;
@@ -211,7 +214,12 @@ SEXP impl_ta_VOLUME(
   // leading rows not computed in every column; the maximum-lookback
   // moving average determines the leading-NA head
   // see names.h and attributes.h for more details
-  set_colnames(out, colname, n_cols);
+  SEXP out_names = PROTECT(Rf_allocVector(STRSXP, n_cols));
+  protection_counter++;
+  for (int j = 0; j < n_cols; ++j) {
+    SET_STRING_ELT(out_names, j, Rf_mkChar(colname[j]));
+  }
+  Rf_setAttrib(out, R_NamesSymbol, out_names);
   const int cumulative_lookback =
     ta_calc > (R_xlen_t)lookback ? (int)(ta_n - ta_calc) + lookback : (int)ta_n;
   set_attribute(
@@ -221,11 +229,10 @@ SEXP impl_ta_VOLUME(
     &protection_counter);
 
   /* Attach classes to output so its easier to work with downstream */
-  SEXP TA_CLASS = PROTECT(Rf_allocVector(STRSXP, 3));
+  SEXP TA_CLASS = PROTECT(Rf_allocVector(STRSXP, 2));
   protection_counter++;
-  SET_STRING_ELT(TA_CLASS, 0, Rf_mkChar("ta_object"));
-  SET_STRING_ELT(TA_CLASS, 1, Rf_mkChar("matrix"));
-  SET_STRING_ELT(TA_CLASS, 2, Rf_mkChar("array"));
+  SET_STRING_ELT(TA_CLASS, 0, Rf_mkChar("TA_object"));
+  SET_STRING_ELT(TA_CLASS, 1, Rf_mkChar("list"));
   Rf_setAttrib(out, R_ClassSymbol, TA_CLASS);
 
   UNPROTECT(protection_counter);

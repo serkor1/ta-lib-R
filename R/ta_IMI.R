@@ -69,7 +69,6 @@ intraday_movement_index.default <- function(
 		formula.default = ~ open + close,
 		...
 	)
-
 	## extract rownames
 	## for later attachment
 	x_names <- index(constructed_series)
@@ -86,7 +85,7 @@ intraday_movement_index.default <- function(
 	)
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x

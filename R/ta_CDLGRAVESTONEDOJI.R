@@ -95,10 +95,10 @@ gravestone_doji.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "GravestoneDoji"
+	names(x) <- "GravestoneDoji"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ gravestone_doji.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLGRAVESTONEDOJI_lookback <- gravestoneDoji_lookback <- gravestone_doji_lookback <- function(

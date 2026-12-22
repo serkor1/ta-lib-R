@@ -95,10 +95,10 @@ tasuki_gap.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "TasukiGap"
+	names(x) <- "TasukiGap"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ tasuki_gap.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLTASUKIGAP_lookback <- tasukiGap_lookback <- tasuki_gap_lookback <- function(

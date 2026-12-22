@@ -95,10 +95,10 @@ rise_fall_3_methods.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "RiseFall3Methods"
+	names(x) <- "RiseFall3Methods"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ rise_fall_3_methods.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLRISEFALL3METHODS_lookback <- riseFall3Methods_lookback <- rise_fall_3_methods_lookback <- function(

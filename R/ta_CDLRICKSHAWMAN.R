@@ -95,10 +95,10 @@ rickshaw_man.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "RickshawMan"
+	names(x) <- "RickshawMan"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ rickshaw_man.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLRICKSHAWMAN_lookback <- rickshawMan_lookback <- rickshaw_man_lookback <- function(

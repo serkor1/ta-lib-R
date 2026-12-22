@@ -71,7 +71,6 @@ arms_ease_of_movement.default <- function(
 		formula.default = ~ high + low + volume,
 		...
 	)
-
 	## extract rownames
 	## for later attachment
 	x_names <- index(constructed_series)
@@ -90,7 +89,7 @@ arms_ease_of_movement.default <- function(
 	)
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x

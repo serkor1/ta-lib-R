@@ -88,10 +88,10 @@ thrusting.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "Thrusting"
+	names(x) <- "Thrusting"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -165,7 +165,6 @@ thrusting.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLTHRUSTING_lookback <- thrusting_lookback <- function(

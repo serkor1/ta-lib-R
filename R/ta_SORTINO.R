@@ -68,16 +68,18 @@ rolling_sortino_ratio.default <- function(
 
 	## calculate indicator and
 	## return as data.frame
-	x <- .Call(
-		C_impl_ta_SORTINO,
-		## splice:call:start
-		as.double(x),
-		as.integer(timePeriod),
-		as.double(minimumAcceptableReturnPerBar),
-		as.double(annualization),
-		## splice:call:end
-		as.integer(get_lead(x)),
-		as.logical(na.bridge)
+	x <- as.matrix(
+		.Call(
+			C_impl_ta_SORTINO,
+			## splice:call:start
+			as.double(x),
+			as.integer(timePeriod),
+			as.double(minimumAcceptableReturnPerBar),
+			as.double(annualization),
+			## splice:call:end
+			as.integer(get_lead(x)),
+			as.logical(na.bridge)
+		)
 	)
 
 	## strip dimensions
@@ -172,7 +174,7 @@ rolling_sortino_ratio.xts <- function(
 	)
 
 	## readd the index
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	as.xts(x, attributes = x_attributes)

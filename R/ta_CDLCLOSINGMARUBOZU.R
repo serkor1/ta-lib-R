@@ -95,10 +95,10 @@ closing_marubozu.default <- function(
 	)
 
 	## add column name
-	colnames(x) <- "ClosingMarubozu"
+	names(x) <- "ClosingMarubozu"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -172,7 +172,6 @@ closing_marubozu.xts <- function(
 		attributes = xts::xtsAttributes(x)
 	)
 }
-
 
 #' @usage NULL
 CDLCLOSINGMARUBOZU_lookback <- closingMarubozu_lookback <- closing_marubozu_lookback <- function(

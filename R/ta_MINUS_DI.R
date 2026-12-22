@@ -69,7 +69,6 @@ minus_directional_indicator.default <- function(
 		formula.default = ~ high + low + close,
 		...
 	)
-
 	## extract rownames
 	## for later attachment
 	x_names <- index(constructed_series)
@@ -87,7 +86,7 @@ minus_directional_indicator.default <- function(
 	)
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x

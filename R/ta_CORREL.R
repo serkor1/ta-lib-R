@@ -72,15 +72,17 @@ rolling_correlation.default <- function(
 
 	## calculate indicator and
 	## return as data.frame
-	x <- .Call(
-		C_impl_ta_CORREL,
-		## splice:call:start
-		as.double(x),
-		as.double(y),
-		as.integer(timePeriod),
-		## splice:call:end
-		as.integer(get_lead(x)),
-		as.logical(na.bridge)
+	x <- as.matrix(
+		.Call(
+			C_impl_ta_CORREL,
+			## splice:call:start
+			as.double(x),
+			as.double(y),
+			as.integer(timePeriod),
+			## splice:call:end
+			as.integer(get_lead(x)),
+			as.logical(na.bridge)
+		)
 	)
 
 	## strip dimensions
@@ -178,7 +180,7 @@ rolling_correlation.xts <- function(
 	)
 
 	## readd the index
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	as.xts(x, attributes = x_attributes)
