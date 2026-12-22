@@ -44,7 +44,7 @@ When called without 'x' it will return a named list which is used for the
 indicators that supports various Moving Average specifications.
 
 \code{wilder_smoothed_moving_average} is a generic S3 function that preserves the \link{class} of \code{x} for exported methods.
-Otherwise it defaults to objects that are coercible to \link{data.frame}, and will return a \link{matrix}.
+Otherwise it defaults to objects that are coercible to \link{data.frame}, and will return a \link{list}.
 }
 \section{Formula}{
 

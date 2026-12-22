@@ -53,7 +53,7 @@ x-axis is not extended, so the part of the cloud beyond the last
 bar is not drawn. The returned values themselves are not shifted.
 
 \code{ichimoku_kinko_hyo} is a generic S3 function that preserves the \link{class} of \code{x} for exported methods.
-Otherwise it defaults to objects that are coercible to \link{data.frame}, and will return a \link{matrix}.
+Otherwise it defaults to objects that are coercible to \link{data.frame}, and will return a \link{list}.
 }
 \section{Formula}{
 

@@ -33,7 +33,7 @@ If \code{options(talib.normalize = FALSE)} the values will be \link{integer}.
 }
 \details{
 \code{stalled_pattern} is a generic S3 function that preserves the \link{class} of \code{x} for exported methods.
-Otherwise it defaults to objects that are coercible to \link{data.frame}, and will return a \link{matrix}.
+Otherwise it defaults to objects that are coercible to \link{data.frame}, and will return a \link{list}.
 }
 \note{
 The candlestick patterns recognition comes with a wide variety of options.

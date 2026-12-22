@@ -47,7 +47,7 @@ An (n \ifelse{html}{\out{&times;}}{x} 3)-object of same \link{class} of x:
 }
 \details{
 \code{moving_average_convergence_divergence_volatility_normalised_momentum} is a generic S3 function that preserves the \link{class} of \code{x} for exported methods.
-Otherwise it defaults to objects that are coercible to \link{data.frame}, and will return a \link{matrix}.
+Otherwise it defaults to objects that are coercible to \link{data.frame}, and will return a \link{list}.
 }
 \section{Formula}{
 
