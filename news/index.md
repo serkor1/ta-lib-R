@@ -22,6 +22,14 @@
   now it has been renamed so it follows the syntax of its downstream
   wrapping function, and base `R` naming of variables.
 
+- All indicators now returns \<list\> instead of \<matrix\> by default.
+  This has no user-facing implication for supported methods, ie.
+  \<data.frame\>-, \<matrix\>- and \<xts\>-classes. The change are
+  necessary since upstream introduced new indicators with mixed types.
+
+- Three new indicators: *Squeeze Momentum and Level*, *Zig Zag* and
+  *Supertrend*. The signature follows the remaining indicators.
+
 ### bug-fixes
 
 - When passing `formula` explicitly with transformations, ie.

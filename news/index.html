@@ -52,6 +52,8 @@
 <h3 id="improvements-development-version">improvements<a class="anchor" aria-label="anchor" href="#improvements-development-version"></a></h3>
 <ul><li><p>All indicator methods now supports <code>...</code> being passed downstream to the internal <code>series</code>-function which uses <code><a href="https://rdrr.io/r/stats/model.frame.html" class="external-link">model.frame()</a></code> to subset and transform variable. Prior to <code>v0.9-7</code> this was, for example, not possible for &lt;xts&gt;-objects.</p></li>
 <li><p>The function signature of all exported indicator functions are now representative of what its role are in the calculation - the <code>formula</code>-argument (<code>cols</code> prior to v0.9-7) was always meant to be passed down to <code><a href="https://rdrr.io/r/stats/model.frame.html" class="external-link">model.frame()</a></code> but the original name persisted throughout updates and development stages. But now it has been renamed so it follows the syntax of its downstream wrapping function, and base <code>R</code> naming of variables.</p></li>
+<li><p>All indicators now returns &lt;list&gt; instead of &lt;matrix&gt; by default. This has no user-facing implication for supported methods, ie. &lt;data.frame&gt;-, &lt;matrix&gt;- and &lt;xts&gt;-classes. The change are necessary since upstream introduced new indicators with mixed types.</p></li>
+<li><p>Three new indicators: <em>Squeeze Momentum and Level</em>, <em>Zig Zag</em> and <em>Supertrend</em>. The signature follows the remaining indicators.</p></li>
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">bug-fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>

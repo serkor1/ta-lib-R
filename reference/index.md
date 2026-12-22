@@ -229,6 +229,8 @@ Williams %R, and ADX.
   : Relative Strength Index
 - [`schaff_trend_cycle()`](https://serkor1.github.io/ta-lib-R/reference/schaff_trend_cycle.md)
   : Schaff Trend Cycle
+- [`squeeze_momentum_and_level()`](https://serkor1.github.io/ta-lib-R/reference/squeeze_momentum_and_level.md)
+  : Squeeze Momentum and Level
 - [`stochastic()`](https://serkor1.github.io/ta-lib-R/reference/stochastic.md)
   : Stochastic
 - [`stochastic_momentum_index()`](https://serkor1.github.io/ta-lib-R/reference/stochastic_momentum_index.md)
@@ -312,6 +314,8 @@ trend-following overlays.
   : Parabolic SAR
 - [`simple_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/simple_moving_average.md)
   : Simple Moving Average
+- [`supertrend()`](https://serkor1.github.io/ta-lib-R/reference/supertrend.md)
+  : SuperTrend
 - [`swiss_army_knife_butterworth_filter()`](https://serkor1.github.io/ta-lib-R/reference/swiss_army_knife_butterworth_filter.md)
   : Swiss Army Knife - Butterworth Filter
 - [`swiss_army_knife_gaussian_filter()`](https://serkor1.github.io/ta-lib-R/reference/swiss_army_knife_gaussian_filter.md)
@@ -338,6 +342,8 @@ trend-following overlays.
   : Williams Alligator
 - [`zero_lag_exponential_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/zero_lag_exponential_moving_average.md)
   : Zero-Lag Exponential Moving Average
+- [`zig_zag()`](https://serkor1.github.io/ta-lib-R/reference/zig_zag.md)
+  : Zig Zag
 
 ## Cycle Indicators
 

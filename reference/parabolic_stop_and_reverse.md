@@ -102,6 +102,7 @@ Other Overlap Studies:
 [`midpoint_price()`](https://serkor1.github.io/ta-lib-R/reference/midpoint_price.md),
 [`moving_average_envelope()`](https://serkor1.github.io/ta-lib-R/reference/moving_average_envelope.md),
 [`simple_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/simple_moving_average.md),
+[`supertrend()`](https://serkor1.github.io/ta-lib-R/reference/supertrend.md),
 [`swiss_army_knife_butterworth_filter()`](https://serkor1.github.io/ta-lib-R/reference/swiss_army_knife_butterworth_filter.md),
 [`swiss_army_knife_gaussian_filter()`](https://serkor1.github.io/ta-lib-R/reference/swiss_army_knife_gaussian_filter.md),
 [`t3_exponential_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/t3_exponential_moving_average.md),
@@ -114,7 +115,8 @@ Other Overlap Studies:
 [`weighted_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/weighted_moving_average.md),
 [`wilder_smoothed_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/wilder_smoothed_moving_average.md),
 [`williams_alligator()`](https://serkor1.github.io/ta-lib-R/reference/williams_alligator.md),
-[`zero_lag_exponential_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/zero_lag_exponential_moving_average.md)
+[`zero_lag_exponential_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/zero_lag_exponential_moving_average.md),
+[`zig_zag()`](https://serkor1.github.io/ta-lib-R/reference/zig_zag.md)
 
 ## Author
 

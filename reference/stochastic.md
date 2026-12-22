@@ -157,6 +157,7 @@ Other Momentum Indicators:
 [`ratio_of_change()`](https://serkor1.github.io/ta-lib-R/reference/ratio_of_change.md),
 [`relative_strength_index()`](https://serkor1.github.io/ta-lib-R/reference/relative_strength_index.md),
 [`schaff_trend_cycle()`](https://serkor1.github.io/ta-lib-R/reference/schaff_trend_cycle.md),
+[`squeeze_momentum_and_level()`](https://serkor1.github.io/ta-lib-R/reference/squeeze_momentum_and_level.md),
 [`stochastic_momentum_index()`](https://serkor1.github.io/ta-lib-R/reference/stochastic_momentum_index.md),
 [`stochastic_relative_strength_index()`](https://serkor1.github.io/ta-lib-R/reference/stochastic_relative_strength_index.md),
 [`triple_exponential_average()`](https://serkor1.github.io/ta-lib-R/reference/triple_exponential_average.md),

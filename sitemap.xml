@@ -182,11 +182,13 @@
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/simple_moving_average.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/sine_wave.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/spinning_top.html</loc></url>
+<url><loc>https://serkor1.github.io/ta-lib-R/reference/squeeze_momentum_and_level.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/stalled_pattern.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/stick_sandwich.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/stochastic.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/stochastic_momentum_index.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/stochastic_relative_strength_index.html</loc></url>
+<url><loc>https://serkor1.github.io/ta-lib-R/reference/supertrend.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/swiss_army_knife_band_pass_filter.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/swiss_army_knife_butterworth_filter.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/swiss_army_knife_gaussian_filter.html</loc></url>
@@ -238,5 +240,6 @@
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/williams_oscillator.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/xside_gap_3_methods.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/zero_lag_exponential_moving_average.html</loc></url>
+<url><loc>https://serkor1.github.io/ta-lib-R/reference/zig_zag.html</loc></url>
 </urlset>
 
