@@ -87,6 +87,7 @@ Other Overlap Studies:
 \code{\link[=moving_average_envelope]{moving_average_envelope()}},
 \code{\link[=parabolic_stop_and_reverse]{parabolic_stop_and_reverse()}},
 \code{\link[=simple_moving_average]{simple_moving_average()}},
+\code{\link[=supertrend]{supertrend()}},
 \code{\link[=swiss_army_knife_butterworth_filter]{swiss_army_knife_butterworth_filter()}},
 \code{\link[=swiss_army_knife_gaussian_filter]{swiss_army_knife_gaussian_filter()}},
 \code{\link[=t3_exponential_moving_average]{t3_exponential_moving_average()}},
@@ -99,7 +100,8 @@ Other Overlap Studies:
 \code{\link[=weighted_moving_average]{weighted_moving_average()}},
 \code{\link[=wilder_smoothed_moving_average]{wilder_smoothed_moving_average()}},
 \code{\link[=williams_alligator]{williams_alligator()}},
-\code{\link[=zero_lag_exponential_moving_average]{zero_lag_exponential_moving_average()}}
+\code{\link[=zero_lag_exponential_moving_average]{zero_lag_exponential_moving_average()}},
+\code{\link[=zig_zag]{zig_zag()}}
 }
 \author{
 Serkan Korkmaz

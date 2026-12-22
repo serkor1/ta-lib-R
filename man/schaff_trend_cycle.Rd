@@ -110,6 +110,7 @@ Other Momentum Indicators:
 \code{\link[=qstick]{qstick()}},
 \code{\link[=ratio_of_change]{ratio_of_change()}},
 \code{\link[=relative_strength_index]{relative_strength_index()}},
+\code{\link[=squeeze_momentum_and_level]{squeeze_momentum_and_level()}},
 \code{\link[=stochastic]{stochastic()}},
 \code{\link[=stochastic_momentum_index]{stochastic_momentum_index()}},
 \code{\link[=stochastic_relative_strength_index]{stochastic_relative_strength_index()}},
