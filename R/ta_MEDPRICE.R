@@ -82,7 +82,7 @@ median_price.default <- function(
 	)
 
 	## readd rownames
-	x$index <- x_names
+	attr(x, "index") <- x_names
 
 	## return indicator
 	x
@@ -138,6 +138,7 @@ median_price.xts <- function(
 	na.bridge = FALSE,
 	...
 ) {
+	# nocov start
 	if (!requireNamespace("xts", quietly = TRUE)) {
 		stop(
 			"Package 'xts' is required for <xts> input. ",
@@ -145,6 +146,7 @@ median_price.xts <- function(
 			call. = FALSE
 		)
 	}
+	# nocov end
 
 	as.xts(
 		median_price.default(

@@ -98,7 +98,7 @@ ladder_bottom.default <- function(
 	names(x) <- "LadderBottom"
 
 	## readd rownames
-	x$index <- x_names
+	attr(x, "index") <- x_names
 
 	## return indicator
 	x
@@ -154,6 +154,7 @@ ladder_bottom.xts <- function(
 	na.bridge = FALSE,
 	...
 ) {
+	# nocov start
 	if (!requireNamespace("xts", quietly = TRUE)) {
 		stop(
 			"Package 'xts' is required for <xts> input. ",
@@ -161,7 +162,7 @@ ladder_bottom.xts <- function(
 			call. = FALSE
 		)
 	}
-
+	# nocov end
 	as.xts(
 		ladder_bottom.default(
 			x = x,

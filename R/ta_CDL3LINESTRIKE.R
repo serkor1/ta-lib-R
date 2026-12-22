@@ -98,7 +98,7 @@ three_line_strike.default <- function(
 	names(x) <- "ThreeLineStrike"
 
 	## readd rownames
-	x$index <- x_names
+	attr(x, "index") <- x_names
 
 	## return indicator
 	x
@@ -154,6 +154,7 @@ three_line_strike.xts <- function(
 	na.bridge = FALSE,
 	...
 ) {
+	# nocov start
 	if (!requireNamespace("xts", quietly = TRUE)) {
 		stop(
 			"Package 'xts' is required for <xts> input. ",
@@ -161,7 +162,7 @@ three_line_strike.xts <- function(
 			call. = FALSE
 		)
 	}
-
+	# nocov end
 	as.xts(
 		three_line_strike.default(
 			x = x,

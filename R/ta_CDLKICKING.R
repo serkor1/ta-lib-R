@@ -91,7 +91,7 @@ kicking.default <- function(
 	names(x) <- "Kicking"
 
 	## readd rownames
-	x$index <- x_names
+	attr(x, "index") <- x_names
 
 	## return indicator
 	x
@@ -147,6 +147,7 @@ kicking.xts <- function(
 	na.bridge = FALSE,
 	...
 ) {
+	# nocov start
 	if (!requireNamespace("xts", quietly = TRUE)) {
 		stop(
 			"Package 'xts' is required for <xts> input. ",
@@ -154,7 +155,7 @@ kicking.xts <- function(
 			call. = FALSE
 		)
 	}
-
+	# nocov end
 	as.xts(
 		kicking.default(
 			x = x,

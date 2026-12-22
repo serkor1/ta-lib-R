@@ -98,7 +98,7 @@ doji_star.default <- function(
 	names(x) <- "DojiStar"
 
 	## readd rownames
-	x$index <- x_names
+	attr(x, "index") <- x_names
 
 	## return indicator
 	x
@@ -154,6 +154,7 @@ doji_star.xts <- function(
 	na.bridge = FALSE,
 	...
 ) {
+	# nocov start
 	if (!requireNamespace("xts", quietly = TRUE)) {
 		stop(
 			"Package 'xts' is required for <xts> input. ",
@@ -161,7 +162,7 @@ doji_star.xts <- function(
 			call. = FALSE
 		)
 	}
-
+	# nocov end
 	as.xts(
 		doji_star.default(
 			x = x,

@@ -84,7 +84,7 @@ center_of_gravity_oscillator.default <- function(
 	)
 
 	## readd rownames
-	x$index <- x_names
+	attr(x, "index") <- x_names
 
 	## return indicator
 	x
@@ -145,6 +145,7 @@ center_of_gravity_oscillator.xts <- function(
 	na.bridge = FALSE,
 	...
 ) {
+	# nocov start
 	if (!requireNamespace("xts", quietly = TRUE)) {
 		stop(
 			"Package 'xts' is required for <xts> input. ",
@@ -152,6 +153,7 @@ center_of_gravity_oscillator.xts <- function(
 			call. = FALSE
 		)
 	}
+	# nocov end
 
 	as.xts(
 		center_of_gravity_oscillator.default(

@@ -95,7 +95,7 @@ stochastic_relative_strength_index.default <- function(
 	)
 
 	## readd rownames
-	x$index <- x_names
+	attr(x, "index") <- x_names
 
 	## return indicator
 	x
@@ -171,6 +171,7 @@ stochastic_relative_strength_index.xts <- function(
 	na.bridge = FALSE,
 	...
 ) {
+	# nocov start
 	if (!requireNamespace("xts", quietly = TRUE)) {
 		stop(
 			"Package 'xts' is required for <xts> input. ",
@@ -178,6 +179,7 @@ stochastic_relative_strength_index.xts <- function(
 			call. = FALSE
 		)
 	}
+	# nocov end
 
 	as.xts(
 		stochastic_relative_strength_index.default(

@@ -98,7 +98,7 @@ upside_gap_2_crows.default <- function(
 	names(x) <- "UpsideGap2Crows"
 
 	## readd rownames
-	x$index <- x_names
+	attr(x, "index") <- x_names
 
 	## return indicator
 	x
@@ -154,6 +154,7 @@ upside_gap_2_crows.xts <- function(
 	na.bridge = FALSE,
 	...
 ) {
+	# nocov start
 	if (!requireNamespace("xts", quietly = TRUE)) {
 		stop(
 			"Package 'xts' is required for <xts> input. ",
@@ -161,7 +162,7 @@ upside_gap_2_crows.xts <- function(
 			call. = FALSE
 		)
 	}
-
+	# nocov end
 	as.xts(
 		upside_gap_2_crows.default(
 			x = x,

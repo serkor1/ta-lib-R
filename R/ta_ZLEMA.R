@@ -111,7 +111,7 @@ zero_lag_exponential_moving_average.default <- function(
 	)
 
 	## readd rownames
-	x$index <- x_names
+	attr(x, "index") <- x_names
 
 	## return indicator
 	x
@@ -172,6 +172,7 @@ zero_lag_exponential_moving_average.xts <- function(
 	na.bridge = FALSE,
 	...
 ) {
+	# nocov start
 	if (!requireNamespace("xts", quietly = TRUE)) {
 		stop(
 			"Package 'xts' is required for <xts> input. ",
@@ -179,6 +180,7 @@ zero_lag_exponential_moving_average.xts <- function(
 			call. = FALSE
 		)
 	}
+	# nocov end
 
 	as.xts(
 		zero_lag_exponential_moving_average.default(

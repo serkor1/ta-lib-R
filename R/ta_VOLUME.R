@@ -83,7 +83,7 @@ trading_volume.default <- function(
 	)
 
 	## readd rownames
-	x$index <- x_names
+	attr(x, "index") <- x_names
 
 	## return indicator
 	x
@@ -100,7 +100,7 @@ trading_volume.data.frame <- function(
 	na.bridge = FALSE,
 	...
 ) {
-	map_dfr(
+	as.data.frame(
 		trading_volume.default(
 			x = x,
 			formula = formula,

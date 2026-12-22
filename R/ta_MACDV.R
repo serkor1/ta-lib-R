@@ -96,7 +96,7 @@ moving_average_convergence_divergence_volatility_normalised_momentum.default <- 
 	)
 
 	## readd rownames
-	x$index <- x_names
+	attr(x, "index") <- x_names
 
 	## return indicator
 	x
@@ -167,6 +167,7 @@ moving_average_convergence_divergence_volatility_normalised_momentum.xts <- func
 	na.bridge = FALSE,
 	...
 ) {
+	# nocov start
 	if (!requireNamespace("xts", quietly = TRUE)) {
 		stop(
 			"Package 'xts' is required for <xts> input. ",
@@ -174,6 +175,7 @@ moving_average_convergence_divergence_volatility_normalised_momentum.xts <- func
 			call. = FALSE
 		)
 	}
+	# nocov end
 
 	as.xts(
 		moving_average_convergence_divergence_volatility_normalised_momentum.default(

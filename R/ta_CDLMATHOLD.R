@@ -101,7 +101,7 @@ mat_hold.default <- function(
 	names(x) <- "MatHold"
 
 	## readd rownames
-	x$index <- x_names
+	attr(x, "index") <- x_names
 
 	## return indicator
 	x
@@ -162,6 +162,7 @@ mat_hold.xts <- function(
 	na.bridge = FALSE,
 	...
 ) {
+	# nocov start
 	if (!requireNamespace("xts", quietly = TRUE)) {
 		stop(
 			"Package 'xts' is required for <xts> input. ",
@@ -169,7 +170,7 @@ mat_hold.xts <- function(
 			call. = FALSE
 		)
 	}
-
+	# nocov end
 	as.xts(
 		mat_hold.default(
 			x = x,

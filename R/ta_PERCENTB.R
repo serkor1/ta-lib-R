@@ -95,7 +95,7 @@ bollinger_bands_percent_b.default <- function(
 	)
 
 	## readd rownames
-	x$index <- x_names
+	attr(x, "index") <- x_names
 
 	## return indicator
 	x
@@ -171,6 +171,7 @@ bollinger_bands_percent_b.xts <- function(
 	na.bridge = FALSE,
 	...
 ) {
+	# nocov start
 	if (!requireNamespace("xts", quietly = TRUE)) {
 		stop(
 			"Package 'xts' is required for <xts> input. ",
@@ -178,6 +179,7 @@ bollinger_bands_percent_b.xts <- function(
 			call. = FALSE
 		)
 	}
+	# nocov end
 
 	as.xts(
 		bollinger_bands_percent_b.default(

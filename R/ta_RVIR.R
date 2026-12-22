@@ -88,7 +88,7 @@ relative_volatility_index_refined_high_low_form.default <- function(
 	)
 
 	## readd rownames
-	x$index <- x_names
+	attr(x, "index") <- x_names
 
 	## return indicator
 	x
@@ -154,6 +154,7 @@ relative_volatility_index_refined_high_low_form.xts <- function(
 	na.bridge = FALSE,
 	...
 ) {
+	# nocov start
 	if (!requireNamespace("xts", quietly = TRUE)) {
 		stop(
 			"Package 'xts' is required for <xts> input. ",
@@ -161,6 +162,7 @@ relative_volatility_index_refined_high_low_form.xts <- function(
 			call. = FALSE
 		)
 	}
+	# nocov end
 
 	as.xts(
 		relative_volatility_index_refined_high_low_form.default(

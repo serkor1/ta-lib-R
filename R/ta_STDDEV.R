@@ -128,6 +128,7 @@ rolling_standard_deviation.xts <- function(
 	na.bridge = FALSE,
 	...
 ) {
+	# nocov start
 	if (!requireNamespace("xts", quietly = TRUE)) {
 		stop(
 			"Package 'xts' is required for <xts> input. ",
@@ -135,6 +136,7 @@ rolling_standard_deviation.xts <- function(
 			call. = FALSE
 		)
 	}
+	# nocov end
 
 	## rolling statistics are univariate -
 	## multi-column input is rejected instead
@@ -166,7 +168,7 @@ rolling_standard_deviation.xts <- function(
 	)
 
 	## readd the index
-	x$index <- x_names
+	attr(x, "index") <- x_names
 
 	## return indicator
 	as.xts(x, attributes = x_attributes)
