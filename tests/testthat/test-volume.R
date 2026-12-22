@@ -61,7 +61,7 @@ for (name in moving_averages) {
 			expected <- if (name == "VIDYA") {
 				moving_average(BTC$volume, timePeriod = 10, cmoPeriod = 8)
 			} else if (name == "MAMA") {
-				moving_average(BTC$volume, timePeriod = 30L)
+				moving_average(BTC$volume)
 			} else {
 				moving_average(BTC$volume, timePeriod = 10)
 			}
