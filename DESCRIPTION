@@ -14,6 +14,18 @@ Authors@R: c(
       family  = "Fortier",
       role    = "cph",
       comment = "Author of TA-Lib"
+    ),
+    person(
+      given   = c("Joshua", "M."), 
+      family  = "Ulrich", 
+      role    = c("ctb", "cph"),
+      comment = "Author of print.xts(), from which print.TA() is adapted"
+    ),
+    person(
+      given   = c("Jeffrey","A."), 
+      family  = "Ryan", 
+      role    = c("ctb","cph"),
+      comment = "Author of print.xts(), from which print.TA() is adapted"
     )
   )
 Description: Bindings to 'TA-Lib' (Technical Analysis Library), an
