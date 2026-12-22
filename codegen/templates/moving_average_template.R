@@ -32,7 +32,8 @@ ${FUN} <- function(
 	${MA_SERIES}
 	${ARGS}
 	na.bridge = FALSE,
-	...) {
+	...
+) {
 
 #spec#	## if 'x' is missing ${FUN} functions
 #spec#	## as a Moving Average Specification
@@ -77,7 +78,8 @@ ${FUN}.default <- function(
 	${MA_SERIES}
 	${ARGS}
 	na.bridge = FALSE,
-	...) {
+	...
+) {
 
 	## validate 'formula'-argument
 	## if explicitly passed
@@ -97,7 +99,9 @@ ${FUN}.default <- function(
 	## extract rownames
 	## for later attachment
 	x_names <- index(constructed_series)
-${MA_FALLBACK}
+
+	${MA_FALLBACK}
+
 	## calculate indicator and
 	## return as data.frame
 	x <- .Call(
@@ -108,7 +112,7 @@ ${MA_FALLBACK}
 	)
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -136,7 +140,6 @@ ${FUN}.data.frame <- function(
 			...
 		)
 	)
-
 }
 
 #' @usage NULL
@@ -149,9 +152,10 @@ ${FUN}.matrix <- function(
 	${MA_SERIES}
 	${ARGS}
 	na.bridge = FALSE,
-	...) {
-as.matrix(
-${FUN}.default(
+	...
+) {
+	as.matrix(
+		${FUN}.default(
 			x = x,
 			${MA_PSERIES}
 			${PARGS}
@@ -159,8 +163,7 @@ ${FUN}.default(
 			na.bridge = na.bridge,
 			...
 		)
-)
-
+	)
 }
 
 #' @usage NULL
@@ -173,30 +176,29 @@ ${FUN}.xts <- function(
 	${MA_SERIES}
 	${ARGS}
 	na.bridge = FALSE,
-	...) {
-		
-		if (!requireNamespace("xts", quietly = TRUE)) {
-			stop(
-				"Package 'xts' is required for <xts> input. ",
-				"Install it with install.packages('xts').",
-				call. = FALSE
-			)
-		}
-
-		as.xts(
-			${FUN}.default(
-				x = x,
-				${MA_PSERIES}
-				${PARGS}
-				formula = formula,
-				na.bridge = na.bridge,
-				...
-			),
-			attributes = xts::xtsAttributes(x)
+	...
+) {
+	if (!requireNamespace("xts", quietly = TRUE)) {
+		stop(
+			"Package 'xts' is required for <xts> input. ",
+			"Install it with install.packages('xts').",
+			call. = FALSE
 		)
+	}
+
+	as.xts(
+		${FUN}.default(
+			x = x,
+			${MA_PSERIES}
+			${PARGS}
+			formula = formula,
+			na.bridge = na.bridge,
+			...
+		),
+		attributes = xts::xtsAttributes(x)
+	)
 
 }
-
 
 #' @usage NULL
 #' @aliases ${FUN}
@@ -208,7 +210,8 @@ ${FUN}.numeric <- function(
 	${MA_SERIES}
 	${ARGS}
 	na.bridge = FALSE,
-	...) {
+	...
+) {
 
 	## warn if 'formula' have been
 	## passed just to make sure
@@ -222,20 +225,21 @@ ${FUN}.numeric <- function(
 		warning("'...' is passed but is unused for vectors.")
 	}
 
-	
-
 	## pass to 'C' directly
 	## with the input vector
-	x <- .Call(
-		C_impl_ta_${ALIAS},
-		${C_NUMERIC},
-		as.integer(get_lead(x)),
-		as.logical(na.bridge)
+	x <- as.matrix(
+		.Call(
+			C_impl_ta_${ALIAS},
+			${C_NUMERIC},
+			as.integer(get_lead(x)),
+			as.logical(na.bridge)
+		)
 	)
 
 	if (dim(x)[2] == 1L) {
 		dim(x) <- NULL
 	}
+
 	class(x) <- NULL
 
 	x
@@ -250,7 +254,6 @@ ${ALIAS}_lookback <- ${CAMEL_LOOKBACK}${FUN}_lookback <- function(
 	na.bridge = FALSE,
 	...
 ) {
-
 	.Call(
 		C_impl_ta_${ALIAS}_lookback${C_SIGNATURE_LOOKBACK}
 	)

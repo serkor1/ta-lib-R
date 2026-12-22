@@ -25,8 +25,9 @@ ${FUN} <- function(
 	formula,
 	${ARGS}
 	na.bridge = FALSE,
-	...) {
-  UseMethod("${FUN}")
+	...
+) {
+	UseMethod("${FUN}")
 }
 
 #' @export
@@ -52,7 +53,8 @@ ${FUN}.default <- function(
 	formula,
 	${ARGS}
 	na.bridge = FALSE,
-	...) {
+	...
+) {
 
 	## validate 'formula'-argument
 	## if explicitly passed
@@ -68,7 +70,7 @@ ${FUN}.default <- function(
 		formula.default = ${FORMULA},
 		...
 	)
-
+	
 	## extract rownames
 	## for later attachment
 	x_names <- index(constructed_series)
@@ -83,7 +85,7 @@ ${FUN}.default <- function(
 	)
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -109,7 +111,6 @@ ${FUN}.data.frame <- function(
 			...
 		)
 	)
-
 }
 
 #' @usage NULL
@@ -121,17 +122,17 @@ ${FUN}.matrix <- function(
 	formula,
 	${ARGS}
 	na.bridge = FALSE,
-	...) {
-		as.matrix(
-${FUN}.default(
+	...
+) {
+	as.matrix(
+		${FUN}.default(
 			x = x,
 			formula = formula ,
 			${PARGS}
 			na.bridge = na.bridge,
 			...
 		)
-		)
-	
+	)
 }
 
 #' @usage NULL
@@ -143,7 +144,8 @@ ${FUN}.xts <- function(
 	formula,
 	${ARGS}
 	na.bridge = FALSE,
-	...) {
+	...
+) {
 
 	if (!requireNamespace("xts", quietly = TRUE)) {
 		stop(

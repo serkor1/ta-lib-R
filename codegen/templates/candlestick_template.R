@@ -22,8 +22,9 @@ ${FUN} <- function(
 	formula,
 	${ARGS}
 	na.bridge = FALSE,
-	...) {
-  UseMethod("${FUN}")
+	...
+) {
+	UseMethod("${FUN}")
 }
 
 #' @export
@@ -49,8 +50,8 @@ ${FUN}.default <- function(
 	formula,
 	${ARGS}
 	na.bridge = FALSE,
-	...) {
-
+	...
+) {
 	## get candlestick pattern
 	## options
 	##
@@ -85,18 +86,18 @@ ${FUN}.default <- function(
 	## calculate indicator and
 	## return as data.frame
 	x <- .Call(
-			C_impl_ta_${ALIAS},
-			${C_SIGNATURE},
-			as.integer(get_lead(constructed_series)),
-			as.logical(na.bridge),
-			normalize
-		)
+		C_impl_ta_${ALIAS},
+		${C_SIGNATURE},
+		as.integer(get_lead(constructed_series)),
+		as.logical(na.bridge),
+		normalize
+	)
 
 	## add column name
-	colnames(x) <- "${PASCAL}"
+	names(x) <- "${PASCAL}"
 
 	## readd rownames
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	x
@@ -122,7 +123,6 @@ ${FUN}.data.frame <- function(
 			...
 		)
 	)
-
 }
 
 #' @usage NULL
@@ -134,17 +134,17 @@ ${FUN}.matrix <- function(
 	formula,
 	${ARGS}
 	na.bridge = FALSE,
-	...) {
-		as.matrix(
-${FUN}.default(
+	...
+) {
+	as.matrix(
+		${FUN}.default(
 			x = x,
 			formula = formula ,
 			${PARGS}
 			na.bridge = na.bridge,
 			...
 		)
-		)
-	
+	)
 }
 
 #' @usage NULL
@@ -156,29 +156,27 @@ ${FUN}.xts <- function(
 	formula,
 	${ARGS}
 	na.bridge = FALSE,
-	...) {
-
-		if (!requireNamespace("xts", quietly = TRUE)) {
-			stop(
-				"Package 'xts' is required for <xts> input. ",
-				"Install it with install.packages('xts').",
-				call. = FALSE
-			)
-		}
-
-		as.xts(
-			${FUN}.default(
-				x = x,
-				formula = formula,
-				${PARGS}
-				na.bridge = na.bridge,
-				...
-			),
-			attributes = xts::xtsAttributes(x)
+	...
+) {
+	if (!requireNamespace("xts", quietly = TRUE)) {
+		stop(
+			"Package 'xts' is required for <xts> input. ",
+			"Install it with install.packages('xts').",
+			call. = FALSE
 		)
-	
-}
+	}
 
+	as.xts(
+		${FUN}.default(
+			x = x,
+			formula = formula,
+			${PARGS}
+			na.bridge = na.bridge,
+			...
+		),
+		attributes = xts::xtsAttributes(x)
+	)
+}
 
 #' @usage NULL
 ${ALIAS}_lookback <- ${CAMEL_LOOKBACK}${FUN}_lookback <- function(

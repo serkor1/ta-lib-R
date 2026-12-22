@@ -21,8 +21,10 @@ ${PARAM_DOCS}
 ${FUN} <- function(
 	${SERIES}
 	${ARGS}
-	na.bridge = FALSE, ...) {
-  UseMethod("${FUN}")
+	na.bridge = FALSE,
+	...
+) {
+	UseMethod("${FUN}")
 }
 
 #' @export
@@ -46,8 +48,9 @@ ${ALIAS} <- ${FUN}
 ${FUN}.default <- function(
 	${SERIES}
 	${ARGS}
-	na.bridge = FALSE, ...) {
-
+	na.bridge = FALSE,
+	...
+) {
 	## rolling statistics are univariate -
 	## multi-column input is rejected instead
 	## of being flattened column-major
@@ -55,13 +58,15 @@ ${FUN}.default <- function(
 
 	## calculate indicator and
 	## return as data.frame
-	x <- .Call(
-		C_impl_ta_${ALIAS},
-		## splice:call:start
-		${C_NUMERIC},
-		## splice:call:end
-		as.integer(get_lead(x)),
-		as.logical(na.bridge)
+	x <- as.matrix(
+		.Call(
+			C_impl_ta_${ALIAS},
+			## splice:call:start
+			${C_NUMERIC},
+			## splice:call:end
+			as.integer(get_lead(x)),
+			as.logical(na.bridge)
+		)
 	)
 
 	## strip dimensions
@@ -81,8 +86,9 @@ ${FUN}.default <- function(
 ${FUN}.numeric <- function(
 	${SERIES}
 	${ARGS}
-	na.bridge = FALSE, ...) {
-
+	na.bridge = FALSE,
+	...
+) {
 	## calculate indicator and
 	## return as data.frame
 	x <- ${FUN}.default(
@@ -107,7 +113,9 @@ ${FUN}.numeric <- function(
 ${FUN}.xts <- function(
 	${SERIES}
 	${ARGS}
-	na.bridge = FALSE, ...) {
+	na.bridge = FALSE,
+	...
+) {
 
 	if (!requireNamespace("xts", quietly = TRUE)) {
 		stop(
@@ -130,8 +138,6 @@ ${FUN}.xts <- function(
 	## before 'x' is overwritten by the indicator
 	x_attributes <- xts::xtsAttributes(x)
 
-	
-
 	## calculate indicator and
 	## return as <xts>
 	x <- .Call(
@@ -142,7 +148,7 @@ ${FUN}.xts <- function(
 	)
 
 	## readd the index
-	set_index(x, x_names)
+	x$index <- x_names
 
 	## return indicator
 	as.xts(x, attributes = x_attributes)
