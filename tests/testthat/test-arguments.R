@@ -34,6 +34,19 @@ unresponsive <- c(
 	"VAR$deviations"
 )
 
+## arguments for which TA-Lib rejects every generic
+## alternative, and the values that are tried instead
+constrained <- list(
+	## the factors have to be ordered as
+	## narrow <= normal <= wide
+	"SQZMOM$normalFactor" = c(1.25, 1.75),
+
+	## the same order; SPY has no narrow squeeze, so
+	## the factor is raised to the normal one, which
+	## turns every normal squeeze into a narrow one
+	"SQZMOM$narrowFactor" = 1.5
+)
+
 for (name in indicators) {
 	numeric_arguments <- Filter(
 		is.numeric,
@@ -41,7 +54,9 @@ for (name in indicators) {
 	)
 
 	for (argument in names(numeric_arguments)) {
-		if (paste0(name, "$", argument) %in% unresponsive) {
+		key <- paste0(name, "$", argument)
+
+		if (key %in% unresponsive) {
 			next
 		}
 
@@ -55,8 +70,14 @@ for (name in indicators) {
 			code = {
 				reference <- as_numbers(call_indicator(name, SPY))
 
+				## the values to try instead of the default
+				values <- constrained[[key]]
+				if (is.null(values)) {
+					values <- alternatives(numeric_arguments[[argument]])
+				}
+
 				responds <- vapply(
-					alternatives(numeric_arguments[[argument]]),
+					values,
 					function(value) {
 						changed <- list(value)
 						names(changed) <- argument
