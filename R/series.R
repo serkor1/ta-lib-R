@@ -39,8 +39,6 @@ series.default <- function(
 ) {
 	## coerce input to <data.frame> for all non-exported classes
 	## to enable model.frame() operations
-	##	TODO: Use map_dfr() which is faster, when data-frame.c handles
-	## 		  different types more gracefully.
 	if (!is.data.frame(x)) {
 		x <- as.data.frame(
 			x = x
