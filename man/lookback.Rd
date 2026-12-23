@@ -32,7 +32,8 @@ talib::lookback(
 }
 \seealso{
 Other Utility:
-\code{\link{maType}}
+\code{\link{maType}},
+\code{\link[=print.TA]{print.TA()}}
 }
 \author{
 Serkan Korkmaz

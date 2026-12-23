@@ -57,6 +57,7 @@ all.equal(x, z)
 }
 \seealso{
 Other Utility:
-\code{\link[=lookback]{lookback()}}
+\code{\link[=lookback]{lookback()}},
+\code{\link[=print.TA]{print.TA()}}
 }
 \concept{Utility}
