@@ -8,6 +8,7 @@
 #'
 #' @title Print An TA Object
 #'
+#' @description
 #' Method for printing an TA object.
 #'
 #' @param x An TA object.
@@ -65,7 +66,7 @@ print.TA <- function(
 	}
 
 	# 'max' in print.default() takes precedence over 'show.rows'
-	if (hasArg("max")) {
+	if ("max" %in% names(dots)) {
 		# 'max' is the number of *elements* (not rows) to print
 		if (nr < 1) {
 			show.rows <- 0
@@ -88,10 +89,10 @@ print.TA <- function(
 		fmt <- ""
 	}
 
-	if (!hasArg("quote")) {
+	if (!("quote" %in% names(dots))) {
 		dots$quote <- FALSE
 	}
-	if (!hasArg("right")) {
+	if (!("right" %in% names(dots))) {
 		dots$right <- TRUE
 	}
 
@@ -132,7 +133,7 @@ print.TA <- function(
 		index <- c(
 			index[seq.row],
 			"...",
-			index[-c(seq.row, tail(seq.row, 1))]
+			index[-c(seq.row, utils::tail(seq.row, 1))]
 		)
 
 		# as.matrix() to ensure we have dims
@@ -175,7 +176,7 @@ print.TA <- function(
 			if (length(index) == 0) {
 				print(index)
 			} else {
-				print(str(index))
+				print(utils::str(index))
 			}
 		}
 	} else {
