@@ -43,6 +43,13 @@
 - Three new indicators: *Squeeze Momentum and Level*, *Zig Zag* and
   *Supertrend*. The signature follows the remaining indicators.
 
+- A print.TA()-method for all objects returned from talib::foo(); the
+  design follows the print.xts()-method for \<xts\>-object and were
+  originally written by Joshua M. Ulrich and Jeffrey A. Ryan who are alo
+  mentioned in the DESCRIPTION. See
+  [Issue](https://github.com/joshuaulrich/xts/issues/446) for a
+  discussion on this.
+
 ### bug-fixes
 
 - When passing `formula` explicitly with transformations, ie.

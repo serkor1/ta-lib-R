@@ -33,7 +33,8 @@ indicator specification and input data are invalid the function returns
 ## See also
 
 Other Utility:
-[`maType`](https://serkor1.github.io/ta-lib-R/reference/maType.md)
+[`maType`](https://serkor1.github.io/ta-lib-R/reference/maType.md),
+[`print.TA()`](https://serkor1.github.io/ta-lib-R/reference/print.TA.md)
 
 ## Author
 

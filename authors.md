@@ -8,6 +8,12 @@
 - **Mario Fortier**. Copyright holder.  
   Author of TA-Lib
 
+- **Joshua M. Ulrich**. Contributor, copyright holder.  
+  Author of print.xts(), from which print.TA() is adapted
+
+- **Jeffrey A. Ryan**. Contributor, copyright holder.  
+  Author of print.xts(), from which print.TA() is adapted
+
 ## Citation
 
 Source:

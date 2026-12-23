@@ -54,7 +54,8 @@ passed on.
 ## See also
 
 Other Utility:
-[`lookback()`](https://serkor1.github.io/ta-lib-R/reference/lookback.md)
+[`lookback()`](https://serkor1.github.io/ta-lib-R/reference/lookback.md),
+[`print.TA()`](https://serkor1.github.io/ta-lib-R/reference/print.TA.md)
 
 ## Examples
 

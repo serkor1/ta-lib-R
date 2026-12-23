@@ -584,6 +584,8 @@ improves and simplifies the control-flow.
   : Calculate lookback period
 - [`maType`](https://serkor1.github.io/ta-lib-R/reference/maType.md) :
   Moving Average Types
+- [`print(`*`<TA>`*`)`](https://serkor1.github.io/ta-lib-R/reference/print.TA.md)
+  : Print An TA Object
 
 ## Financial Data
 
