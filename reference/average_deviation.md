@@ -51,7 +51,7 @@ average_deviation(x, formula, timePeriod = 14, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- AVGDEV:
+- AverageDeviation:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -91,11 +91,11 @@ output <- talib::average_deviation(BTC)
 
 ## display the results
 utils::tail(output)
-#>                       AVGDEV
-#> 2024-12-26 01:00:00 3084.541
-#> 2024-12-27 01:00:00 3231.804
-#> 2024-12-28 01:00:00 3232.707
-#> 2024-12-29 01:00:00 2951.729
-#> 2024-12-30 01:00:00 2543.020
-#> 2024-12-31 01:00:00 2013.994
+#>                     AverageDeviation
+#> 2024-12-26 01:00:00         3084.541
+#> 2024-12-27 01:00:00         3231.804
+#> 2024-12-28 01:00:00         3232.707
+#> 2024-12-29 01:00:00         2951.729
+#> 2024-12-30 01:00:00         2543.020
+#> 2024-12-31 01:00:00         2013.994
 ```

@@ -44,7 +44,7 @@ average_price(x, formula, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- AVGPRICE:
+- AveragePrice:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -84,11 +84,11 @@ output <- talib::average_price(BTC)
 
 ## display the results
 utils::tail(output)
-#>                     AVGPRICE
-#> 2024-12-26 01:00:00 97500.24
-#> 2024-12-27 01:00:00 95138.08
-#> 2024-12-28 01:00:00 94713.10
-#> 2024-12-29 01:00:00 94172.46
-#> 2024-12-30 01:00:00 93104.32
-#> 2024-12-31 01:00:00 93507.80
+#>                     AveragePrice
+#> 2024-12-26 01:00:00     97500.24
+#> 2024-12-27 01:00:00     95138.08
+#> 2024-12-28 01:00:00     94713.10
+#> 2024-12-29 01:00:00     94172.46
+#> 2024-12-30 01:00:00     93104.32
+#> 2024-12-31 01:00:00     93507.80
 ```

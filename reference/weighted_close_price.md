@@ -44,7 +44,7 @@ weighted_close_price(x, formula, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- WCLPRICE:
+- WeightedClosePrice:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -84,11 +84,11 @@ output <- talib::weighted_close_price(BTC)
 
 ## display the results
 utils::tail(output)
-#>                     WCLPRICE
-#> 2024-12-26 01:00:00 96580.25
-#> 2024-12-27 01:00:00 94761.02
-#> 2024-12-28 01:00:00 94951.35
-#> 2024-12-29 01:00:00 93782.45
-#> 2024-12-30 01:00:00 92870.32
-#> 2024-12-31 01:00:00 93699.36
+#>                     WeightedClosePrice
+#> 2024-12-26 01:00:00           96580.25
+#> 2024-12-27 01:00:00           94761.02
+#> 2024-12-28 01:00:00           94951.35
+#> 2024-12-29 01:00:00           93782.45
+#> 2024-12-30 01:00:00           92870.32
+#> 2024-12-31 01:00:00           93699.36
 ```

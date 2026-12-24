@@ -44,7 +44,7 @@ typical_price(x, formula, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- TYPPRICE:
+- TypicalPrice:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -84,11 +84,11 @@ output <- talib::typical_price(BTC)
 
 ## display the results
 utils::tail(output)
-#>                     TYPPRICE
-#> 2024-12-26 01:00:00 96881.66
-#> 2024-12-27 01:00:00 94958.77
-#> 2024-12-28 01:00:00 94894.87
-#> 2024-12-29 01:00:00 93855.27
-#> 2024-12-30 01:00:00 92951.09
-#> 2024-12-31 01:00:00 93802.27
+#>                     TypicalPrice
+#> 2024-12-26 01:00:00     96881.66
+#> 2024-12-27 01:00:00     94958.77
+#> 2024-12-28 01:00:00     94894.87
+#> 2024-12-29 01:00:00     93855.27
+#> 2024-12-30 01:00:00     92951.09
+#> 2024-12-31 01:00:00     93802.27
 ```

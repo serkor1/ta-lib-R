@@ -44,7 +44,7 @@ median_price(x, formula, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- MEDPRICE:
+- MedianPrice:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -84,11 +84,11 @@ output <- talib::median_price(BTC)
 
 ## display the results
 utils::tail(output)
-#>                     MEDPRICE
-#> 2024-12-26 01:00:00 97484.49
-#> 2024-12-27 01:00:00 95354.27
-#> 2024-12-28 01:00:00 94781.93
-#> 2024-12-29 01:00:00 94000.90
-#> 2024-12-30 01:00:00 93112.63
-#> 2024-12-31 01:00:00 94008.09
+#>                     MedianPrice
+#> 2024-12-26 01:00:00    97484.49
+#> 2024-12-27 01:00:00    95354.27
+#> 2024-12-28 01:00:00    94781.93
+#> 2024-12-29 01:00:00    94000.90
+#> 2024-12-30 01:00:00    93112.63
+#> 2024-12-31 01:00:00    94008.09
 ```
