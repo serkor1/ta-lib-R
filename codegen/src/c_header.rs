@@ -27,7 +27,7 @@
 //! definitions and the .Call() registration table, keeping the C
 //! binding logic in exactly one place.
 
-use crate::tables::pascal_case_name;
+use crate::tables::{CUSTOM_NAMES, pascal_case_name};
 
 /// One TA-Lib function mined from ta_func.h, reduced to what the
 /// X-macro lines need
@@ -248,6 +248,19 @@ fn extract_signature(indicator: &str, header: &str, bare_output_name: &str) -> T
             bare.to_string()
         });
     }
+
+    // CUSTOM_NAMES take precedence over the mined names
+    if let Some((_, custom_names)) = CUSTOM_NAMES.iter().find(|(alias, _)| *alias == indicator) {
+        assert_eq!(
+            custom_names.len(),
+            f.output_indicators.len(),
+            "CUSTOM_NAMES: {indicator} has {} outputs",
+            f.output_indicators.len()
+        );
+
+        f.output_names = custom_names.iter().map(|name| name.to_string()).collect();
+    }
+
     f
 }
 

@@ -258,6 +258,15 @@ pub const FUNCTION_NAMES: &[(&str, &str)] = &[
     // Rolling statistics - end
 ];
 
+/// Maps <Abbreviation> to custom output names, one per
+/// output array in the order of the TA-Lib prototype,
+/// e.g. ("BBANDS", &["Upper", "Middle", "Lower"])
+///
+/// Takes precedence over every other output name
+#[rustfmt::skip]
+pub const CUSTOM_NAMES: &[(&str, &[&str])] = &[
+];
+
 /// The snake_case R name of an indicator,
 /// e.g. BBANDS -> bollinger_bands
 pub fn function_name(abbreviation: &str) -> &str {

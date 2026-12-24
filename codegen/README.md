@@ -173,7 +173,10 @@ the result:
    which renders a degenerate `X <- X` alias line.
 2. **`MOVING_AVERAGES`** — family classification for the dedicated
    templates.
-3. **`EXCLUDED_INDICATORS` / `EXCLUDED_GROUPS`** — add the abbreviation
+3. **`CUSTOM_NAMES`** — add `("ABBREV", &["First", "Second"])` to set
+   the output names by hand, one per output array in prototype order.
+   Takes precedence over every mined name; the count is not validated.
+4. **`EXCLUDED_INDICATORS` / `EXCLUDED_GROUPS`** — add the abbreviation
    (or its GroupId) to skip generation entirely, in both C and R.
 
 After `make gen-code`, fill the protected regions of the generated file
