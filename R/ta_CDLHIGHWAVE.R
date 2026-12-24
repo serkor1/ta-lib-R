@@ -94,9 +94,6 @@ high_wave.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "HighWave"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

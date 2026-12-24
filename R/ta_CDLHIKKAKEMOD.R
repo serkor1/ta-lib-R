@@ -95,9 +95,6 @@ hikkake_mod.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "HikkakeMod"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

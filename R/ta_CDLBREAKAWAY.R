@@ -94,9 +94,6 @@ break_away.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "BreakAway"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

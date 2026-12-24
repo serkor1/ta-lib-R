@@ -87,9 +87,6 @@ tristar.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "Tristar"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

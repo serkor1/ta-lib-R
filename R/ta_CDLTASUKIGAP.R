@@ -94,9 +94,6 @@ tasuki_gap.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "TasukiGap"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

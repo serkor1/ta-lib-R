@@ -94,9 +94,6 @@ three_line_strike.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "ThreeLineStrike"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

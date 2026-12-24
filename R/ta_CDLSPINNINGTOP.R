@@ -94,9 +94,6 @@ spinning_top.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "SpinningTop"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

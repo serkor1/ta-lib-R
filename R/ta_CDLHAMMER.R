@@ -87,9 +87,6 @@ hammer.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "Hammer"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

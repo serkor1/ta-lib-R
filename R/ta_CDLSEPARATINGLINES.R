@@ -94,9 +94,6 @@ separating_lines.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "SeparatingLines"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

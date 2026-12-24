@@ -94,9 +94,6 @@ gaps_side_white.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "GapsSideWhite"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

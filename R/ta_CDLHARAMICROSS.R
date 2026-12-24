@@ -94,9 +94,6 @@ harami_cross.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "HaramiCross"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

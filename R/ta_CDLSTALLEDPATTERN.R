@@ -94,9 +94,6 @@ stalled_pattern.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "StalledPattern"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

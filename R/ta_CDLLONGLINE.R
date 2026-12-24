@@ -94,9 +94,6 @@ long_line.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "LongLine"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

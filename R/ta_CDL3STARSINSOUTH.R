@@ -94,9 +94,6 @@ three_stars_in_the_south.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "ThreeStarsInTheSouth"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

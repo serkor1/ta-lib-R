@@ -94,9 +94,6 @@ inverted_hammer.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "InvertedHammer"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

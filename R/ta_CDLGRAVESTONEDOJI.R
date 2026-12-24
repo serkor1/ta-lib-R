@@ -94,9 +94,6 @@ gravestone_doji.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "GravestoneDoji"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

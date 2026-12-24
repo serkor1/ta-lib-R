@@ -94,9 +94,6 @@ concealing_baby_swallow.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "ConcealingBabySwallow"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

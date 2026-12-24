@@ -94,9 +94,6 @@ unique_3_river.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "Unique3River"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

@@ -87,9 +87,6 @@ takuri.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "Takuri"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

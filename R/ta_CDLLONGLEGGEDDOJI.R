@@ -94,9 +94,6 @@ long_legged_doji.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "LongLeggedDoji"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

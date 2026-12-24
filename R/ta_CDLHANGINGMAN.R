@@ -94,9 +94,6 @@ hanging_man.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "HangingMan"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

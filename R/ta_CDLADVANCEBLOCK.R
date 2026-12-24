@@ -94,9 +94,6 @@ advance_block.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "AdvanceBlock"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

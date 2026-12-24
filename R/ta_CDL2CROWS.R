@@ -94,9 +94,6 @@ two_crows.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "TwoCrows"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

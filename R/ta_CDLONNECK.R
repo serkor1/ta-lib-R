@@ -94,9 +94,6 @@ on_neck.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "OnNeck"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

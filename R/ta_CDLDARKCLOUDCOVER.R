@@ -97,9 +97,6 @@ dark_cloud_cover.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "DarkCloudCover"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

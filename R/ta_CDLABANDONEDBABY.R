@@ -97,9 +97,6 @@ abandoned_baby.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "AbandonedBaby"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

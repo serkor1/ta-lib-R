@@ -94,9 +94,6 @@ closing_marubozu.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "ClosingMarubozu"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

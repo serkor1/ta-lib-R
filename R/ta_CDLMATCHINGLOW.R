@@ -94,9 +94,6 @@ matching_low.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "MatchingLow"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

@@ -94,9 +94,6 @@ counter_attack.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "CounterAttack"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

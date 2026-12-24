@@ -94,9 +94,6 @@ rickshaw_man.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "RickshawMan"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

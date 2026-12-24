@@ -94,9 +94,6 @@ dragonfly_doji.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "DragonflyDoji"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

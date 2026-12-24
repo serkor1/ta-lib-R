@@ -97,9 +97,6 @@ mat_hold.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "MatHold"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

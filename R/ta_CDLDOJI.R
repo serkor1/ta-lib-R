@@ -87,9 +87,6 @@ doji.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "Doji"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

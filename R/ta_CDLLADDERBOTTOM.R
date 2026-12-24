@@ -94,9 +94,6 @@ ladder_bottom.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "LadderBottom"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

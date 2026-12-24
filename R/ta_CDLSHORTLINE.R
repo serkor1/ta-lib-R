@@ -94,9 +94,6 @@ short_line.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "ShortLine"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

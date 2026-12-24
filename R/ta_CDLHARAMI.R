@@ -87,9 +87,6 @@ harami.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "Harami"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

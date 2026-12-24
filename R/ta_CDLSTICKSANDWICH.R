@@ -94,9 +94,6 @@ stick_sandwich.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "StickSandwich"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

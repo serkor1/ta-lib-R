@@ -94,9 +94,6 @@ three_outside.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "ThreeOutside"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

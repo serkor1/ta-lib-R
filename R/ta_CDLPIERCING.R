@@ -87,9 +87,6 @@ piercing.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "Piercing"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

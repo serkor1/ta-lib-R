@@ -94,9 +94,6 @@ belt_hold.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "BeltHold"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

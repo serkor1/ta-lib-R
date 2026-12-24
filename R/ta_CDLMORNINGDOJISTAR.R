@@ -97,9 +97,6 @@ morning_doji_star.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "MorningDojiStar"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

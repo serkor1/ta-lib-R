@@ -94,9 +94,6 @@ in_neck.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "InNeck"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

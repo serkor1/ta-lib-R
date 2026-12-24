@@ -94,9 +94,6 @@ three_black_crows.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "ThreeBlackCrows"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

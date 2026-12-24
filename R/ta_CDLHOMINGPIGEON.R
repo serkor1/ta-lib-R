@@ -94,9 +94,6 @@ homing_pigeon.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "HomingPigeon"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

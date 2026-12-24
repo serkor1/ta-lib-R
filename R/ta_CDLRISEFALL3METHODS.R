@@ -94,9 +94,6 @@ rise_fall_3_methods.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "RiseFall3Methods"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

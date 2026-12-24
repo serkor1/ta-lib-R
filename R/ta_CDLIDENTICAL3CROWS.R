@@ -94,9 +94,6 @@ three_identical_crows.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "ThreeIdenticalCrows"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

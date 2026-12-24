@@ -94,9 +94,6 @@ kicking_by_length.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "KickingByLength"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

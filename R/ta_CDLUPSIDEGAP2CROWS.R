@@ -94,9 +94,6 @@ upside_gap_2_crows.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "UpsideGap2Crows"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

@@ -94,9 +94,6 @@ xside_gap_3_methods.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "XsideGap3Methods"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 
