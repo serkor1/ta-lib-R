@@ -24,7 +24,7 @@ Authors@R: c(
     person(
       given   = c("Jeffrey","A."), 
       family  = "Ryan", 
-      role    = c("ctb","cph"),
+      role    = c("ctb", "cph"),
       comment = "Author of print.xts(), from which print.TA() is adapted"
     )
   )
