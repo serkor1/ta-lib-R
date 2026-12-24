@@ -4,8 +4,17 @@ home:
   description: >
     R bindings to the TA-Lib C library through R's native C API. Technical analysis indicators, candlestick pattern recognition.
 authors:
+  sidebar:
+    roles: [aut, ctb]
   Serkan Korkmaz:
     href: https://github.com/serkor1
+  Mario Fortier:
+    href: https://github.com/mario4tier
+  Joshua M. Ulrich:
+    href: https://github.com/joshuaulrich
+  Jeffrey A. Ryan:
+    href: https://github.com/jaryan
+  after: "This package would not exist without [TA-Lib](https://ta-lib.org). Special thanks to its founder, [Mario Fortier](https://github.com/mario4tier), and his fellow lead maintainer, [John Benediktsson](https://github.com/mrjbq7), and to all its [maintainers and contributors](https://ta-lib.org/about/)."
 template:
   bootstrap: 5
   light-switch: yes
