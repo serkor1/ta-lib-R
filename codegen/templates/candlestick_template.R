@@ -93,9 +93,6 @@ ${FUN}.default <- function(
 		normalize
 	)
 
-	## add column name
-	names(x) <- "${PASCAL}"
-
 	## readd rownames
 	attr(x, "index") <- x_names
 

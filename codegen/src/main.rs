@@ -34,8 +34,22 @@ fn main() {
         .map(str::to_string)
         .collect();
 
-    fs::write("src/TA-Lib.h", c_header::render_header(&names, &header))
-        .expect("write src/TA-Lib.h");
+    let functions = metadata::parse_api(&xml);
+
+    // the candlestick patterns and the price transforms name
+    // their bare output after the indicator in PascalCase,
+    // e.g. CDLDOJI -> Doji, TYPPRICE -> TypicalPrice
+    let pascal_named: Vec<&str> = functions
+        .iter()
+        .filter(|f| tables::is_candlestick(&f.indicator) || f.family == "Price Transform")
+        .map(|f| f.indicator.as_str())
+        .collect();
+
+    fs::write(
+        "src/TA-Lib.h",
+        c_header::render_header(&names, &header, &pascal_named),
+    )
+    .expect("write src/TA-Lib.h");
 
     fs::write("src/MAType.h", matype::render_header()).expect("write src/MAType.h");
 
@@ -43,9 +57,9 @@ fn main() {
 
     fs::write("R/MAType.R", matype::render_r(&templates.matype)).expect("write R/MAType.R");
 
-    for f in metadata::parse_api(&xml) {
+    for f in &functions {
         let path = format!("R/ta_{}.R", f.indicator);
-        let mut rendered = render::render_indicator(&f, &templates);
+        let mut rendered = render::render_indicator(f, &templates);
 
         // protected regions: hand-edited splice content in the
         // existing wrapper survives regeneration. Only a missing

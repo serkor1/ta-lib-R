@@ -274,6 +274,18 @@ pub fn camel_case_name(abbreviation: &str) -> String {
     camel_case(function_name(abbreviation))
 }
 
+/// The PascalCase R name of an indicator,
+/// e.g. CDLMORNINGSTAR -> MorningStar
+pub fn pascal_case_name(abbreviation: &str) -> String {
+    let camel = camel_case_name(abbreviation);
+    let mut chars = camel.chars();
+
+    chars
+        .next()
+        .map(|c| c.to_ascii_uppercase().to_string() + chars.as_str())
+        .unwrap_or_default()
+}
+
 /// The TA-Lib moving averages and their TA_MAType value in
 /// TA-Lib, rendered via 'codegen/templates/moving_average_template.R'.
 ///
@@ -448,6 +460,14 @@ mod tests {
         assert_eq!(camel_case_name("RSI"), "relativeStrengthIndex");
         assert_eq!(camel_case_name("CDLRISEFALL3METHODS"), "riseFall3Methods");
         assert_eq!(camel_case_name("T3"), "t3ExponentialMovingAverage");
+    }
+
+    #[test]
+    fn pascal_case_name_derives_from_snake_case() {
+        assert_eq!(pascal_case_name("CDLDOJI"), "Doji");
+        assert_eq!(pascal_case_name("CDLMORNINGSTAR"), "MorningStar");
+        assert_eq!(pascal_case_name("TYPPRICE"), "TypicalPrice");
+        assert_eq!(pascal_case_name("WCLPRICE"), "WeightedClosePrice");
     }
 
     #[test]

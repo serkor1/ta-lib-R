@@ -27,6 +27,8 @@
 //! definitions and the .Call() registration table, keeping the C
 //! binding logic in exactly one place.
 
+use crate::tables::pascal_case_name;
+
 /// One TA-Lib function mined from ta_func.h, reduced to what the
 /// X-macro lines need
 #[allow(non_camel_case_types)]
@@ -41,12 +43,21 @@ pub struct TA_Lib {
 }
 
 /// The full src/TA-Lib.h: one TA_INDICATOR line per function,
-/// then one TA_LOOKBACK line per function
-pub fn render_header(names: &[String], header: &str) -> String {
+/// then one TA_LOOKBACK line per function.
+///
+/// The indicators in 'pascal_named' name their bare output in
+/// PascalCase instead of the abbreviation, e.g. CDLDOJI -> Doji
+pub fn render_header(names: &[String], header: &str, pascal_named: &[&str]) -> String {
     let header = purge_comments(header);
     let funcs: Vec<TA_Lib> = names
         .iter()
-        .map(|n| extract_signature(n, &header))
+        .map(|n| {
+            if pascal_named.contains(&n.as_str()) {
+                extract_signature(n, &header, &pascal_case_name(n))
+            } else {
+                extract_signature(n, &header, n)
+            }
+        })
         .collect();
 
     let mut out = String::from(concat!(
@@ -150,8 +161,9 @@ fn parameter_identifier(param: &str) -> String {
 }
 
 /// Mine the TA_<indicator>() prototype from the (comment-purged)
-/// header; panics if the prototype is not found
-fn extract_signature(indicator: &str, header: &str) -> TA_Lib {
+/// header; panics if the prototype is not found. A bare output
+/// (outReal, outInteger) is named 'bare_output_name'
+fn extract_signature(indicator: &str, header: &str, bare_output_name: &str) -> TA_Lib {
     let needle = format!("TA_RetCode TA_{indicator}(");
 
     let start = header
@@ -223,7 +235,7 @@ fn extract_signature(indicator: &str, header: &str) -> TA_Lib {
     // The output names are given as outReal, outRealUpperBand
     // which needs to be stripped so it ouputs UpperBand and
     // for univariate output where outReal is not identifiable
-    // from the outputs the indicator name is replaced so
+    // from the outputs the bare output name is replaced so
     // outReal becomes SMA for TA_SMA()
     for output in &f.output_indicators {
         let bare = output.strip_prefix("out").unwrap_or(output);
@@ -231,7 +243,7 @@ fn extract_signature(indicator: &str, header: &str) -> TA_Lib {
         let bare = bare.strip_prefix("Integer").unwrap_or(bare);
 
         f.output_names.push(if bare.is_empty() {
-            f.indicator.clone()
+            bare_output_name.to_string()
         } else {
             bare.to_string()
         });
@@ -297,7 +309,7 @@ mod tests {
 
     #[test]
     fn parses_single_real() {
-        let f = extract_signature("RSI", SAMPLE);
+        let f = extract_signature("RSI", SAMPLE, "RSI");
         assert_eq!(f.output_types, ["OUTPUT_DOUBLE"]);
         assert_eq!(f.input, ["inReal"]);
         assert_eq!(f.optional_input, ["OPTIONAL_INTEGER(optInTimePeriod)"]);
@@ -307,7 +319,7 @@ mod tests {
 
     #[test]
     fn parses_multi_out_and_matypes() {
-        let f = extract_signature("BBANDS", SAMPLE);
+        let f = extract_signature("BBANDS", SAMPLE, "BBANDS");
         assert_eq!(f.input, ["inReal"]);
         assert_eq!(
             f.optional_input,
@@ -331,18 +343,18 @@ mod tests {
 
     #[test]
     fn parses_int_output_and_ohlc() {
-        let f = extract_signature("CDLDOJI", SAMPLE);
+        let f = extract_signature("CDLDOJI", SAMPLE, "Doji");
         assert_eq!(f.output_types, ["OUTPUT_INTEGER"]);
         assert_eq!(f.input, ["inOpen", "inHigh", "inLow", "inClose"]);
         assert!(f.optional_input.is_empty());
         assert_eq!(f.output_indicators, ["outInteger"]);
-        assert_eq!(f.output_names, ["CDLDOJI"]);
+        assert_eq!(f.output_names, ["Doji"]);
     }
 
     #[test]
     fn parses_mixed_output_types() {
         // every output array keeps its own type
-        let f = extract_signature("SUPERTREND", SAMPLE);
+        let f = extract_signature("SUPERTREND", SAMPLE, "SUPERTREND");
         assert_eq!(f.output_types, ["OUTPUT_DOUBLE", "OUTPUT_INTEGER"]);
         assert_eq!(f.output_indicators, ["outSupertrend", "outTrend"]);
         assert_eq!(f.output_names, ["Supertrend", "Trend"]);
@@ -353,27 +365,36 @@ mod tests {
         let purged = purge_comments(SAMPLE);
 
         assert_eq!(
-            indicator_macro(&extract_signature("RSI", &purged)),
+            indicator_macro(&extract_signature("RSI", &purged, "RSI")),
             "TA_INDICATOR(RSI, TA_INPUT(inReal), \
              TA_OPTIONS(OPTIONAL_INTEGER(optInTimePeriod)), \
              TA_OUTPUT(OUTPUT_DOUBLE(outReal, RSI)), NOT_CANDLESTICK)"
         );
         assert_eq!(
-            lookback_macro(&extract_signature("RSI", &purged)),
+            lookback_macro(&extract_signature("RSI", &purged, "RSI")),
             "TA_LOOKBACK(RSI, TA_OPTIONS(OPTIONAL_INTEGER(optInTimePeriod)))"
         );
 
-        // candlesticks carry the CANDLESTICK kind (normalization flag)
-        // and an empty TA_OPTIONS()
+        // candlesticks carry the CANDLESTICK kind (normalization flag),
+        // an empty TA_OPTIONS() and their PascalCase output name
         assert_eq!(
-            indicator_macro(&extract_signature("CDLDOJI", &purged)),
+            indicator_macro(&extract_signature("CDLDOJI", &purged, "Doji")),
             "TA_INDICATOR(CDLDOJI, TA_INPUT(inOpen, inHigh, inLow, inClose), \
-             TA_OPTIONS(), TA_OUTPUT(OUTPUT_INTEGER(outInteger, CDLDOJI)), CANDLESTICK)"
+             TA_OPTIONS(), TA_OUTPUT(OUTPUT_INTEGER(outInteger, Doji)), CANDLESTICK)"
         );
+
+        // only the indicators in 'pascal_named' are renamed
+        let rendered = render_header(
+            &["RSI".to_string(), "CDLDOJI".to_string()],
+            SAMPLE,
+            &["CDLDOJI"],
+        );
+        assert!(rendered.contains("OUTPUT_DOUBLE(outReal, RSI)"));
+        assert!(rendered.contains("OUTPUT_INTEGER(outInteger, Doji)"));
 
         // mixed output types are rendered per output
         assert_eq!(
-            indicator_macro(&extract_signature("SUPERTREND", &purged)),
+            indicator_macro(&extract_signature("SUPERTREND", &purged, "SUPERTREND")),
             "TA_INDICATOR(SUPERTREND, TA_INPUT(inHigh, inLow, inClose), \
              TA_OPTIONS(OPTIONAL_INTEGER(optInTimePeriod), OPTIONAL_DOUBLE(optInMultiplier)), \
              TA_OUTPUT(OUTPUT_DOUBLE(outSupertrend, Supertrend), OUTPUT_INTEGER(outTrend, Trend)), \

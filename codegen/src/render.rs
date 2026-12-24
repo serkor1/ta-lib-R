@@ -380,16 +380,6 @@ pub fn render_indicator(f: &MetaData, t: &Templates) -> String {
     let camel = camel_case_name(&f.indicator);
     let has_camel = camel != fun;
 
-    // the PascalCase output column of the candlestick template,
-    // e.g. CDLMORNINGSTAR -> MorningStar
-    let pascal = {
-        let mut chars = camel.chars();
-        chars
-            .next()
-            .map(|c| c.to_ascii_uppercase().to_string() + chars.as_str())
-            .unwrap_or_default()
-    };
-
     // the camelCase link of the chained lookback assignment
     // (BBANDS_lookback <- bollingerBands_lookback <- ...)
     let camel_lookback = if has_camel {
@@ -414,7 +404,6 @@ pub fn render_indicator(f: &MetaData, t: &Templates) -> String {
             .replace("${ALIAS}", &f.indicator)
             .replace("${CAMEL_LOOKBACK}", &camel_lookback)
             .replace("${CAMEL}", &camel)
-            .replace("${PASCAL}", &pascal)
             .replace("${TITLE}", &f.title)
             .replace(
                 "${FAMILY}",
@@ -686,14 +675,13 @@ tail
         ));
 
         // CDL* renders from the candlestick template: normalized
-        // pattern codes and the named output column
+        // pattern codes
         let rendered = render_indicator(&funcs[1], &templates);
 
         assert!(rendered.contains("doji <- function("));
         assert!(rendered.contains("CDLDOJI <- doji"));
         assert!(rendered.contains("candlestick_setting()"));
         assert!(rendered.contains("formula.default = ~open + high + low + close,"));
-        assert!(rendered.contains("colnames(x) <- \"Doji\""));
         assert!(!rendered.contains(",,"));
         assert!(!rendered.contains("${"), "unreplaced placeholder");
 

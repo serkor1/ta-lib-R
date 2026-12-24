@@ -185,7 +185,9 @@ There are no per-indicator `.c` files. `c_header.rs` mines each
 `TA_<NAME>(...)` prototype (and its `TA_<NAME>_Lookback(...)` companion)
 from `ta_func.h` — the output names are stripped of their
 `out`/`Real`/`Integer` prefixes (`outRealUpperBand` -> `UpperBand`, a bare
-`outReal` takes the indicator name) and every output array keeps its own
+`outReal` takes the indicator name; the candlestick patterns and the price
+transforms take its PascalCase R name instead, `CDLDOJI` -> `Doji`,
+`TYPPRICE` -> `TypicalPrice`) and every output array keeps its own
 type (`OUTPUT_DOUBLE` or `OUTPUT_INTEGER`), so an indicator can mix the two
 (`SUPERTREND`, `SQZMOM`, `ZIGZAG`) — and renders one X-macro line per
 indicator into `src/TA-Lib.h`:
