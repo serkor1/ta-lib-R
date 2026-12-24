@@ -265,6 +265,43 @@ pub const FUNCTION_NAMES: &[(&str, &str)] = &[
 /// Takes precedence over every other output name
 #[rustfmt::skip]
 pub const CUSTOM_NAMES: &[(&str, &[&str])] = &[
+    // NOTE: Oscillator is not easy to spell
+    //       - Maybe shorten to Osc? Or rely on autocomplete
+    //         and let non-interactive users be on their own.
+    ("AROONOSC",        &["AroonOscillator"]),
+    ("CHOP",            &["ChoppinessIndex"]),
+    ("CHOPPTR",         &["ChoppinessIndex"]),
+    ("DOSC",            &["DerivativeOscillator"]),
+    ("FOSC",            &["ForecastOscillator"]),
+    ("HT_DCPERIOD",     &["DominantCyclePeriod"]),
+    ("HT_DCPHASE",      &["DominantCyclePhase"]),
+    ("HT_TRENDLINE",    &["Tendline"]),
+    ("HT_TRENDMODE",    &["Trendmode"]),
+    ("ULCER",           &["UlcerIndex"]),
+    ("ULCER_ROLL",      &["UlcerRoll"]),
+    ("PERCENTB",        &["PercentB"]),
+    ("BBW",             &["BollingerBandWidth"]), // Or BandWidth? Its already given that its the bollinger bands
+    ("SI",              &["SwingIndex"]),
+    ("ROGERSSATCHELL",  &["RogersSatchellVolatility"]),
+    ("QSTICK",          &["QStick"]), 
+    // Source: https://corporatefinanceinstitute.com/resources/capital_markets/qstick-indicator/
+    ("PLUS_DI",         &["DirectionalIndex"]),
+    ("PLUS_DM",         &["DirectionalMovement"]),
+    ("MINUS_DI",        &["DirectionalIndex"]),
+    ("MINUS_DM",        &["DirectionalMovement"]),
+    // NOTE to self: Why Not MinusDirectionalIndex then
+    //               calling MINUS_DI and PLUS_DI wont have any
+    //               issues on cbind() - but is that on me, or the user? ¯\_(ツ)_/¯
+    // Or maybe PlusIndex, PlusMovement, MinusIndex and MinusMovement?
+    ("KDJ",             &["KLine", "DLine", "JLine"]),
+    // Source: https://www.liberatedstocktrader.com/kdj-indicator/
+    // TODO: Consider opening an issue upstream in streamlining
+    //       out* naming
+    ("SWAK_2PHP",       &["TwoPoleHighPassFilter"]),
+    ("SWAK_BP",         &["BandPassFilter"]),
+    ("SWAK_BUTTER",     &["ButterworthFilter"]),
+    ("SWAK_GAUSS",      &["GaussianFilter"]),
+    ("SWAK_HP",         &["HighPassFilter"]),
 ];
 
 /// The snake_case R name of an indicator,
