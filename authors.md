@@ -5,14 +5,23 @@
 - **[Serkan Korkmaz](https://github.com/serkor1)**. Maintainer, author,
   copyright holder. [](https://orcid.org/0000-0002-5052-0982)
 
-- **Mario Fortier**. Copyright holder.  
+- **[Mario Fortier](https://github.com/mario4tier)**. Copyright
+  holder.  
   Author of TA-Lib
 
-- **Joshua M. Ulrich**. Contributor, copyright holder.  
+- **[Joshua M. Ulrich](https://github.com/joshuaulrich)**. Contributor,
+  copyright holder.  
   Author of print.xts(), from which print.TA() is adapted
 
-- **Jeffrey A. Ryan**. Contributor, copyright holder.  
+- **[Jeffrey A. Ryan](https://github.com/jaryan)**. Contributor,
+  copyright holder.  
   Author of print.xts(), from which print.TA() is adapted
+
+This package would not exist without [TA-Lib](https://ta-lib.org).
+Special thanks to its founder, [Mario
+Fortier](https://github.com/mario4tier), and his fellow lead maintainer,
+[John Benediktsson](https://github.com/mrjbq7), and to all its
+[maintainers and contributors](https://ta-lib.org/about/).
 
 ## Citation
 
