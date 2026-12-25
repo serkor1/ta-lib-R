@@ -265,6 +265,102 @@ pub const FUNCTION_NAMES: &[(&str, &str)] = &[
 /// Takes precedence over every other output name
 #[rustfmt::skip]
 pub const CUSTOM_NAMES: &[(&str, &[&str])] = &[
+    // NOTE: Oscillator is not easy to spell
+    //       - Maybe shorten to Osc? Or rely on autocomplete
+    //         and let non-interactive users be on their own.
+    ("CE",                  &["LongStop", "ShortStop"]),
+    ("WILLR",               &["WilliamsR"]),
+    ("SAREXT",              &["SAR"]),
+    ("PSY",                 &["PsychologicalLine"]),
+    ("MACDV",               &["MACD", "MACDSignal", "MACDHist"]),
+    ("NATR",                &["NATR"]),
+    ("MIDPOINT",            &["Midpoint"]),
+    ("MIDPRICE",            &["MidpointPrice"]),
+    ("MEDPRICE",            &["MedianPrice"]),
+    ("MASSI",               &["MassIndex"]),
+    ("IBS",                 &["InternalBarStrength"]),
+    ("HA",                  &["Open", "High", "Low", "Close"]),
+    ("EMV",                 &["EaseOfMovement"]),
+    ("EFI",                 &["ForceIndex"]),
+    ("ER",                  &["KaufmanEfficiencyRatio"]),
+    ("COPPOCK",             &["CoppockCurve"]),
+    ("CG",                  &["CenterOfGravityOscillator"]),
+    ("AO",                  &["AwesomeOscillator"]),
+    ("ASI",                 &["WilderAccumulativeSwingIndex"]),
+    ("AROONOSC",            &["AroonOscillator"]),
+    ("CHOP",                &["ChoppinessIndex"]),
+    ("CHOPTR",              &["ChoppinessIndex"]),
+    ("DOSC",                &["DerivativeOscillator"]),
+    ("FOSC",                &["ForecastOscillator"]),
+    ("HT_DCPERIOD",         &["DominantCyclePeriod"]),
+    ("HT_DCPHASE",          &["DominantCyclePhase"]),
+    ("HT_TRENDLINE",        &["Trendline"]),
+    ("HT_TRENDMODE",        &["TrendMode"]),
+    ("ULCER",               &["UlcerIndex"]),
+    ("ULCER_ROLL",          &["UlcerIndexRollingHigh"]),
+    ("PERCENTB",            &["PercentB"]),
+    ("BBW",                 &["BollingerBandWidth"]), // Or BandWidth? Its already given that its the bollinger bands
+    ("SI",                  &["SwingIndex"]),
+    ("ROGERSSATCHELL",      &["RogersSatchellVolatility"]),
+    ("QSTICK",              &["Qstick"]), 
+    // Source: https://corporatefinanceinstitute.com/resources/capital_markets/qstick-indicator/
+    ("PLUS_DI",             &["PlusDirectionalIndicator"]),
+    ("PLUS_DM",             &["PlusDirectionalMovement"]),
+    ("MINUS_DI",            &["MinusDirectionalIndicator"]),
+    ("MINUS_DM",            &["MinusDirectionalMovement"]),
+    ("VORTEX",              &["PlusVortexIndicator", "MinusVortexIndicator"]),
+    // NOTE to self: Why Not MinusDirectionalIndex then
+    //               calling MINUS_DI and PLUS_DI wont have any
+    //               issues on cbind() - but is that on me, or the user? ¯\_(ツ)_/¯
+    // Or maybe PlusIndex, PlusMovement, MinusIndex and MinusMovement?
+    ("KDJ",                 &["KLine", "DLine", "JLine"]),
+    // Source: https://www.liberatedstocktrader.com/kdj-indicator/
+    // TODO: Consider opening an issue upstream in streamlining
+    //       out* naming
+    ("SWAK_2PHP",           &["TwoPoleHighPassFilter"]),
+    ("SWAK_BP",             &["BandPassFilter"]),
+    ("SWAK_BUTTER",         &["ButterworthFilter"]),
+    ("SWAK_GAUSS",          &["GaussianFilter"]),
+    ("SWAK_HP",             &["HighPassFilter"]),
+    ("WAVETREND",           &["WaveTrend", "WaveTrendSignal"]), // See https://www.tradingview.com/script/2KE8wTuF-Indicator-WaveTrend-Oscillator-WT/
+    ("ZIGZAG",              &["ZigZag", "Trend", "PivotIndex"]),
+    // All digits are spellec out:
+    ("CDLHIKKAKEMOD",       &["ModifiedHikkake"]), // Its a modified Hikakke
+    ("CDLXSIDEGAP3METHODS", &["GapThreeMethods"]),
+    ("CDLRISEFALL3METHODS", &["RiseFallThreeMethods"]),
+    ("CDLUNIQUE3RIVER",     &["UniqueThreeRiver"]),
+    ("CDLUPSIDEGAP2CROWS",  &["UpsideGapTwoCrows"]),
+    ("CDLBREAKAWAY",        &["Breakaway"]), // One word
+    ("CDLCOUNTERATTACK",    &["Counterattack"]), // One work
+    ("CDLGAPSIDESIDEWHITE", &["GapSideBySideWhite"]),
+    // Uncommon abbreviations
+    ("AC",                  &["AcceleratorOscillator"]),
+    ("AD",                  &["AccumulationDistribution"]),
+    ("ADR",                 &["AverageDayRange"]),
+    ("CMOU",                &["UnsmoothedCMO"]),
+    ("CRSI",                &["ConnorsRSI"]),
+    ("CTI",                 &["CorrelationTrendIndicator"]),
+    ("CVI",                 &["ChaikinVolatility"]),
+    ("DPO",                 &["DetrendedPriceOscillator"]),
+    ("IMI",                 &["IntradayMomentumIndex"]),
+    ("KST",                 &["KST", "KSTSignal"]),
+    ("KSTEXT",              &["KST", "KSTSignal"]),
+    ("KVO",                 &["KlingerOscillator", "KlingerOscillatorSignal"]),
+    ("NVI",                 &["NegativeVolumeIndex"]),
+    ("PVI",                 &["PositiveVolumeIndex"]),
+    ("PSO",                 &["PremierStochasticOscillator"]),
+    ("PVT",                 &["PriceVolumeTrend"]),
+    ("ROCR",                &["RateOfChangeRatio"]),
+    ("RVI",                 &["RelativeVolatilityIndex"]),
+    ("RVIR",                &["RefinedRelativeVolatilityIndex"]),
+    ("RVOL",                &["RelativeVolume"]),
+    ("STC",                 &["SchaffTrendCycle"]),
+    ("VHF",                 &["VerticalHorizontalFilter"]),
+    ("WAD",                 &["WilliamsAccumulationDistribution"]),
+    ("ADOSC",               &["ChaikinOscillator"]),
+    ("MARKETFI",            &["MarketFacilitationIndex"]),
+    ("TRANGE",              &["TrueRange"]),
+    ("ULTOSC",              &["UltimateOscillator"]),
 ];
 
 /// The snake_case R name of an indicator,
