@@ -37,9 +37,9 @@ See \code{vignette("missingValues", package = "talib")} for more details.}
 An (n \ifelse{html}{\out{&times;}}{x} 3)-object of same \link{class} of x:
 
 \describe{
-\item{MACDV}{\link{double}}
-\item{MACDVSignal}{\link{double}}
-\item{MACDVHist}{\link{double}}
+\item{MACD}{\link{double}}
+\item{MACDSignal}{\link{double}}
+\item{MACDHist}{\link{double}}
 }
 }
 \description{

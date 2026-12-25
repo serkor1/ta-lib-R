@@ -25,8 +25,8 @@ See \code{vignette("missingValues", package = "talib")} for more details.}
 An (n \ifelse{html}{\out{&times;}}{x} 2)-object of same \link{class} of x:
 
 \describe{
-\item{PlusVI}{\link{double}}
-\item{MinusVI}{\link{double}}
+\item{PlusVortexIndicator}{\link{double}}
+\item{MinusVortexIndicator}{\link{double}}
 }
 }
 \description{

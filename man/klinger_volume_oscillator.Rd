@@ -37,8 +37,8 @@ See \code{vignette("missingValues", package = "talib")} for more details.}
 An (n \ifelse{html}{\out{&times;}}{x} 2)-object of same \link{class} of x:
 
 \describe{
-\item{KVO}{\link{double}}
-\item{KVOSignal}{\link{double}}
+\item{KlingerOscillator}{\link{double}}
+\item{KlingerOscillatorSignal}{\link{double}}
 }
 }
 \description{

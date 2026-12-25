@@ -31,7 +31,7 @@ See \code{vignette("missingValues", package = "talib")} for more details.}
 An (n \ifelse{html}{\out{&times;}}{x} 2)-object of same \link{class} of x:
 
 \describe{
-\item{VOLUME}{\link{double}}
+\item{TradingVolume}{\link{double}}
 \item{SMA20}{\link{double}}
 }
 }

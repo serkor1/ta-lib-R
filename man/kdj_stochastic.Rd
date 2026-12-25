@@ -43,9 +43,9 @@ See \code{vignette("missingValues", package = "talib")} for more details.}
 An (n \ifelse{html}{\out{&times;}}{x} 3)-object of same \link{class} of x:
 
 \describe{
-\item{K}{\link{double}}
-\item{D}{\link{double}}
-\item{J}{\link{double}}
+\item{KLine}{\link{double}}
+\item{DLine}{\link{double}}
+\item{JLine}{\link{double}}
 }
 }
 \description{

@@ -23,10 +23,10 @@ See \code{vignette("missingValues", package = "talib")} for more details.}
 An (n \ifelse{html}{\out{&times;}}{x} 4)-object of same \link{class} of x:
 
 \describe{
-\item{HAOpen}{\link{double}}
-\item{HAHigh}{\link{double}}
-\item{HALow}{\link{double}}
-\item{HAClose}{\link{double}}
+\item{Open}{\link{double}}
+\item{High}{\link{double}}
+\item{Low}{\link{double}}
+\item{Close}{\link{double}}
 }
 }
 \description{

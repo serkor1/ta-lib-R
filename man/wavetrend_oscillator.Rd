@@ -37,8 +37,8 @@ See \code{vignette("missingValues", package = "talib")} for more details.}
 An (n \ifelse{html}{\out{&times;}}{x} 2)-object of same \link{class} of x:
 
 \describe{
-\item{WT1}{\link{double}}
-\item{WT2}{\link{double}}
+\item{WaveTrend}{\link{double}}
+\item{WaveTrendSignal}{\link{double}}
 }
 }
 \description{

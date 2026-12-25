@@ -52,7 +52,7 @@ See \code{vignette("missingValues", package = "talib")} for more details.}
 An (n \ifelse{html}{\out{&times;}}{x} 1)-object of same \link{class} of x:
 
 \describe{
-\item{SAREXT}{\link{double}}
+\item{SAR}{\link{double}}
 }
 }
 \description{

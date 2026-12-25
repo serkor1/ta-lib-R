@@ -36,7 +36,7 @@ An (n \ifelse{html}{\out{&times;}}{x} 3)-object of same \link{class} of x:
 \describe{
 \item{ZigZag}{\link{double}}
 \item{Trend}{\link{integer}}
-\item{PivotIdx}{\link{integer}}
+\item{PivotIndex}{\link{integer}}
 }
 }
 \description{
