@@ -268,14 +268,31 @@ pub const CUSTOM_NAMES: &[(&str, &[&str])] = &[
     // NOTE: Oscillator is not easy to spell
     //       - Maybe shorten to Osc? Or rely on autocomplete
     //         and let non-interactive users be on their own.
+    ("WILLR",           &["WillR"]),
+    ("SAREXT",          &["SAR"]),
+    ("PSY",             &["PsychologicalLine"]),
+    ("MACDV",           &["MACD", "MACDSignal", "MACDHist"]),
+    ("NATR",            &["ATR"]),
+    ("MIDPOINT",        &["MidpointPrice"]),
+    ("MEDPRICE",        &["MedianPrice"]),
+    ("MASSI",           &["MassIndex"]),
+    ("IBR",             &["InternalBarStrength"]),
+    ("HA",              &["Open", "High", "Low", "Close"]),
+    ("EMV",             &["EaseOfMovement"]),
+    ("EFI",             &["ForceIndex"]),
+    ("ER",              &["KaufmanEfficiencyRatio"]),
+    ("COPPOCK",         &["CoppockCurve"]),
+    ("CG",              &["CenterOfGravityOscillator"]),
+    ("AO",              &["AwesomeOscillator"]),
+    ("ASI",             &["WilderAccumulativeSwingIndex"]),
     ("AROONOSC",        &["AroonOscillator"]),
     ("CHOP",            &["ChoppinessIndex"]),
-    ("CHOPPTR",         &["ChoppinessIndex"]),
+    ("CHOPTR",         &["ChoppinessIndex"]),
     ("DOSC",            &["DerivativeOscillator"]),
     ("FOSC",            &["ForecastOscillator"]),
     ("HT_DCPERIOD",     &["DominantCyclePeriod"]),
     ("HT_DCPHASE",      &["DominantCyclePhase"]),
-    ("HT_TRENDLINE",    &["Tendline"]),
+    ("HT_TRENDLINE",    &["Trendline"]),
     ("HT_TRENDMODE",    &["Trendmode"]),
     ("ULCER",           &["UlcerIndex"]),
     ("ULCER_ROLL",      &["UlcerRoll"]),
@@ -285,10 +302,10 @@ pub const CUSTOM_NAMES: &[(&str, &[&str])] = &[
     ("ROGERSSATCHELL",  &["RogersSatchellVolatility"]),
     ("QSTICK",          &["QStick"]), 
     // Source: https://corporatefinanceinstitute.com/resources/capital_markets/qstick-indicator/
-    ("PLUS_DI",         &["DirectionalIndex"]),
-    ("PLUS_DM",         &["DirectionalMovement"]),
-    ("MINUS_DI",        &["DirectionalIndex"]),
-    ("MINUS_DM",        &["DirectionalMovement"]),
+    ("PLUS_DI",         &["PlusIndex"]),
+    ("PLUS_DM",         &["PlusMovement"]),
+    ("MINUS_DI",        &["MinusIndex"]),
+    ("MINUS_DM",        &["MinusMovement"]),
     // NOTE to self: Why Not MinusDirectionalIndex then
     //               calling MINUS_DI and PLUS_DI wont have any
     //               issues on cbind() - but is that on me, or the user? ¯\_(ツ)_/¯
@@ -302,6 +319,7 @@ pub const CUSTOM_NAMES: &[(&str, &[&str])] = &[
     ("SWAK_BUTTER",     &["ButterworthFilter"]),
     ("SWAK_GAUSS",      &["GaussianFilter"]),
     ("SWAK_HP",         &["HighPassFilter"]),
+    ("WAVETREND",       &["WaveTrend", "WaveTrendSignal"]) // See https://www.tradingview.com/script/2KE8wTuF-Indicator-WaveTrend-Oscillator-WT/
 ];
 
 /// The snake_case R name of an indicator,
