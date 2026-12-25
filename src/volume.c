@@ -153,7 +153,7 @@ SEXP impl_ta_VOLUME(
 
   const char **colname =
     (const char **)R_alloc((size_t)n_cols, sizeof(*colname));
-  colname[0] = "VOLUME";
+  colname[0] = "TradingVolume";
 
   int lookback = 0;
   for (int j = 0; j < number_of_moving_averages; ++j) {
