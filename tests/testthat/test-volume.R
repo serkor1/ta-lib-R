@@ -34,11 +34,11 @@ testthat::test_that(desc = "The volume is returned untouched", code = {
 
 	testthat::expect_identical(
 		object = colnames(output),
-		expected = c("VOLUME", "SMA20")
+		expected = c("TradingVolume", "SMA20")
 	)
 
 	testthat::expect_identical(
-		object = output$VOLUME,
+		object = output$TradingVolume,
 		expected = BTC$volume
 	)
 })
@@ -59,7 +59,11 @@ for (name in moving_averages) {
 			## TA_MA() derives the momentum
 			## period of VIDYA from the period
 			expected <- if (name == "VIDYA") {
-				moving_average(BTC$volume, timePeriod = 10, cmoPeriod = 8)
+				moving_average(
+					BTC$volume,
+					timePeriod = 10,
+					cmoPeriod = 8
+				)
 			} else if (name == "MAMA") {
 				moving_average(BTC$volume)
 			} else {
@@ -78,7 +82,7 @@ for (name in moving_averages) {
 
 			testthat::expect_identical(
 				object = colnames(output),
-				expected = c("VOLUME", paste0(name, 10))
+				expected = c("TradingVolume", paste0(name, 10))
 			)
 		}
 	)
@@ -95,12 +99,12 @@ testthat::test_that(desc = "Several Moving Averages are returned in order", code
 
 	testthat::expect_identical(
 		object = colnames(output),
-		expected = c("VOLUME", "SMA5", "EMA20")
+		expected = c("TradingVolume", "SMA5", "EMA20")
 	)
 
 	testthat::expect_identical(
 		object = colSums(is.na(output)),
-		expected = c(VOLUME = 0, SMA5 = 4, EMA20 = 19)
+		expected = c(TradingVolume = 0, SMA5 = 4, EMA20 = 19)
 	)
 
 	testthat::expect_identical(
@@ -113,7 +117,7 @@ testthat::test_that(desc = "Several Moving Averages are returned in order", code
 testthat::test_that(desc = "No Moving Average returns the volume only", code = {
 	testthat::expect_identical(
 		object = colnames(trading_volume(BTC, maType = list())),
-		expected = "VOLUME"
+		expected = "TradingVolume"
 	)
 })
 
@@ -155,7 +159,7 @@ testthat::test_that(desc = "Missing values are bridged", code = {
 	)
 
 	testthat::expect_identical(
-		object = is.na(output$VOLUME),
+		object = is.na(output$TradingVolume),
 		expected = is.na(ATOM$volume)
 	)
 
