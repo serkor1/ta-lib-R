@@ -274,7 +274,8 @@ pub const CUSTOM_NAMES: &[(&str, &[&str])] = &[
     ("PSY",                 &["PsychologicalLine"]),
     ("MACDV",               &["MACD", "MACDSignal", "MACDHist"]),
     ("NATR",                &["ATR"]),
-    ("MIDPOINT",            &["MidpointPrice"]),
+    ("MIDPOINT",            &["Midpoint"]),
+    ("MIDPRICE",            &["MidpointPrice"]),
     ("MEDPRICE",            &["MedianPrice"]),
     ("MASSI",               &["MassIndex"]),
     ("IBS",                 &["InternalBarStrength"]),
@@ -303,10 +304,11 @@ pub const CUSTOM_NAMES: &[(&str, &[&str])] = &[
     ("ROGERSSATCHELL",      &["RogersSatchellVolatility"]),
     ("QSTICK",              &["QStick"]), 
     // Source: https://corporatefinanceinstitute.com/resources/capital_markets/qstick-indicator/
-    ("PLUS_DI",             &["PlusIndex"]),
-    ("PLUS_DM",             &["PlusMovement"]),
-    ("MINUS_DI",            &["MinusIndex"]),
-    ("MINUS_DM",            &["MinusMovement"]),
+    ("PLUS_DI",             &["PlusDirectionalIndicator"]),
+    ("PLUS_DM",             &["PlusDirectionalMovement"]),
+    ("MINUS_DI",            &["MinusDirectionalIndicator"]),
+    ("MINUS_DM",            &["MinusDirectionalMovement"]),
+    ("VORTEX",              &["PlusVortexIndicator", "MinusVortexIndicator"]),
     // NOTE to self: Why Not MinusDirectionalIndex then
     //               calling MINUS_DI and PLUS_DI wont have any
     //               issues on cbind() - but is that on me, or the user? ¯\_(ツ)_/¯
@@ -327,7 +329,31 @@ pub const CUSTOM_NAMES: &[(&str, &[&str])] = &[
     ("CDLXSIDEGAP3METHODS", &["GapThreeMethods"]),
     ("CDLRISEFALL3METHODS", &["RiseFallThreeMethods"]),
     ("CDLUNIQUE3RIVER",     &["UniqueThreeRiver"]),
-    ("CDLUPSIDEGAP2CROWS",  &["UpsideGapTwoCrows"])
+    ("CDLUPSIDEGAP2CROWS",  &["UpsideGapTwoCrows"]),
+    // Uncommon abbreviations
+    ("AC",      &["AcceleratorOscillator"]),
+    ("AD",      &["AccumulationDistribution"]),
+    ("ADR",     &["AverageDayRange"]),
+    ("CMOU",    &["UnsmoothedCMO"]),
+    ("CRSI",    &["ConnorsRSI"]),
+    ("CTI",     &["CorrelationTrendIndicator"]),
+    ("CVI",     &["ChaikinVolatility"]),
+    ("DPO",     &["DetrendedPriceOscillator"]),
+    ("IMI",     &["IntradayMomentumIndex"]),
+    ("KST",     &["KST", "KSTSignal"]),
+    ("KSTEXT",  &["KST", "KSTSignal"]),
+    ("KVO",     &["KlingerOscillator", "KlingerOscillatorSignal"]),
+    ("NVI",     &["NegativeVolumeIndex"]),
+    ("PVI",     &["PositiveVolumeIndex"]),
+    ("PSO",     &["PremierStochasticOscillator"]),
+    ("PVT",     &["PriceVolumeTrend"]),
+    ("ROCR",    &["RateOfChangeRatio"]),
+    ("RVI",     &["RelativeVolatilityIndex"]),
+    ("RVIR",    &["RefinedRelativeVolatilityIndex"]),
+    ("RVOL",    &["RelativeVolume"]),
+    ("STC",     &["SchaffTrendCycle"]),
+    ("VHF",     &["VerticalHorizontalFilter"]),
+    ("WAD",     &["WilliamsAccumulationDistribution"])
 ];
 
 /// The snake_case R name of an indicator,
