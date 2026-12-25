@@ -44,7 +44,7 @@ true_range(x, formula, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- TRANGE:
+- TrueRange:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -91,11 +91,11 @@ output <- talib::true_range(BTC)
 
 ## display the results
 utils::tail(output)
-#>                      TRANGE
-#> 2024-12-26 01:00:00 4790.99
-#> 2024-12-27 01:00:00 4067.46
-#> 2024-12-28 01:00:00 1563.86
-#> 2024-12-29 01:00:00 2338.25
-#> 2024-12-30 01:00:00 3605.26
-#> 2024-12-31 01:00:00 4247.82
+#>                     TrueRange
+#> 2024-12-26 01:00:00   4790.99
+#> 2024-12-27 01:00:00   4067.46
+#> 2024-12-28 01:00:00   1563.86
+#> 2024-12-29 01:00:00   2338.25
+#> 2024-12-30 01:00:00   3605.26
+#> 2024-12-31 01:00:00   4247.82
 ```

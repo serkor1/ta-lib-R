@@ -45,7 +45,7 @@ trendline(x, formula, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- HT_TRENDLINE:
+- Trendline:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -117,11 +117,11 @@ output <- talib::trendline(BTC)
 
 ## display the results
 utils::tail(output)
-#>                     HT_TRENDLINE
-#> 2024-12-26 01:00:00     99711.49
-#> 2024-12-27 01:00:00     99498.81
-#> 2024-12-28 01:00:00     99347.98
-#> 2024-12-29 01:00:00     99059.00
-#> 2024-12-30 01:00:00     98669.76
-#> 2024-12-31 01:00:00     98228.51
+#>                     Trendline
+#> 2024-12-26 01:00:00  99711.49
+#> 2024-12-27 01:00:00  99498.81
+#> 2024-12-28 01:00:00  99347.98
+#> 2024-12-29 01:00:00  99059.00
+#> 2024-12-30 01:00:00  98669.76
+#> 2024-12-31 01:00:00  98228.51
 ```

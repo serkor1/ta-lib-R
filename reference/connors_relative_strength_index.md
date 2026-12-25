@@ -69,7 +69,7 @@ connors_relative_strength_index(
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- CRSI:
+- ConnorsRSI:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -166,11 +166,11 @@ output <- talib::connors_relative_strength_index(BTC)
 
 ## display the results
 utils::tail(output)
-#>                         CRSI
-#> 2024-12-26 01:00:00 23.12093
-#> 2024-12-27 01:00:00 20.94184
-#> 2024-12-28 01:00:00 59.38964
-#> 2024-12-29 01:00:00 26.91200
-#> 2024-12-30 01:00:00 24.18178
-#> 2024-12-31 01:00:00 58.78339
+#>                     ConnorsRSI
+#> 2024-12-26 01:00:00   23.12093
+#> 2024-12-27 01:00:00   20.94184
+#> 2024-12-28 01:00:00   59.38964
+#> 2024-12-29 01:00:00   26.91200
+#> 2024-12-30 01:00:00   24.18178
+#> 2024-12-31 01:00:00   58.78339
 ```

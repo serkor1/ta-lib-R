@@ -61,7 +61,7 @@ awesome_oscillator(
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- AO:
+- AwesomeOscillator:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -158,11 +158,11 @@ output <- talib::awesome_oscillator(BTC)
 
 ## display the results
 utils::tail(output)
-#>                            AO
-#> 2024-12-26 01:00:00 -1697.379
-#> 2024-12-27 01:00:00 -1711.049
-#> 2024-12-28 01:00:00 -1563.639
-#> 2024-12-29 01:00:00 -1995.809
-#> 2024-12-30 01:00:00 -3081.382
-#> 2024-12-31 01:00:00 -3761.363
+#>                     AwesomeOscillator
+#> 2024-12-26 01:00:00         -1697.379
+#> 2024-12-27 01:00:00         -1711.049
+#> 2024-12-28 01:00:00         -1563.639
+#> 2024-12-29 01:00:00         -1995.809
+#> 2024-12-30 01:00:00         -3081.382
+#> 2024-12-31 01:00:00         -3761.363
 ```

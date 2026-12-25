@@ -44,7 +44,7 @@ positive_volume_index(x, formula, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- PVI:
+- PositiveVolumeIndex:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -93,11 +93,11 @@ output <- talib::positive_volume_index(BTC)
 
 ## display the results
 utils::tail(output)
-#>                          PVI
-#> 2024-12-26 01:00:00 1461.235
-#> 2024-12-27 01:00:00 1438.200
-#> 2024-12-28 01:00:00 1438.200
-#> 2024-12-29 01:00:00 1414.662
-#> 2024-12-30 01:00:00 1400.510
-#> 2024-12-31 01:00:00 1400.510
+#>                     PositiveVolumeIndex
+#> 2024-12-26 01:00:00            1461.235
+#> 2024-12-27 01:00:00            1438.200
+#> 2024-12-28 01:00:00            1438.200
+#> 2024-12-29 01:00:00            1414.662
+#> 2024-12-30 01:00:00            1400.510
+#> 2024-12-31 01:00:00            1400.510
 ```

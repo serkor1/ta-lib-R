@@ -50,7 +50,7 @@ williams_oscillator(x, formula, timePeriod = 14, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- WILLR:
+- WilliamsR:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -147,7 +147,7 @@ output <- talib::williams_oscillator(BTC)
 
 ## display the results
 utils::tail(output)
-#>                         WILLR
+#>                     WilliamsR
 #> 2024-12-26 01:00:00 -78.15087
 #> 2024-12-27 01:00:00 -87.44144
 #> 2024-12-28 01:00:00 -81.57114

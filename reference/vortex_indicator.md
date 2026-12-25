@@ -50,11 +50,11 @@ vortex_indicator(x, formula, timePeriod = 14, na.bridge = FALSE, ...)
 An (n × 2)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- PlusVI:
+- PlusVortexIndicator:
 
   [double](https://rdrr.io/r/base/double.html)
 
-- MinusVI:
+- MinusVortexIndicator:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -151,11 +151,11 @@ output <- talib::vortex_indicator(BTC)
 
 ## display the results
 utils::tail(output)
-#>                        PlusVI  MinusVI
-#> 2024-12-26 01:00:00 0.9287728 1.046078
-#> 2024-12-27 01:00:00 0.9026219 1.075009
-#> 2024-12-28 01:00:00 0.8903644 1.117755
-#> 2024-12-29 01:00:00 0.8567765 1.171133
-#> 2024-12-30 01:00:00 0.7922148 1.223941
-#> 2024-12-31 01:00:00 0.7714255 1.207616
+#>                     PlusVortexIndicator MinusVortexIndicator
+#> 2024-12-26 01:00:00           0.9287728             1.046078
+#> 2024-12-27 01:00:00           0.9026219             1.075009
+#> 2024-12-28 01:00:00           0.8903644             1.117755
+#> 2024-12-29 01:00:00           0.8567765             1.171133
+#> 2024-12-30 01:00:00           0.7922148             1.223941
+#> 2024-12-31 01:00:00           0.7714255             1.207616
 ```

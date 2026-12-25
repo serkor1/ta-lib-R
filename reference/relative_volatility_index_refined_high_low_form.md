@@ -62,7 +62,7 @@ relative_volatility_index_refined_high_low_form(
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- RVIR:
+- RefinedRelativeVolatilityIndex:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -109,11 +109,11 @@ output <- talib::relative_volatility_index_refined_high_low_form(BTC)
 
 ## display the results
 utils::tail(output)
-#>                         RVIR
-#> 2024-12-26 01:00:00 55.58099
-#> 2024-12-27 01:00:00 52.24359
-#> 2024-12-28 01:00:00 51.88566
-#> 2024-12-29 01:00:00 49.77917
-#> 2024-12-30 01:00:00 47.49518
-#> 2024-12-31 01:00:00 49.86025
+#>                     RefinedRelativeVolatilityIndex
+#> 2024-12-26 01:00:00                       55.58099
+#> 2024-12-27 01:00:00                       52.24359
+#> 2024-12-28 01:00:00                       51.88566
+#> 2024-12-29 01:00:00                       49.77917
+#> 2024-12-30 01:00:00                       47.49518
+#> 2024-12-31 01:00:00                       49.86025
 ```

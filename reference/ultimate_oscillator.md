@@ -67,7 +67,7 @@ ultimate_oscillator(
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- ULTOSC:
+- UltimateOscillator:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -164,11 +164,11 @@ output <- talib::ultimate_oscillator(BTC)
 
 ## display the results
 utils::tail(output)
-#>                       ULTOSC
-#> 2024-12-26 01:00:00 55.80977
-#> 2024-12-27 01:00:00 47.04692
-#> 2024-12-28 01:00:00 49.57757
-#> 2024-12-29 01:00:00 49.31990
-#> 2024-12-30 01:00:00 46.78634
-#> 2024-12-31 01:00:00 39.54897
+#>                     UltimateOscillator
+#> 2024-12-26 01:00:00           55.80977
+#> 2024-12-27 01:00:00           47.04692
+#> 2024-12-28 01:00:00           49.57757
+#> 2024-12-29 01:00:00           49.31990
+#> 2024-12-30 01:00:00           46.78634
+#> 2024-12-31 01:00:00           39.54897
 ```

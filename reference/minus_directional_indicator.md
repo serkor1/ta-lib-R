@@ -56,7 +56,7 @@ minus_directional_indicator(
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- MINUS_DI:
+- MinusDirectionalIndicator:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -153,11 +153,11 @@ output <- talib::minus_directional_indicator(BTC)
 
 ## display the results
 utils::tail(output)
-#>                     MINUS_DI
-#> 2024-12-26 01:00:00 26.55616
-#> 2024-12-27 01:00:00 27.70961
-#> 2024-12-28 01:00:00 26.94902
-#> 2024-12-29 01:00:00 27.92306
-#> 2024-12-30 01:00:00 28.86125
-#> 2024-12-31 01:00:00 26.64141
+#>                     MinusDirectionalIndicator
+#> 2024-12-26 01:00:00                  26.55616
+#> 2024-12-27 01:00:00                  27.70961
+#> 2024-12-28 01:00:00                  26.94902
+#> 2024-12-29 01:00:00                  27.92306
+#> 2024-12-30 01:00:00                  28.86125
+#> 2024-12-31 01:00:00                  26.64141
 ```

@@ -50,7 +50,7 @@ average_day_range(x, formula, timePeriod = 14, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- ADR:
+- AverageDayRange:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -97,11 +97,11 @@ output <- talib::average_day_range(BTC)
 
 ## display the results
 utils::tail(output)
-#>                          ADR
-#> 2024-12-26 01:00:00 4241.115
-#> 2024-12-27 01:00:00 4338.156
-#> 2024-12-28 01:00:00 4303.218
-#> 2024-12-29 01:00:00 4186.379
-#> 2024-12-30 01:00:00 4119.819
-#> 2024-12-31 01:00:00 4208.013
+#>                     AverageDayRange
+#> 2024-12-26 01:00:00        4241.115
+#> 2024-12-27 01:00:00        4338.156
+#> 2024-12-28 01:00:00        4303.218
+#> 2024-12-29 01:00:00        4186.379
+#> 2024-12-30 01:00:00        4119.819
+#> 2024-12-31 01:00:00        4208.013
 ```

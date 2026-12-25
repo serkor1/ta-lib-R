@@ -45,7 +45,7 @@ dominant_cycle_phase(x, formula, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- HT_DCPHASE:
+- DominantCyclePhase:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -87,11 +87,11 @@ output <- talib::dominant_cycle_phase(BTC)
 
 ## display the results
 utils::tail(output)
-#>                     HT_DCPHASE
-#> 2024-12-26 01:00:00  307.88596
-#> 2024-12-27 01:00:00  -37.22584
-#> 2024-12-28 01:00:00  -12.60484
-#> 2024-12-29 01:00:00   10.44545
-#> 2024-12-30 01:00:00   20.44881
-#> 2024-12-31 01:00:00   28.58715
+#>                     DominantCyclePhase
+#> 2024-12-26 01:00:00          307.88596
+#> 2024-12-27 01:00:00          -37.22584
+#> 2024-12-28 01:00:00          -12.60484
+#> 2024-12-29 01:00:00           10.44545
+#> 2024-12-30 01:00:00           20.44881
+#> 2024-12-31 01:00:00           28.58715
 ```

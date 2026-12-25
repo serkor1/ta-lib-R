@@ -44,7 +44,7 @@ williams_accumulation_distribution(x, formula, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- WAD:
+- WilliamsAccumulationDistribution:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -141,11 +141,11 @@ output <- talib::williams_accumulation_distribution(BTC)
 
 ## display the results
 utils::tail(output)
-#>                          WAD
-#> 2024-12-26 01:00:00 60798.30
-#> 2024-12-27 01:00:00 57578.07
-#> 2024-12-28 01:00:00 58698.83
-#> 2024-12-29 01:00:00 57092.80
-#> 2024-12-30 01:00:00 54805.55
-#> 2024-12-31 01:00:00 56312.00
+#>                     WilliamsAccumulationDistribution
+#> 2024-12-26 01:00:00                         60798.30
+#> 2024-12-27 01:00:00                         57578.07
+#> 2024-12-28 01:00:00                         58698.83
+#> 2024-12-29 01:00:00                         57092.80
+#> 2024-12-30 01:00:00                         54805.55
+#> 2024-12-31 01:00:00                         56312.00
 ```

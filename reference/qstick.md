@@ -50,7 +50,7 @@ qstick(x, formula, timePeriod = 10, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- QSTICK:
+- Qstick:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -147,7 +147,7 @@ output <- talib::qstick(BTC)
 
 ## display the results
 utils::tail(output)
-#>                        QSTICK
+#>                        Qstick
 #> 2024-12-26 01:00:00 -1042.929
 #> 2024-12-27 01:00:00 -1198.114
 #> 2024-12-28 01:00:00  -505.342

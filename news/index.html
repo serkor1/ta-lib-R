@@ -102,6 +102,7 @@
 <p><sup>Created on 2026-12-20 with <a href="https://reprex.tidyverse.org" class="external-link">reprex v2.1.1</a></sup></p>
 </td>
 </tr></tbody></table></li>
+<li><p>Column names for <em>most</em> indicators were still not PascalCase. For example <code><a href="../reference/swiss_army_knife_high_pass_filter.html">swiss_army_knife_high_pass_filter()</a></code> returned <code>SWAK_HP</code>. This is a bug for which were affecting <em>most</em> filters. See <a href="https://github.com/serkor1/ta-lib-R/issues/121" class="external-link">issue</a> on Github for more details. All column names, where necessary, are now manually coded in a semi-opinionated manner - if you have better names, you are welcome to propose ideas.</p></li>
 </ul></div>
 <div class="section level3">
 <h3 id="breaking-changes-development-version">breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>

@@ -57,7 +57,7 @@ correlation_trend_indicator(
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- CTI:
+- CorrelationTrendIndicator:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -154,11 +154,11 @@ output <- talib::correlation_trend_indicator(BTC)
 
 ## display the results
 utils::tail(output)
-#>                            CTI
-#> 2024-12-26 01:00:00 -0.3605402
-#> 2024-12-27 01:00:00 -0.4594466
-#> 2024-12-28 01:00:00 -0.4974599
-#> 2024-12-29 01:00:00 -0.6355701
-#> 2024-12-30 01:00:00 -0.7807227
-#> 2024-12-31 01:00:00 -0.8077377
+#>                     CorrelationTrendIndicator
+#> 2024-12-26 01:00:00                -0.3605402
+#> 2024-12-27 01:00:00                -0.4594466
+#> 2024-12-28 01:00:00                -0.4974599
+#> 2024-12-29 01:00:00                -0.6355701
+#> 2024-12-30 01:00:00                -0.7807227
+#> 2024-12-31 01:00:00                -0.8077377
 ```

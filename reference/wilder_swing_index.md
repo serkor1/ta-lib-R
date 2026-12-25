@@ -49,7 +49,7 @@ wilder_swing_index(x, formula, limitMove = 3, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- SI:
+- SwingIndex:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -146,11 +146,11 @@ output <- talib::wilder_swing_index(BTC)
 
 ## display the results
 utils::tail(output)
-#>                            SI
-#> 2024-12-26 01:00:00 -76006.98
-#> 2024-12-27 01:00:00 -25049.29
-#> 2024-12-28 01:00:00  12616.68
-#> 2024-12-29 01:00:00 -31072.38
-#> 2024-12-30 01:00:00 -16868.51
-#> 2024-12-31 01:00:00  11880.23
+#>                     SwingIndex
+#> 2024-12-26 01:00:00  -76006.98
+#> 2024-12-27 01:00:00  -25049.29
+#> 2024-12-28 01:00:00   12616.68
+#> 2024-12-29 01:00:00  -31072.38
+#> 2024-12-30 01:00:00  -16868.51
+#> 2024-12-31 01:00:00   11880.23
 ```

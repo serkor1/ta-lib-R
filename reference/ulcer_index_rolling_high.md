@@ -51,7 +51,7 @@ ulcer_index_rolling_high(x, formula, timePeriod = 14, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- ULCER_ROLL:
+- UlcerIndexRollingHigh:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -98,11 +98,11 @@ output <- talib::ulcer_index_rolling_high(BTC)
 
 ## display the results
 utils::tail(output)
-#>                     ULCER_ROLL
-#> 2024-12-26 01:00:00   6.786071
-#> 2024-12-27 01:00:00   7.425997
-#> 2024-12-28 01:00:00   7.927818
-#> 2024-12-29 01:00:00   8.537271
-#> 2024-12-30 01:00:00   9.190666
-#> 2024-12-31 01:00:00   9.366592
+#>                     UlcerIndexRollingHigh
+#> 2024-12-26 01:00:00              6.786071
+#> 2024-12-27 01:00:00              7.425997
+#> 2024-12-28 01:00:00              7.927818
+#> 2024-12-29 01:00:00              8.537271
+#> 2024-12-30 01:00:00              9.190666
+#> 2024-12-31 01:00:00              9.366592
 ```

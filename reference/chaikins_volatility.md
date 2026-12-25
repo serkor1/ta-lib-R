@@ -62,7 +62,7 @@ chaikins_volatility(
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- CVI:
+- ChaikinVolatility:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -109,11 +109,11 @@ output <- talib::chaikins_volatility(BTC)
 
 ## display the results
 utils::tail(output)
-#>                            CVI
-#> 2024-12-26 01:00:00   7.033908
-#> 2024-12-27 01:00:00  11.032477
-#> 2024-12-28 01:00:00 -13.156592
-#> 2024-12-29 01:00:00 -27.930736
-#> 2024-12-30 01:00:00 -30.533442
-#> 2024-12-31 01:00:00 -22.590589
+#>                     ChaikinVolatility
+#> 2024-12-26 01:00:00          7.033908
+#> 2024-12-27 01:00:00         11.032477
+#> 2024-12-28 01:00:00        -13.156592
+#> 2024-12-29 01:00:00        -27.930736
+#> 2024-12-30 01:00:00        -30.533442
+#> 2024-12-31 01:00:00        -22.590589
 ```

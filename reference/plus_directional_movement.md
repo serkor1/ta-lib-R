@@ -50,7 +50,7 @@ plus_directional_movement(x, formula, timePeriod = 14, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- PLUS_DM:
+- PlusDirectionalMovement:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -147,11 +147,11 @@ output <- talib::plus_directional_movement(BTC)
 
 ## display the results
 utils::tail(output)
-#>                       PLUS_DM
-#> 2024-12-26 01:00:00 11919.385
-#> 2024-12-27 01:00:00 11068.000
-#> 2024-12-28 01:00:00 10277.429
-#> 2024-12-29 01:00:00  9543.327
-#> 2024-12-30 01:00:00  8861.661
-#> 2024-12-31 01:00:00  9445.425
+#>                     PlusDirectionalMovement
+#> 2024-12-26 01:00:00               11919.385
+#> 2024-12-27 01:00:00               11068.000
+#> 2024-12-28 01:00:00               10277.429
+#> 2024-12-29 01:00:00                9543.327
+#> 2024-12-30 01:00:00                8861.661
+#> 2024-12-31 01:00:00                9445.425
 ```

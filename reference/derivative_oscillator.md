@@ -75,7 +75,7 @@ derivative_oscillator(
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- DOSC:
+- DerivativeOscillator:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -172,11 +172,11 @@ output <- talib::derivative_oscillator(BTC)
 
 ## display the results
 utils::tail(output)
-#>                          DOSC
-#> 2024-12-26 01:00:00 -4.940189
-#> 2024-12-27 01:00:00 -4.445661
-#> 2024-12-28 01:00:00 -3.855528
-#> 2024-12-29 01:00:00 -3.674126
-#> 2024-12-30 01:00:00 -3.795602
-#> 2024-12-31 01:00:00 -3.654066
+#>                     DerivativeOscillator
+#> 2024-12-26 01:00:00            -4.940189
+#> 2024-12-27 01:00:00            -4.445661
+#> 2024-12-28 01:00:00            -3.855528
+#> 2024-12-29 01:00:00            -3.674126
+#> 2024-12-30 01:00:00            -3.795602
+#> 2024-12-31 01:00:00            -3.654066
 ```

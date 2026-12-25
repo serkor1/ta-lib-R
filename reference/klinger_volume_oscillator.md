@@ -67,11 +67,11 @@ klinger_volume_oscillator(
 An (n × 2)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- KVO:
+- KlingerOscillator:
 
   [double](https://rdrr.io/r/base/double.html)
 
-- KVOSignal:
+- KlingerOscillatorSignal:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -120,11 +120,11 @@ output <- talib::klinger_volume_oscillator(BTC)
 
 ## display the results
 utils::tail(output)
-#>                            KVO  KVOSignal
-#> 2024-12-26 01:00:00  -8172.517  -2080.706
-#> 2024-12-27 01:00:00 -10637.864  -3303.157
-#> 2024-12-28 01:00:00 -13144.134  -4709.011
-#> 2024-12-29 01:00:00 -16376.620  -6375.812
-#> 2024-12-30 01:00:00 -21454.819  -8529.956
-#> 2024-12-31 01:00:00 -20220.390 -10200.018
+#>                     KlingerOscillator KlingerOscillatorSignal
+#> 2024-12-26 01:00:00         -8172.517               -2080.706
+#> 2024-12-27 01:00:00        -10637.864               -3303.157
+#> 2024-12-28 01:00:00        -13144.134               -4709.011
+#> 2024-12-29 01:00:00        -16376.620               -6375.812
+#> 2024-12-30 01:00:00        -21454.819               -8529.956
+#> 2024-12-31 01:00:00        -20220.390              -10200.018
 ```

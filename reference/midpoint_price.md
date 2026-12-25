@@ -50,7 +50,7 @@ midpoint_price(x, formula, timePeriod = 14, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- MIDPRICE:
+- MidpointPrice:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -122,11 +122,11 @@ output <- talib::midpoint_price(BTC)
 
 ## display the results
 utils::tail(output)
-#>                      MIDPRICE
-#> 2024-12-26 01:00:00 100246.05
-#> 2024-12-27 01:00:00 100246.05
-#> 2024-12-28 01:00:00 100246.05
-#> 2024-12-29 01:00:00 100246.05
-#> 2024-12-30 01:00:00  99836.55
-#> 2024-12-31 01:00:00  98914.68
+#>                     MidpointPrice
+#> 2024-12-26 01:00:00     100246.05
+#> 2024-12-27 01:00:00     100246.05
+#> 2024-12-28 01:00:00     100246.05
+#> 2024-12-29 01:00:00     100246.05
+#> 2024-12-30 01:00:00      99836.55
+#> 2024-12-31 01:00:00      98914.68
 ```

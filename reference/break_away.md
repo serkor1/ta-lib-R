@@ -44,7 +44,7 @@ break_away(x, formula, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- BreakAway:
+- Breakaway:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -149,7 +149,7 @@ output <- talib::break_away(BTC)
 
 ## display the results
 utils::tail(output)
-#>                     BreakAway
+#>                     Breakaway
 #> 2024-12-26 01:00:00         0
 #> 2024-12-27 01:00:00         0
 #> 2024-12-28 01:00:00         0

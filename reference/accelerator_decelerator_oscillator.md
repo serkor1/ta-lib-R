@@ -67,7 +67,7 @@ accelerator_decelerator_oscillator(
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- AC:
+- AcceleratorOscillator:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -164,11 +164,11 @@ output <- talib::accelerator_decelerator_oscillator(BTC)
 
 ## display the results
 utils::tail(output)
-#>                              AC
-#> 2024-12-26 01:00:00  -296.88142
-#> 2024-12-27 01:00:00    72.72712
-#> 2024-12-28 01:00:00   208.67066
-#> 2024-12-29 01:00:00  -275.24685
-#> 2024-12-30 01:00:00 -1071.53075
-#> 2024-12-31 01:00:00 -1338.71432
+#>                     AcceleratorOscillator
+#> 2024-12-26 01:00:00            -296.88142
+#> 2024-12-27 01:00:00              72.72712
+#> 2024-12-28 01:00:00             208.67066
+#> 2024-12-29 01:00:00            -275.24685
+#> 2024-12-30 01:00:00           -1071.53075
+#> 2024-12-31 01:00:00           -1338.71432
 ```

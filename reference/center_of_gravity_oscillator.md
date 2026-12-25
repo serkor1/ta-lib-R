@@ -57,7 +57,7 @@ center_of_gravity_oscillator(
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- CG:
+- CenterOfGravityOscillator:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -154,11 +154,11 @@ output <- talib::center_of_gravity_oscillator(BTC)
 
 ## display the results
 utils::tail(output)
-#>                            CG
-#> 2024-12-26 01:00:00 -5.553419
-#> 2024-12-27 01:00:00 -5.527925
-#> 2024-12-28 01:00:00 -5.519022
-#> 2024-12-29 01:00:00 -5.527972
-#> 2024-12-30 01:00:00 -5.535228
-#> 2024-12-31 01:00:00 -5.536607
+#>                     CenterOfGravityOscillator
+#> 2024-12-26 01:00:00                 -5.553419
+#> 2024-12-27 01:00:00                 -5.527925
+#> 2024-12-28 01:00:00                 -5.519022
+#> 2024-12-29 01:00:00                 -5.527972
+#> 2024-12-30 01:00:00                 -5.535228
+#> 2024-12-31 01:00:00                 -5.536607
 ```

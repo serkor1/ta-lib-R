@@ -44,19 +44,19 @@ heikin_ashi_candles(x, formula, na.bridge = FALSE, ...)
 An (n × 4)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- HAOpen:
+- Open:
 
   [double](https://rdrr.io/r/base/double.html)
 
-- HAHigh:
+- High:
 
   [double](https://rdrr.io/r/base/double.html)
 
-- HALow:
+- Low:
 
   [double](https://rdrr.io/r/base/double.html)
 
-- HAClose:
+- Close:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -96,7 +96,7 @@ output <- talib::heikin_ashi_candles(BTC)
 
 ## display the results
 utils::tail(output)
-#>                       HAOpen   HAHigh    HALow  HAClose
+#>                         Open     High      Low    Close
 #> 2024-12-26 01:00:00 97489.82 99879.98 95088.99 97500.24
 #> 2024-12-27 01:00:00 97495.03 97495.03 93320.54 95138.08
 #> 2024-12-28 01:00:00 96316.55 96316.55 94000.00 94713.10

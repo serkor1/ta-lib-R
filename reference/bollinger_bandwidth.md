@@ -79,7 +79,7 @@ bollinger_bandwidth(
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- BBW:
+- BollingerBandWidth:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -126,11 +126,11 @@ output <- talib::bollinger_bandwidth(BTC)
 
 ## display the results
 utils::tail(output)
-#>                          BBW
-#> 2024-12-26 01:00:00 12.97044
-#> 2024-12-27 01:00:00 13.84368
-#> 2024-12-28 01:00:00 14.23911
-#> 2024-12-29 01:00:00 14.99536
-#> 2024-12-30 01:00:00 15.89921
-#> 2024-12-31 01:00:00 16.41220
+#>                     BollingerBandWidth
+#> 2024-12-26 01:00:00           12.97044
+#> 2024-12-27 01:00:00           13.84368
+#> 2024-12-28 01:00:00           14.23911
+#> 2024-12-29 01:00:00           14.99536
+#> 2024-12-30 01:00:00           15.89921
+#> 2024-12-31 01:00:00           16.41220
 ```

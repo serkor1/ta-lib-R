@@ -51,7 +51,7 @@ vertical_horizontal_filter(x, formula, timePeriod = 28, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- VHF:
+- VerticalHorizontalFilter:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -148,11 +148,11 @@ output <- talib::vertical_horizontal_filter(BTC)
 
 ## display the results
 utils::tail(output)
-#>                           VHF
-#> 2024-12-26 01:00:00 0.2246798
-#> 2024-12-27 01:00:00 0.2382758
-#> 2024-12-28 01:00:00 0.2386685
-#> 2024-12-29 01:00:00 0.2469250
-#> 2024-12-30 01:00:00 0.2676935
-#> 2024-12-31 01:00:00 0.2639967
+#>                     VerticalHorizontalFilter
+#> 2024-12-26 01:00:00                0.2246798
+#> 2024-12-27 01:00:00                0.2382758
+#> 2024-12-28 01:00:00                0.2386685
+#> 2024-12-29 01:00:00                0.2469250
+#> 2024-12-30 01:00:00                0.2676935
+#> 2024-12-31 01:00:00                0.2639967
 ```

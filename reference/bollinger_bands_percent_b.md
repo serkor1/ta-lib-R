@@ -79,7 +79,7 @@ bollinger_bands_percent_b(
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- PERCENTB:
+- PercentB:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -126,7 +126,7 @@ output <- talib::bollinger_bands_percent_b(BTC)
 
 ## display the results
 utils::tail(output)
-#>                      PERCENTB
+#>                      PercentB
 #> 2024-12-26 01:00:00 0.1966386
 #> 2024-12-27 01:00:00 0.1262672
 #> 2024-12-28 01:00:00 0.2246258

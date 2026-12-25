@@ -50,7 +50,7 @@ intraday_movement_index(x, formula, timePeriod = 14, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- IMI:
+- IntradayMomentumIndex:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -147,11 +147,11 @@ output <- talib::intraday_movement_index(BTC)
 
 ## display the results
 utils::tail(output)
-#>                          IMI
-#> 2024-12-26 01:00:00 41.77580
-#> 2024-12-27 01:00:00 36.33320
-#> 2024-12-28 01:00:00 38.58621
-#> 2024-12-29 01:00:00 29.14040
-#> 2024-12-30 01:00:00 23.46256
-#> 2024-12-31 01:00:00 25.57981
+#>                     IntradayMomentumIndex
+#> 2024-12-26 01:00:00              41.77580
+#> 2024-12-27 01:00:00              36.33320
+#> 2024-12-28 01:00:00              38.58621
+#> 2024-12-29 01:00:00              29.14040
+#> 2024-12-30 01:00:00              23.46256
+#> 2024-12-31 01:00:00              25.57981
 ```

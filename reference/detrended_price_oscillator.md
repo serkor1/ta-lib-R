@@ -51,7 +51,7 @@ detrended_price_oscillator(x, formula, timePeriod = 20, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- DPO:
+- DetrendedPriceOscillator:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -148,11 +148,11 @@ output <- talib::detrended_price_oscillator(BTC)
 
 ## display the results
 utils::tail(output)
-#>                            DPO
-#> 2024-12-26 01:00:00  4847.8635
-#> 2024-12-27 01:00:00  6793.7350
-#> 2024-12-28 01:00:00  7142.2780
-#> 2024-12-29 01:00:00  1347.2675
-#> 2024-12-30 01:00:00 -1233.2895
-#> 2024-12-31 01:00:00  -455.0905
+#>                     DetrendedPriceOscillator
+#> 2024-12-26 01:00:00                4847.8635
+#> 2024-12-27 01:00:00                6793.7350
+#> 2024-12-28 01:00:00                7142.2780
+#> 2024-12-29 01:00:00                1347.2675
+#> 2024-12-30 01:00:00               -1233.2895
+#> 2024-12-31 01:00:00                -455.0905
 ```

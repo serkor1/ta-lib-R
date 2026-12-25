@@ -62,7 +62,7 @@ rogers_satchell_volatility(
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- ROGERSSATCHELL:
+- RogersSatchellVolatility:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -109,11 +109,11 @@ output <- talib::rogers_satchell_volatility(BTC)
 
 ## display the results
 utils::tail(output)
-#>                     ROGERSSATCHELL
-#> 2024-12-26 01:00:00      0.5082561
-#> 2024-12-27 01:00:00      0.5164208
-#> 2024-12-28 01:00:00      0.5095528
-#> 2024-12-29 01:00:00      0.4546909
-#> 2024-12-30 01:00:00      0.3749123
-#> 2024-12-31 01:00:00      0.3966928
+#>                     RogersSatchellVolatility
+#> 2024-12-26 01:00:00                0.5082561
+#> 2024-12-27 01:00:00                0.5164208
+#> 2024-12-28 01:00:00                0.5095528
+#> 2024-12-29 01:00:00                0.4546909
+#> 2024-12-30 01:00:00                0.3749123
+#> 2024-12-31 01:00:00                0.3966928
 ```

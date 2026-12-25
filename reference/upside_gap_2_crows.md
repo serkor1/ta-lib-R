@@ -44,7 +44,7 @@ upside_gap_2_crows(x, formula, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- UpsideGap2Crows:
+- UpsideGapTwoCrows:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -149,11 +149,11 @@ output <- talib::upside_gap_2_crows(BTC)
 
 ## display the results
 utils::tail(output)
-#>                     UpsideGap2Crows
-#> 2024-12-26 01:00:00               0
-#> 2024-12-27 01:00:00               0
-#> 2024-12-28 01:00:00               0
-#> 2024-12-29 01:00:00               0
-#> 2024-12-30 01:00:00               0
-#> 2024-12-31 01:00:00               0
+#>                     UpsideGapTwoCrows
+#> 2024-12-26 01:00:00                 0
+#> 2024-12-27 01:00:00                 0
+#> 2024-12-28 01:00:00                 0
+#> 2024-12-29 01:00:00                 0
+#> 2024-12-30 01:00:00                 0
+#> 2024-12-31 01:00:00                 0
 ```

@@ -57,7 +57,7 @@ swiss_army_knife_butterworth_filter(
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- SWAK_BUTTER:
+- ButterworthFilter:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -129,11 +129,11 @@ output <- talib::swiss_army_knife_butterworth_filter(BTC)
 
 ## display the results
 utils::tail(output)
-#>                     SWAK_BUTTER
-#> 2024-12-26 01:00:00    97752.74
-#> 2024-12-27 01:00:00    97492.55
-#> 2024-12-28 01:00:00    96997.51
-#> 2024-12-29 01:00:00    96442.80
-#> 2024-12-30 01:00:00    95833.27
-#> 2024-12-31 01:00:00    95194.48
+#>                     ButterworthFilter
+#> 2024-12-26 01:00:00          97752.74
+#> 2024-12-27 01:00:00          97492.55
+#> 2024-12-28 01:00:00          96997.51
+#> 2024-12-29 01:00:00          96442.80
+#> 2024-12-30 01:00:00          95833.27
+#> 2024-12-31 01:00:00          95194.48
 ```

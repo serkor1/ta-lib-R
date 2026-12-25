@@ -50,7 +50,7 @@ choppiness_index(x, formula, timePeriod = 14, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- CHOP:
+- ChoppinessIndex:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -147,11 +147,11 @@ output <- talib::choppiness_index(BTC)
 
 ## display the results
 utils::tail(output)
-#>                         CHOP
-#> 2024-12-26 01:00:00 49.13761
-#> 2024-12-27 01:00:00 49.99485
-#> 2024-12-28 01:00:00 49.68844
-#> 2024-12-29 01:00:00 48.64538
-#> 2024-12-30 01:00:00 46.17310
-#> 2024-12-31 01:00:00 51.31138
+#>                     ChoppinessIndex
+#> 2024-12-26 01:00:00        49.13761
+#> 2024-12-27 01:00:00        49.99485
+#> 2024-12-28 01:00:00        49.68844
+#> 2024-12-29 01:00:00        48.64538
+#> 2024-12-30 01:00:00        46.17310
+#> 2024-12-31 01:00:00        51.31138
 ```

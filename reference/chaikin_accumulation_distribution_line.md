@@ -44,7 +44,7 @@ chaikin_accumulation_distribution_line(x, formula, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- AD:
+- AccumulationDistribution:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -93,11 +93,11 @@ output <- talib::chaikin_accumulation_distribution_line(BTC)
 
 ## display the results
 utils::tail(output)
-#>                           AD
-#> 2024-12-26 01:00:00 84553.27
-#> 2024-12-27 01:00:00 82520.69
-#> 2024-12-28 01:00:00 83098.47
-#> 2024-12-29 01:00:00 82301.94
-#> 2024-12-30 01:00:00 81207.80
-#> 2024-12-31 01:00:00 80347.00
+#>                     AccumulationDistribution
+#> 2024-12-26 01:00:00                 84553.27
+#> 2024-12-27 01:00:00                 82520.69
+#> 2024-12-28 01:00:00                 83098.47
+#> 2024-12-29 01:00:00                 82301.94
+#> 2024-12-30 01:00:00                 81207.80
+#> 2024-12-31 01:00:00                 80347.00
 ```

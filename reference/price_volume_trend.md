@@ -44,7 +44,7 @@ price_volume_trend(x, formula, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- PVT:
+- PriceVolumeTrend:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -93,11 +93,11 @@ output <- talib::price_volume_trend(BTC)
 
 ## display the results
 utils::tail(output)
-#>                          PVT
-#> 2024-12-26 01:00:00 3613.386
-#> 2024-12-27 01:00:00 3558.465
-#> 2024-12-28 01:00:00 3571.959
-#> 2024-12-29 01:00:00 3537.075
-#> 2024-12-30 01:00:00 3496.361
-#> 2024-12-31 01:00:00 3520.739
+#>                     PriceVolumeTrend
+#> 2024-12-26 01:00:00         3613.386
+#> 2024-12-27 01:00:00         3558.465
+#> 2024-12-28 01:00:00         3571.959
+#> 2024-12-29 01:00:00         3537.075
+#> 2024-12-30 01:00:00         3496.361
+#> 2024-12-31 01:00:00         3520.739
 ```

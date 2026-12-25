@@ -51,7 +51,7 @@ relative_volume(x, formula, timePeriod = 20, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- RVOL:
+- RelativeVolume:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -100,11 +100,11 @@ output <- talib::relative_volume(BTC)
 
 ## display the results
 utils::tail(output)
-#>                          RVOL
-#> 2024-12-26 01:00:00 0.7791319
-#> 2024-12-27 01:00:00 0.9768270
-#> 2024-12-28 01:00:00 0.3655153
-#> 2024-12-29 01:00:00 0.5877377
-#> 2024-12-30 01:00:00 1.1709053
-#> 2024-12-31 01:00:00 0.8709693
+#>                     RelativeVolume
+#> 2024-12-26 01:00:00      0.7791319
+#> 2024-12-27 01:00:00      0.9768270
+#> 2024-12-28 01:00:00      0.3655153
+#> 2024-12-29 01:00:00      0.5877377
+#> 2024-12-30 01:00:00      1.1709053
+#> 2024-12-31 01:00:00      0.8709693
 ```

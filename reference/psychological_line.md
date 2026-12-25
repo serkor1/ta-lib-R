@@ -51,7 +51,7 @@ psychological_line(x, formula, timePeriod = 12, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- PSY:
+- PsychologicalLine:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -148,11 +148,11 @@ output <- talib::psychological_line(BTC)
 
 ## display the results
 utils::tail(output)
-#>                          PSY
-#> 2024-12-26 01:00:00 50.00000
-#> 2024-12-27 01:00:00 41.66667
-#> 2024-12-28 01:00:00 41.66667
-#> 2024-12-29 01:00:00 33.33333
-#> 2024-12-30 01:00:00 33.33333
-#> 2024-12-31 01:00:00 41.66667
+#>                     PsychologicalLine
+#> 2024-12-26 01:00:00          50.00000
+#> 2024-12-27 01:00:00          41.66667
+#> 2024-12-28 01:00:00          41.66667
+#> 2024-12-29 01:00:00          33.33333
+#> 2024-12-30 01:00:00          33.33333
+#> 2024-12-31 01:00:00          41.66667
 ```

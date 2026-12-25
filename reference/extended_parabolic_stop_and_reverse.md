@@ -97,7 +97,7 @@ extended_parabolic_stop_and_reverse(
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- SAREXT:
+- SAR:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -169,7 +169,7 @@ output <- talib::extended_parabolic_stop_and_reverse(BTC)
 
 ## display the results
 utils::tail(output)
-#>                        SAREXT
+#>                           SAR
 #> 2024-12-26 01:00:00 -104635.2
 #> 2024-12-27 01:00:00 -104134.9
 #> 2024-12-28 01:00:00 -103654.7

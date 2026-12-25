@@ -50,7 +50,7 @@ aroon_oscillator(x, formula, timePeriod = 14, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- AROONOSC:
+- AroonOscillator:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -147,11 +147,11 @@ output <- talib::aroon_oscillator(BTC)
 
 ## display the results
 utils::tail(output)
-#>                      AROONOSC
-#> 2024-12-26 01:00:00 -21.42857
-#> 2024-12-27 01:00:00 -21.42857
-#> 2024-12-28 01:00:00 -21.42857
-#> 2024-12-29 01:00:00 -21.42857
-#> 2024-12-30 01:00:00 -92.85714
-#> 2024-12-31 01:00:00 -92.85714
+#>                     AroonOscillator
+#> 2024-12-26 01:00:00       -21.42857
+#> 2024-12-27 01:00:00       -21.42857
+#> 2024-12-28 01:00:00       -21.42857
+#> 2024-12-29 01:00:00       -21.42857
+#> 2024-12-30 01:00:00       -92.85714
+#> 2024-12-31 01:00:00       -92.85714
 ```

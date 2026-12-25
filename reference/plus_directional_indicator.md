@@ -50,7 +50,7 @@ plus_directional_indicator(x, formula, timePeriod = 14, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- PLUS_DI:
+- PlusDirectionalIndicator:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -147,11 +147,11 @@ output <- talib::plus_directional_indicator(BTC)
 
 ## display the results
 utils::tail(output)
-#>                      PLUS_DI
-#> 2024-12-26 01:00:00 19.90485
-#> 2024-12-27 01:00:00 18.54806
-#> 2024-12-28 01:00:00 18.03894
-#> 2024-12-29 01:00:00 17.27540
-#> 2024-12-30 01:00:00 16.14097
-#> 2024-12-31 01:00:00 17.10262
+#>                     PlusDirectionalIndicator
+#> 2024-12-26 01:00:00                 19.90485
+#> 2024-12-27 01:00:00                 18.54806
+#> 2024-12-28 01:00:00                 18.03894
+#> 2024-12-29 01:00:00                 17.27540
+#> 2024-12-30 01:00:00                 16.14097
+#> 2024-12-31 01:00:00                 17.10262
 ```

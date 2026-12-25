@@ -54,7 +54,7 @@ mass_index(x, formula, fastPeriod = 9, slowPeriod = 25, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- MASSI:
+- MassIndex:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -101,11 +101,11 @@ output <- talib::mass_index(BTC)
 
 ## display the results
 utils::tail(output)
-#>                        MASSI
-#> 2024-12-26 01:00:00 25.77890
-#> 2024-12-27 01:00:00 25.83596
-#> 2024-12-28 01:00:00 25.80376
-#> 2024-12-29 01:00:00 25.64641
-#> 2024-12-30 01:00:00 25.13426
-#> 2024-12-31 01:00:00 24.75906
+#>                     MassIndex
+#> 2024-12-26 01:00:00  25.77890
+#> 2024-12-27 01:00:00  25.83596
+#> 2024-12-28 01:00:00  25.80376
+#> 2024-12-29 01:00:00  25.64641
+#> 2024-12-30 01:00:00  25.13426
+#> 2024-12-31 01:00:00  24.75906
 ```

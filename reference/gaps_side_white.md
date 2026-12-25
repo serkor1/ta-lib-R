@@ -44,7 +44,7 @@ gaps_side_white(x, formula, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- GapsSideWhite:
+- GapSideBySideWhite:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -149,11 +149,11 @@ output <- talib::gaps_side_white(BTC)
 
 ## display the results
 utils::tail(output)
-#>                     GapsSideWhite
-#> 2024-12-26 01:00:00             0
-#> 2024-12-27 01:00:00             0
-#> 2024-12-28 01:00:00             0
-#> 2024-12-29 01:00:00             0
-#> 2024-12-30 01:00:00             0
-#> 2024-12-31 01:00:00             0
+#>                     GapSideBySideWhite
+#> 2024-12-26 01:00:00                  0
+#> 2024-12-27 01:00:00                  0
+#> 2024-12-28 01:00:00                  0
+#> 2024-12-29 01:00:00                  0
+#> 2024-12-30 01:00:00                  0
+#> 2024-12-31 01:00:00                  0
 ```

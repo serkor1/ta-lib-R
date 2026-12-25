@@ -45,7 +45,7 @@ trend_cycle_mode(x, formula, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- HT_TRENDMODE:
+- TrendMode:
 
   [integer](https://rdrr.io/r/base/integer.html)
 
@@ -87,11 +87,11 @@ output <- talib::trend_cycle_mode(BTC)
 
 ## display the results
 utils::tail(output)
-#>                     HT_TRENDMODE
-#> 2024-12-26 01:00:00            1
-#> 2024-12-27 01:00:00            1
-#> 2024-12-28 01:00:00            1
-#> 2024-12-29 01:00:00            1
-#> 2024-12-30 01:00:00            1
-#> 2024-12-31 01:00:00            1
+#>                     TrendMode
+#> 2024-12-26 01:00:00         1
+#> 2024-12-27 01:00:00         1
+#> 2024-12-28 01:00:00         1
+#> 2024-12-29 01:00:00         1
+#> 2024-12-30 01:00:00         1
+#> 2024-12-31 01:00:00         1
 ```

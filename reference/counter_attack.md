@@ -44,7 +44,7 @@ counter_attack(x, formula, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- CounterAttack:
+- Counterattack:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -149,7 +149,7 @@ output <- talib::counter_attack(BTC)
 
 ## display the results
 utils::tail(output)
-#>                     CounterAttack
+#>                     Counterattack
 #> 2024-12-26 01:00:00             0
 #> 2024-12-27 01:00:00             0
 #> 2024-12-28 01:00:00             0

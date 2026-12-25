@@ -63,7 +63,7 @@ relative_volatility_index(
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- RVI:
+- RelativeVolatilityIndex:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -110,11 +110,11 @@ output <- talib::relative_volatility_index(BTC)
 
 ## display the results
 utils::tail(output)
-#>                          RVI
-#> 2024-12-26 01:00:00 48.26332
-#> 2024-12-27 01:00:00 45.93812
-#> 2024-12-28 01:00:00 48.28240
-#> 2024-12-29 01:00:00 45.90555
-#> 2024-12-30 01:00:00 43.38585
-#> 2024-12-31 01:00:00 46.57762
+#>                     RelativeVolatilityIndex
+#> 2024-12-26 01:00:00                48.26332
+#> 2024-12-27 01:00:00                45.93812
+#> 2024-12-28 01:00:00                48.28240
+#> 2024-12-29 01:00:00                45.90555
+#> 2024-12-30 01:00:00                43.38585
+#> 2024-12-31 01:00:00                46.57762
 ```

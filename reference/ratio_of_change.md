@@ -51,7 +51,7 @@ ratio_of_change(x, formula, timePeriod = 10, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- ROCR:
+- RateOfChangeRatio:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -148,11 +148,11 @@ output <- talib::ratio_of_change(BTC)
 
 ## display the results
 utils::tail(output)
-#>                          ROCR
-#> 2024-12-26 01:00:00 0.9017581
-#> 2024-12-27 01:00:00 0.8871615
-#> 2024-12-28 01:00:00 0.9496671
-#> 2024-12-29 01:00:00 0.9608132
-#> 2024-12-30 01:00:00 0.9474271
-#> 2024-12-31 01:00:00 0.9605065
+#>                     RateOfChangeRatio
+#> 2024-12-26 01:00:00         0.9017581
+#> 2024-12-27 01:00:00         0.8871615
+#> 2024-12-28 01:00:00         0.9496671
+#> 2024-12-29 01:00:00         0.9608132
+#> 2024-12-30 01:00:00         0.9474271
+#> 2024-12-31 01:00:00         0.9605065
 ```

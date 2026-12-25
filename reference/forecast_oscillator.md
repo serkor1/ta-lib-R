@@ -51,7 +51,7 @@ forecast_oscillator(x, formula, timePeriod = 5, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- FOSC:
+- ForecastOscillator:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -148,11 +148,11 @@ output <- talib::forecast_oscillator(BTC)
 
 ## display the results
 utils::tail(output)
-#>                           FOSC
-#> 2024-12-26 01:00:00 -3.8214229
-#> 2024-12-27 01:00:00 -4.5157393
-#> 2024-12-28 01:00:00 -0.1607378
-#> 2024-12-29 01:00:00  0.6626277
-#> 2024-12-30 01:00:00  0.7473474
-#> 2024-12-31 01:00:00  1.2520003
+#>                     ForecastOscillator
+#> 2024-12-26 01:00:00         -3.8214229
+#> 2024-12-27 01:00:00         -4.5157393
+#> 2024-12-28 01:00:00         -0.1607378
+#> 2024-12-29 01:00:00          0.6626277
+#> 2024-12-30 01:00:00          0.7473474
+#> 2024-12-31 01:00:00          1.2520003
 ```

@@ -55,7 +55,7 @@ wilder_accumulative_swing_index(
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- ASI:
+- WilderAccumulativeSwingIndex:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -152,11 +152,11 @@ output <- talib::wilder_accumulative_swing_index(BTC)
 
 ## display the results
 utils::tail(output)
-#>                         ASI
-#> 2024-12-26 01:00:00 1186638
-#> 2024-12-27 01:00:00 1161589
-#> 2024-12-28 01:00:00 1174205
-#> 2024-12-29 01:00:00 1143133
-#> 2024-12-30 01:00:00 1126264
-#> 2024-12-31 01:00:00 1138145
+#>                     WilderAccumulativeSwingIndex
+#> 2024-12-26 01:00:00                      1186638
+#> 2024-12-27 01:00:00                      1161589
+#> 2024-12-28 01:00:00                      1174205
+#> 2024-12-29 01:00:00                      1143133
+#> 2024-12-30 01:00:00                      1126264
+#> 2024-12-31 01:00:00                      1138145
 ```

@@ -44,7 +44,7 @@ market_facilitation_index(x, formula, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- MARKETFI:
+- MarketFacilitationIndex:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -93,11 +93,11 @@ output <- talib::market_facilitation_index(BTC)
 
 ## display the results
 utils::tail(output)
-#>                      MARKETFI
-#> 2024-12-26 01:00:00 1.6681029
-#> 2024-12-27 01:00:00 1.1674802
-#> 2024-12-28 01:00:00 1.1728533
-#> 2024-12-29 01:00:00 1.0970169
-#> 2024-12-30 01:00:00 0.8858479
-#> 2024-12-31 01:00:00 1.4346091
+#>                     MarketFacilitationIndex
+#> 2024-12-26 01:00:00               1.6681029
+#> 2024-12-27 01:00:00               1.1674802
+#> 2024-12-28 01:00:00               1.1728533
+#> 2024-12-29 01:00:00               1.0970169
+#> 2024-12-30 01:00:00               0.8858479
+#> 2024-12-31 01:00:00               1.4346091
 ```

@@ -63,7 +63,7 @@ swiss_army_knife_band_pass_filter(
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- SWAK_BP:
+- BandPassFilter:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -105,11 +105,11 @@ output <- talib::swiss_army_knife_band_pass_filter(BTC)
 
 ## display the results
 utils::tail(output)
-#>                        SWAK_BP
-#> 2024-12-26 01:00:00 -779.62908
-#> 2024-12-27 01:00:00 -641.49363
-#> 2024-12-28 01:00:00 -467.81296
-#> 2024-12-29 01:00:00 -278.71452
-#> 2024-12-30 01:00:00 -150.63899
-#> 2024-12-31 01:00:00  -21.35411
+#>                     BandPassFilter
+#> 2024-12-26 01:00:00     -779.62908
+#> 2024-12-27 01:00:00     -641.49363
+#> 2024-12-28 01:00:00     -467.81296
+#> 2024-12-29 01:00:00     -278.71452
+#> 2024-12-30 01:00:00     -150.63899
+#> 2024-12-31 01:00:00      -21.35411
 ```

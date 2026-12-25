@@ -57,7 +57,7 @@ unsmoothed_chande_momentum_oscillator(
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- CMOU:
+- UnsmoothedCMO:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -154,11 +154,11 @@ output <- talib::unsmoothed_chande_momentum_oscillator(BTC)
 
 ## display the results
 utils::tail(output)
-#>                          CMOU
-#> 2024-12-26 01:00:00 -16.36441
-#> 2024-12-27 01:00:00 -27.24220
-#> 2024-12-28 01:00:00 -22.74227
-#> 2024-12-29 01:00:00 -41.64533
-#> 2024-12-30 01:00:00 -53.03414
-#> 2024-12-31 01:00:00 -48.83295
+#>                     UnsmoothedCMO
+#> 2024-12-26 01:00:00     -16.36441
+#> 2024-12-27 01:00:00     -27.24220
+#> 2024-12-28 01:00:00     -22.74227
+#> 2024-12-29 01:00:00     -41.64533
+#> 2024-12-30 01:00:00     -53.03414
+#> 2024-12-31 01:00:00     -48.83295
 ```

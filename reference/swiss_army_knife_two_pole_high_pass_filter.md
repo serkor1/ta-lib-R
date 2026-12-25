@@ -57,7 +57,7 @@ swiss_army_knife_two_pole_high_pass_filter(
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- SWAK_2PHP:
+- TwoPoleHighPassFilter:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -99,11 +99,11 @@ output <- talib::swiss_army_knife_two_pole_high_pass_filter(BTC)
 
 ## display the results
 utils::tail(output)
-#>                      SWAK_2PHP
-#> 2024-12-26 01:00:00 -1730.8872
-#> 2024-12-27 01:00:00 -1467.7552
-#> 2024-12-28 01:00:00   457.5479
-#> 2024-12-29 01:00:00  -516.6018
-#> 2024-12-30 01:00:00  -406.8005
-#> 2024-12-31 01:00:00   806.0022
+#>                     TwoPoleHighPassFilter
+#> 2024-12-26 01:00:00            -1730.8872
+#> 2024-12-27 01:00:00            -1467.7552
+#> 2024-12-28 01:00:00              457.5479
+#> 2024-12-29 01:00:00             -516.6018
+#> 2024-12-30 01:00:00             -406.8005
+#> 2024-12-31 01:00:00              806.0022
 ```

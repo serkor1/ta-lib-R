@@ -61,7 +61,7 @@ premier_stochastic_oscillator(
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- PSO:
+- PremierStochasticOscillator:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -158,11 +158,11 @@ output <- talib::premier_stochastic_oscillator(BTC)
 
 ## display the results
 utils::tail(output)
-#>                            PSO
-#> 2024-12-26 01:00:00 -0.5699736
-#> 2024-12-27 01:00:00 -0.6140445
-#> 2024-12-28 01:00:00 -0.6295882
-#> 2024-12-29 01:00:00 -0.6960666
-#> 2024-12-30 01:00:00 -0.7654699
-#> 2024-12-31 01:00:00 -0.8028457
+#>                     PremierStochasticOscillator
+#> 2024-12-26 01:00:00                  -0.5699736
+#> 2024-12-27 01:00:00                  -0.6140445
+#> 2024-12-28 01:00:00                  -0.6295882
+#> 2024-12-29 01:00:00                  -0.6960666
+#> 2024-12-30 01:00:00                  -0.7654699
+#> 2024-12-31 01:00:00                  -0.8028457
 ```

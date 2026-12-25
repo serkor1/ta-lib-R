@@ -87,15 +87,15 @@ kdj_stochastic(
 An (n × 3)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- K:
+- KLine:
 
   [double](https://rdrr.io/r/base/double.html)
 
-- D:
+- DLine:
 
   [double](https://rdrr.io/r/base/double.html)
 
-- J:
+- JLine:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -192,7 +192,7 @@ output <- talib::kdj_stochastic(BTC)
 
 ## display the results
 utils::tail(output)
-#>                            K        D        J
+#>                        KLine    DLine    JLine
 #> 2024-12-26 01:00:00 32.20908 35.44036 25.74651
 #> 2024-12-27 01:00:00 27.86887 32.91653 17.77355
 #> 2024-12-28 01:00:00 31.44541 32.42616 29.48390

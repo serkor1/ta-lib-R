@@ -44,7 +44,7 @@ negative_volume_index(x, formula, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- NVI:
+- NegativeVolumeIndex:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -93,11 +93,11 @@ output <- talib::negative_volume_index(BTC)
 
 ## display the results
 utils::tail(output)
-#>                          NVI
-#> 2024-12-26 01:00:00 1481.861
-#> 2024-12-27 01:00:00 1481.861
-#> 2024-12-28 01:00:00 1496.857
-#> 2024-12-29 01:00:00 1496.857
-#> 2024-12-30 01:00:00 1496.857
-#> 2024-12-31 01:00:00 1509.181
+#>                     NegativeVolumeIndex
+#> 2024-12-26 01:00:00            1481.861
+#> 2024-12-27 01:00:00            1481.861
+#> 2024-12-28 01:00:00            1496.857
+#> 2024-12-29 01:00:00            1496.857
+#> 2024-12-30 01:00:00            1496.857
+#> 2024-12-31 01:00:00            1509.181
 ```

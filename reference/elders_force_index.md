@@ -50,7 +50,7 @@ elders_force_index(x, formula, timePeriod = 13, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- EFI:
+- ForceIndex:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -99,11 +99,11 @@ output <- talib::elders_force_index(BTC)
 
 ## display the results
 utils::tail(output)
-#>                          EFI
-#> 2024-12-26 01:00:00 -1818385
-#> 2024-12-27 01:00:00 -2309281
-#> 2024-12-28 01:00:00 -1797855
-#> 2024-12-29 01:00:00 -2015044
-#> 2024-12-30 01:00:00 -2271371
-#> 2024-12-31 01:00:00 -1624305
+#>                     ForceIndex
+#> 2024-12-26 01:00:00   -1818385
+#> 2024-12-27 01:00:00   -2309281
+#> 2024-12-28 01:00:00   -1797855
+#> 2024-12-29 01:00:00   -2015044
+#> 2024-12-30 01:00:00   -2271371
+#> 2024-12-31 01:00:00   -1624305
 ```

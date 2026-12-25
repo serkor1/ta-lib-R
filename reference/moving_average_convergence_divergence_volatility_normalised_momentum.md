@@ -67,15 +67,15 @@ moving_average_convergence_divergence_volatility_normalised_momentum(
 An (n × 3)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- MACDV:
+- MACD:
 
   [double](https://rdrr.io/r/base/double.html)
 
-- MACDVSignal:
+- MACDSignal:
 
   [double](https://rdrr.io/r/base/double.html)
 
-- MACDVHist:
+- MACDHist:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -173,11 +173,11 @@ output <- talib::moving_average_convergence_divergence_volatility_normalised_mom
 
 ## display the results
 utils::tail(output)
-#>                          MACDV MACDVSignal MACDVHist
-#> 2024-12-26 01:00:00  15.186668   40.965305 -25.77864
-#> 2024-12-27 01:00:00   6.061177   33.984479 -27.92330
-#> 2024-12-28 01:00:00   0.762857   27.340155 -26.57730
-#> 2024-12-29 01:00:00  -6.787308   20.514662 -27.30197
-#> 2024-12-30 01:00:00 -14.607808   13.490168 -28.09798
-#> 2024-12-31 01:00:00 -18.897400    7.012655 -25.91005
+#>                           MACD MACDSignal  MACDHist
+#> 2024-12-26 01:00:00  15.186668  40.965305 -25.77864
+#> 2024-12-27 01:00:00   6.061177  33.984479 -27.92330
+#> 2024-12-28 01:00:00   0.762857  27.340155 -26.57730
+#> 2024-12-29 01:00:00  -6.787308  20.514662 -27.30197
+#> 2024-12-30 01:00:00 -14.607808  13.490168 -28.09798
+#> 2024-12-31 01:00:00 -18.897400   7.012655 -25.91005
 ```

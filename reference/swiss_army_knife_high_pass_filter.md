@@ -57,7 +57,7 @@ swiss_army_knife_high_pass_filter(
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- SWAK_HP:
+- HighPassFilter:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -99,11 +99,11 @@ output <- talib::swiss_army_knife_high_pass_filter(BTC)
 
 ## display the results
 utils::tail(output)
-#>                       SWAK_HP
-#> 2024-12-26 01:00:00 -2111.593
-#> 2024-12-27 01:00:00 -2836.182
-#> 2024-12-28 01:00:00 -1237.918
-#> 2024-12-29 01:00:00 -2243.306
-#> 2024-12-30 01:00:00 -2437.871
-#> 2024-12-31 01:00:00 -1112.869
+#>                     HighPassFilter
+#> 2024-12-26 01:00:00      -2111.593
+#> 2024-12-27 01:00:00      -2836.182
+#> 2024-12-28 01:00:00      -1237.918
+#> 2024-12-29 01:00:00      -2243.306
+#> 2024-12-30 01:00:00      -2437.871
+#> 2024-12-31 01:00:00      -1112.869
 ```

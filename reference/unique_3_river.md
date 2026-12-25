@@ -44,7 +44,7 @@ unique_3_river(x, formula, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- Unique3River:
+- UniqueThreeRiver:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -149,11 +149,11 @@ output <- talib::unique_3_river(BTC)
 
 ## display the results
 utils::tail(output)
-#>                     Unique3River
-#> 2024-12-26 01:00:00            0
-#> 2024-12-27 01:00:00            0
-#> 2024-12-28 01:00:00            0
-#> 2024-12-29 01:00:00            0
-#> 2024-12-30 01:00:00            0
-#> 2024-12-31 01:00:00            0
+#>                     UniqueThreeRiver
+#> 2024-12-26 01:00:00                0
+#> 2024-12-27 01:00:00                0
+#> 2024-12-28 01:00:00                0
+#> 2024-12-29 01:00:00                0
+#> 2024-12-30 01:00:00                0
+#> 2024-12-31 01:00:00                0
 ```

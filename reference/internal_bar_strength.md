@@ -44,7 +44,7 @@ internal_bar_strength(x, formula, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- IBS:
+- InternalBarStrength:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -141,11 +141,11 @@ output <- talib::internal_bar_strength(BTC)
 
 ## display the results
 utils::tail(output)
-#>                           IBS
-#> 2024-12-26 01:00:00 0.1225258
-#> 2024-12-27 01:00:00 0.2082946
-#> 2024-12-28 01:00:00 0.7166626
-#> 2024-12-29 01:00:00 0.3131487
-#> 2024-12-30 01:00:00 0.3655797
-#> 2024-12-31 01:00:00 0.3546407
+#>                     InternalBarStrength
+#> 2024-12-26 01:00:00           0.1225258
+#> 2024-12-27 01:00:00           0.2082946
+#> 2024-12-28 01:00:00           0.7166626
+#> 2024-12-29 01:00:00           0.3131487
+#> 2024-12-30 01:00:00           0.3655797
+#> 2024-12-31 01:00:00           0.3546407
 ```

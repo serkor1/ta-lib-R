@@ -57,7 +57,7 @@ swiss_army_knife_gaussian_filter(
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- SWAK_GAUSS:
+- GaussianFilter:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -129,11 +129,11 @@ output <- talib::swiss_army_knife_gaussian_filter(BTC)
 
 ## display the results
 utils::tail(output)
-#>                     SWAK_GAUSS
-#> 2024-12-26 01:00:00   97574.46
-#> 2024-12-27 01:00:00   96971.98
-#> 2024-12-28 01:00:00   96471.63
-#> 2024-12-29 01:00:00   95855.97
-#> 2024-12-30 01:00:00   95149.51
-#> 2024-12-31 01:00:00   94622.95
+#>                     GaussianFilter
+#> 2024-12-26 01:00:00       97574.46
+#> 2024-12-27 01:00:00       96971.98
+#> 2024-12-28 01:00:00       96471.63
+#> 2024-12-29 01:00:00       95855.97
+#> 2024-12-30 01:00:00       95149.51
+#> 2024-12-31 01:00:00       94622.95
 ```

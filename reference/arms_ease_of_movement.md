@@ -62,7 +62,7 @@ arms_ease_of_movement(
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- EMV:
+- EaseOfMovement:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -111,11 +111,11 @@ output <- talib::arms_ease_of_movement(BTC)
 
 ## display the results
 utils::tail(output)
-#>                           EMV
-#> 2024-12-26 01:00:00  -2800550
-#> 2024-12-27 01:00:00  -4310673
-#> 2024-12-28 01:00:00  -5711804
-#> 2024-12-29 01:00:00  -8329247
-#> 2024-12-30 01:00:00 -10634061
-#> 2024-12-31 01:00:00 -10605564
+#>                     EaseOfMovement
+#> 2024-12-26 01:00:00       -2800550
+#> 2024-12-27 01:00:00       -4310673
+#> 2024-12-28 01:00:00       -5711804
+#> 2024-12-29 01:00:00       -8329247
+#> 2024-12-30 01:00:00      -10634061
+#> 2024-12-31 01:00:00      -10605564
 ```

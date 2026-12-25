@@ -51,7 +51,7 @@ kaufman_efficiency_ratio(x, formula, timePeriod = 10, na.bridge = FALSE, ...)
 An (n × 1)-object of same [class](https://rdrr.io/r/base/class.html) of
 x:
 
-- ER:
+- KaufmanEfficiencyRatio:
 
   [double](https://rdrr.io/r/base/double.html)
 
@@ -148,11 +148,11 @@ output <- talib::kaufman_efficiency_ratio(BTC)
 
 ## display the results
 utils::tail(output)
-#>                            ER
-#> 2024-12-26 01:00:00 0.5097668
-#> 2024-12-27 01:00:00 0.5466555
-#> 2024-12-28 01:00:00 0.2986600
-#> 2024-12-29 01:00:00 0.2437599
-#> 2024-12-30 01:00:00 0.3172254
-#> 2024-12-31 01:00:00 0.2337446
+#>                     KaufmanEfficiencyRatio
+#> 2024-12-26 01:00:00              0.5097668
+#> 2024-12-27 01:00:00              0.5466555
+#> 2024-12-28 01:00:00              0.2986600
+#> 2024-12-29 01:00:00              0.2437599
+#> 2024-12-30 01:00:00              0.3172254
+#> 2024-12-31 01:00:00              0.2337446
 ```
