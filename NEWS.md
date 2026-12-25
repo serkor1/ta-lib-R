@@ -88,6 +88,12 @@
   </tbody>
   </table>
 
+* Column names for *most* indicators were still not PascalCase.
+  For example `swiss_army_knife_high_pass_filter()` returned `SWAK_HP`.
+  This is a bug for which were affecting *most* filters. 
+  See [issue](https://github.com/serkor1/ta-lib-R/issues/121) on Github for more details.
+  All column names, where necessary, are now manually coded in a semi-opinionated manner - if you have better names, you are welcome to propose ideas.
+
 ## breaking changes
 
 * The `cols`-argument have been renamed to `formula` without a deprecation period as the package is still in its pre-stable release cycle. It has been renamed to reflect its actual role in the calls; all arguments are passed through `model.frame()` and the new argument name is more canonical than `cols`.
