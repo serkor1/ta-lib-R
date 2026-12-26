@@ -10,6 +10,7 @@
 #include "routines.h"
 #include "ta_libc.h"
 #include "utils.h"
+#include "which.h"
 #include "wrapper.h"
 #include <R_ext/Rdynload.h>
 #include <Rinternals.h>
@@ -73,6 +74,7 @@ static const R_CallMethodDef CallEntries[] = {
   {"shutdown_ta_lib", (DL_FUNC)&shutdown_ta_lib, 0},
   {"impl_simple_crossing", (DL_FUNC)&impl_simple_crossing, 4},
   {"leading_na", (DL_FUNC)&leading_na, 1},
+  {"impl_which", (DL_FUNC)&impl_which, 3},
   {NULL, NULL, 0}};
 
 // Initialize/Unload {talib}
