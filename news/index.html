@@ -49,6 +49,12 @@
 <p>Bundled TA-Lib: v0.8.5 commit <a href="https://github.com/TA-Lib/ta-lib/tree/7755b8fd42ea75924c97fda570c84dced156275a" class="external-link">7755b8f</a></p>
 </blockquote>
 <div class="section level3">
+<h3 id="general-development-version">general<a class="anchor" aria-label="anchor" href="#general-development-version"></a></h3>
+<ul><li>The package has been relicensed from <code>BSD_3_clause + file LICENSE</code> to <code>GPL (&gt;= 2)</code>. This matches the license of R itself and allows the package to incorporate GPL-licensed code in future releases.</li>
+<li>The bundled TA-Lib C library (<code>src/ta-lib/</code>) remains under its original BSD 3-Clause license; see <code>inst/COPYRIGHTS</code>.</li>
+<li>Versions released before this change remain available under the BSD 3-Clause license.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="improvements-development-version">improvements<a class="anchor" aria-label="anchor" href="#improvements-development-version"></a></h3>
 <ul><li><p>All indicators are now returned with {talib} specific &lt;class&gt;; <code>c("TA", &lt;class&gt;)</code> and <code>c("TA_CDL", "TA", &lt;class&gt;)</code> where the latter are specific to candlestick patterns. The class naming follows upstream; all indicators have the TA_-prefix, while the candlestick patterns have the TA_CDL-prefix; the ordering follows that of <a href="https://tibble.tidyverse.org/" class="external-link">tibble</a> with <code>c("tbl_df", "tbl", "data.frame")</code>. So the last class of the vector is <em>always</em> the underlying class of the object. For at &lt;matrix&gt; this would be <code>c("TA", "matrix")</code> or <code>c("TA", "TA_CDL", "matrix")</code>. Before <code>v1.0.0</code> <em>all</em> derived methods, for example, <code>print.TA</code> and <code>summary.TA_CDL</code> should be considered experimental and subject change in what it outputs; but not on how it behaves.</p></li>
 <li><p>All indicator methods now supports <code>...</code> being passed downstream to the internal <code>series</code>-function which uses <code><a href="https://rdrr.io/r/stats/model.frame.html" class="external-link">model.frame()</a></code> to subset and transform variable. Prior to <code>v0.9-7</code> this was, for example, not possible for &lt;xts&gt;-objects.</p></li>
