@@ -65,40 +65,85 @@ an OHLC-V series and returns an object of the same class, with one
 column per output.
 
 ``` r
-tail(
+summary(
     patterns <- talib::doji_star(
-        talib::GOOGL
+        talib::NVDA
     )
 )
-#>            DojiStar
-#> 2021-12-22        0
-#> 2021-12-23        0
-#> 2021-12-27        0
-#> 2021-12-28        0
-#> 2021-12-29        0
-#> 2021-12-30        0
+#> Pattern:  DojiStar 
+#> Identified:   11
+#>   - First:    12
+#>   - Last:     14
 ```
 
 Most bars match nothing, so keep only the ones that do:
 
+<table style="width: 100%; table-layout: fixed;">
+
+<tr>
+<th width="50%" align="left" valign="middle">First two patterns</th>
+<th width="50%" align="left" valign="middle">Last two patterns</th>
+</tr>
+
+<tr>
+
+<td width="50%" valign="top">
+
+The latest stable version can be installed from CRAN:
+
 ``` r
-tail(
-  patterns[
-    which(patterns$DojiStar != 0),
-  ]
-)
-#>            DojiStar
-#> 2021-03-25        1
-#> 2021-08-30       -1
-#> 2021-10-15       -1
-#> 2021-10-19       -1
-#> 2021-10-25        1
-#> 2021-12-14        1
+patterns[
+    talib::first(DojiStar, n = 2L)
+]
+#>    DojiStar
+#> 14        1
+#> 87        1
 ```
+
+</td>
+
+<td width="50%" valign="top">
+
+The development version can be installed from GitHub:
+
+``` r
+patterns[
+    talib::last(DojiStar, n = 2L)
+]
+#>     DojiStar
+#> 417       -1
+#> 425        1
+```
+
+</td>
+
+<tr>
+
+<td colspan="2" valign="top">
+
+``` r
+talib::NVDA[
+    c(
+        talib::first(patterns, n = 2L),
+        talib::last(patterns, n = 2L)
+    ),
+]
+#>        open   high    low  close    volume
+#> [1,] 23.507 24.823 23.263 23.374 718958000
+#> [2,] 18.736 19.512 17.990 18.675 633297000
+#> [3,] 49.044 49.927 48.425 49.264 735206000
+#> [4,] 44.738 45.673 44.531 44.870 349256000
+```
+
+</td>
+
+</tr>
+
+</table>
 
 ## Installation
 
-<table align="center">
+<table style="width: 100%; table-layout: fixed;">
 
 <tr>
 <th width="50%" align="left" valign="middle">Stable version</th>

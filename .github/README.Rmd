@@ -79,23 +79,66 @@ tail(
 
 Pattern functions return one value per bar: `1` for a bullish occurrence, `-1` for a bearish one and `0` when the pattern is absent.
 
+
 ```{r quick-start_pattern, echo=TRUE}
-tail(
-  patterns <- talib::doji_star(
-    talib::GOOGL
-  )
+summary(
+	patterns <- talib::doji_star(
+		talib::NVDA
+	)
 )
 ```
 
 Most bars match nothing, so keep only the ones that do:
 
-```{r quick-start_display-pattern, echo = TRUE}
-tail(
-  patterns[
-    which(patterns$DojiStar != 0),
-  ]
-)
+<table style="width: 100%; table-layout: fixed;">
+
+```{=html}
+<tr>
+<th width="50%" align="left" valign="middle">First two patterns</th>
+<th width="50%" align="left" valign="middle">Last two patterns</th>
+</tr>
 ```
+
+<tr>
+<td width="50%" valign="top">
+
+The latest stable version can be installed from CRAN:
+
+```{r quick-start_pattern-first, echo = TRUE}
+patterns[
+	talib::first(DojiStar, n = 2L)
+]
+```
+
+
+</td>
+<td width="50%" valign="top">
+
+The development version can be installed from GitHub:
+
+```{r quick-start_pattern-last, echo = TRUE}
+patterns[
+	talib::last(DojiStar, n = 2L)
+]
+```
+
+</td>
+<tr>
+<td colspan="2" valign="top">
+
+```{r quick-start_pattern-series, echo = TRUE}
+talib::NVDA[
+	c(
+		talib::first(patterns, n = 2L),
+		talib::last(patterns, n = 2L)
+	),
+]
+```
+
+</td>
+</tr>
+
+</table>
 
 ## :information_source: Installation and cloning
 
