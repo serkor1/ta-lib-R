@@ -31,3 +31,4 @@
 ^src/ta-lib/.*/Makefile(\.in|\.am)?$
 ^src/ta-lib/src/tools/gen_code/gen_code$
 ^src/ta-lib/src/tools/ta_regtest/ta_regtest$
+^LICENSE\.md$

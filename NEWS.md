@@ -2,6 +2,16 @@
 
 > Bundled TA-Lib: v0.8.5 commit [7755b8f](https://github.com/TA-Lib/ta-lib/tree/7755b8fd42ea75924c97fda570c84dced156275a)
 
+## general
+
+* The package has been relicensed from `BSD_3_clause + file LICENSE` to
+  `GPL (>= 2)`. This matches the license of R itself and allows the package
+  to incorporate GPL-licensed code in future releases.
+* The bundled TA-Lib C library (`src/ta-lib/`) remains under its original
+  BSD 3-Clause license; see `inst/COPYRIGHTS`.
+* Versions released before this change remain available under the BSD
+  3-Clause license.
+
 ## improvements
 
 * All indicators are now returned with {talib} specific \<class\>; `c("TA", <class>)` and `c("TA_CDL", "TA", <class>)` where the latter
