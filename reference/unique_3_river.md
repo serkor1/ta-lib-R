@@ -146,14 +146,9 @@ data(BTC, package = "talib")
 
 ## calculate the indicator
 output <- talib::unique_3_river(BTC)
+#> Error: 'unique_3_river' is not an exported object from 'namespace:talib'
 
 ## display the results
 utils::tail(output)
-#>                     UniqueThreeRiver
-#> 2024-12-26 01:00:00                0
-#> 2024-12-27 01:00:00                0
-#> 2024-12-28 01:00:00                0
-#> 2024-12-29 01:00:00                0
-#> 2024-12-30 01:00:00                0
-#> 2024-12-31 01:00:00                0
+#> Error: object 'output' not found
 ```

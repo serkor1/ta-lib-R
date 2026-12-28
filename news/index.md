@@ -86,6 +86,14 @@
   [`model.frame()`](https://rdrr.io/r/stats/model.frame.html) and the
   new argument name is more canonical than `cols`.
 
+- Candlestick functions with digits in its name have been replaced with
+  its corresponding words. This means that `rise_fall_3_methods`,
+  `unique_3_river`, `upside_gap_2_crows`, `xside_gap_3_methods` are now
+  `rise_fall_three_methods`, `unique_three_river`,
+  `upside_gap_two_crows`, `xside_gap_three_methods` which also applies
+  to their camelCase names. Their TA-Lib names, ie.
+  `CDLRISEFALL3METHODS` etc., remains unchanged.
+
 ## version 0.9-6
 
 CRAN release: 2026-12-17

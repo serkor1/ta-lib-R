@@ -146,14 +146,9 @@ data(BTC, package = "talib")
 
 ## calculate the indicator
 output <- talib::rise_fall_3_methods(BTC)
+#> Error: 'rise_fall_3_methods' is not an exported object from 'namespace:talib'
 
 ## display the results
 utils::tail(output)
-#>                     RiseFallThreeMethods
-#> 2024-12-26 01:00:00                    0
-#> 2024-12-27 01:00:00                    0
-#> 2024-12-28 01:00:00                    0
-#> 2024-12-29 01:00:00                    0
-#> 2024-12-30 01:00:00                    0
-#> 2024-12-31 01:00:00                    0
+#> Error: object 'output' not found
 ```

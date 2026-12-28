@@ -112,7 +112,7 @@ Other Pattern Recognition:
 [`on_neck()`](https://serkor1.github.io/ta-lib-R/reference/on_neck.md),
 [`piercing()`](https://serkor1.github.io/ta-lib-R/reference/piercing.md),
 [`rickshaw_man()`](https://serkor1.github.io/ta-lib-R/reference/rickshaw_man.md),
-[`rise_fall_3_methods()`](https://serkor1.github.io/ta-lib-R/reference/rise_fall_3_methods.md),
+[`rise_fall_three_methods()`](https://serkor1.github.io/ta-lib-R/reference/rise_fall_three_methods.md),
 [`separating_lines()`](https://serkor1.github.io/ta-lib-R/reference/separating_lines.md),
 [`shooting_star()`](https://serkor1.github.io/ta-lib-R/reference/shooting_star.md),
 [`short_line()`](https://serkor1.github.io/ta-lib-R/reference/short_line.md),
@@ -130,9 +130,9 @@ Other Pattern Recognition:
 [`three_white_soldiers()`](https://serkor1.github.io/ta-lib-R/reference/three_white_soldiers.md),
 [`tristar()`](https://serkor1.github.io/ta-lib-R/reference/tristar.md),
 [`two_crows()`](https://serkor1.github.io/ta-lib-R/reference/two_crows.md),
-[`unique_3_river()`](https://serkor1.github.io/ta-lib-R/reference/unique_3_river.md),
-[`upside_gap_2_crows()`](https://serkor1.github.io/ta-lib-R/reference/upside_gap_2_crows.md),
-[`xside_gap_3_methods()`](https://serkor1.github.io/ta-lib-R/reference/xside_gap_3_methods.md)
+[`unique_three_river()`](https://serkor1.github.io/ta-lib-R/reference/unique_three_river.md),
+[`upside_gap_two_crows()`](https://serkor1.github.io/ta-lib-R/reference/upside_gap_two_crows.md),
+[`xside_gap_three_methods()`](https://serkor1.github.io/ta-lib-R/reference/xside_gap_three_methods.md)
 
 ## Author
 

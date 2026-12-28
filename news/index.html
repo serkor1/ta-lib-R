@@ -112,7 +112,8 @@
 </ul></div>
 <div class="section level3">
 <h3 id="breaking-changes-development-version">breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
-<ul><li>The <code>cols</code>-argument have been renamed to <code>formula</code> without a deprecation period as the package is still in its pre-stable release cycle. It has been renamed to reflect its actual role in the calls; all arguments are passed through <code><a href="https://rdrr.io/r/stats/model.frame.html" class="external-link">model.frame()</a></code> and the new argument name is more canonical than <code>cols</code>.</li>
+<ul><li><p>The <code>cols</code>-argument have been renamed to <code>formula</code> without a deprecation period as the package is still in its pre-stable release cycle. It has been renamed to reflect its actual role in the calls; all arguments are passed through <code><a href="https://rdrr.io/r/stats/model.frame.html" class="external-link">model.frame()</a></code> and the new argument name is more canonical than <code>cols</code>.</p></li>
+<li><p>Candlestick functions with digits in its name have been replaced with its corresponding words. This means that <code>rise_fall_3_methods</code>, <code>unique_3_river</code>, <code>upside_gap_2_crows</code>, <code>xside_gap_3_methods</code> are now <code>rise_fall_three_methods</code>, <code>unique_three_river</code>, <code>upside_gap_two_crows</code>, <code>xside_gap_three_methods</code> which also applies to their camelCase names. Their TA-Lib names, ie. <code>CDLRISEFALL3METHODS</code> etc., remains unchanged.</p></li>
 </ul></div>
 </div>
     <div class="section level2">

@@ -160,6 +160,7 @@
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/relative_volume.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/rickshaw_man.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/rise_fall_3_methods.html</loc></url>
+<url><loc>https://serkor1.github.io/ta-lib-R/reference/rise_fall_three_methods.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/rogers_satchell_volatility.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/rolling_beta.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/rolling_correlation.html</loc></url>
@@ -221,8 +222,10 @@
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/ulcer_index_rolling_high.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/ultimate_oscillator.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/unique_3_river.html</loc></url>
+<url><loc>https://serkor1.github.io/ta-lib-R/reference/unique_three_river.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/unsmoothed_chande_momentum_oscillator.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/upside_gap_2_crows.html</loc></url>
+<url><loc>https://serkor1.github.io/ta-lib-R/reference/upside_gap_two_crows.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/variable_index_dynamic_moving_average.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/variable_moving_average_period.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/vertical_horizontal_filter.html</loc></url>
@@ -240,6 +243,7 @@
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/williams_fractal.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/williams_oscillator.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/xside_gap_3_methods.html</loc></url>
+<url><loc>https://serkor1.github.io/ta-lib-R/reference/xside_gap_three_methods.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/zero_lag_exponential_moving_average.html</loc></url>
 <url><loc>https://serkor1.github.io/ta-lib-R/reference/zig_zag.html</loc></url>
 </urlset>
