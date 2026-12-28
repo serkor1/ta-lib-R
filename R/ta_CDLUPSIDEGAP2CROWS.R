@@ -4,7 +4,7 @@
 #' @title Upside Gap Two Crows
 #' @templateVar .title Upside Gap Two Crows
 #' @templateVar .author Serkan Korkmaz
-#' @templateVar .fun upside_gap_2_crows
+#' @templateVar .fun upside_gap_two_crows
 #' @templateVar .family Pattern Recognition
 #' @templateVar .formula ~open + high + low + close
 #'
@@ -17,34 +17,34 @@
 #'
 #' @template description
 #' @template candlestick
-upside_gap_2_crows <- function(
+upside_gap_two_crows <- function(
 	x,
 	formula,
 	na.bridge = FALSE,
 	...
 ) {
-	UseMethod("upside_gap_2_crows")
+	UseMethod("upside_gap_two_crows")
 }
 
 #' @export
 #' @usage NULL
-#' @rdname upside_gap_2_crows
+#' @rdname upside_gap_two_crows
 #'
-#' @aliases upside_gap_2_crows
-CDLUPSIDEGAP2CROWS <- upside_gap_2_crows
+#' @aliases upside_gap_two_crows
+CDLUPSIDEGAP2CROWS <- upside_gap_two_crows
 
 #' @export
 #' @usage NULL
-#' @rdname upside_gap_2_crows
+#' @rdname upside_gap_two_crows
 #'
-#' @aliases upside_gap_2_crows
-upsideGap2Crows <- upside_gap_2_crows
+#' @aliases upside_gap_two_crows
+upsideGapTwoCrows <- upside_gap_two_crows
 
 #' @usage NULL
-#' @aliases upside_gap_2_crows
+#' @aliases upside_gap_two_crows
 #'
 #' @export
-upside_gap_2_crows.default <- function(
+upside_gap_two_crows.default <- function(
 	x,
 	formula,
 	na.bridge = FALSE,
@@ -102,17 +102,17 @@ upside_gap_2_crows.default <- function(
 }
 
 #' @usage NULL
-#' @aliases upside_gap_2_crows
+#' @aliases upside_gap_two_crows
 #'
 #' @export
-upside_gap_2_crows.data.frame <- function(
+upside_gap_two_crows.data.frame <- function(
 	x,
 	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
-		upside_gap_2_crows.default(
+		upside_gap_two_crows.default(
 			x = x,
 			formula = formula,
 			na.bridge = na.bridge,
@@ -122,17 +122,17 @@ upside_gap_2_crows.data.frame <- function(
 }
 
 #' @usage NULL
-#' @aliases upside_gap_2_crows
+#' @aliases upside_gap_two_crows
 #'
 #' @export
-upside_gap_2_crows.matrix <- function(
+upside_gap_two_crows.matrix <- function(
 	x,
 	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
-		upside_gap_2_crows.default(
+		upside_gap_two_crows.default(
 			x = x,
 			formula = formula,
 			na.bridge = na.bridge,
@@ -142,10 +142,10 @@ upside_gap_2_crows.matrix <- function(
 }
 
 #' @usage NULL
-#' @aliases upside_gap_2_crows
+#' @aliases upside_gap_two_crows
 #'
 #' @export
-upside_gap_2_crows.xts <- function(
+upside_gap_two_crows.xts <- function(
 	x,
 	formula,
 	na.bridge = FALSE,
@@ -161,7 +161,7 @@ upside_gap_2_crows.xts <- function(
 	}
 	# nocov end
 	as.xts(
-		upside_gap_2_crows.default(
+		upside_gap_two_crows.default(
 			x = x,
 			formula = formula,
 			na.bridge = na.bridge,
@@ -172,7 +172,7 @@ upside_gap_2_crows.xts <- function(
 }
 
 #' @usage NULL
-CDLUPSIDEGAP2CROWS_lookback <- upsideGap2Crows_lookback <- upside_gap_2_crows_lookback <- function(
+CDLUPSIDEGAP2CROWS_lookback <- upsideGapTwoCrows_lookback <- upside_gap_two_crows_lookback <- function(
 	x,
 	formula,
 	na.bridge = FALSE,

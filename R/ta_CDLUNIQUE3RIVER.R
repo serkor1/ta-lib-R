@@ -4,7 +4,7 @@
 #' @title Unique 3 River
 #' @templateVar .title Unique 3 River
 #' @templateVar .author Serkan Korkmaz
-#' @templateVar .fun unique_3_river
+#' @templateVar .fun unique_three_river
 #' @templateVar .family Pattern Recognition
 #' @templateVar .formula ~open + high + low + close
 #'
@@ -17,34 +17,34 @@
 #'
 #' @template description
 #' @template candlestick
-unique_3_river <- function(
+unique_three_river <- function(
 	x,
 	formula,
 	na.bridge = FALSE,
 	...
 ) {
-	UseMethod("unique_3_river")
+	UseMethod("unique_three_river")
 }
 
 #' @export
 #' @usage NULL
-#' @rdname unique_3_river
+#' @rdname unique_three_river
 #'
-#' @aliases unique_3_river
-CDLUNIQUE3RIVER <- unique_3_river
+#' @aliases unique_three_river
+CDLUNIQUE3RIVER <- unique_three_river
 
 #' @export
 #' @usage NULL
-#' @rdname unique_3_river
+#' @rdname unique_three_river
 #'
-#' @aliases unique_3_river
-unique3River <- unique_3_river
+#' @aliases unique_three_river
+uniqueThreeRiver <- unique_three_river
 
 #' @usage NULL
-#' @aliases unique_3_river
+#' @aliases unique_three_river
 #'
 #' @export
-unique_3_river.default <- function(
+unique_three_river.default <- function(
 	x,
 	formula,
 	na.bridge = FALSE,
@@ -102,17 +102,17 @@ unique_3_river.default <- function(
 }
 
 #' @usage NULL
-#' @aliases unique_3_river
+#' @aliases unique_three_river
 #'
 #' @export
-unique_3_river.data.frame <- function(
+unique_three_river.data.frame <- function(
 	x,
 	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
-		unique_3_river.default(
+		unique_three_river.default(
 			x = x,
 			formula = formula,
 			na.bridge = na.bridge,
@@ -122,17 +122,17 @@ unique_3_river.data.frame <- function(
 }
 
 #' @usage NULL
-#' @aliases unique_3_river
+#' @aliases unique_three_river
 #'
 #' @export
-unique_3_river.matrix <- function(
+unique_three_river.matrix <- function(
 	x,
 	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
-		unique_3_river.default(
+		unique_three_river.default(
 			x = x,
 			formula = formula,
 			na.bridge = na.bridge,
@@ -142,10 +142,10 @@ unique_3_river.matrix <- function(
 }
 
 #' @usage NULL
-#' @aliases unique_3_river
+#' @aliases unique_three_river
 #'
 #' @export
-unique_3_river.xts <- function(
+unique_three_river.xts <- function(
 	x,
 	formula,
 	na.bridge = FALSE,
@@ -161,7 +161,7 @@ unique_3_river.xts <- function(
 	}
 	# nocov end
 	as.xts(
-		unique_3_river.default(
+		unique_three_river.default(
 			x = x,
 			formula = formula,
 			na.bridge = na.bridge,
@@ -172,7 +172,7 @@ unique_3_river.xts <- function(
 }
 
 #' @usage NULL
-CDLUNIQUE3RIVER_lookback <- unique3River_lookback <- unique_3_river_lookback <- function(
+CDLUNIQUE3RIVER_lookback <- uniqueThreeRiver_lookback <- unique_three_river_lookback <- function(
 	x,
 	formula,
 	na.bridge = FALSE,

@@ -4,7 +4,7 @@
 #' @title Rising/Falling Three Methods
 #' @templateVar .title Rising/Falling Three Methods
 #' @templateVar .author Serkan Korkmaz
-#' @templateVar .fun rise_fall_3_methods
+#' @templateVar .fun rise_fall_three_methods
 #' @templateVar .family Pattern Recognition
 #' @templateVar .formula ~open + high + low + close
 #'
@@ -17,34 +17,34 @@
 #'
 #' @template description
 #' @template candlestick
-rise_fall_3_methods <- function(
+rise_fall_three_methods <- function(
 	x,
 	formula,
 	na.bridge = FALSE,
 	...
 ) {
-	UseMethod("rise_fall_3_methods")
+	UseMethod("rise_fall_three_methods")
 }
 
 #' @export
 #' @usage NULL
-#' @rdname rise_fall_3_methods
+#' @rdname rise_fall_three_methods
 #'
-#' @aliases rise_fall_3_methods
-CDLRISEFALL3METHODS <- rise_fall_3_methods
+#' @aliases rise_fall_three_methods
+CDLRISEFALL3METHODS <- rise_fall_three_methods
 
 #' @export
 #' @usage NULL
-#' @rdname rise_fall_3_methods
+#' @rdname rise_fall_three_methods
 #'
-#' @aliases rise_fall_3_methods
-riseFall3Methods <- rise_fall_3_methods
+#' @aliases rise_fall_three_methods
+riseFallThreeMethods <- rise_fall_three_methods
 
 #' @usage NULL
-#' @aliases rise_fall_3_methods
+#' @aliases rise_fall_three_methods
 #'
 #' @export
-rise_fall_3_methods.default <- function(
+rise_fall_three_methods.default <- function(
 	x,
 	formula,
 	na.bridge = FALSE,
@@ -102,17 +102,17 @@ rise_fall_3_methods.default <- function(
 }
 
 #' @usage NULL
-#' @aliases rise_fall_3_methods
+#' @aliases rise_fall_three_methods
 #'
 #' @export
-rise_fall_3_methods.data.frame <- function(
+rise_fall_three_methods.data.frame <- function(
 	x,
 	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
-		rise_fall_3_methods.default(
+		rise_fall_three_methods.default(
 			x = x,
 			formula = formula,
 			na.bridge = na.bridge,
@@ -122,17 +122,17 @@ rise_fall_3_methods.data.frame <- function(
 }
 
 #' @usage NULL
-#' @aliases rise_fall_3_methods
+#' @aliases rise_fall_three_methods
 #'
 #' @export
-rise_fall_3_methods.matrix <- function(
+rise_fall_three_methods.matrix <- function(
 	x,
 	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
-		rise_fall_3_methods.default(
+		rise_fall_three_methods.default(
 			x = x,
 			formula = formula,
 			na.bridge = na.bridge,
@@ -142,10 +142,10 @@ rise_fall_3_methods.matrix <- function(
 }
 
 #' @usage NULL
-#' @aliases rise_fall_3_methods
+#' @aliases rise_fall_three_methods
 #'
 #' @export
-rise_fall_3_methods.xts <- function(
+rise_fall_three_methods.xts <- function(
 	x,
 	formula,
 	na.bridge = FALSE,
@@ -161,7 +161,7 @@ rise_fall_3_methods.xts <- function(
 	}
 	# nocov end
 	as.xts(
-		rise_fall_3_methods.default(
+		rise_fall_three_methods.default(
 			x = x,
 			formula = formula,
 			na.bridge = na.bridge,
@@ -172,7 +172,7 @@ rise_fall_3_methods.xts <- function(
 }
 
 #' @usage NULL
-CDLRISEFALL3METHODS_lookback <- riseFall3Methods_lookback <- rise_fall_3_methods_lookback <- function(
+CDLRISEFALL3METHODS_lookback <- riseFallThreeMethods_lookback <- rise_fall_three_methods_lookback <- function(
 	x,
 	formula,
 	na.bridge = FALSE,

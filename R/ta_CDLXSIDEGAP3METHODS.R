@@ -4,7 +4,7 @@
 #' @title Upside/Downside Gap Three Methods
 #' @templateVar .title Upside/Downside Gap Three Methods
 #' @templateVar .author Serkan Korkmaz
-#' @templateVar .fun xside_gap_3_methods
+#' @templateVar .fun xside_gap_three_methods
 #' @templateVar .family Pattern Recognition
 #' @templateVar .formula ~open + high + low + close
 #'
@@ -17,34 +17,34 @@
 #'
 #' @template description
 #' @template candlestick
-xside_gap_3_methods <- function(
+xside_gap_three_methods <- function(
 	x,
 	formula,
 	na.bridge = FALSE,
 	...
 ) {
-	UseMethod("xside_gap_3_methods")
+	UseMethod("xside_gap_three_methods")
 }
 
 #' @export
 #' @usage NULL
-#' @rdname xside_gap_3_methods
+#' @rdname xside_gap_three_methods
 #'
-#' @aliases xside_gap_3_methods
-CDLXSIDEGAP3METHODS <- xside_gap_3_methods
+#' @aliases xside_gap_three_methods
+CDLXSIDEGAP3METHODS <- xside_gap_three_methods
 
 #' @export
 #' @usage NULL
-#' @rdname xside_gap_3_methods
+#' @rdname xside_gap_three_methods
 #'
-#' @aliases xside_gap_3_methods
-xsideGap3Methods <- xside_gap_3_methods
+#' @aliases xside_gap_three_methods
+xsideGapThreeMethods <- xside_gap_three_methods
 
 #' @usage NULL
-#' @aliases xside_gap_3_methods
+#' @aliases xside_gap_three_methods
 #'
 #' @export
-xside_gap_3_methods.default <- function(
+xside_gap_three_methods.default <- function(
 	x,
 	formula,
 	na.bridge = FALSE,
@@ -102,17 +102,17 @@ xside_gap_3_methods.default <- function(
 }
 
 #' @usage NULL
-#' @aliases xside_gap_3_methods
+#' @aliases xside_gap_three_methods
 #'
 #' @export
-xside_gap_3_methods.data.frame <- function(
+xside_gap_three_methods.data.frame <- function(
 	x,
 	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.data.frame(
-		xside_gap_3_methods.default(
+		xside_gap_three_methods.default(
 			x = x,
 			formula = formula,
 			na.bridge = na.bridge,
@@ -122,17 +122,17 @@ xside_gap_3_methods.data.frame <- function(
 }
 
 #' @usage NULL
-#' @aliases xside_gap_3_methods
+#' @aliases xside_gap_three_methods
 #'
 #' @export
-xside_gap_3_methods.matrix <- function(
+xside_gap_three_methods.matrix <- function(
 	x,
 	formula,
 	na.bridge = FALSE,
 	...
 ) {
 	as.matrix(
-		xside_gap_3_methods.default(
+		xside_gap_three_methods.default(
 			x = x,
 			formula = formula,
 			na.bridge = na.bridge,
@@ -142,10 +142,10 @@ xside_gap_3_methods.matrix <- function(
 }
 
 #' @usage NULL
-#' @aliases xside_gap_3_methods
+#' @aliases xside_gap_three_methods
 #'
 #' @export
-xside_gap_3_methods.xts <- function(
+xside_gap_three_methods.xts <- function(
 	x,
 	formula,
 	na.bridge = FALSE,
@@ -161,7 +161,7 @@ xside_gap_3_methods.xts <- function(
 	}
 	# nocov end
 	as.xts(
-		xside_gap_3_methods.default(
+		xside_gap_three_methods.default(
 			x = x,
 			formula = formula,
 			na.bridge = na.bridge,
@@ -172,7 +172,7 @@ xside_gap_3_methods.xts <- function(
 }
 
 #' @usage NULL
-CDLXSIDEGAP3METHODS_lookback <- xsideGap3Methods_lookback <- xside_gap_3_methods_lookback <- function(
+CDLXSIDEGAP3METHODS_lookback <- xsideGapThreeMethods_lookback <- xside_gap_three_methods_lookback <- function(
 	x,
 	formula,
 	na.bridge = FALSE,
