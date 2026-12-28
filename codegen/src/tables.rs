@@ -82,7 +82,7 @@ pub const FUNCTION_NAMES: &[(&str, &str)] = &[
     ("CDLONNECK",           "on_neck"),
     ("CDLPIERCING",         "piercing"),
     ("CDLRICKSHAWMAN",      "rickshaw_man"),
-    ("CDLRISEFALL3METHODS", "rise_fall_3_methods"),
+    ("CDLRISEFALL3METHODS", "rise_fall_three_methods"),
     ("CDLSEPARATINGLINES",  "separating_lines"),
     ("CDLSHOOTINGSTAR",     "shooting_star"),
     ("CDLSHORTLINE",        "short_line"),
@@ -93,9 +93,9 @@ pub const FUNCTION_NAMES: &[(&str, &str)] = &[
     ("CDLTASUKIGAP",        "tasuki_gap"),
     ("CDLTHRUSTING",        "thrusting"),
     ("CDLTRISTAR",          "tristar"),
-    ("CDLUNIQUE3RIVER",     "unique_3_river"),
-    ("CDLUPSIDEGAP2CROWS",  "upside_gap_2_crows"),
-    ("CDLXSIDEGAP3METHODS", "xside_gap_3_methods"),
+    ("CDLUNIQUE3RIVER",     "unique_three_river"),
+    ("CDLUPSIDEGAP2CROWS",  "upside_gap_two_crows"),
+    ("CDLXSIDEGAP3METHODS", "xside_gap_three_methods"),
     // Candlestick patterns - end
 
     // Overlap studies - start
@@ -563,7 +563,10 @@ mod tests {
     fn camel_case_name_derives_from_snake_case() {
         assert_eq!(camel_case_name("BBANDS"), "bollingerBands");
         assert_eq!(camel_case_name("RSI"), "relativeStrengthIndex");
-        assert_eq!(camel_case_name("CDLRISEFALL3METHODS"), "riseFall3Methods");
+        assert_eq!(
+            camel_case_name("CDLRISEFALL3METHODS"),
+            "riseFallThreeMethods"
+        );
         assert_eq!(camel_case_name("T3"), "t3ExponentialMovingAverage");
     }
 
