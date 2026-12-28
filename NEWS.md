@@ -108,6 +108,10 @@
 
 * The `cols`-argument have been renamed to `formula` without a deprecation period as the package is still in its pre-stable release cycle. It has been renamed to reflect its actual role in the calls; all arguments are passed through `model.frame()` and the new argument name is more canonical than `cols`.
 
+* Candlestick functions with digits in its name have been replaced with its corresponding words.
+  This means that `rise_fall_3_methods`, `unique_3_river`, `upside_gap_2_crows`, `xside_gap_3_methods` are now `rise_fall_three_methods`, `unique_three_river`, `upside_gap_two_crows`, `xside_gap_three_methods` which also applies to their camelCase names.
+  Their TA-Lib names, ie. `CDLRISEFALL3METHODS` etc., remains unchanged. 
+
 # version 0.9-6
 
 > Bundled TA-Lib: v0.8.5 commit [3d34b29](https://github.com/TA-Lib/ta-lib/tree/3d34b29d9d4cec75f3cf7aefc6be07133a2b5153)
