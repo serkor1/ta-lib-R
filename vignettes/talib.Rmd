@@ -26,7 +26,7 @@ Each function, indicator hereafter, are built as S3-function and has the same si
 ```{r, eval=FALSE}
 foo(
 	x,         	## (required): OHLC-V
-	formula,      	## (optional): Column selectors
+	formula,    ## (optional): Column selectors
 	fooBar,    	## (optional): Additional parameters
 	na.bridge,	## (optional): <NA>-control
 	...			## (optional): Additional arguments passed to model.frame
