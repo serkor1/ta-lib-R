@@ -12,6 +12,13 @@ on:
     branches: [devel]
   workflow_dispatch:
 
+## a newer run on the same ref cancels
+## the older one, so only the newest
+## commit renders and pushes documentation
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 

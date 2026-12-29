@@ -9,6 +9,7 @@ name: Render Documentation
 ## and release.yaml, and gates their
 ## remaining jobs. Only a caller passing `push: true`
 ## pushes the *.Rd-files, and only on push events
+## to the devel branch
 on:
   workflow_call:
     inputs:
@@ -51,8 +52,9 @@ jobs:
         run: devtools::document()
         shell: Rscript {0}
 
-      ## *.Rd-files are untracked, so the
-      ## called workflows download them from here
+      ## the rendered files are not always
+      ## committed (pull requests, skipped pushes),
+      ## so the called workflows download them from here
       - name: Upload documentation
         uses: actions/upload-artifact@v4
         with:
@@ -61,9 +63,13 @@ jobs:
             man/
             NAMESPACE
 
+      ## a rejected push is only an error if
+      ## devel is still the rendered commit; otherwise
+      ## devel has moved on (newer push, re-run, other caller)
+      ## and the documentation is skipped, as `sha` stays empty
       - name: Push documentation
         id: push
-        if: inputs.push && github.event_name == 'push'
+        if: inputs.push && github.event_name == 'push' && github.ref == 'refs/heads/devel'
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -71,8 +77,16 @@ jobs:
           git add -f man/ NAMESPACE
           if git diff --cached --quiet; then
             echo "No documentation changes - nothing to commit."
-          else
-            git commit -m ":books: Rendered documentation"
-            git push origin devel
-            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          git commit -m ":books: Rendered documentation"
+          if git push origin HEAD:refs/heads/devel; then
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          remote_sha="$(git ls-remote origin refs/heads/devel | cut -f1)"
+          if [ "${remote_sha}" = "${GITHUB_SHA}" ]; then
+            echo "::error::Push failed although devel has not moved."
+            exit 1
+          fi
+          echo "::notice::devel has moved on - skipping the push."
