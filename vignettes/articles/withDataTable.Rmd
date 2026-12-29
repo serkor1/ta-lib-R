@@ -1,0 +1,468 @@
+---
+title: "Using {talib} with {data.table}"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+[{talib}](https://github.com/serkor1/ta-lib-R/) does not contain methods that are specific to {data.table}.
+Each indicator is a function that takes a \<vector\> or a \<data.frame\>, and a \<data.table\> inherits from \<data.frame\>.
+An indicator can therefore be evaluated inside `j` without converting the \<data.table\> to another class.
+
+This article describes how indicators and candlestick patterns are added by reference, for a single asset and for multiple assets, and the cases in which the result is incorrect.
+
+```{r setup, message = FALSE}
+library(talib)
+```
+
+## Overview
+
+There are two ways to call an indicator inside a \<data.table\>, and which one to use depends on what the indicator takes as input:
+
+<table style="width: 100%; table-layout: fixed;">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+
+```{=html}
+<tr>
+<th align="left" valign="middle">A column</th>
+<th align="left" valign="middle">.SD</th>
+</tr>
+```
+
+<tr>
+<td valign="top">
+
+```{r, eval = FALSE}
+DT[
+  ,
+  RSI := talib::RSI(
+    close
+  )
+  ,
+]
+```
+
+</td>
+<td valign="top">
+
+```{r, eval = FALSE}
+DT[
+  ,
+  ATR := talib::ATR(
+    .SD
+  )
+  ,
+]
+```
+
+</td>
+</tr>
+</table>
+
+A column is a \<vector\>, and can be passed to all indicators that take a univariate series.
+`.SD` is the \<data.table\> itself, and can be passed to all indicators; the indicator selects the columns it requires by name, as it does for a \<data.frame\>.
+
+> **NOTE:** See `vignette("talib", package = "talib")` for a detailed walkthrough of the indicators and their arguments.
+
+## Basic usage
+
+In this section we will use the bundled Bitcoin (BTC) as a \<data.table\>, with the dates stored in the `index` column (See below).
+
+```{r as-data.table}
+tail(
+  asset_data.table <- data.table::as.data.table(
+    talib::BTC,
+    keep.rownames = "index"
+  )
+)
+```
+
+The column names are the lowercase OHLC-V names an indicator looks for by default.
+
+### Univariate output
+
+The Relative Strength Index (RSI) takes a univariate series, and returns a univariate series.
+It can be added by reference by passing the column directly:
+
+```{r}
+asset_data.table[
+  ,
+  RSI := talib::RSI(
+    close
+  )
+  ,
+]
+```
+
+```{r}
+tail(
+  asset_data.table
+)
+```
+
+The column is passed to the C-routine as-is, and the returned \<vector\> is assigned as-is.
+
+### Multivariate output
+
+The Bollinger Bands return three columns.
+If you know the output shape of the indicator, ie. how many columns it returns, the indicator can be passed as-is:
+
+```{r}
+asset_data.table[
+  ,
+  c("UpperBand", "MiddleBand", "LowerBand") := talib::bollinger_bands(
+    .SD
+  )
+  ,
+]
+```
+
+```{r}
+tail(
+  asset_data.table
+)
+```
+
+If you do not know the output shape, call the indicator without `:=`:
+
+```{r}
+tail(
+  asset_data.table[
+    ,
+    talib::bollinger_bands(
+      .SD
+    )
+    ,
+  ]
+)
+```
+
+This returns the indicator with its own column names, and leaves `asset_data.table` untouched.
+
+### Multivariate input
+
+The Average True Range (ATR) and the Stochastic are examples of indicators that take a multivariate input series (see below).
+These require more than one column, and are therefore passed `.SD`:
+
+<table style="width: 100%; table-layout: fixed;">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+
+```{=html}
+<tr>
+<th align="left" valign="middle"> Average True Range </th>
+<th align="left" valign="middle"> Stochastic </th>
+</tr>
+```
+
+<tr>
+<td valign="top">
+
+```{r}
+asset_data.table[
+  ,
+  ATR := talib::ATR(
+    .SD
+  )
+  ,
+]
+```
+
+</td>
+<td valign="top">
+
+```{r}
+asset_data.table[
+  ,
+  c("SlowK", "SlowD") := talib::stochastic(
+    .SD
+  )
+  ,
+]
+```
+
+</td>
+</tr>
+</table>
+
+```{r}
+tail(
+  asset_data.table[
+    ,
+    .(index, close, ATR, SlowK, SlowD)
+  ]
+)
+```
+
+The indicators are called the same way inside `j` as they are outside of it.
+
+### Arguments and column names
+
+All indicator-specific arguments are passed the same way as they are outside of `j`.
+The same goes for `formula`, which selects the columns that are passed to the indicator:
+
+<table style="width: 100%; table-layout: fixed;">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+
+```{=html}
+<tr>
+<th align="left" valign="middle"> Argument </th>
+<th align="left" valign="middle"> formula </th>
+</tr>
+```
+
+<tr>
+<td valign="top">
+
+```{r}
+asset_data.table[
+  ,
+  RSI21 := talib::RSI(
+    close,
+    timePeriod = 21L
+  )
+  ,
+]
+```
+
+</td>
+<td valign="top">
+
+```{r}
+asset_data.table[
+  ,
+  RSIOpen := talib::RSI(
+    .SD,
+    formula = ~open
+  )
+  ,
+]
+```
+
+</td>
+</tr>
+</table>
+
+```{r}
+tail(
+  asset_data.table[
+    ,
+    .(index, open, close, RSI, RSI21, RSIOpen)
+  ]
+)
+```
+
+## Multiple assets
+
+In this section I consider a \<data.table\> in long format; one row per asset per day.
+
+```{r}
+assets_data.table <- data.table::rbindlist(
+  list(
+    BTC = data.table::as.data.table(talib::BTC),
+    SPY = data.table::as.data.table(talib::SPY)
+  ),
+  idcol = "symbol"
+)
+
+assets_data.table[
+  ,
+  .N,
+  by = symbol
+]
+```
+
+An indicator is calculated for each asset by adding `by`:
+
+```{r}
+assets_data.table[
+  ,
+  RSI := talib::RSI(
+    close
+  )
+  ,
+  by = symbol
+]
+```
+
+The RSI has a lookback of 14, and each asset is therefore expected to have 14 leading \<NA\>-values:
+
+```{r}
+assets_data.table[
+  ,
+  .(missing = sum(is.na(RSI))),
+  by = symbol
+]
+```
+
+The count is 14 for both assets, which shows that the indicator is calculated separately for each asset.
+
+> **Warning:** Without `by` the indicator is calculated across assets; the first values of SPY would be calculated from the last values of BTC.
+> This does not produce a warning or an error.
+
+### Chaining indicators
+
+Indicators can be chained inside `j`.
+Below is the RSI smoothed with a Simple Moving Average (SMA), for each asset:
+
+```{r}
+assets_data.table[
+  ,
+  RSISmooth := talib::SMA(
+    talib::RSI(
+      close
+    ),
+    timePeriod = 9L
+  )
+  ,
+  by = symbol
+]
+```
+
+Several indicators can be added in one pass by using the functional form of `:=`:
+
+```{r}
+assets_data.table[
+  ,
+  `:=`(
+    ATR = talib::ATR(.SD)[[1]],
+    SMA = talib::SMA(close)
+  )
+  ,
+  by = symbol
+]
+```
+
+```{r}
+assets_data.table[
+  ,
+  tail(.SD, 2),
+  by = symbol
+]
+```
+
+> **NOTE:** In the functional form each indicator has to be a \<vector\>, hence the `[[1]]` on indicators that are passed `.SD`.
+
+### Candlestick patterns
+
+Patterns behave like indicators.
+All patterns require an OHLC-object, so they are always passed `.SD`:
+
+```{r}
+assets_data.table[
+  ,
+  DojiStar := talib::dojiStar(
+    .SD
+  )
+  ,
+  by = symbol
+]
+```
+
+The resulting column can be used in `i` and `by` like any other column.
+Below is an example of counting the signals for each asset:
+
+```{r}
+assets_data.table[
+  DojiStar != 0,
+  .N,
+  by = .(symbol, DojiStar)
+]
+```
+
+> **Candlestick Patterns** See `vignette("candlestickPatterns", package = "talib")` for more details on how to use candlesticks.
+
+### Missing values
+
+The bundled Cosmos (ATOM) has missing values.
+`na.bridge` is passed the same way as any other argument:
+
+```{r}
+atom_data.table <- data.table::as.data.table(
+  talib::ATOM,
+  keep.rownames = "index"
+)
+
+atom_data.table[
+  ,
+  c("UpperBand", "MiddleBand", "LowerBand") := talib::bollinger_bands(
+    .SD,
+    na.bridge = TRUE
+  )
+  ,
+]
+```
+
+```{r}
+summary(
+  atom_data.table[
+    ,
+    .(close, UpperBand, MiddleBand, LowerBand)
+  ]
+)
+```
+
+> **Missing values** See `vignette("missingValues", package = "talib")` for more details on how missing values are handled.
+
+## Disclaimer
+
+The columns are passed down to the C-routines as-is, which is a deliberate design choice, and the \<data.table\> itself is not validated.
+There are four cases to be aware of:
+
+| Case | Consequence | Solution |
+|------|-------------|----------|
+| The rows are not sorted by time | The indicator is calculated in the order of the rows, without a warning. | `data.table::setorder()` |
+| `by` is missing for multiple assets | The indicator is calculated across assets, without a warning. | `by = symbol` |
+| The column names are not lowercase OHLC-V | Error | `formula` |
+| The number of names on the left-hand side of `:=` differs from the number of outputs | Error | Call the indicator without `:=` first |
+
+In the first two cases the indicator is calculated without a warning or an error, and it is the responsibility of the user to sort and group the \<data.table\>.
+The third case is best illustrated with an example:
+
+```{r}
+data.table::setnames(
+  asset_data.table,
+  old = "close",
+  new = "Close"
+)
+
+try(
+  asset_data.table[
+    ,
+    talib::ATR(
+      .SD
+    )
+    ,
+  ]
+)
+```
+
+The indicator expects to find `close`, which is now named `Close`.
+The correct call is:
+
+```{r}
+tail(
+  asset_data.table[
+    ,
+    talib::ATR(
+      .SD,
+      formula = ~ high + low + Close
+    )
+    ,
+  ]
+)
+```
+
+> **{tidyverse}** See [Using {talib} with {tidyverse}](withTidyverse.html) for the equivalent calls with {dplyr} and {tibble}.
