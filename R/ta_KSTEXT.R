@@ -334,32 +334,34 @@ know_sure_thing_with_controllable_ma_type.numeric <- function(
 		warning("'...' is passed but is unused for vectors.")
 	}
 
-	## pass the argument directly
-	## to 'C'
-	x <- as.matrix(
-		.Call(
-			C_impl_ta_KSTEXT,
-			as.double(x),
-			as.integer(roc1Period),
-			as.integer(roc2Period),
-			as.integer(roc3Period),
-			as.integer(roc4Period),
-			as.integer(ma1Period),
-			as.integer(ma2Period),
-			as.integer(ma3Period),
-			as.integer(ma4Period),
-			as.integer(signalPeriod),
-			as.maType(rocMa),
-			as.maType(signalMa),
-			as.integer(get_lead(x)),
-			as.logical(na.bridge)
-		)
+	## calculate the indicator
+	## with bare call to avoid
+	## additional copies on univariate
+	## output (was as.matrix before)
+	x <- .Call(
+		C_impl_ta_KSTEXT,
+		as.double(x),
+		as.integer(roc1Period),
+		as.integer(roc2Period),
+		as.integer(roc3Period),
+		as.integer(roc4Period),
+		as.integer(ma1Period),
+		as.integer(ma2Period),
+		as.integer(ma3Period),
+		as.integer(ma4Period),
+		as.integer(signalPeriod),
+		as.maType(rocMa),
+		as.maType(signalMa),
+		as.integer(get_lead(x)),
+		as.logical(na.bridge)
 	)
 
-	if (dim(x)[2] == 1L) {
-		dim(x) <- NULL
+	if (length(x) == 1L) {
+		lookback <- attr(x, "lookback")
+		x <- x[[1L]]
+		attr(x, "lookback") <- lookback
+		return(x)
 	}
-	class(x) <- NULL
 
 	x
 }

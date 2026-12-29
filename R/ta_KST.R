@@ -308,30 +308,32 @@ know_sure_thing.numeric <- function(
 		warning("'...' is passed but is unused for vectors.")
 	}
 
-	## pass the argument directly
-	## to 'C'
-	x <- as.matrix(
-		.Call(
-			C_impl_ta_KST,
-			as.double(x),
-			as.integer(roc1Period),
-			as.integer(roc2Period),
-			as.integer(roc3Period),
-			as.integer(roc4Period),
-			as.integer(sma1Period),
-			as.integer(sma2Period),
-			as.integer(sma3Period),
-			as.integer(sma4Period),
-			as.integer(signalPeriod),
-			as.integer(get_lead(x)),
-			as.logical(na.bridge)
-		)
+	## calculate the indicator
+	## with bare call to avoid
+	## additional copies on univariate
+	## output (was as.matrix before)
+	x <- .Call(
+		C_impl_ta_KST,
+		as.double(x),
+		as.integer(roc1Period),
+		as.integer(roc2Period),
+		as.integer(roc3Period),
+		as.integer(roc4Period),
+		as.integer(sma1Period),
+		as.integer(sma2Period),
+		as.integer(sma3Period),
+		as.integer(sma4Period),
+		as.integer(signalPeriod),
+		as.integer(get_lead(x)),
+		as.logical(na.bridge)
 	)
 
-	if (dim(x)[2] == 1L) {
-		dim(x) <- NULL
+	if (length(x) == 1L) {
+		lookback <- attr(x, "lookback")
+		x <- x[[1L]]
+		attr(x, "lookback") <- lookback
+		return(x)
 	}
-	class(x) <- NULL
 
 	x
 }

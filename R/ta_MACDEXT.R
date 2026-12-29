@@ -269,27 +269,29 @@ extended_moving_average_convergence_divergence.numeric <- function(
 		warning("'...' is passed but is unused for vectors.")
 	}
 
-	## pass the argument directly
-	## to 'C'
-	x <- as.matrix(
-		.Call(
-			C_impl_ta_MACDEXT,
-			as.double(x),
-			as.integer(fastPeriod),
-			as.maType(fastMa),
-			as.integer(slowPeriod),
-			as.maType(slowMa),
-			as.integer(signalPeriod),
-			as.maType(signalMa),
-			as.integer(get_lead(x)),
-			as.logical(na.bridge)
-		)
+	## calculate the indicator
+	## with bare call to avoid
+	## additional copies on univariate
+	## output (was as.matrix before)
+	x <- .Call(
+		C_impl_ta_MACDEXT,
+		as.double(x),
+		as.integer(fastPeriod),
+		as.maType(fastMa),
+		as.integer(slowPeriod),
+		as.maType(slowMa),
+		as.integer(signalPeriod),
+		as.maType(signalMa),
+		as.integer(get_lead(x)),
+		as.logical(na.bridge)
 	)
 
-	if (dim(x)[2] == 1L) {
-		dim(x) <- NULL
+	if (length(x) == 1L) {
+		lookback <- attr(x, "lookback")
+		x <- x[[1L]]
+		attr(x, "lookback") <- lookback
+		return(x)
 	}
-	class(x) <- NULL
 
 	x
 }
