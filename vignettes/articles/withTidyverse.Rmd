@@ -1,0 +1,422 @@
+---
+title: "Using {talib} with {tidyverse}"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+[{talib}](https://github.com/serkor1/ta-lib-R/) does not contain methods that are specific to {dplyr} or {tibble}.
+Each indicator is a function that takes a \<vector\> or a \<data.frame\>, and a \<tbl_df\> inherits from \<data.frame\>.
+An indicator can therefore be evaluated inside `dplyr::mutate()` without converting the \<tbl_df\> to another class.
+
+This article describes how indicators and candlestick patterns are added as columns, for a single asset and for multiple assets, and the cases in which the result is incorrect.
+
+```{r setup, message = FALSE}
+library(talib)
+```
+
+## Overview
+
+There are two ways to call an indicator inside `dplyr::mutate()`, and which one to use depends on what the indicator takes as input and returns as output:
+
+<table style="width: 100%; table-layout: fixed;">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+
+```{=html}
+<tr>
+<th align="left" valign="middle">A column</th>
+<th align="left" valign="middle">dplyr::pick()</th>
+</tr>
+```
+
+<tr>
+<td valign="top">
+
+```{r, eval = FALSE}
+dplyr::mutate(
+  .data,
+  RSI = talib::RSI(
+    close
+  )
+)
+```
+
+</td>
+<td valign="top">
+
+```{r, eval = FALSE}
+dplyr::mutate(
+  .data,
+  talib::ATR(
+    dplyr::pick(dplyr::everything())
+  )
+)
+```
+
+</td>
+</tr>
+</table>
+
+A column is a \<vector\>, and can be passed to all indicators that take a univariate series and return a univariate series.
+`dplyr::pick()` returns the columns of the current group as a \<tbl_df\>, and can be passed to all indicators; the indicator selects the columns it requires by name, as it does for a \<data.frame\>.
+
+An indicator that is passed a \<tbl_df\> returns a \<data.frame\>.
+`dplyr::mutate()` adds each column of a \<data.frame\> as a separate column, provided that the argument is unnamed.
+
+> **NOTE:** See `vignette("talib", package = "talib")` for a detailed walkthrough of the indicators and their arguments.
+
+## Basic usage
+
+In this section we will use the bundled Bitcoin (BTC) as a \<tbl_df\>, with the dates stored in the `index` column (See below).
+
+```{r as-tibble}
+tail(
+  asset_tbl <- tibble::as_tibble(
+    talib::BTC,
+    rownames = "index"
+  )
+)
+```
+
+The column names are the lowercase OHLC-V names an indicator looks for by default.
+
+### Univariate output
+
+The Relative Strength Index (RSI) takes a univariate series, and returns a univariate series.
+It can be added by passing the column directly:
+
+```{r}
+asset_tbl |>
+  dplyr::mutate(
+    RSI = talib::RSI(
+      close
+    )
+  ) |>
+  tail()
+```
+
+The column is passed to the C-routine as-is, and the returned \<vector\> is assigned as-is.
+
+### Multivariate output
+
+The Bollinger Bands return three columns.
+The indicator is passed `dplyr::pick()`, and the argument is left unnamed:
+
+```{r}
+asset_tbl |>
+  dplyr::mutate(
+    talib::bollinger_bands(
+      dplyr::pick(dplyr::everything())
+    )
+  ) |>
+  tail()
+```
+
+The names of the added columns are the names the indicator returns.
+
+### Multivariate input
+
+The Average True Range (ATR) and the Stochastic are examples of indicators that take a multivariate input series (see below).
+These require more than one column, and are therefore passed `dplyr::pick()`:
+
+```{r}
+asset_tbl |>
+  dplyr::mutate(
+    talib::ATR(
+      dplyr::pick(dplyr::everything())
+    ),
+    talib::stochastic(
+      dplyr::pick(dplyr::everything())
+    )
+  ) |>
+  dplyr::select(
+    index, close, ATR, SlowK, SlowD
+  ) |>
+  tail()
+```
+
+The indicators are called the same way inside `dplyr::mutate()` as they are outside of it.
+
+### Arguments and column names
+
+All indicator-specific arguments are passed the same way as they are outside of `dplyr::mutate()`.
+The same applies to `formula`, which selects the columns that are passed to the indicator:
+
+```{r}
+asset_tbl |>
+  dplyr::mutate(
+    RSI21 = talib::RSI(
+      close,
+      timePeriod = 21L
+    ),
+    talib::bollinger_bands(
+      dplyr::pick(dplyr::everything()),
+      formula = ~open
+    )
+  ) |>
+  dplyr::select(
+    index, open, close, RSI21, UpperBand, MiddleBand, LowerBand
+  ) |>
+  tail()
+```
+
+### Reducing the call
+
+`dplyr::pick(dplyr::everything())` is the same for all indicators.
+The call can be reduced by wrapping the indicator in a function with the following signature:
+
+```{r tbl-signature, eval = FALSE}
+indicator <- function(...) {
+  talib::indicator(
+    x = dplyr::pick(dplyr::everything()),
+    ...
+  )
+}
+```
+
+Below are two representative indicators, each wrapped in a function:
+
+<table style="width: 100%; table-layout: fixed;">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+
+```{=html}
+<tr>
+<th align="left" valign="middle">Univariate input, multivariate output</th>
+<th align="left" valign="middle">Multivariate input, univariate output</th>
+</tr>
+```
+
+<tr>
+<td valign="top">
+
+```{r}
+bollinger_bands <- function(...) {
+  talib::bollinger_bands(
+    x = dplyr::pick(dplyr::everything()),
+    ...
+  )
+}
+```
+
+</td>
+<td valign="top">
+
+```{r}
+harami_cross <- function(...) {
+  talib::harami_cross(
+    x = dplyr::pick(dplyr::everything()),
+    ...
+  )
+}
+```
+
+</td>
+</tr>
+</table>
+
+Each function can be passed as-is into `dplyr::mutate()`, and takes the same arguments as the indicator it wraps:
+
+```{r}
+asset_tbl |>
+  dplyr::mutate(
+    bollinger_bands(
+      formula = ~open
+    ),
+    harami_cross()
+  ) |>
+  tail()
+```
+
+## Multiple assets
+
+In this section I consider a \<tbl_df\> in long format; one row per asset per day.
+
+```{r}
+assets_tbl <- dplyr::bind_rows(
+  BTC = tibble::as_tibble(talib::BTC),
+  SPY = tibble::as_tibble(talib::SPY),
+  .id = "symbol"
+)
+
+assets_tbl |>
+  dplyr::count(
+    symbol
+  )
+```
+
+An indicator is calculated for each asset by adding `.by`, or by grouping the \<tbl_df\> with `dplyr::group_by()`:
+
+```{r}
+assets_tbl <- assets_tbl |>
+  dplyr::mutate(
+    RSI = talib::RSI(
+      close
+    ),
+    .by = symbol
+  )
+```
+
+The RSI has a lookback of 14, and each asset is therefore expected to have 14 leading \<NA\>-values:
+
+```{r}
+assets_tbl |>
+  dplyr::summarise(
+    missing = sum(is.na(RSI)),
+    .by = symbol
+  )
+```
+
+The count is 14 for both assets, which shows that the indicator is calculated separately for each asset.
+
+> **Warning:** Without `.by` the indicator is calculated across assets; the first values of SPY would be calculated from the last values of BTC.
+> This does not produce a warning or an error.
+
+### Chaining indicators
+
+Indicators can be chained inside `dplyr::mutate()`.
+Below is the RSI smoothed with a Simple Moving Average (SMA), for each asset:
+
+```{r}
+assets_tbl <- assets_tbl |>
+  dplyr::mutate(
+    RSISmooth = talib::SMA(
+      talib::RSI(
+        close
+      ),
+      timePeriod = 9L
+    ),
+    .by = symbol
+  )
+```
+
+```{r}
+assets_tbl |>
+  dplyr::slice_tail(
+    n = 2,
+    by = symbol
+  )
+```
+
+### Candlestick patterns
+
+Patterns behave like indicators.
+All patterns require an OHLC-object, and are therefore always passed `dplyr::pick()`:
+
+```{r}
+assets_tbl <- assets_tbl |>
+  dplyr::mutate(
+    talib::dojiStar(
+      dplyr::pick(dplyr::everything())
+    ),
+    .by = symbol
+  )
+```
+
+The resulting column can be used in other {dplyr} verbs like any other column.
+Below is an example of counting the signals for each asset:
+
+```{r}
+assets_tbl |>
+  dplyr::filter(
+    DojiStar != 0
+  ) |>
+  dplyr::count(
+    symbol, DojiStar
+  )
+```
+
+> **Candlestick Patterns** See `vignette("candlestickPatterns", package = "talib")` for more details on how to use candlesticks.
+
+### Missing values
+
+The bundled Cosmos (ATOM) has missing values.
+`na.bridge` is passed the same way as any other argument:
+
+```{r}
+tibble::as_tibble(
+  talib::ATOM,
+  rownames = "index"
+) |>
+  dplyr::mutate(
+    talib::bollinger_bands(
+      dplyr::pick(dplyr::everything()),
+      na.bridge = TRUE
+    )
+  ) |>
+  dplyr::select(
+    close, UpperBand, MiddleBand, LowerBand
+  ) |>
+  summary()
+```
+
+> **Missing values** See `vignette("missingValues", package = "talib")` for more details on how missing values are handled.
+
+## Disclaimer
+
+The columns are passed down to the C-routines as-is, which is a deliberate design choice, and the \<tbl_df\> itself is not validated.
+There are four cases to be aware of:
+
+| Case | Consequence | Solution |
+|------|-------------|----------|
+| The rows are not sorted by time | The indicator is calculated in the order of the rows, without a warning. | `dplyr::arrange()` |
+| `.by` is missing for multiple assets | The indicator is calculated across assets, without a warning. | `.by = symbol` |
+| The column names are not lowercase OHLC-V | Error | `formula` |
+| A multivariate output is assigned to a name | Error | Leave the argument unnamed, and pass `dplyr::pick()` |
+
+In the first two cases the indicator is calculated without a warning or an error, and it is the responsibility of the user to sort and group the \<tbl_df\>.
+The third case is illustrated below:
+
+```{r}
+try(
+  asset_tbl |>
+    dplyr::rename(
+      Close = close
+    ) |>
+    dplyr::mutate(
+      bollinger_bands()
+    )
+)
+```
+
+The indicator expects to find `close`, which is now named `Close`.
+The correct call is:
+
+```{r}
+asset_tbl |>
+  dplyr::rename(
+    Close = close
+  ) |>
+  dplyr::mutate(
+    bollinger_bands(
+      formula = ~Close
+    )
+  ) |>
+  tail()
+```
+
+The fourth case occurs when an indicator with a multivariate output is passed a column, as it then returns a \<list\> with one element per output:
+
+```{r}
+try(
+  asset_tbl |>
+    dplyr::mutate(
+      BBANDS = talib::bollinger_bands(
+        close
+      )
+    )
+)
+```
+
+`dplyr::mutate()` expects a \<vector\> with one element per row, and the \<list\> has three elements.
+
+> **{data.table}** See [Using {talib} with {data.table}](withDataTable.html) for the equivalent calls with {data.table}.
