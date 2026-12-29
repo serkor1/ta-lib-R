@@ -84,8 +84,6 @@ Morning Star, and many more.
   : Piercing Pattern
 - [`rickshaw_man()`](https://serkor1.github.io/ta-lib-R/reference/rickshaw_man.md)
   : Rickshaw Man
-- [`rise_fall_3_methods()`](https://serkor1.github.io/ta-lib-R/reference/rise_fall_3_methods.md)
-  : Rising/Falling Three Methods
 - [`rise_fall_three_methods()`](https://serkor1.github.io/ta-lib-R/reference/rise_fall_three_methods.md)
   : Rising/Falling Three Methods
 - [`separating_lines()`](https://serkor1.github.io/ta-lib-R/reference/separating_lines.md)
@@ -124,16 +122,10 @@ Morning Star, and many more.
   : Tristar Pattern
 - [`two_crows()`](https://serkor1.github.io/ta-lib-R/reference/two_crows.md)
   : Two Crows
-- [`unique_3_river()`](https://serkor1.github.io/ta-lib-R/reference/unique_3_river.md)
-  : Unique 3 River
 - [`unique_three_river()`](https://serkor1.github.io/ta-lib-R/reference/unique_three_river.md)
   : Unique 3 River
-- [`upside_gap_2_crows()`](https://serkor1.github.io/ta-lib-R/reference/upside_gap_2_crows.md)
-  : Upside Gap Two Crows
 - [`upside_gap_two_crows()`](https://serkor1.github.io/ta-lib-R/reference/upside_gap_two_crows.md)
   : Upside Gap Two Crows
-- [`xside_gap_3_methods()`](https://serkor1.github.io/ta-lib-R/reference/xside_gap_3_methods.md)
-  : Upside/Downside Gap Three Methods
 - [`xside_gap_three_methods()`](https://serkor1.github.io/ta-lib-R/reference/xside_gap_three_methods.md)
   : Upside/Downside Gap Three Methods
 

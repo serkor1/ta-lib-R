@@ -94,6 +94,26 @@
   to their camelCase names. Their TA-Lib names, ie.
   `CDLRISEFALL3METHODS` etc., remains unchanged.
 
+- \<numeric\>-methods that returns multivariate indicators like, for
+  example,
+  [`bollingerBands()`](https://serkor1.github.io/ta-lib-R/reference/bollinger_bands.md)
+  now returns a \<list\> instead of a \<matrix\>. This change increases
+  interoperability with other packages such as `data.table`. See below:
+
+  ``` r
+
+  x <- data.table::as.data.table(
+    talib::BTC
+  )
+
+  x[
+    ,
+    c("UpperBand", "MiddleBand", "LowerBand") := talib::bollinger_bands(
+      open
+    ),
+  ]
+  ```
+
 ## version 0.9-6
 
 CRAN release: 2026-12-17
