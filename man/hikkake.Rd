@@ -96,7 +96,7 @@ Other Pattern Recognition:
 \code{\link[=on_neck]{on_neck()}},
 \code{\link[=piercing]{piercing()}},
 \code{\link[=rickshaw_man]{rickshaw_man()}},
-\code{\link[=rise_fall_3_methods]{rise_fall_3_methods()}},
+\code{\link[=rise_fall_three_methods]{rise_fall_three_methods()}},
 \code{\link[=separating_lines]{separating_lines()}},
 \code{\link[=shooting_star]{shooting_star()}},
 \code{\link[=short_line]{short_line()}},
@@ -115,9 +115,9 @@ Other Pattern Recognition:
 \code{\link[=thrusting]{thrusting()}},
 \code{\link[=tristar]{tristar()}},
 \code{\link[=two_crows]{two_crows()}},
-\code{\link[=unique_3_river]{unique_3_river()}},
-\code{\link[=upside_gap_2_crows]{upside_gap_2_crows()}},
-\code{\link[=xside_gap_3_methods]{xside_gap_3_methods()}}
+\code{\link[=unique_three_river]{unique_three_river()}},
+\code{\link[=upside_gap_two_crows]{upside_gap_two_crows()}},
+\code{\link[=xside_gap_three_methods]{xside_gap_three_methods()}}
 }
 \author{
 Serkan Korkmaz
