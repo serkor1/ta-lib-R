@@ -294,7 +294,7 @@ if ! cmake -S "$TALIB" -B "$BUILDROOT/cmake" -G "$GEN" \
   -DCMAKE_EXE_LINKER_FLAGS="$R_LDFLAGS" \
   -DCMAKE_SHARED_LINKER_FLAGS="$R_LDFLAGS" \
   $LAUNCHER_ARGS \
-  -DBUILD_DEV_TOOLS=OFF
+  -DBUILD_TESTING=OFF
 then
   rm -rf "$BUILDROOT/cmake"
   GEN="MSYS Makefiles"
@@ -311,7 +311,7 @@ then
     -DCMAKE_EXE_LINKER_FLAGS="$R_LDFLAGS" \
     -DCMAKE_SHARED_LINKER_FLAGS="$R_LDFLAGS" \
     $LAUNCHER_ARGS \
-    -DBUILD_DEV_TOOLS=OFF
+    -DBUILD_TESTING=OFF
   then
     echo
     echo "Please check that RTools and the relevant PATH is correctly setup."

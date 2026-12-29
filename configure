@@ -474,7 +474,7 @@ if [ "$(( PREINSTALLED + FORCE_VENDOR ))" -ne 0 ]; then
             -DCMAKE_SHARED_LINKER_FLAGS="$R_LDFLAGS" \
             $OSX_CMAKE_ARGS \
             $LAUNCHER_ARGS \
-            -DBUILD_DEV_TOOLS=OFF
+            -DBUILD_TESTING=OFF
 
         printf '%s\n' "$(success)"
 
