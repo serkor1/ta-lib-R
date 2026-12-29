@@ -62,9 +62,11 @@ testthat::test_that("multi-output BBANDS preserves structure on edge cases", {
 	x <- as.double(1:20)
 	out <- bollinger_bands(x)
 
-	## should return a 3-column matrix (Upper/Middle/Lower)
-	testthat::expect_true(is.matrix(out) || is.data.frame(out))
-	testthat::expect_equal(ncol(out), 3L)
+	## should return a <list> with one vector
+	## per band (Upper/Middle/Lower)
+	testthat::expect_true(is.list(out))
+	testthat::expect_named(out, c("UpperBand", "MiddleBand", "LowerBand"))
+	testthat::expect_identical(lengths(out, use.names = FALSE), rep(20L, 3L))
 })
 
 testthat::test_that("MACD multi-input handles short series gracefully", {

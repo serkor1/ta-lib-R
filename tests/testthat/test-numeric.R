@@ -1,8 +1,9 @@
 ## script: Numeric input and output
 ## objective:
 ##	Check that every indicator with a <numeric> method
-##  takes a plain vector and returns plain output with
-##  the same values as the <data.frame> path
+##  takes a plain vector and returns a plain vector for
+##  a single output, a <list> with one vector per output
+##  otherwise, with the same values as the <data.frame> path
 ##
 ## NOTE: the rolling statistics and trading_volume() have
 ##       their own interface, and their own tests
@@ -27,22 +28,32 @@ for (name in numeric_indicators) {
 
 	output <- do.call(indicator, c(list(BTC$close), arguments))
 
-	## check that a vector returns a vector, and that
-	## several outputs return a plain matrix; there are
-	## no row names or classes to carry over
+	## check that a single output returns a plain vector,
+	## and that several outputs return a named <list> with
+	## one vector per output; the vectors come straight from
+	## C and are not copied into a <matrix>
 	testthat::test_that(
-		desc = paste(name, "returns plain output for <numeric> input"),
+		desc = paste(name, "returns a vector or a <list> for <numeric> input"),
 		code = {
-			testthat::expect_false(is.object(output))
-			testthat::expect_true(is.numeric(output))
-			testthat::expect_equal(
-				object = NROW(output),
-				expected = nrow(BTC)
-			)
-			testthat::expect_identical(
-				object = is.null(dim(output)),
-				expected = NCOL(output) == 1L
-			)
+			if (is.list(output)) {
+				testthat::expect_s3_class(output, c("TA", "list"), exact = TRUE)
+				testthat::expect_gt(length(output), 1L)
+				testthat::expect_false(is.null(names(output)))
+				testthat::expect_true(all(vapply(
+					output,
+					is.numeric,
+					logical(1L)
+				)))
+				testthat::expect_identical(
+					object = unique(lengths(output, use.names = FALSE)),
+					expected = nrow(BTC)
+				)
+			} else {
+				testthat::expect_false(is.object(output))
+				testthat::expect_true(is.numeric(output))
+				testthat::expect_null(dim(output))
+				testthat::expect_length(output, nrow(BTC))
+			}
 		}
 	)
 
