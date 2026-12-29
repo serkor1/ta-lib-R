@@ -141,6 +141,12 @@ tail(
 
 ## :information_source: Installation and cloning
 
+> \[!IMPORTANT\]
+>
+> {talib} is an early-stage wrapper of TA-Lib. Backwards compatibility
+> between updates is *not* guaranteed before v1.0.0, and function
+> signatures and return types *may* change without a deprecation cycle.
+
 <table align="center">
 
 <tr>
