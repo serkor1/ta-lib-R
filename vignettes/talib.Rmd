@@ -212,11 +212,9 @@ However, an indicator will *only* respect this *if* the output is a univariate o
 To illustrate this, consider the case of the Moving Average Convergence Divergence (MACD) indicator which produces multivariate output:
 
  ```{r}
- tail(
-	talib::MACD(
-		talib::BTC$close
-	)
- )
+ talib::MACD(
+	talib::BTC$close
+)
  ```
 
  In this case it produces a \<list\>-object which is the default class for all indicators.
