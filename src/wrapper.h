@@ -287,8 +287,10 @@
 //      protection_counter   number of PROTECT()s to undo at the end
 //      ta_length            number of rows in the input (and the output)
 //      ta_calc_length       number of rows handed to TA-Lib
-//      ta_lead              caller-declared number of leading-NA rows
-//      ta_na_bridge         1 if NA rows are dropped before the calculation
+//      ta_lead              number of leading-NA rows to skip: declared by
+//                           the caller, or counted from ta_mask when
+//                           na.bridge falls back to the regular path
+//      ta_na_bridge         1 if the function takes the na.bridge path
 //      ta_mask              na.bridge only: which rows are present (non-NA)
 //      begIdx               TA-Lib: index of the first value, counted in
 //                           the rows handed to TA-Lib
@@ -301,6 +303,14 @@
 //                  (TA_INPUT_SKIP_LEAD -> TA_OUTPUT_SHIFT)
 //      na.bridge   drop NA rows, calculate on the dense series, scatter the
 //                  values back (TA_INPUT_COMPACT -> TA_OUTPUT_SCATTER)
+//
+//    na.bridge always scans the inputs for NA rows (build_presence_mask),
+//    but only takes its own path when there is a gap to bridge, i.e. an NA
+//    row after the first present row. Without one the dropped rows are
+//    purely leading (or there are none), which is what the regular path
+//    handles without copying the inputs: ta_lead is set to the number of
+//    dropped rows, ta_na_bridge is cleared and the function continues on the
+//    regular path. The result is the same on both paths.
 //
 //    Editing and debugging:
 //
@@ -331,7 +341,8 @@
     TA_APPLY(TA_INPUT_COERCE, INPUTS)                                           \
     TA_APPLY(TA_OPTION_READ, OPTIONS)                                           \
                                                                                 \
-    int ta_na_bridge = (Rf_asLogical(s_na_bridge) == TRUE);                     \
+    /* an empty series has nothing to bridge */                                 \
+    int ta_na_bridge = (Rf_asLogical(s_na_bridge) == TRUE) && ta_length > 0;    \
                                                                                 \
     /* leading-NA rows, clamped to [0, ta_length] */                            \
     int ta_lead = Rf_asInteger(s_lead);                                         \
@@ -344,8 +355,8 @@
     /* decide which rows TA-Lib gets to see */                                  \
     R_xlen_t ta_calc_length = ta_length;                                        \
     unsigned char *ta_mask = NULL;                                              \
-    if (ta_na_bridge && ta_length > 0) {                                        \
-      /* na.bridge: drop the NA rows */                                         \
+    if (ta_na_bridge) {                                                         \
+      /* na.bridge: find the NA rows */                                         \
       const double *ta_inputs[] = {TA_JOIN(TA_INPUT_ARGUMENT, INPUTS)};         \
                                                                                 \
       ta_calc_length = build_presence_mask(                                     \
@@ -355,7 +366,13 @@
         &ta_mask                                                                \
       );                                                                        \
                                                                                 \
-      if (ta_calc_length > 0) {                                                 \
+      if (mask_leading_only(ta_mask, ta_length)) {                              \
+        /* no gap to bridge: the NA rows are purely leading (or there are */    \
+        /* none), so continue on the regular path */                            \
+        ta_lead = (int) (ta_length - ta_calc_length);                           \
+        ta_na_bridge = 0;                                                       \
+      } else {                                                                  \
+        /* drop the NA rows */                                                  \
         double *ta_dense = dense_array(                                         \
           ta_calc_length,                                                       \
           TA_INPUT_COUNT(INPUTS)                                                \
@@ -365,7 +382,9 @@
                                                                                 \
         TA_APPLY(TA_INPUT_COMPACT, INPUTS)                                      \
       }                                                                         \
-    } else if (ta_length > 0) {                                                 \
+    }                                                                           \
+                                                                                \
+    if (!ta_na_bridge && ta_length > 0) {                                       \
       /* regular: skip the leading-NA rows */                                   \
       TA_APPLY(TA_INPUT_SKIP_LEAD, INPUTS)                                      \
       ta_calc_length = ta_length - ta_lead;                                     \
@@ -404,9 +423,8 @@
     TA_OUTPUT_SET_NAMES(OUTPUTS)                                                \
                                                                                 \
     /* lookback: cumulative count of leading rows TA-Lib did not compute; */    \
-    /* on the bridge path only when masked-out rows are purely leading */       \
-    /* (values stay trailing-contiguous) */                                     \
-    if (!ta_na_bridge || mask_leading_only(ta_mask, ta_length)) {               \
+    /* not on the bridge path, where NA rows sit between the values */          \
+    if (!ta_na_bridge) {                                                        \
       set_attribute(                                                            \
         out,                                                                    \
         LOOKBACK,                                                               \
