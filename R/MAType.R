@@ -18,7 +18,7 @@
 #' * As an [integer] code: `maType = 0`, or by name via `maType = talib::maType[["SMA"]]`.
 #'
 #' @details
-#' The codes run from `0` to `14`, one for each of the 15 available Moving Averages:
+#' The codes run from `0` to `15`, one for each of the 16 available Moving Averages:
 #'
 #' | Code | Moving Average | Function | TA-Lib |
 #' |:-----|:---------------|:---------|:-------|
@@ -37,10 +37,11 @@
 #' | `12` | [VIDYA] | [variable_index_dynamic_moving_average] | `TA_MAType_VIDYA` |
 #' | `13` | [ALMA] | [arnaud_legoux_moving_average] | `TA_MAType_ALMA` |
 #' | `14` | [SSF] | [ehlers_supersmoother_filter] | `TA_MAType_SSF` |
+#' | `15` | [USF] | [ehlers_ultimate_smoother] | `TA_MAType_USF` |
 #'
 #' The codes are **not** the values of `TA_MAType` in TA-Lib, which are not consecutive; each code is mapped to its TA-Lib counterpart before it is passed on.
 #'
-#' @format A named [integer] vector of length 15.
+#' @format A named [integer] vector of length 16.
 #'
 #' @examples
 #' ## the available Moving Averages
@@ -70,5 +71,6 @@ maType <- c(
 	RMA = 11L,
 	VIDYA = 12L,
 	ALMA = 13L,
-	SSF = 14L
+	SSF = 14L,
+	USF = 15L
 )

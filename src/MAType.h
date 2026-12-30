@@ -17,7 +17,7 @@
 #include "ta_libc.h"
 #include <Rinternals.h>
 
-#define N_MA 15
+#define N_MA 16
 
 // clang-format off
 static inline void assert_maType(int code) {
@@ -49,6 +49,7 @@ static inline TA_MAType ta_maType(int code) {
     TA_MAType_VIDYA,
     TA_MAType_ALMA,
     TA_MAType_SSF,
+    TA_MAType_USF,
   };
 
   assert_maType(code);
@@ -73,6 +74,7 @@ static inline const char *ta_maType_name(int code) {
     "VIDYA",
     "ALMA",
     "SSF",
+    "USF",
   };
 
   assert_maType(code);
