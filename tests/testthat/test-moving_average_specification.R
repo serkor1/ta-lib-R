@@ -39,7 +39,8 @@ codes <- c(
 	RMA = 11L,
 	VIDYA = 12L,
 	ALMA = 13L,
-	SSF = 14L
+	SSF = 14L,
+	USF = 15L
 )
 
 ## check that the exported codes are the
