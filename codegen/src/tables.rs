@@ -32,6 +32,8 @@ pub const FUNCTION_NAMES: &[(&str, &str)] = &[
     ("FRAMA", "fractal_adaptive_moving_average"),
     ("MCGD",  "mcginley_dynamic"),
     ("SSF",   "ehlers_supersmoother_filter"),
+    ("SINWMA","sine_weighted_moving_average"),
+    ("SWMA",  "symmetrically_weighted_moving_average"),
     // Smoothing functions (Moving averages) - end
 
     // Candlestick patterns - start
@@ -118,6 +120,7 @@ pub const FUNCTION_NAMES: &[(&str, &str)] = &[
     ("SWAK_GAUSS",   "swiss_army_knife_gaussian_filter"),
     ("ZIGZAG",       "zig_zag"),
     ("ALLIGATOR",    "williams_alligator"),
+    ("USF",          "ehlers_ultimate_smoother"),
     // Overlap studies - end
 
     // Momentum indicators - start
@@ -139,9 +142,12 @@ pub const FUNCTION_NAMES: &[(&str, &str)] = &[
     ("COPPOCK",   "coppock_curve"),
     ("CRSI",      "connors_relative_strength_index"),
     ("CTI",       "correlation_trend_indicator"),
+    ("DISPARITY", "disparity_index"),
     ("DOSC",      "derivative_oscillator"),
     ("DPO",       "detrended_price_oscillator"),
     ("DX",        "directional_movement_index"),
+    ("LRSI",      "ehlers_laguerre_relative_strength_index"),
+    ("UNIOSC",    "ehlers_universal_oscillator"),
     ("ER",        "kaufman_efficiency_ratio"),
     ("ERI",       "elder_ray_index"),
     ("FISHER",    "fisher_transform"),
@@ -211,9 +217,11 @@ pub const FUNCTION_NAMES: &[(&str, &str)] = &[
     ("MASSI",          "mass_index"),
     ("NATR",           "normalized_average_true_range"),
     ("PERCENTB",       "bollinger_bands_percent_b"),
+    ("MAXDD",          "rolling_maximum_drawdown"),
     ("ROGERSSATCHELL", "rogers_satchell_volatility"),
     ("RVI",            "relative_volatility_index"),
     ("RVIR",           "relative_volatility_index_refined_high_low_form"),
+    ("HV",             "historical_volatility"),
     ("TRANGE",         "true_range"),
     ("ULCER_ROLL",     "ulcer_index_rolling_high"),
     ("ULCER",          "ulcer_index"),
@@ -228,6 +236,7 @@ pub const FUNCTION_NAMES: &[(&str, &str)] = &[
     ("SWAK_2PHP",    "swiss_army_knife_two_pole_high_pass_filter"),
     ("SWAK_BP",      "swiss_army_knife_band_pass_filter"),
     ("SWAK_HP",      "swiss_army_knife_high_pass_filter"),
+    ("ROOFING",      "ehlers_roofing_filter"),
     // Cycle indicators - end
 
     // Price transforms - start
@@ -255,6 +264,7 @@ pub const FUNCTION_NAMES: &[(&str, &str)] = &[
     ("SHARPE",      "rolling_sharpe_ratio"),
     ("SKEW",        "rolling_skewness"),
     ("SORTINO",     "rolling_sortino_ratio"),
+    ("ZSCORE",      "rolling_zscore"),
     // Rolling statistics - end
 ];
 
@@ -361,6 +371,11 @@ pub const CUSTOM_NAMES: &[(&str, &[&str])] = &[
     ("MARKETFI",            &["MarketFacilitationIndex"]),
     ("TRANGE",              &["TrueRange"]),
     ("ULTOSC",              &["UltimateOscillator"]),
+    ("DISPARITY",           &["DisparityIndex"]),
+    ("HV",                  &["HistoricalVolatility"]),
+    ("ROOFING",             &["RoofingFilter"]),
+    ("USF",                 &["EhlersUltimateSmoother"]),
+    ("LRSI",                &["LRSI"])
 ];
 
 /// The snake_case R name of an indicator,
@@ -414,7 +429,8 @@ pub fn pascal_case_name(abbreviation: &str) -> String {
 ///     TA_MAType_RMA      = 13,
 ///     TA_MAType_VIDYA    = 14,
 ///     TA_MAType_ALMA     = 15,
-///     TA_MAType_SSF      = 16
+///     TA_MAType_SSF      = 16,
+///     TA_MAType_USF      = 17
 /// } TA_MAType;
 ///
 /// The wrapper does not expose the TA-Lib values: DISABLED and
@@ -457,6 +473,7 @@ pub const MOVING_AVERAGES: &[(&str, u32)] = &[
     ("VIDYA",   14),
     ("ALMA",    15),
     ("SSF",     16),
+    ("USF",     17)
 ];
 
 /// Moving averages that are not a TA_MAType.
