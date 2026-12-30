@@ -173,6 +173,12 @@ Williams %R, and ADX.
   : Detrended Price Oscillator
 - [`directional_movement_index()`](https://serkor1.github.io/ta-lib-R/reference/directional_movement_index.md)
   : Directional Movement Index
+- [`disparity_index()`](https://serkor1.github.io/ta-lib-R/reference/disparity_index.md)
+  : Disparity Index
+- [`ehlers_laguerre_relative_strength_index()`](https://serkor1.github.io/ta-lib-R/reference/ehlers_laguerre_relative_strength_index.md)
+  : Ehlers Laguerre RSI
+- [`ehlers_universal_oscillator()`](https://serkor1.github.io/ta-lib-R/reference/ehlers_universal_oscillator.md)
+  : Ehlers Universal Oscillator
 - [`elder_ray_index()`](https://serkor1.github.io/ta-lib-R/reference/elder_ray_index.md)
   : Elder Ray Index (Bull Power / Bear Power)
 - [`extended_moving_average_convergence_divergence()`](https://serkor1.github.io/ta-lib-R/reference/extended_moving_average_convergence_divergence.md)
@@ -285,6 +291,8 @@ Parabolic SAR, and other trend-following overlays.
   : Double Exponential Moving Average
 - [`ehlers_supersmoother_filter()`](https://serkor1.github.io/ta-lib-R/reference/ehlers_supersmoother_filter.md)
   : Ehlers SuperSmoother Filter
+- [`ehlers_ultimate_smoother()`](https://serkor1.github.io/ta-lib-R/reference/ehlers_ultimate_smoother.md)
+  : Ehlers Ultimate Smoother
 - [`exponential_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/exponential_moving_average.md)
   : Exponential Moving Average
 - [`extended_parabolic_stop_and_reverse()`](https://serkor1.github.io/ta-lib-R/reference/extended_parabolic_stop_and_reverse.md)
@@ -313,12 +321,16 @@ Parabolic SAR, and other trend-following overlays.
   : Parabolic SAR
 - [`simple_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/simple_moving_average.md)
   : Simple Moving Average
+- [`sine_weighted_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/sine_weighted_moving_average.md)
+  : Sine Weighted Moving Average
 - [`supertrend()`](https://serkor1.github.io/ta-lib-R/reference/supertrend.md)
   : SuperTrend
 - [`swiss_army_knife_butterworth_filter()`](https://serkor1.github.io/ta-lib-R/reference/swiss_army_knife_butterworth_filter.md)
   : Swiss Army Knife - Butterworth Filter
 - [`swiss_army_knife_gaussian_filter()`](https://serkor1.github.io/ta-lib-R/reference/swiss_army_knife_gaussian_filter.md)
   : Swiss Army Knife - Gaussian Filter
+- [`symmetrically_weighted_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/symmetrically_weighted_moving_average.md)
+  : Symmetrically Weighted Moving Average
 - [`t3_exponential_moving_average()`](https://serkor1.github.io/ta-lib-R/reference/t3_exponential_moving_average.md)
   : Triple Exponential Moving Average (T3)
 - [`trendline()`](https://serkor1.github.io/ta-lib-R/reference/trendline.md)
@@ -354,6 +366,8 @@ components of the analytic signal.
   : Hilbert Transform - Dominant Cycle Period
 - [`dominant_cycle_phase()`](https://serkor1.github.io/ta-lib-R/reference/dominant_cycle_phase.md)
   : Hilbert Transform - Dominant Cycle Phase
+- [`ehlers_roofing_filter()`](https://serkor1.github.io/ta-lib-R/reference/ehlers_roofing_filter.md)
+  : Ehlers Roofing Filter
 - [`phasor_components()`](https://serkor1.github.io/ta-lib-R/reference/phasor_components.md)
   : Hilbert Transform - Phasor Components
 - [`sine_wave()`](https://serkor1.github.io/ta-lib-R/reference/sine_wave.md)
@@ -419,6 +433,8 @@ Average True Range (ATR), Normalized ATR (NATR), and True Range
   : Bollinger BandWidth
 - [`chaikins_volatility()`](https://serkor1.github.io/ta-lib-R/reference/chaikins_volatility.md)
   : Chaikin's Volatility
+- [`historical_volatility()`](https://serkor1.github.io/ta-lib-R/reference/historical_volatility.md)
+  : Historical Volatility
 - [`mass_index()`](https://serkor1.github.io/ta-lib-R/reference/mass_index.md)
   : Mass Index
 - [`normalized_average_true_range()`](https://serkor1.github.io/ta-lib-R/reference/normalized_average_true_range.md)
@@ -429,6 +445,8 @@ Average True Range (ATR), Normalized ATR (NATR), and True Range
   : Relative Volatility Index, refined high/low form
 - [`rogers_satchell_volatility()`](https://serkor1.github.io/ta-lib-R/reference/rogers_satchell_volatility.md)
   : Rogers-Satchell Volatility
+- [`rolling_maximum_drawdown()`](https://serkor1.github.io/ta-lib-R/reference/rolling_maximum_drawdown.md)
+  : Rolling Maximum Drawdown
 - [`true_range()`](https://serkor1.github.io/ta-lib-R/reference/true_range.md)
   : True Range
 - [`ulcer_index()`](https://serkor1.github.io/ta-lib-R/reference/ulcer_index.md)
@@ -472,6 +490,8 @@ regression, and time series forecast.
   : Summation
 - [`rolling_variance()`](https://serkor1.github.io/ta-lib-R/reference/rolling_variance.md)
   : Variance
+- [`rolling_zscore()`](https://serkor1.github.io/ta-lib-R/reference/rolling_zscore.md)
+  : Z-Score
 
 ## Price Transformations
 

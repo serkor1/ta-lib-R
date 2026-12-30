@@ -88,7 +88,8 @@ Other Rolling Statistics:
 [`rolling_skewness()`](https://serkor1.github.io/ta-lib-R/reference/rolling_skewness.md),
 [`rolling_standard_deviation()`](https://serkor1.github.io/ta-lib-R/reference/rolling_standard_deviation.md),
 [`rolling_sum()`](https://serkor1.github.io/ta-lib-R/reference/rolling_sum.md),
-[`rolling_variance()`](https://serkor1.github.io/ta-lib-R/reference/rolling_variance.md)
+[`rolling_variance()`](https://serkor1.github.io/ta-lib-R/reference/rolling_variance.md),
+[`rolling_zscore()`](https://serkor1.github.io/ta-lib-R/reference/rolling_zscore.md)
 
 ## Author
 

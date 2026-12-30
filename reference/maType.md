@@ -21,11 +21,11 @@ maType
 ## Format
 
 A named [integer](https://rdrr.io/r/base/integer.html) vector of length
-15.
+16.
 
 ## Details
 
-The codes run from `0` to `14`, one for each of the 15 available Moving
+The codes run from `0` to `15`, one for each of the 16 available Moving
 Averages:
 
 |  |  |  |  |
@@ -46,6 +46,7 @@ Averages:
 | `12` | [VIDYA](https://serkor1.github.io/ta-lib-R/reference/variable_index_dynamic_moving_average.md) | [variable_index_dynamic_moving_average](https://serkor1.github.io/ta-lib-R/reference/variable_index_dynamic_moving_average.md) | `TA_MAType_VIDYA` |
 | `13` | [ALMA](https://serkor1.github.io/ta-lib-R/reference/arnaud_legoux_moving_average.md) | [arnaud_legoux_moving_average](https://serkor1.github.io/ta-lib-R/reference/arnaud_legoux_moving_average.md) | `TA_MAType_ALMA` |
 | `14` | [SSF](https://serkor1.github.io/ta-lib-R/reference/ehlers_supersmoother_filter.md) | [ehlers_supersmoother_filter](https://serkor1.github.io/ta-lib-R/reference/ehlers_supersmoother_filter.md) | `TA_MAType_SSF` |
+| `15` | [USF](https://serkor1.github.io/ta-lib-R/reference/ehlers_ultimate_smoother.md) | [ehlers_ultimate_smoother](https://serkor1.github.io/ta-lib-R/reference/ehlers_ultimate_smoother.md) | `TA_MAType_USF` |
 
 The codes are **not** the values of `TA_MAType` in TA-Lib, which are not
 consecutive; each code is mapped to its TA-Lib counterpart before it is
@@ -65,8 +66,8 @@ Other Utility:
 talib::maType
 #>   SMA   EMA   WMA  DEMA  TEMA TRIMA  KAMA  MAMA    T3   HMA ZLEMA   RMA VIDYA 
 #>     0     1     2     3     4     5     6     7     8     9    10    11    12 
-#>  ALMA   SSF 
-#>    13    14 
+#>  ALMA   SSF   USF 
+#>    13    14    15 
 
 ## the following calls
 ## are equivalent
