@@ -72,7 +72,8 @@ Other Rolling Statistics:
 \code{\link[=rolling_skewness]{rolling_skewness()}},
 \code{\link[=rolling_sortino_ratio]{rolling_sortino_ratio()}},
 \code{\link[=rolling_sum]{rolling_sum()}},
-\code{\link[=rolling_variance]{rolling_variance()}}
+\code{\link[=rolling_variance]{rolling_variance()}},
+\code{\link[=rolling_zscore]{rolling_zscore()}}
 }
 \author{
 Serkan Korkmaz

@@ -63,10 +63,12 @@ Other Volatility Indicators:
 \code{\link[=bollinger_bands_percent_b]{bollinger_bands_percent_b()}},
 \code{\link[=bollinger_bandwidth]{bollinger_bandwidth()}},
 \code{\link[=chaikins_volatility]{chaikins_volatility()}},
+\code{\link[=historical_volatility]{historical_volatility()}},
 \code{\link[=mass_index]{mass_index()}},
 \code{\link[=relative_volatility_index]{relative_volatility_index()}},
 \code{\link[=relative_volatility_index_refined_high_low_form]{relative_volatility_index_refined_high_low_form()}},
 \code{\link[=rogers_satchell_volatility]{rogers_satchell_volatility()}},
+\code{\link[=rolling_maximum_drawdown]{rolling_maximum_drawdown()}},
 \code{\link[=true_range]{true_range()}},
 \code{\link[=ulcer_index]{ulcer_index()}},
 \code{\link[=ulcer_index_rolling_high]{ulcer_index_rolling_high()}}

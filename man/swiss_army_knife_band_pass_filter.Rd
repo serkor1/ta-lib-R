@@ -63,6 +63,7 @@ utils::tail(output)
 Other Cycle Indicators:
 \code{\link[=dominant_cycle_period]{dominant_cycle_period()}},
 \code{\link[=dominant_cycle_phase]{dominant_cycle_phase()}},
+\code{\link[=ehlers_roofing_filter]{ehlers_roofing_filter()}},
 \code{\link[=phasor_components]{phasor_components()}},
 \code{\link[=sine_wave]{sine_wave()}},
 \code{\link[=swiss_army_knife_high_pass_filter]{swiss_army_knife_high_pass_filter()}},

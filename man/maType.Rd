@@ -4,7 +4,7 @@
 \alias{maType}
 \title{Moving Average Types}
 \format{
-A named \link{integer} vector of length 15.
+A named \link{integer} vector of length 16.
 }
 \usage{
 maType
@@ -19,7 +19,7 @@ A Moving Average type can be passed in two ways:
 }
 }
 \details{
-The codes run from \code{0} to \code{14}, one for each of the 15 available Moving Averages:\tabular{llll}{
+The codes run from \code{0} to \code{15}, one for each of the 16 available Moving Averages:\tabular{llll}{
    Code \tab Moving Average \tab Function \tab TA-Lib \cr
    \code{0} \tab \link{SMA} \tab \link{simple_moving_average} \tab \code{TA_MAType_SMA} \cr
    \code{1} \tab \link{EMA} \tab \link{exponential_moving_average} \tab \code{TA_MAType_EMA} \cr
@@ -36,6 +36,7 @@ The codes run from \code{0} to \code{14}, one for each of the 15 available Movin
    \code{12} \tab \link{VIDYA} \tab \link{variable_index_dynamic_moving_average} \tab \code{TA_MAType_VIDYA} \cr
    \code{13} \tab \link{ALMA} \tab \link{arnaud_legoux_moving_average} \tab \code{TA_MAType_ALMA} \cr
    \code{14} \tab \link{SSF} \tab \link{ehlers_supersmoother_filter} \tab \code{TA_MAType_SSF} \cr
+   \code{15} \tab \link{USF} \tab \link{ehlers_ultimate_smoother} \tab \code{TA_MAType_USF} \cr
 }
 
 
