@@ -33,7 +33,7 @@
 * All indicators now returns \<list\> instead of \<matrix\> by default.
   This has no user-facing implication for supported methods, ie. \<data.frame\>-, \<matrix\>- and \<xts\>-classes. The change are necessary since upstream introduced new indicators with mixed types.
 
-* Three new indicators: *Squeeze Momentum and Level*, *Zig Zag* and *Supertrend*.
+* 13 new indicators: *Ehlers Roofing Filter*, *Squeeze Momentum and Level*, *Zig Zag*, *Supertrend* and more.
   The signature follows the remaining indicators.
 
 * A print.TA()-method for all objects returned from talib::foo(); the design follows the print.xts()-method for \<xts\>-object and were originally written
