@@ -7,7 +7,7 @@ articles:
   talib: talib.html
   articles/withDataTable: withDataTable.html
   articles/withTidyverse: withTidyverse.html
-last_built: 2026-12-30T01:25Z
+last_built: 2026-12-30T16:02Z
 urls:
   reference: https://serkor1.github.io/ta-lib-R/reference
   article: https://serkor1.github.io/ta-lib-R/articles
