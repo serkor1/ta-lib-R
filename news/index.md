@@ -3,7 +3,7 @@
 ## talib (development version)
 
 > Bundled TA-Lib: v0.8.5 commit
-> [7755b8f](https://github.com/TA-Lib/ta-lib/tree/7755b8fd42ea75924c97fda570c84dced156275a)
+> [0cbe83](https://github.com/TA-Lib/ta-lib/tree/0cbe834e2ee4364548db65090f6e602f994926e9)
 
 ### general
 
