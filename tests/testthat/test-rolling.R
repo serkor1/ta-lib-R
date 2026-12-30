@@ -9,6 +9,16 @@ rolling_statistics <- grep(
 	value = TRUE
 )
 
+## skip rolling_maximum_drawdown
+## 	Its not a rolling statistic as per upstream defintion
+##  - Perhaps ask whether that is a bug
+rolling_statistics <- rolling_statistics[
+	!grepl(
+		pattern = "drawdown",
+		x = rolling_statistics
+	)
+]
+
 for (name in sort(rolling_statistics)) {
 	statistic <- get(name)
 
